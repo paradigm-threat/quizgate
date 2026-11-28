@@ -6,7 +6,7 @@
  *
  * Access:
  *   - local: QUIZGATE_MAIL_MODE=local (or auto when Maildir is readable)
- *   - ssh:   QUIZGATE_MAIL_MODE=ssh (fleet key → iad1; same as relay-ops)
+ *   - ssh:   QUIZGATE_MAIL_MODE=ssh (fleet key → pub1; same as relay-ops)
  *
  * Inbox address (once MX is live): batch@quizgate.app (catch-all *@quizgate.app)
  */
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export const DEFAULT_MAIL_HOST = "iad1.relaygateway.net";
+export const DEFAULT_MAIL_HOST = "pub1.relaygateway.net";
 export const DEFAULT_MAILDIR = "/home/arl/Maildir";
 export const QUIZGATE_INBOUND_ADDRESS = "batch@quizgate.app";
 export const QUIZGATE_INBOUND_DOMAINS = ["quizgate.app", "mail.quizgate.app"];
@@ -57,7 +57,7 @@ function sshIdentity() {
 }
 
 function sshUser() {
-  return process.env.QUIZGATE_MAIL_SSH_USER?.trim() || "ubuntu";
+  return process.env.QUIZGATE_MAIL_SSH_USER?.trim() || "root";
 }
 
 function canReadMaildir(root) {
