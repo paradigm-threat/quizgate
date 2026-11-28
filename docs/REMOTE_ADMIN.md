@@ -23,7 +23,7 @@ Public hosts: **`*.quizgate.app` only**.
 See [`EMAIL.md`](EMAIL.md). One secret: Gmail **App Password** for `clevertreellc@gmail.com` in:
 
 - Local: `~/.config/quizgate/smtp.env`
-- iad1: `/etc/quizgate/smtp.env` + `EnvironmentFile=` on `quizgate-intake`
+- pub1: `/etc/quizgate/smtp.env` + `EnvironmentFile=` on `quizgate-intake`
 
 ## API sketch
 

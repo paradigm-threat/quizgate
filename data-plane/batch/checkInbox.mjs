@@ -32,7 +32,7 @@ function parseArgs(argv) {
       opts.plan = true;
     } else if (a === "--help" || a === "-h") {
       console.log(`Usage: node batch/checkInbox.mjs [--all] [--quizgate] [--body] [--plan]
-Inbox: ${QUIZGATE_INBOUND_ADDRESS} (Relay OpenSMTPD Maildir on iad1)`);
+Inbox: ${QUIZGATE_INBOUND_ADDRESS} (Relay OpenSMTPD Maildir on pub1)`);
       process.exit(0);
     }
   }

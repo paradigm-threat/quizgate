@@ -20,7 +20,7 @@ git:
   autoPush:
     branches: ["users", "main"]
     originList:
-      - "iad1.relaygateway.net"
+      - "pub1.relaygateway.net"
     debounceSeconds: 2
   branchRules:
     default:
