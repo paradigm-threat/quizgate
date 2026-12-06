@@ -44,6 +44,10 @@ public enum RenderFormat {
         if (q != null && ("math".equals(q.type) || "access".equals(q.type))) {
             return Arrays.asList(EQUATION, TRUE_FALSE, CHOICE);
         }
+        if (q != null && ("read".equals(q.type) || "world".equals(q.type)
+                || "picture".equals(q.type))) {
+            return Collections.singletonList(CHOICE);
+        }
         return Collections.singletonList(EQUATION);
     }
 }

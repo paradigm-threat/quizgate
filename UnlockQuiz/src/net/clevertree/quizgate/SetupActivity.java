@@ -55,6 +55,8 @@ public class SetupActivity extends Activity {
     private CheckBox syncEnabled;
     private CheckBox remoteManagement;
     private EditText parentEmail;
+    private EditText learnerName;
+    private EditText homePlace;
     private TextView uuidLine;
     private TextView pillArmed;
     private TextView pillA11y;
@@ -100,6 +102,8 @@ public class SetupActivity extends Activity {
         syncEnabled = findViewById(R.id.sync_enabled);
         remoteManagement = findViewById(R.id.remote_management);
         parentEmail = findViewById(R.id.parent_email);
+        learnerName = findViewById(R.id.learner_name);
+        homePlace = findViewById(R.id.home_place);
         uuidLine = findViewById(R.id.setup_uuid_line);
         curriculumSpinner = findViewById(R.id.curriculum_spinner);
         tierSpinner = findViewById(R.id.tier_spinner);
@@ -131,6 +135,12 @@ public class SetupActivity extends Activity {
         if (parentEmail != null) {
             parentEmail.setText(prefs.getParentEmail());
         }
+        if (learnerName != null) {
+            learnerName.setText(prefs.getLearnerName());
+        }
+        if (homePlace != null) {
+            homePlace.setText(prefs.getHomePlace());
+        }
         if (uuidLine != null) {
             uuidLine.setText(getString(R.string.setup_uuid_line, AnonUserId.getOrCreate(this)));
         }
@@ -140,7 +150,10 @@ public class SetupActivity extends Activity {
         }
         Button done = findViewById(R.id.btn_setup_done);
         if (done != null) {
-            done.setOnClickListener(v -> finish());
+            done.setOnClickListener(v -> {
+                saveLocalProfile();
+                finish();
+            });
         }
         Button copyUuid = findViewById(R.id.btn_copy_uuid);
         if (copyUuid != null) {
@@ -488,7 +501,19 @@ public class SetupActivity extends Activity {
 
     @Override protected void onPause() {
         countdownHandler.removeCallbacks(countdownTick);
+        saveLocalProfile();
         super.onPause();
+    }
+
+    /** Device-only student name / place — never tip or day-batch. */
+    private void saveLocalProfile() {
+        AppPrefs prefs = new AppPrefs(this);
+        if (learnerName != null) {
+            prefs.setLearnerName(learnerName.getText().toString());
+        }
+        if (homePlace != null) {
+            prefs.setHomePlace(homePlace.getText().toString());
+        }
     }
 
     private void armNow() {

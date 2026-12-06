@@ -162,6 +162,10 @@
     <string name="onboard_remote_body">Optionally send anonymous daily counts (asked / right / wrong / skipped) to QuizGate so we can improve curricula. No names, emails, or question text.\n\nUpdates go only while a quiz or Parents is open — not while the tablet sits idle. If quizzes stop firing, we simply stop seeing new counts.\n\nYou can change this later under Parents.</string>
     <string name="onboard_remote_share">Share anonymous progress</string>
     <string name="onboard_remote_local">Keep progress on this tablet</string>
+    <string name="setup_local_profile_label">Student (on this tablet only)</string>
+    <string name="setup_local_profile_help">Name and place stay on the device — never sent to QuizGate servers. Personalized questions appear only when a field is filled in.</string>
+    <string name="setup_learner_name_hint">Student name</string>
+    <string name="setup_home_place_hint">I live in (city or place)</string>
     <string name="setup_curriculum_label">Curriculum</string>
     <string name="setup_tier_label">Tier / age band</string>
     <string name="setup_sync_now">Sync now</string>

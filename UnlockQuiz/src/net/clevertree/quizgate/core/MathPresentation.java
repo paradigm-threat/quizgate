@@ -23,11 +23,12 @@ public final class MathPresentation {
         if (q == null) throw new IllegalArgumentException("question");
         if (format == null) format = RenderFormat.EQUATION;
         boolean multiFormat = "math".equals(q.type) || "access".equals(q.type);
+        if (format == RenderFormat.CHOICE) {
+            // Reading / self items are choice-only; math/access also use this path.
+            return choice(q);
+        }
         if (format == RenderFormat.TRUE_FALSE && multiFormat) {
             return trueFalse(q, random);
-        }
-        if (format == RenderFormat.CHOICE && multiFormat) {
-            return choice(q);
         }
         return equation(q);
     }

@@ -1,0 +1,1052 @@
+{
+  "id": "early-ready",
+  "title": "Early Ready",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Toddler–preschool",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "items": [
+    {
+      "id": "er.t.c1a",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "•",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.c2a",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• •",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.c3a",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• • •",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "2",
+        "1"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.c1b",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "•",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.c2b",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• •",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "3",
+        "1"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.c3b",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• • •",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "1",
+        "2"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.hot",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Hot is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cold",
+        "wet",
+        "up"
+      ],
+      "correct": "cold",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.up",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Up is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "down",
+        "open",
+        "big"
+      ],
+      "correct": "down",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.in",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "In is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "out",
+        "hot",
+        "stop"
+      ],
+      "correct": "out",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.open",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Open is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "closed",
+        "loud",
+        "day"
+      ],
+      "correct": "closed",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.day",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Day is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "night",
+        "wet",
+        "go"
+      ],
+      "correct": "night",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.stop",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Stop is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "go",
+        "cold",
+        "in"
+      ],
+      "correct": "go",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.big",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Big is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "little",
+        "hot",
+        "up"
+      ],
+      "correct": "little",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.op.loud",
+      "tier": "T",
+      "skills": [
+        "opposites"
+      ],
+      "type": "world",
+      "spoken": "Loud is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "quiet",
+        "open",
+        "day"
+      ],
+      "correct": "quiet",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.fish",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Do fish live in water?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.catfly",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Can cats fly?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "No",
+        "Yes",
+        "Maybe"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.wet",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Is water wet?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.soap",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Do we eat soap?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "No",
+        "Yes",
+        "Maybe"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.sun",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Is the sun hot?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.sy.bird",
+      "tier": "T",
+      "skills": [
+        "silly_yesno"
+      ],
+      "type": "world",
+      "spoken": "Is a fish a bird?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "No",
+        "Yes",
+        "Maybe"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0
+    },
+    {
+      "id": "er.t.ml.more3",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is more?",
+      "symbolic": "2    3",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "2",
+        "1"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.ml.more5",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is more?",
+      "symbolic": "4    5",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "4",
+        "1"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.ml.less1",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is less?",
+      "symbolic": "1    3",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.ml.less2",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is less?",
+      "symbolic": "2    4",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.ml.more2",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is more?",
+      "symbolic": "1    2",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.ml.less4",
+      "tier": "T",
+      "skills": [
+        "more_less"
+      ],
+      "type": "world",
+      "spoken": "Which is less?",
+      "symbolic": "4    5",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "5",
+        "3"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.2",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number two",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "5",
+        "8"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.5",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number five",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "2",
+        "9"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.1",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "7",
+        "4"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.3",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number three",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "6",
+        "8"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.0",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number zero",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "0",
+        "8",
+        "1"
+      ],
+      "correct": "0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.num.4",
+      "tier": "T",
+      "skills": [
+        "numeral"
+      ],
+      "type": "world",
+      "spoken": "Find the number four",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "9",
+        "2"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.c1c",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "•",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.c2c",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• •",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.c3c",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• • •",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "er.t.op2.wet",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "If something is wet, the opposite is",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dry",
+        "hot",
+        "big",
+        "go"
+      ],
+      "correct": "dry",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.op2.clean",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Clean is the opposite of",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dirty",
+        "loud",
+        "night",
+        "out"
+      ],
+      "correct": "dirty",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.sy2.moon",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Do we see the moon at night?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Yes",
+        "No",
+        "Maybe",
+        "Never"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.sy2.truck",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Can a truck swim like a fish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "No",
+        "Yes",
+        "Maybe",
+        "Always"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.ml2.more",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Which number is more?",
+      "symbolic": "3    6",
+      "promptMedia": null,
+      "choices": [
+        "6",
+        "3",
+        "1",
+        "2"
+      ],
+      "correct": "6",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.ml2.less",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Which number is less?",
+      "symbolic": "5    2",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "5",
+        "9",
+        "8"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.num2.7",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Find the number seven",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "7",
+        "1",
+        "4",
+        "9"
+      ],
+      "correct": "7",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.num2.9",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "Find the number nine",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "9",
+        "6",
+        "3",
+        "0"
+      ],
+      "correct": "9",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.c4",
+      "tier": "T",
+      "skills": [
+        "world_l2"
+      ],
+      "type": "world",
+      "spoken": "How many?",
+      "symbolic": "• •",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "er.t.rc.name",
+      "tier": "T",
+      "skills": [
+        "read_self"
+      ],
+      "type": "read",
+      "spoken": "My name is",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "{learner_name}",
+        "Robot",
+        "Zebra",
+        "Mooncat"
+      ],
+      "correct": "{learner_name}",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 0,
+      "requires": [
+        "learner_name"
+      ]
+    },
+    {
+      "id": "er.t.rc.live",
+      "tier": "T",
+      "skills": [
+        "read_place"
+      ],
+      "type": "read",
+      "spoken": "Where does {learner_name} live?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "{home_place}",
+        "Phoenix",
+        "On the Moon",
+        "Atlantis"
+      ],
+      "correct": "{home_place}",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1,
+      "requires": [
+        "learner_name",
+        "home_place"
+      ]
+    }
+  ]
+}

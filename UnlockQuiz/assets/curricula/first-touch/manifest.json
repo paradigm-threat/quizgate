@@ -1,0 +1,13 @@
+{
+  "id": "first-touch",
+  "title": "First Touch",
+  "ageMin": 1,
+  "ageMax": 3,
+  "difficultyRank": 1,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "description": "Ages 1\u20133 picture taps: match-same, colors, shapes, animals, count 1\u20133, big/little. No reading gate; no letter/number pad. Requires picture-choice UI.",
+  "contentSha256": "83c70657ac9679e194a176eee16c63629c8951980bd47cb7571cc62eb6c5b8ac",
+  "sizeBytes": 13190
+}

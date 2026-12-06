@@ -19,6 +19,10 @@
     {
       "source": "/curricula",
       "destination": "/curricula/index.html"
+    },
+    {
+      "source": "/curricula/:packId((?!packs|stats|pack|index\\.json|browse\\.css).*)",
+      "destination": "/curricula/pack"
     }
   ],
   "headers": [

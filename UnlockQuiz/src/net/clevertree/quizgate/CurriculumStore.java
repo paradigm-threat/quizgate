@@ -131,8 +131,9 @@ public final class CurriculumStore {
     public static List<CurriculumPack> listInstalledAndBundled(Context ctx) {
         List<CurriculumPack> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
-        // Prefer stable order: first-access (UI basics) then basic-math, then others.
-        for (String id : new String[] {"first-access", "basic-math"}) {
+        // Prefer stable order by ladder; final sort is difficultyRank ascending.
+        for (String id : new String[] {
+                "first-touch", "early-ready", "first-access", "basic-math"}) {
             CurriculumPack p = loadById(ctx, id);
             if (p == null) continue;
             out.add(p);

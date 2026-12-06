@@ -6,16 +6,14 @@
 QuizGate replaces stretches of idle tablet time with short, age-fit practice. Learning is the gate to more screen time — not an afterthought bolted onto a surveillance suite. Parents keep every final decision: schedule, curriculum pack, sync on/off, and Hard lock permissions.
 
 ## Learners and age bands
-| Pack (current) | Age band (manifest) | Focus |
-|----------------|---------------------|--------|
-| **first-access** | about **4–7** | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences (~75% / ~25%); digit/letter pad rush-blockers; L0 forward + light reverse; L1 reverse proficiency; L2 patterns + answer-centered pad; L3 randomized pad readiness before basic-math |
-| **basic-math** v8 | about **4–7** | Progression **levels**: L0 easiest add (sums ≤5) 4-option MC grid; L1 add-within-10 + harder under-8 adds + easy subtract; L2 zeros + subtract + doubles; L3 light multiply + ×0/×1. Idle MC hints until first correct of the day |
+| Pack (current) | Age band | Rank | Focus |
+|----------------|----------|-----:|--------|
+| **first-touch** v1 | about **1–3** | 1 | Picture taps: match-same, colors, shapes, animals, count 1–3, big/little — no reading gate |
+| **early-ready** v1 | about **3–5** | 3 | Text-safe readiness: count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local name/place reads |
+| **first-access** v4 | about **5–8** | 10 | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences; pad rush-blockers; L0–L3 progression |
+| **basic-math** v9 | about **5–8** | 20 | Progression **levels**: L0 easiest add (sums ≤5) MC grid → L3 light multiply + ×0/×1 |
 
-| Pack (planned) | Age band | Focus |
-|----------------|----------|--------|
-| **first-touch** (not built) | about **1–3** | Picture/audio taps only after UI exists: match-same, body/self, animal sounds, count 1–3, big/small — no reading gate |
-
-**Start kids on first-access, not basic-math**, until they can sit with the quiz UI (choice + pad; L2+ may use clarified true/false) without mashing. Future packs publish their own `ageMin` / `ageMax`. **Levels** gate depth (default **0**); age tiers remain optional. Sequence asks always show a blank (“what comes next?”)—never an opaque filled list + “Is this correct?”. Agents must keep revalidating this on **random** presentation paths and on the public catalog ([quizgate.app/curricula](https://quizgate.app/curricula)); see **Ask clarity** in [`AGENTS.md`](../AGENTS.md) and the checklist in [`CURRICULUM.md`](CURRICULUM.md).
+**Start younger kids on first-touch or early-ready**; move to **first-access** (then mix basic-math) once they can sit with choice + pad without mashing. Do not silently flip existing device active packs. **Levels** gate depth (default **0**); age tiers remain optional. Sequence asks always show a blank (“what comes next?”)—never an opaque filled list + “Is this correct?”. Agents must keep revalidating this on **random** presentation paths and on the public catalog ([quizgate.app/curricula](https://quizgate.app/curricula)); see **Ask clarity** in [`AGENTS.md`](../AGENTS.md) and the checklist in [`CURRICULUM.md`](CURRICULUM.md).
 
 ### Anti-outcome: rush / mash-to-unlock
 A day with **high asked**, **~chance-level rights**, **choice-only** (or almost no `equation`), many **fast** latencies, and/or frequent **consoling** unlocks usually means the child is pressing every tile until the three-wrong consoling path opens — not learning. Prefer packs and formats that require composing an answer on the pad, teach format literacy first, and review day-batch **latency bands** + `by_format` remotely. On-device `events.jsonl` already has `latency_ms`; uploads use bands only.
@@ -28,7 +26,19 @@ A day with **high asked**, **~chance-level rights**, **choice-only** (or almost 
 3. **Pad literacy** — enter the answer on the shared digit/letter pad (up to three tries per ask; outcome-only stats).
 4. **Chaos readiness (L3)** — still find the answer when the pad is shuffled / non-adjacent before moving to basic-math.
 
-## Learning objectives (basic-math v8)
+## Learning objectives (early-ready)
+1. **Count 1–3** — how many dots / which digit.
+2. **Opposites & silly facts** — cold/hot, yes/no world knowledge without reading long text.
+3. **More/less & numerals** — compare small digits; find a named number.
+4. **Optional self reads** — local-only name/place when Parents filled them in.
+
+## Learning objectives (first-touch)
+1. **Match-same** — tap the picture that matches the prompt.
+2. **Colors & shapes** — large picture tiles, spoken stem.
+3. **Animals & size** — cat/dog/bird/fish; big vs little.
+4. **Count 1–3** — picture dots, not a digit pad.
+
+## Learning objectives (basic-math v9)
 By working through scheduled Hard quizzes and optional practice, a child practices:
 
 1. **Easiest addition (level 0)** — sums ≤5 (addends 1–4), **4-option multiple-choice grid only** (no keypad / T/F yet); progressive idle hints while she has no rights yet today. Tuned so first contact is more often solved correctly.
@@ -38,7 +48,7 @@ By working through scheduled Hard quizzes and optional practice, a child practic
 5. **Light multiplication within 10 (level 3)** — early facts plus **×0 / ×1** identity.
 6. **Multiple representations** — from level 1 up, the same fact can appear as equation blank, true/false, or multiple choice.
 
-Division and broader grade bands are deferred to later packs. Color / “which is red” style items return only with UI that does not rely on text labels alone. Ages **1–3** need a separate picture/audio pack (see [`CURRICULUM.md`](CURRICULUM.md) backlog) — not levels inside basic-math.
+Division and broader grade bands are deferred to later packs. Colors / shapes / match live in **first-touch** (picture tiles), not inside basic-math.
 
 ## How a session teaches
 - **Hard lock (scheduled):** one correct answer unlocks (round size 1). The goal is a short, successful practice burst — not a multi-question jail.

@@ -1,10 +1,10 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "first-access",
-  "pack_version": 2,
+  "pack_version": 4,
   "pack_title": "First Access",
-  "content_sha256": "38f03a726b91055f5eefddee02aa57687b10cd5f5922af14e84f31963bef04c0",
-  "ask_count": 190,
+  "content_sha256": "933fb27c12c202830a42d21af68d43aeba2957afeab0af840b0c720a809894de",
+  "ask_count": 192,
   "asks": [
     {"config_id":"52f61153e6a75784","question_id":"fa.k.nf123","level":0,"format":"choice","spoken":"What comes next?","display_symbolic":"1, 2, 3, _","correct_choice":"4","shown_token":"4","choices":["4","3","5","2"]},
     {"config_id":"ef28021e126a73a0","question_id":"fa.k.nf234","level":0,"format":"choice","spoken":"What comes next?","display_symbolic":"2, 3, 4, _","correct_choice":"5","shown_token":"5","choices":["5","4","6","3"]},
@@ -31,6 +31,8 @@
     {"config_id":"e86d345c69825a59","question_id":"fa.k.lfDEF","level":0,"format":"choice","spoken":"What comes next?","display_symbolic":"D, E, F, _","correct_choice":"G","shown_token":"G","choices":["G","F","H","E"]},
     {"config_id":"2c51e865cbc2b9f5","question_id":"fa.k.lfEFG","level":0,"format":"choice","spoken":"What comes next?","display_symbolic":"E, F, G, _","correct_choice":"H","shown_token":"H","choices":["H","G","I","F"]},
     {"config_id":"082f54a02fac80b5","question_id":"fa.k.lfEFG","level":0,"format":"equation","spoken":"What comes next?","display_symbolic":"E, F, G, _","correct_choice":"H","shown_token":"H","choices":[]},
+    {"config_id":"8d5cd3c3b4b1abca","question_id":"fa.k.rc.name","level":0,"format":"choice","spoken":"My name is","display_symbolic":"","correct_choice":"{learner_name}","shown_token":"{learner_name}","choices":["{learner_name}","Robot","Zebra","Mooncat"]},
+    {"config_id":"37d4f1cee7f3e41f","question_id":"fa.k.rc.live","level":0,"format":"choice","spoken":"Where does {learner_name} live?","display_symbolic":"","correct_choice":"{home_place}","shown_token":"{home_place}","choices":["{home_place}","Phoenix","On the Moon","Atlantis"]},
     {"config_id":"82377a096073b2e5","question_id":"fa.k.l1nr987","level":1,"format":"choice","spoken":"What comes next?","display_symbolic":"9, 8, 7, _","correct_choice":"6","shown_token":"6","choices":["6","5","7","4"]},
     {"config_id":"c9a9f72f7c006f8c","question_id":"fa.k.l1nr987","level":1,"format":"equation","spoken":"What comes next?","display_symbolic":"9, 8, 7, _","correct_choice":"6","shown_token":"6","choices":[]},
     {"config_id":"cf2fd9910a03b62b","question_id":"fa.k.l1nr876","level":1,"format":"choice","spoken":"What comes next?","display_symbolic":"8, 7, 6, _","correct_choice":"5","shown_token":"5","choices":["5","4","6","3"]},

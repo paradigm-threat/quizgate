@@ -41,6 +41,12 @@ public final class TelemetryRedaction {
         String s = choice.trim();
         if (s.length() > 24) return "";
         if (looksLikePii(s)) return "";
+        // Allow catalog tokens like {home_place} — never the resolved local value.
+        if (s.length() >= 3 && s.charAt(0) == '{' && s.charAt(s.length() - 1) == '}') {
+            String inner = s.substring(1, s.length() - 1);
+            if (inner.matches("[a-z_]{1,32}")) return s;
+            return "";
+        }
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')

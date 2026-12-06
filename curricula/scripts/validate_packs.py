@@ -33,12 +33,23 @@ def validate_pack(pack_dir: Path) -> None:
             raise SystemExit(f"{pack_dir.name}: duplicate id {iid}")
         ids.add(iid)
         choices = item.get("choices") or []
-        if len(choices) not in (3, 4):
+        typ = item.get("type") or ""
+        allow_two = typ in ("picture", "world", "read")
+        if allow_two:
+            if len(choices) not in (2, 3, 4):
+                raise SystemExit(f"{pack_dir.name}: {iid} need 2–4 choices")
+        elif len(choices) not in (3, 4):
             raise SystemExit(f"{pack_dir.name}: {iid} need 3 or 4 choices")
         if item.get("correct") not in choices:
             raise SystemExit(f"{pack_dir.name}: {iid} correct not in choices")
         if "spoken" not in item or not item["spoken"]:
             raise SystemExit(f"{pack_dir.name}: {iid} empty spoken")
+        media = item.get("choiceMedia")
+        if media is not None:
+            if not isinstance(media, list) or len(media) != len(choices):
+                raise SystemExit(f"{pack_dir.name}: {iid} choiceMedia length mismatch")
+            if any(not m for m in media):
+                raise SystemExit(f"{pack_dir.name}: {iid} empty choiceMedia entry")
     print(f"OK {pack_dir.name} items={len(items)} sha={sha[:12]}")
 
 

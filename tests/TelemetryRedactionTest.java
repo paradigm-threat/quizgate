@@ -17,6 +17,14 @@ public class TelemetryRedactionTest {
         Assert.eq("Samsung SM-X210", TelemetryRedaction.coarseModel("Samsung", "SM-X210"), "model");
         Assert.eq("red", TelemetryRedaction.safeChoiceForUpload("red"), "color");
         Assert.eq("", TelemetryRedaction.safeChoiceForUpload("my name is Ari"), "free text");
+        Assert.eq("{home_place}", TelemetryRedaction.safeChoiceForUpload("{home_place}"),
+                "local profile token");
+        Assert.eq("{learner_name}", TelemetryRedaction.safeChoiceForUpload("{learner_name}"),
+                "learner token");
+        // Alphanumeric places would pass redaction — personalized asks keep unresolved
+        // {tokens} as the choice value so uploads never see the typed place/name.
+        Assert.eq("Savannah", TelemetryRedaction.safeChoiceForUpload("Savannah"),
+                "why tokens matter");
 
         String msg = TelemetryRedaction.safeMessage("fail at 8.8.8.8 for a@b.co");
         Assert.isTrue(msg.contains("[ip]"), "scrub ip");

@@ -4,15 +4,15 @@
   "tiers": [
     {
       "id": "K",
-      "label": "Kindergarten",
-      "ageMin": 4,
-      "ageMax": 6
+      "label": "Early grade",
+      "ageMin": 5,
+      "ageMax": 7
     },
     {
       "id": "1",
-      "label": "Early grade 1",
-      "ageMin": 6,
-      "ageMax": 7
+      "label": "Grade 1–2",
+      "ageMin": 7,
+      "ageMax": 8
     }
   ],
   "roundSize": 1,

@@ -105,6 +105,6 @@ public final class CatalogMix {
 
     static Question withWeight(Question q, int weight) {
         return new Question(q.id, q.type, q.spoken, q.symbolic, q.choices, q.correct,
-                q.labels, weight, q.formats);
+                q.labels, weight, q.formats, q.requires, q.promptMedia, q.choiceMedia);
     }
 }

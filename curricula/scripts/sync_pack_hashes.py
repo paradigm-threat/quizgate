@@ -198,13 +198,9 @@ def sync_pack(pack_dir: Path) -> None:
     asks_sha, asks_size = generate_asks_catalog(pack_dir, pack_id, version)
     asks_url = f"{PACK_BASE_URL}/{pack_id}-v{version}-asks.json"
 
-    # Static pack browse page: /curricula/{id}/ (avoids rewrite clash with packs/)
-    pack_page_src = SITE / "pack.html"
-    if pack_page_src.is_file():
-        dest_dir = SITE / pack_id
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(pack_page_src, dest_dir / "index.html")
-        print(f"wrote browse {dest_dir.relative_to(ROOT)}/index.html")
+    # Browse UI is a single shell (site/curricula/pack.html) + Vercel rewrite
+    # /curricula/:id → pack.html, which fetches index.json + asksUrl. Do not copy
+    # per-pack HTML — it goes stale the moment pack.html changes.
 
     stats_dir = SITE / "stats"
     stats_dir.mkdir(parents=True, exist_ok=True)

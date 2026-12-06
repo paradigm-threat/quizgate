@@ -27,6 +27,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import net.clevertree.quizgate.core.AccessPad;
+import net.clevertree.quizgate.core.AskMedia;
 import net.clevertree.quizgate.core.AnswerHintPolicy;
 import net.clevertree.quizgate.core.CountBlocksLayout;
 import net.clevertree.quizgate.core.Catalog;
@@ -1213,13 +1214,19 @@ public class QuizActivity extends Activity {
         boolean compact = QuizUiScale.useCompactChrome(dm.widthPixels, dm.heightPixels, dens);
         int colW = QuizUiScale.columnWidthPx(dm.widthPixels, uiScale);
         int n = order.size();
-        boolean grid = n >= 4;
-        int tile = grid
+        boolean picture = q.hasChoiceMedia();
+        // Picture asks prefer large tiles; 3–4 → grid, 2 → side-by-side squares.
+        boolean grid = picture ? n >= 2 : n >= 4;
+        int tile = (grid || picture)
                 ? QuizUiScale.gridTilePx(colW, uiScale, dens, compact)
                 : QuizUiScale.scaledDp(
                         compact ? QuizUiScale.BASE_CHOICE_COMPACT_DP : QuizUiScale.BASE_CHOICE_DP,
                         uiScale, dens);
         int gap = QuizUiScale.scaledDp(compact ? 6 : 8, uiScale, dens);
+
+        choices.setClipChildren(false);
+        choices.setClipToPadding(false);
+        maybeAddPromptMedia(q, colW, tile);
 
         if (!grid) {
             for (int idx : order) {
@@ -1234,10 +1241,10 @@ public class QuizActivity extends Activity {
             return;
         }
 
-        // 2×2 grid of large tiles (4 options).
-        choices.setClipChildren(false);
-        choices.setClipToPadding(false);
-        for (int row = 0; row < 2; row++) {
+        // Large tiles: 2 side-by-side, or 2×2 for 3–4 options.
+        int cols = n == 2 ? 2 : 2;
+        int rows = n <= 2 ? 1 : 2;
+        for (int row = 0; row < rows; row++) {
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER);
@@ -1246,13 +1253,18 @@ public class QuizActivity extends Activity {
             LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             line.setLayoutParams(lineLp);
-            for (int col = 0; col < 2; col++) {
-                int pos = row * 2 + col;
+            for (int col = 0; col < cols; col++) {
+                int pos = row * cols + col;
                 if (pos >= order.size()) break;
                 int idx = order.get(pos);
                 final String choice = q.choices.get(idx);
-                Button btn = styleChoiceButton(q.displayLabel(idx), colors.forChoice(q.type, choice),
-                        tile, tile, true);
+                Button btn;
+                if (picture) {
+                    btn = stylePictureChoiceButton(q, idx, choice, tile, dens);
+                } else {
+                    btn = styleChoiceButton(q.displayLabel(idx), colors.forChoice(q.type, choice),
+                            tile, tile, true);
+                }
                 if (q.isCorrect(choice)) hintCorrectButton = btn;
                 btn.setTag(R.id.quiz_choice_token, choice);
                 btn.setOnClickListener(v -> onChoice(choice, btn));
@@ -1263,6 +1275,73 @@ public class QuizActivity extends Activity {
             }
             choices.addView(line);
         }
+    }
+
+    /** Optional prompt image above picture/text choices. */
+    private void maybeAddPromptMedia(Question q, int colW, int tile) {
+        if (q == null || !AskMedia.hasName(q.promptMedia)) return;
+        int resId = resolveDrawableId(q.promptMedia);
+        if (resId == 0) return;
+        ImageView img = new ImageView(this);
+        img.setImageResource(resId);
+        img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        img.setContentDescription(q.spoken);
+        int h = Math.max(tile, tile * 3 / 4);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(colW, h);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        lp.bottomMargin = QuizUiScale.scaledDp(8, uiScale,
+                getResources().getDisplayMetrics().density);
+        img.setLayoutParams(lp);
+        choices.addView(img);
+    }
+
+    private Button stylePictureChoiceButton(Question q, int choiceIndex, String choice,
+                                            int tilePx, float dens) {
+        String media = choiceIndex >= 0 && choiceIndex < q.choiceMedia.size()
+                ? q.choiceMedia.get(choiceIndex) : "";
+        int resId = resolveDrawableId(media);
+        String label = q.displayLabel(choiceIndex);
+        Button btn = new Button(this);
+        btn.setAllCaps(false);
+        btn.setText(resId != 0 ? "" : label);
+        btn.setContentDescription(label);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(22f, textScale));
+        btn.setTextColor(getResources().getColor(R.color.header, getTheme()));
+        GradientDrawable fallback = new GradientDrawable();
+        fallback.setCornerRadius(QuizUiScale.scaledDp(22, uiScale, dens));
+        fallback.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
+                getResources().getColor(R.color.button_stroke, getTheme()));
+        fallback.setColor(getResources().getColor(R.color.button, getTheme()));
+        if (resId != 0) {
+            android.graphics.drawable.Drawable art = getResources().getDrawable(resId, getTheme());
+            android.graphics.drawable.LayerDrawable layered =
+                    new android.graphics.drawable.LayerDrawable(
+                            new android.graphics.drawable.Drawable[] { art, strokeOverlay(dens) });
+            btn.setBackground(layered);
+        } else {
+            btn.setBackground(fallback);
+        }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(tilePx, tilePx);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        btn.setLayoutParams(lp);
+        btn.setGravity(Gravity.CENTER);
+        btn.setTag(fallback);
+        return btn;
+    }
+
+    private GradientDrawable strokeOverlay(float dens) {
+        GradientDrawable stroke = new GradientDrawable();
+        stroke.setCornerRadius(QuizUiScale.scaledDp(22, uiScale, dens));
+        stroke.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
+                getResources().getColor(R.color.button_stroke, getTheme()));
+        stroke.setColor(Color.TRANSPARENT);
+        return stroke;
+    }
+
+    private int resolveDrawableId(String ref) {
+        String name = AskMedia.drawableName(ref);
+        if (name.isEmpty()) return 0;
+        return getResources().getIdentifier(name, "drawable", getPackageName());
     }
 
     /** Pickles-style True/False: green check + red X (not digit pad). */

@@ -329,6 +329,40 @@ public final class AppPrefs {
         sp.edit().putBoolean("hint_blocks_enabled", v).apply();
     }
 
+    /**
+     * Local-only student display name for personalized intro asks.
+     * Never uploaded / tip-synced — see {@link net.clevertree.quizgate.core.LocalProfile}.
+     */
+    public String getLearnerName() {
+        return net.clevertree.quizgate.core.LocalProfile.normalize(
+                sp.getString("local_learner_name", ""));
+    }
+
+    public void setLearnerName(String name) {
+        String n = net.clevertree.quizgate.core.LocalProfile.normalize(name);
+        sp.edit().putString("local_learner_name", n).apply();
+        CatalogLoader.clearCache();
+    }
+
+    /**
+     * Local-only “I live in …” place label (city or any free text, e.g. Savannah).
+     * Never uploaded / tip-synced.
+     */
+    public String getHomePlace() {
+        return net.clevertree.quizgate.core.LocalProfile.normalize(
+                sp.getString("local_home_place", ""));
+    }
+
+    public void setHomePlace(String place) {
+        String p = net.clevertree.quizgate.core.LocalProfile.normalize(place);
+        sp.edit().putString("local_home_place", p).apply();
+        CatalogLoader.clearCache();
+    }
+
+    public net.clevertree.quizgate.core.LocalProfile localProfile() {
+        return new net.clevertree.quizgate.core.LocalProfile(getLearnerName(), getHomePlace());
+    }
+
     public String getActiveCurriculumId() {
         return sp.getString("active_curriculum_id", "basic-math");
     }

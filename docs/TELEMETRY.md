@@ -116,6 +116,8 @@ Stable tag **`QuizGateDiag`** — process start, uncaught exceptions, and Auto `
 
 Names, emails, phones, account IDs, precise location, contacts, Wi‑Fi SSIDs, IP addresses, advertising IDs, question **text**, free-text answers, raw foreground package names in diagnostics (only `other_app: true|false`).
 
+**Local student profile** (`local_learner_name`, `local_home_place` in app prefs): never included in tip profile pull/push, day-batches, or diagnostics. Personalized asks keep `{learner_name}` / `{home_place}` as logged choice tokens; resolved display labels stay on-device.
+
 ## Enabling upload
 
 1. Intake at `https://api.quizgate.app` uploads day-batches to **Bunny inbox** ([DATA_PLANE.md](DATA_PLANE.md)) — tip stays profile-only and SI-gated.

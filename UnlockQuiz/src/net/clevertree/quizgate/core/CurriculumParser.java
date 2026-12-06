@@ -63,8 +63,19 @@ public final class CurriculumParser {
             String catalogId = legacy != null ? legacy : id;
             int level = intOpt(obj, "level", 0);
             List<RenderFormat> formats = parseFormats(obj);
+            List<String> requires = obj.contains("\"requires\"") ? strArray(obj, "requires") : null;
+            String promptMedia = strOpt(obj, "promptMedia", "");
+            if (promptMedia == null || "null".equals(promptMedia)) promptMedia = "";
+            List<String> choiceMedia = null;
+            if (obj.contains("\"choiceMedia\"")) {
+                try {
+                    choiceMedia = strArray(obj, "choiceMedia");
+                } catch (IllegalArgumentException ignored) {
+                    choiceMedia = null;
+                }
+            }
             questions.add(new Question(catalogId, type, spoken, symbolic, choices, correct, labels,
-                    weight, formats));
+                    weight, formats, requires, promptMedia, choiceMedia));
             meta.add(new CurriculumPack.ItemMeta(strOpt(obj, "tier", ""), legacy, level));
         }
     }

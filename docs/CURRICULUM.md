@@ -30,7 +30,9 @@ Index: `https://quizgate.app/curricula/index.json`
 
 Public browser (no login): [`https://quizgate.app/curricula`](https://quizgate.app/curricula) — pack list + every ask configuration (spoken / symbolic / correct / format) from the same Java presentation library the APK uses.
 
-Source tree in this repo: [`curricula/`](../curricula/). Bundled copy: `UnlockQuiz/assets/curricula/basic-math/`.
+Browse pages are **thin shells** only (`site/curricula/index.html`, `pack.html`). Pack metadata and asks load at runtime from `index.json` + `asksUrl` (never bake pack lists or ask rows into HTML). Vercel rewrites `/curricula/:id` → `pack.html`. `sync_pack_hashes.py` refreshes JSON/packs/stats — it must **not** copy per-pack HTML.
+
+Source tree in this repo: [`curricula/`](../curricula/). Bundled copies: `UnlockQuiz/assets/curricula/{id}/`.
 
 ### Ask catalog (`asks.json`)
 
@@ -61,7 +63,15 @@ Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, option
 4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack — never re-downloads an unchanged sha. `CurriculumStore` loads the **higher version** of installed vs APK assets.
 5. **Admin tip profile** (active pack id, levels, mix) pulls separately and more often — unlock / Setup / fresh quiz start — with curriculum keys deferred while an ask is held ([`TELEMETRY.md`](TELEMETRY.md) · [`REMOTE_ADMIN.md`](REMOTE_ADMIN.md)).
 
-**first-access v2** (pre-math): `type: "access"` sequence items (~75% numbers / ~25% letters). Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+**Ladder (difficultyRank):** `first-touch` (1) → `early-ready` (3) → `first-access` (10) → `basic-math` (20).
+
+**first-touch v1** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match-same, colors, shapes, animals, count 1–3, big/little. Choice-only; no pad.
+
+**early-ready v1** (ages 3–5): `type: "world"` / `read`, text-safe MC — count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local profile reads. Choice-only; no pad.
+
+**first-access v4** (ages 5–8, pre-math): `type: "access"` sequences (~75% numbers / ~25% letters) plus optional `type: "read"` self/place asks. Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+
+**Local-only student profile** (Parents → Learning): `learner_name` and `home_place` (free-text “I live in …”, e.g. Savannah) live in app prefs only — **never** tip / Bunny / Intake. Curriculum items may set `"requires": ["learner_name", …]` and use `{learner_name}` / `{home_place}` tokens. Unset required fields → those asks are **dropped** from the pick pool. Choice *values* keep unresolved tokens so day-batch `choice` cannot leak the typed name/place; UI labels show the resolved text. Distractors for place asks are hardcoded (cities + funny places) in the item.
 
 ### Wrong-answer behavior (`wrongBehavior`)
 
@@ -70,16 +80,18 @@ Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, option
 | **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3) then submits one wrong outcome. |
 | `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
 
-Forward ask-carousel navigation is armed ~1s after each settled ask. Both bundled packs ship `wrongBehavior: "disable"`.
+Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"`.
+
+### first-access levels
 
 | Level | Contents |
 |------:|----------|
-| **0** | Forward count-on (answers 0–9) + **~20% reverse** numbers; **~25%** letter next within **A–I**; `choice`+`equation` only (no opaque T/F) |
+| **0** | Forward count-on (answers 0–9) + **~20% reverse** numbers; **~25%** letter next within **A–I**; `choice`+`equation` only (no opaque T/F); optional read asks when local profile fields are set |
 | **1** | Reverse-focused numbers + letter reverse within A–I; still ~25% letters; `choice`+`equation` only |
 | **2** | Patterns (alternate / pairs / skip-by-2 / echo) + harder letter reverse; equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
 | **3** | Same skills with **randomized / non-adjacent pad** (readiness for chaos before basic-math) |
 
-**basic-math v8:** items carry a progression **`level`** (integer ≥0). Device pref `curriculum_level` (default **0**) includes items with `item.level <=` that value.
+**basic-math v9:** items carry a progression **`level`** (integer ≥0). Device pref `curriculum_level` (default **0**) includes items with `item.level <=` that value.
 
 | Level | Contents |
 |------:|----------|
@@ -90,15 +102,17 @@ Forward ask-carousel navigation is armed ~1s after each settled ask. Both bundle
 
 ### Next content backlog
 
-**basic-math (same pack, later bumps):** missing-addend render format (`□ + 2 = 5`); optional compare-small once non-text UI exists; defer division, teens/place value, money, clocks, word problems, color-by-name.
+**basic-math (same pack, later bumps):** missing-addend render format (`□ + 2 = 5`); defer division, teens/place value, money, clocks, word problems.
 
-**Toddler / ages 1–3 (new pack later — not built yet):** separate pack (e.g. `first-touch`), `ageMin: 1`, `ageMax: 3`, only after **picture-tile + optional audio** ask UI exists. Planned progression: match-same → body/self → animals & sounds → count 1–3 → big/small → shapes/routines. Avoid letters-first phonics as the gate. **Do not ship** until picture/audio choice path exists.
+**first-touch:** body/self pictures, animal *sounds* (audio), more routines; richer art packs.
+
+**early-ready:** optional light audio stems; keep text-safe (no color-by-name without pictures).
 
 ### Idle answer hints (multiple-choice)
 
 Idle correct-control hints (`AnswerHintPolicy`): soft pulse (3s delay, 0.5s pulse, every 3s) → strong enlarge at 12s → optional one-shot count-blocks at 18s (math addends only). Count-blocks use large teaching-block value colors (1=red … 10=light; not a branded set), auto-size to the quiz column, and stack/wrap so every unit cube stays on-screen (never clip or drop cubes). Applies to **choice tiles, digit/letter pad keys, and T/F marks**. Default gate `hint_mode=until_first_correct` (today’s right count still 0). **`first-access` L0** forces always-on hints; **L1+** uses the configured mode. First soft pulse waits a **random 1–5s** (not a fixed countdown). Device **`auto_level_up`** (default on) bumps `curriculum_level` when today’s stats clear soft gates (cap L3). Slim/reduced motion skips strong/blocks. Admin overrides: `hint_mode`, `hint_delay_ms` (legacy midpoint), `hint_pulse_ms`, `hint_period_ms`, `hint_strong_after_ms`, `hint_blocks_after_ms`, `hint_blocks_enabled`, `auto_level_up`.
 
-No color / “which one is red” items (later pack). Division deferred.
+Color / shape / match picture asks live in **first-touch**. Division deferred.
 
 Optional per-item `weight` (integer ≥1, default 1): `QuestionPicker` uses weighted random selection so rarer skills stay uncommon as the pool grows. basic-math sets addition `weight: 2` and subtraction/multiplication typically `weight: 1`.
 
@@ -144,7 +158,10 @@ Catalog items stay **one logical question** (operands + op + correct result). Th
 |------|--------------------------------|
 | `math` | `equation` · `true_false` · `choice` |
 | `access` | `equation` · `true_false` · `choice` (sequences; equation always uses pad) |
-| other | `equation` (fill / multiple-choice as today) |
+| `read` / `world` / `picture` | `choice` |
+| other | `equation` |
+
+Picture asks set `choiceMedia` (and optional `promptMedia`) to drawable names (`ft_red`, or `drawable:ft_red`). Quiz UI renders large picture tiles.
 
 - **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately. Access sequences use ASCII blank `_` (not □ — reads as a broken glyph on some devices).
 - **`true_false`** — child taps ✓ / ✗. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
@@ -170,13 +187,13 @@ Optional per-item `formats` overrides the type defaults (basic-math L0 uses `["c
 
 - **Missing addend / algebra blank** — e.g. `□ + 2 = 3` or `x + 2 = 3` (Pickles-style “fill the blank” on an addend). Same catalog row; new `RenderFormat` + presentation only. Biggest teach win before new subjects.
 - Compare / inequality cards and other Pickles templates as additional formats when the template engine grows.
-- **Toddler pack + picture/audio UI** — see backlog above; content blocked on large picture taps (2→3→4 choices), almost no reading.
+- **first-touch audio** — animal sounds / richer spoken-only stems beyond TTS.
 
 ## Sync
 
 - Pref `sync_enabled` (default on, Wi‑Fi-only downloads)
 - Pref `active_curriculum_id`, `active_tier`
-- Offline: bundled basic-math always available
+- Offline: bundled first-touch, early-ready, first-access, and basic-math always available
 
 ## SI batch
 

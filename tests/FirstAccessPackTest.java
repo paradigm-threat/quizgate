@@ -23,16 +23,26 @@ public class FirstAccessPackTest {
         boolean sawLetter = false;
         boolean sawReverse = false;
         boolean sawAccess = false;
+        boolean sawRead = false;
         for (Question q : l0.all()) {
-            Assert.eq("access", q.type, "type access");
-            sawAccess = true;
-            if (q.correct.length() == 1 && Character.isLetter(q.correct.charAt(0))) {
-                sawLetter = true;
-            }
-            // Reverse count-down lives in the stem (e.g. 5, 4, 3, _) — spoken stays
-            // "What comes next?" for ask clarity.
-            if (looksReverseStem(q.symbolic)) {
-                sawReverse = true;
+            Assert.isTrue("access".equals(q.type) || "read".equals(q.type),
+                    "type access|read id=" + q.id + " type=" + q.type);
+            if ("access".equals(q.type)) {
+                sawAccess = true;
+                if (q.correct.length() == 1 && Character.isLetter(q.correct.charAt(0))) {
+                    sawLetter = true;
+                }
+                // Reverse count-down lives in the stem (e.g. 5, 4, 3, _) — spoken stays
+                // "What comes next?" for ask clarity.
+                if (looksReverseStem(q.symbolic)) {
+                    sawReverse = true;
+                }
+            } else {
+                sawRead = true;
+                Assert.eq(1, RenderFormat.allowedFor(q).size(), "read choice-only");
+                Assert.eq(RenderFormat.CHOICE, RenderFormat.allowedFor(q).get(0), "read format");
+                Assert.isTrue(!q.requires.isEmpty() || q.spoken.contains("{"),
+                        "read asks need requires/tokens id=" + q.id);
             }
             Assert.isTrue(RenderFormat.allowedFor(q).size() >= 1, "formats");
             Assert.isTrue(!RenderFormat.allowedFor(q).contains(RenderFormat.TRUE_FALSE),
@@ -45,8 +55,11 @@ public class FirstAccessPackTest {
                     "L0/L1 no true_false id=" + q.id);
         }
         Assert.isTrue(sawAccess, "access items");
+        Assert.isTrue(sawRead, "L0 has local-profile read items");
         Assert.isTrue(sawLetter, "L0 has letters");
         Assert.isTrue(sawReverse, "L0 has reverse");
+        Assert.isTrue(pack.catalog.byId("fa.k.rc.name") != null, "name ask");
+        Assert.isTrue(pack.catalog.byId("fa.k.rc.live") != null, "live ask");
 
         Catalog l3 = pack.catalogFiltered("all", 3);
         Assert.isTrue(l3.size() > l0.size(), "L3 includes lower levels");

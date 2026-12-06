@@ -9,6 +9,8 @@ package net.clevertree.quizgate.core;
 public final class CurriculumIds {
     public static final String FIRST_ACCESS = "first-access";
     public static final String BASIC_MATH = "basic-math";
+    public static final String EARLY_READY = "early-ready";
+    public static final String FIRST_TOUCH = "first-touch";
 
     private CurriculumIds() {}
 
@@ -17,6 +19,8 @@ public final class CurriculumIds {
         if (questionId == null || questionId.isEmpty()) return null;
         if (questionId.startsWith("fa.")) return FIRST_ACCESS;
         if (questionId.startsWith("bm.")) return BASIC_MATH;
+        if (questionId.startsWith("er.")) return EARLY_READY;
+        if (questionId.startsWith("ft.")) return FIRST_TOUCH;
         // basic-math legacy catalog ids: a01, s12, m03, d01, …
         char c = questionId.charAt(0);
         if ((c == 'a' || c == 's' || c == 'm' || c == 'd') && isLegacySuffix(questionId)) {

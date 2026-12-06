@@ -1,0 +1,10 @@
+{
+  "schema": "quizgate.public_curriculum_stats.v1",
+  "pack_id": "first-touch",
+  "updated_at": "2026-12-06T11:14:23Z",
+  "days_included": [],
+  "batch_files": 0,
+  "by_question": {},
+  "by_format": {},
+  "by_config": {}
+}

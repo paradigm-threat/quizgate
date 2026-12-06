@@ -1,0 +1,719 @@
+{
+  "id": "first-touch",
+  "title": "First Touch",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Toddler",
+      "ageMin": 1,
+      "ageMax": 3
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "items": [
+    {
+      "id": "ft.t.col.red",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the red one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "red",
+        "blue",
+        "yellow"
+      ],
+      "choiceMedia": [
+        "ft_red",
+        "ft_blue",
+        "ft_yellow"
+      ],
+      "correct": "red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.col.blue",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the blue one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "choiceMedia": [
+        "ft_blue",
+        "ft_green",
+        "ft_red"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.col.yellow",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the yellow one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "yellow",
+        "purple",
+        "green"
+      ],
+      "choiceMedia": [
+        "ft_yellow",
+        "ft_purple",
+        "ft_green"
+      ],
+      "correct": "yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.col.green",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the green one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "green",
+        "orange",
+        "blue"
+      ],
+      "choiceMedia": [
+        "ft_green",
+        "ft_orange",
+        "ft_blue"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.match.red",
+      "tier": "T",
+      "skills": [
+        "match_same"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the same?",
+      "symbolic": "",
+      "promptMedia": "ft_red",
+      "choices": [
+        "red",
+        "blue"
+      ],
+      "choiceMedia": [
+        "ft_red",
+        "ft_blue"
+      ],
+      "correct": "red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.match.blue",
+      "tier": "T",
+      "skills": [
+        "match_same"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the same?",
+      "symbolic": "",
+      "promptMedia": "ft_blue",
+      "choices": [
+        "blue",
+        "yellow"
+      ],
+      "choiceMedia": [
+        "ft_blue",
+        "ft_yellow"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.match.green",
+      "tier": "T",
+      "skills": [
+        "match_same"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the same?",
+      "symbolic": "",
+      "promptMedia": "ft_green",
+      "choices": [
+        "green",
+        "orange"
+      ],
+      "choiceMedia": [
+        "ft_green",
+        "ft_orange"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.sh.circle",
+      "tier": "T",
+      "skills": [
+        "shape"
+      ],
+      "type": "picture",
+      "spoken": "Tap the circle",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "choiceMedia": [
+        "ft_shape_circle",
+        "ft_shape_square",
+        "ft_shape_triangle"
+      ],
+      "correct": "circle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.sh.square",
+      "tier": "T",
+      "skills": [
+        "shape"
+      ],
+      "type": "picture",
+      "spoken": "Tap the square",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "square",
+        "circle",
+        "triangle"
+      ],
+      "choiceMedia": [
+        "ft_shape_square",
+        "ft_shape_circle",
+        "ft_shape_triangle"
+      ],
+      "correct": "square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.sh.tri",
+      "tier": "T",
+      "skills": [
+        "shape"
+      ],
+      "type": "picture",
+      "spoken": "Tap the triangle",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "triangle",
+        "circle",
+        "square"
+      ],
+      "choiceMedia": [
+        "ft_shape_triangle",
+        "ft_shape_circle",
+        "ft_shape_square"
+      ],
+      "correct": "triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.an.cat",
+      "tier": "T",
+      "skills": [
+        "animal"
+      ],
+      "type": "picture",
+      "spoken": "Tap the cat",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cat",
+        "dog",
+        "bird"
+      ],
+      "choiceMedia": [
+        "ft_animal_cat",
+        "ft_animal_dog",
+        "ft_animal_bird"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.an.dog",
+      "tier": "T",
+      "skills": [
+        "animal"
+      ],
+      "type": "picture",
+      "spoken": "Tap the dog",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "fish",
+        "cat"
+      ],
+      "choiceMedia": [
+        "ft_animal_dog",
+        "ft_animal_fish",
+        "ft_animal_cat"
+      ],
+      "correct": "dog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.an.bird",
+      "tier": "T",
+      "skills": [
+        "animal"
+      ],
+      "type": "picture",
+      "spoken": "Tap the bird",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "bird",
+        "cat",
+        "fish"
+      ],
+      "choiceMedia": [
+        "ft_animal_bird",
+        "ft_animal_cat",
+        "ft_animal_fish"
+      ],
+      "correct": "bird",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.an.fish",
+      "tier": "T",
+      "skills": [
+        "animal"
+      ],
+      "type": "picture",
+      "spoken": "Tap the fish",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "fish",
+        "dog",
+        "bird"
+      ],
+      "choiceMedia": [
+        "ft_animal_fish",
+        "ft_animal_dog",
+        "ft_animal_bird"
+      ],
+      "correct": "fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.ct.1",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "picture",
+      "spoken": "How many?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "choiceMedia": [
+        "ft_count_1",
+        "ft_count_2",
+        "ft_count_3"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.ct.2",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "picture",
+      "spoken": "How many?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "choiceMedia": [
+        "ft_count_2",
+        "ft_count_1",
+        "ft_count_3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.ct.3",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "picture",
+      "spoken": "How many?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "1",
+        "2"
+      ],
+      "choiceMedia": [
+        "ft_count_3",
+        "ft_count_1",
+        "ft_count_2"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.sz.big",
+      "tier": "T",
+      "skills": [
+        "size"
+      ],
+      "type": "picture",
+      "spoken": "Tap the big one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "big",
+        "little"
+      ],
+      "choiceMedia": [
+        "ft_size_big",
+        "ft_size_little"
+      ],
+      "correct": "big",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.sz.little",
+      "tier": "T",
+      "skills": [
+        "size"
+      ],
+      "type": "picture",
+      "spoken": "Tap the little one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "little",
+        "big"
+      ],
+      "choiceMedia": [
+        "ft_size_little",
+        "ft_size_big"
+      ],
+      "correct": "little",
+      "formats": [
+        "choice"
+      ],
+      "weight": 3,
+      "level": 0
+    },
+    {
+      "id": "ft.t.col2.orange",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the orange one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "orange",
+        "red",
+        "blue",
+        "green"
+      ],
+      "choiceMedia": [
+        "ft_orange",
+        "ft_red",
+        "ft_blue",
+        "ft_green"
+      ],
+      "correct": "orange",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "ft.t.col2.purple",
+      "tier": "T",
+      "skills": [
+        "color"
+      ],
+      "type": "picture",
+      "spoken": "Tap the purple one",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "purple",
+        "yellow",
+        "green",
+        "blue"
+      ],
+      "choiceMedia": [
+        "ft_purple",
+        "ft_yellow",
+        "ft_green",
+        "ft_blue"
+      ],
+      "correct": "purple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "ft.t.match2.yel",
+      "tier": "T",
+      "skills": [
+        "match_same"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the same?",
+      "symbolic": "",
+      "promptMedia": "ft_yellow",
+      "choices": [
+        "yellow",
+        "red",
+        "blue"
+      ],
+      "choiceMedia": [
+        "ft_yellow",
+        "ft_red",
+        "ft_blue"
+      ],
+      "correct": "yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "ft.t.an2.cat",
+      "tier": "T",
+      "skills": [
+        "animal"
+      ],
+      "type": "picture",
+      "spoken": "Tap the cat",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cat",
+        "dog",
+        "bird",
+        "fish"
+      ],
+      "choiceMedia": [
+        "ft_animal_cat",
+        "ft_animal_dog",
+        "ft_animal_bird",
+        "ft_animal_fish"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 1
+    },
+    {
+      "id": "ft.t.sh2.sq",
+      "tier": "T",
+      "skills": [
+        "shape"
+      ],
+      "type": "picture",
+      "spoken": "Find the square",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "square",
+        "circle",
+        "triangle"
+      ],
+      "choiceMedia": [
+        "ft_shape_square",
+        "ft_shape_circle",
+        "ft_shape_triangle"
+      ],
+      "correct": "square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "ft.t.ct2.2",
+      "tier": "T",
+      "skills": [
+        "count_1_3"
+      ],
+      "type": "picture",
+      "spoken": "How many dots?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3"
+      ],
+      "choiceMedia": [
+        "ft_count_2",
+        "ft_count_1",
+        "ft_count_3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "id": "ft.t.match2.pur",
+      "tier": "T",
+      "skills": [
+        "match_same"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the same?",
+      "symbolic": "",
+      "promptMedia": "ft_purple",
+      "choices": [
+        "purple",
+        "green",
+        "orange",
+        "blue"
+      ],
+      "choiceMedia": [
+        "ft_purple",
+        "ft_green",
+        "ft_orange",
+        "ft_blue"
+      ],
+      "correct": "purple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 2,
+      "level": 2
+    }
+  ]
+}

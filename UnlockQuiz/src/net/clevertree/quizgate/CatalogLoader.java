@@ -5,6 +5,7 @@ import android.content.Context;
 import net.clevertree.quizgate.core.Catalog;
 import net.clevertree.quizgate.core.CatalogMix;
 import net.clevertree.quizgate.core.CurriculumPack;
+import net.clevertree.quizgate.core.LocalProfile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +40,9 @@ public final class CatalogLoader {
         } else {
             cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct());
         }
+        // Gate + resolve local-only learner tokens (name / place). Unset → drop ask.
+        LocalProfile local = prefs.localProfile();
+        cached = local.materialize(cached);
         cacheKey = key;
         logMixComposition(prefs, packs.size(), cached);
         return cached;
@@ -78,7 +82,8 @@ public final class CatalogLoader {
                 .append(prefs.getActiveTier()).append('|')
                 .append("L").append(prefs.getCurriculumLevel()).append('|')
                 .append("mix=").append(prefs.getMixCurriculumIdsCsv()).append('|')
-                .append("mixPct=").append(prefs.getMixAskPct());
+                .append("mixPct=").append(prefs.getMixAskPct()).append('|')
+                .append("local=").append(prefs.localProfile().fingerprint());
         for (String mixId : prefs.getMixCurriculumIds()) {
             if (mixId.equals(prefs.getActiveCurriculumId())) continue;
             sb.append('|').append(mixId).append("=L")

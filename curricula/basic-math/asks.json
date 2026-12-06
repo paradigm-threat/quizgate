@@ -1,9 +1,9 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "basic-math",
-  "pack_version": 8,
+  "pack_version": 9,
   "pack_title": "Basic Math",
-  "content_sha256": "5022d945c1ae870a9508402b1fc96171ea3c0810d46cde49bcb1504c54fe58c0",
+  "content_sha256": "ff074781104d206c3e14a547b755f1fe7645cd6aada51549582eeaf2ff063192",
   "ask_count": 796,
   "asks": [
     {"config_id":"32f4103fe8963406","question_id":"a01","level":0,"format":"choice","spoken":"What is one plus one?","display_symbolic":"1 + 1 = _","correct_choice":"2","shown_token":"2","choices":["2","1","3","0"]},

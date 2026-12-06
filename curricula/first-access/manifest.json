@@ -1,13 +1,13 @@
 {
   "id": "first-access",
   "title": "First Access",
-  "ageMin": 4,
-  "ageMax": 7,
-  "difficultyRank": 5,
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 10,
   "locale": "en",
-  "version": 2,
+  "version": 4,
   "minAppVersion": 1,
-  "description": "Pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers. L0\u2013L1 choice+equation only (no opaque true/false fills); L2+ may use clarified true/false. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
-  "contentSha256": "38f03a726b91055f5eefddee02aa57687b10cd5f5922af14e84f31963bef04c0",
-  "sizeBytes": 26235
+  "description": "Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
+  "contentSha256": "933fb27c12c202830a42d21af68d43aeba2957afeab0af840b0c720a809894de",
+  "sizeBytes": 27245
 }

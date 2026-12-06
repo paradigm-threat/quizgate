@@ -30,6 +30,8 @@ echo "== DiagnosticsStoreTest =="
 java -cp "$OUT" DiagnosticsStoreTest
 echo "== TelemetryRedactionTest =="
 java -cp "$OUT" TelemetryRedactionTest
+echo "== LocalProfileTest =="
+java -cp "$OUT" LocalProfileTest
 echo "== BuildFingerprintTest =="
 java -cp "$OUT" BuildFingerprintTest
 
@@ -55,8 +57,18 @@ echo "== CurriculumParserTest =="
 java -cp "$OUT" CurriculumParserTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
 echo "== FirstAccessPackTest =="
 java -cp "$OUT" FirstAccessPackTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
+echo "== EarlyReadyPackTest =="
+java -cp "$OUT" EarlyReadyPackTest "$ROOT/UnlockQuiz/assets/curricula/early-ready"
+echo "== FirstTouchPackTest =="
+java -cp "$OUT" FirstTouchPackTest "$ROOT/UnlockQuiz/assets/curricula/first-touch"
+echo "== AskMediaTest =="
+java -cp "$OUT" AskMediaTest
 echo "== AskCatalogTest =="
 java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
+echo "== AskCatalogTest (early-ready) =="
+java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/early-ready"
+echo "== AskCatalogTest (first-touch) =="
+java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/first-touch"
 echo "== AskCatalogTest (basic-math) =="
 java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
 echo "== AskClarityTest =="

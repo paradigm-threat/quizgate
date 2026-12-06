@@ -53,9 +53,12 @@
       const res = await fetch('/curricula/index.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('index ' + res.status);
       const data = await res.json();
-      const packs = Array.isArray(data.curricula) ? data.curricula : [];
+      const packs = (Array.isArray(data.curricula) ? data.curricula : [])
+        .slice()
+        .sort((a, b) => (a.difficultyRank ?? 999) - (b.difficultyRank ?? 999)
+          || String(a.id || '').localeCompare(String(b.id || '')));
       meta.textContent = packs.length
-        ? `Updated ${data.updatedAt || '—'} · ${packs.length} pack${packs.length === 1 ? '' : 's'}`
+        ? `Updated ${data.updatedAt || '—'} · ${packs.length} pack${packs.length === 1 ? '' : 's'} · from index.json`
         : 'No packs in index.';
       if (!packs.length) {
         list.textContent = 'No curricula published yet.';
@@ -67,7 +70,7 @@
           a.href = `/curricula/${encodeURIComponent(p.id)}`;
           a.innerHTML = `
             <h2>${escapeHtml(p.title || p.id)}</h2>
-            <p class="pack-id">${escapeHtml(p.id)} · v${p.version ?? '?'}</p>
+            <p class="pack-id">${escapeHtml(p.id)} · v${p.version ?? '?'} · rank ${p.difficultyRank ?? '?'}</p>
             <p class="pack-desc">${escapeHtml(p.description || '')}</p>
             <p class="pack-meta">Ages ${p.ageMin ?? '?'}–${p.ageMax ?? '?'} · ${p.bundled ? 'bundled' : 'download'}</p>`;
           list.appendChild(a);

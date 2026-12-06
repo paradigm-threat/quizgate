@@ -22,20 +22,52 @@ public final class Question {
      * {@code null} → type defaults in {@link RenderFormat#allowedFor(Question)}.
      */
     public final List<RenderFormat> formats;
+    /**
+     * Local-profile keys that must be set before this ask may appear
+     * (e.g. {@code learner_name}, {@code home_place}). Empty = always eligible
+     * unless the text still contains unresolved {@code {tokens}} (see
+     * {@link LocalProfile#requiredKeys}).
+     */
+    public final List<String> requires;
+    /**
+     * Optional prompt media ref ({@code drawable:name} or bare drawable name).
+     * Empty when unused.
+     */
+    public final String promptMedia;
+    /**
+     * Optional per-choice media refs (same length as {@link #choices}).
+     * Empty list when unused.
+     */
+    public final List<String> choiceMedia;
 
     public Question(String id, String type, String spoken, String symbolic,
                     List<String> choices, String correct, List<String> labels) {
-        this(id, type, spoken, symbolic, choices, correct, labels, DEFAULT_WEIGHT, null);
+        this(id, type, spoken, symbolic, choices, correct, labels, DEFAULT_WEIGHT, null, null,
+                null, null);
     }
 
     public Question(String id, String type, String spoken, String symbolic,
                     List<String> choices, String correct, List<String> labels, int weight) {
-        this(id, type, spoken, symbolic, choices, correct, labels, weight, null);
+        this(id, type, spoken, symbolic, choices, correct, labels, weight, null, null, null, null);
     }
 
     public Question(String id, String type, String spoken, String symbolic,
                     List<String> choices, String correct, List<String> labels, int weight,
                     List<RenderFormat> formats) {
+        this(id, type, spoken, symbolic, choices, correct, labels, weight, formats, null, null, null);
+    }
+
+    public Question(String id, String type, String spoken, String symbolic,
+                    List<String> choices, String correct, List<String> labels, int weight,
+                    List<RenderFormat> formats, List<String> requires) {
+        this(id, type, spoken, symbolic, choices, correct, labels, weight, formats, requires,
+                null, null);
+    }
+
+    public Question(String id, String type, String spoken, String symbolic,
+                    List<String> choices, String correct, List<String> labels, int weight,
+                    List<RenderFormat> formats, List<String> requires,
+                    String promptMedia, List<String> choiceMedia) {
         this.id = id;
         this.type = type;
         this.spoken = spoken;
@@ -49,6 +81,27 @@ public final class Question {
         } else {
             this.formats = Collections.unmodifiableList(new ArrayList<>(formats));
         }
+        if (requires == null || requires.isEmpty()) {
+            this.requires = Collections.emptyList();
+        } else {
+            this.requires = Collections.unmodifiableList(new ArrayList<>(requires));
+        }
+        this.promptMedia = promptMedia == null ? "" : promptMedia.trim();
+        if (choiceMedia == null || choiceMedia.isEmpty()) {
+            this.choiceMedia = Collections.emptyList();
+        } else {
+            this.choiceMedia = Collections.unmodifiableList(new ArrayList<>(choiceMedia));
+        }
+    }
+
+    /** True when this ask should render large picture tiles for choices. */
+    public boolean hasChoiceMedia() {
+        if (choiceMedia == null || choiceMedia.isEmpty()) return false;
+        if (choiceMedia.size() != choices.size()) return false;
+        for (String m : choiceMedia) {
+            if (m == null || m.trim().isEmpty()) return false;
+        }
+        return true;
     }
 
     public boolean isCorrect(String choice) {
@@ -77,8 +130,12 @@ public final class Question {
     public void validate() {
         if (id == null || id.isEmpty()) throw new IllegalStateException("empty id");
         if (spoken == null || spoken.isEmpty()) throw new IllegalStateException(id + " empty spoken");
-        if (choices == null || (choices.size() != 3 && choices.size() != 4)) {
-            throw new IllegalStateException(id + " need 3 or 4 choices");
+        boolean allowTwo = "picture".equals(type) || "world".equals(type) || "read".equals(type);
+        if (choices == null
+                || choices.size() < (allowTwo ? 2 : 3)
+                || choices.size() > 4) {
+            throw new IllegalStateException(id + " need "
+                    + (allowTwo ? "2–4" : "3 or 4") + " choices");
         }
         if (correct == null || !choices.contains(correct)) {
             throw new IllegalStateException(id + " correct not in choices: " + correct + " " + choices);
@@ -91,6 +148,9 @@ public final class Question {
         }
         if (labels != null && labels.size() != choices.size()) {
             throw new IllegalStateException(id + " labels size mismatch");
+        }
+        if (!choiceMedia.isEmpty() && choiceMedia.size() != choices.size()) {
+            throw new IllegalStateException(id + " choiceMedia size mismatch");
         }
     }
 
