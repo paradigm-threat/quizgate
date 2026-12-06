@@ -23,6 +23,12 @@ echo "== Unit tests =="
 echo "== Data-plane JS tests =="
 (
   cd "$ROOT/data-plane"
+  # node_modules is gitignored; CI runners need a fresh install (nodemailer etc.)
+  if [[ -f package-lock.json ]]; then
+    npm ci --omit=dev
+  else
+    npm install --omit=dev
+  fi
   node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/publicCurriculumStats.test.mjs
 )
 

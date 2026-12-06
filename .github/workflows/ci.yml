@@ -22,8 +22,51 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: data-plane/package-lock.json
       - name: Regression suite
         run: ./scripts/run_regression.sh
+
+  # Vercel Git link is currently null (needs Login Connection). Until reconnect,
+  # push-to-prod for site/ uses this job when VERCEL_TOKEN is set in repo secrets.
+  site-deploy:
+    name: Deploy site (Vercel)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    needs: [regression]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: Detect site/ changes
+        id: site
+        run: |
+          if git rev-parse --verify HEAD^ >/dev/null 2>&1 \
+            && git diff --quiet HEAD^ HEAD -- site; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy quizgate.app
+        if: steps.site.outputs.changed == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_bB1RJkslury9ynlawD5kmMdG
+          VERCEL_PROJECT_ID: prj_kfsEZR0fAh1QSat7vqiHd4cZ4BjV
+          VERCEL_SCOPE: clevertrees-projects
+        run: |
+          if [[ -z "${VERCEL_TOKEN:-}" ]]; then
+            echo "::warning::No VERCEL_TOKEN secret — skipping auto site deploy. Run ./scripts/deploy_site.sh from a linked machine, or reconnect Vercel Git (AGENTS.md)."
+            exit 0
+          fi
+          npm i -g vercel@65
+          mkdir -p .vercel
+          printf '{"orgId":"%s","projectId":"%s","projectName":"quizgate"}\n' \
+            "$VERCEL_ORG_ID" "$VERCEL_PROJECT_ID" > .vercel/project.json
+          ./scripts/deploy_site.sh --prod --token "$VERCEL_TOKEN"
 
   android-apk:
     name: Android APK
