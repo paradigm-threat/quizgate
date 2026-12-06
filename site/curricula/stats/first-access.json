@@ -1,0 +1,10 @@
+{
+  "schema": "quizgate.public_curriculum_stats.v1",
+  "pack_id": "first-access",
+  "updated_at": "2026-11-25T14:00:53Z",
+  "days_included": [],
+  "batch_files": 0,
+  "by_question": {},
+  "by_format": {},
+  "by_config": {}
+}

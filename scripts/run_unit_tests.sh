@@ -37,6 +37,8 @@ echo "== DigitAnswerTest =="
 java -cp "$OUT" DigitAnswerTest
 echo "== QuestionPickerTest =="
 java -cp "$OUT" QuestionPickerTest
+echo "== CatalogMixTest =="
+java -cp "$OUT" CatalogMixTest
 echo "== MathPresentationTest =="
 java -cp "$OUT" MathPresentationTest
 echo "== AccessPadTest =="
@@ -53,12 +55,20 @@ echo "== CurriculumParserTest =="
 java -cp "$OUT" CurriculumParserTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
 echo "== FirstAccessPackTest =="
 java -cp "$OUT" FirstAccessPackTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
+echo "== AskCatalogTest =="
+java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
+echo "== AskCatalogTest (basic-math) =="
+java -cp "$OUT" AskCatalogTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
+echo "== AskClarityTest =="
+java -cp "$OUT" AskClarityTest "$ROOT"
 echo "== TimeEarnTest =="
 java -cp "$OUT" TimeEarnTest
 echo "== PostUnlockPlayOfferTest =="
 java -cp "$OUT" PostUnlockPlayOfferTest
 echo "== QuizLayoutPolicyTest =="
 java -cp "$OUT" QuizLayoutPolicyTest
+echo "== AskPagerPolicyTest =="
+java -cp "$OUT" AskPagerPolicyTest
 echo "== QuizUiScaleTest =="
 java -cp "$OUT" QuizUiScaleTest
 echo "== DayBatchSyncPolicyTest =="
@@ -67,10 +77,16 @@ echo "== ScheduleHealthPolicyTest =="
 java -cp "$OUT" ScheduleHealthPolicyTest
 echo "== LevelUpPolicyTest =="
 java -cp "$OUT" LevelUpPolicyTest
+echo "== AutoLevelUpTest =="
+java -cp "$OUT" AutoLevelUpTest
 echo "== AnswerHintPolicyTest =="
 java -cp "$OUT" AnswerHintPolicyTest
+echo "== CountBlocksLayoutTest =="
+java -cp "$OUT" CountBlocksLayoutTest
 echo "== CurriculumSyncTest =="
 java -cp "$OUT" CurriculumSyncTest
+echo "== ProfilePullPolicyTest =="
+java -cp "$OUT" ProfilePullPolicyTest
 echo "== UiContrastTest =="
 java -cp "$OUT" UiContrastTest "$ROOT"
 

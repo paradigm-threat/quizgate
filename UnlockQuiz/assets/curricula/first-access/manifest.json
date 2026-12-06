@@ -5,9 +5,9 @@
   "ageMax": 7,
   "difficultyRank": 5,
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
-  "description": "Pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
-  "contentSha256": "06eac0fdd0ec99f56d58cd796f24c603f8ab54e5045121393adf58492239e5ac",
-  "sizeBytes": 26980
+  "description": "Pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers. L0\u2013L1 choice+equation only (no opaque true/false fills); L2+ may use clarified true/false. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
+  "contentSha256": "38f03a726b91055f5eefddee02aa57687b10cd5f5922af14e84f31963bef04c0",
+  "sizeBytes": 26235
 }

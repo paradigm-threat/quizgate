@@ -150,6 +150,26 @@ public final class AccessPad {
         char ans = normalizeLetter(correct);
         int offset = 1 + random.nextInt(Math.max(1, maxOffset));
         boolean neg = random.nextBoolean();
+        return applyLetterOffset(ans, offset, neg);
+    }
+
+    /**
+     * Every distinct false letter token {@link #mutateLetter} can emit.
+     * Deterministic catalog for site / AskCatalog — no Random.
+     */
+    public static List<String> allFalseLetterTokens(String correct, int maxOffset) {
+        char ans = normalizeLetter(correct);
+        int max = Math.max(1, maxOffset);
+        java.util.LinkedHashSet<String> out = new java.util.LinkedHashSet<>();
+        for (int offset = 1; offset <= max; offset++) {
+            out.add(applyLetterOffset(ans, offset, true));
+            out.add(applyLetterOffset(ans, offset, false));
+        }
+        out.remove(String.valueOf(ans));
+        return new ArrayList<>(out);
+    }
+
+    static String applyLetterOffset(char ans, int offset, boolean neg) {
         int shown = neg ? ans - offset : ans + offset;
         if (shown < LETTER_LO) shown = ans + offset;
         if (shown > LETTER_HI) shown = ans - offset;

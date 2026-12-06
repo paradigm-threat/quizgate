@@ -43,6 +43,12 @@ public class QuizGateApp extends Application {
         } catch (Exception e) {
             Log.w(BuildFingerprint.DIAG_LOG_TAG, "a11y arm reconcile on start", e);
         }
+        // Stuck pending Hard (overnight / battery death): resume quiz or stale-clear.
+        try {
+            ScreenLockGate.reconcilePendingLock(this, "app_start");
+        } catch (Exception e) {
+            Log.w(BuildFingerprint.DIAG_LOG_TAG, "pending lock reconcile on start", e);
+        }
         // Slim: skip process-start snapshot I/O; uncaught handler still snapshots.
         if (!PerformanceMode.isSlim(this)) {
             Diag.logcatSnapshot(this);

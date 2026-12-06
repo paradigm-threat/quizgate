@@ -22,8 +22,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class CurriculumIndexClient {
     public static final String DEFAULT_INDEX_URL =
             "https://quizgate.app/curricula/index.json";
-    /** Default throttle between background open-path syncs. */
-    public static final long DEFAULT_SYNC_INTERVAL_MS = 6L * 60L * 60L * 1000L;
+    /** Default throttle between background open-path syncs (≤1×/day). */
+    public static final long DEFAULT_SYNC_INTERVAL_MS = 24L * 60L * 60L * 1000L;
     private static final String TAG = "CurriculumIndex";
     private static final AtomicBoolean SYNC_RUNNING = new AtomicBoolean(false);
 

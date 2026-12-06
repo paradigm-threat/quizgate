@@ -9,6 +9,7 @@ import net.clevertree.quizgate.core.JsonUtil;
 import net.clevertree.quizgate.core.ScheduleHealthPolicy;
 import net.clevertree.quizgate.core.StatsStore;
 import net.clevertree.quizgate.core.TelemetryPayload;
+import net.clevertree.quizgate.core.TelemetryRedaction;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -124,6 +125,14 @@ public final class TelemetryUploader {
             sb.append(",\"slow_ge_10s\":").append(Math.max(0, latency.slowGe10s));
             sb.append(",\"n\":").append(Math.max(0, latency.n));
             sb.append('}');
+        }
+        // Coarse model only (no serial / IMEI) — parents can match device care tips.
+        String model = TelemetryRedaction.coarseModel(
+                android.os.Build.MANUFACTURER, android.os.Build.MODEL);
+        if (model != null && !model.isEmpty() && !"unknown".equals(model)) {
+            sb.append(",\"device\":{\"model\":\"")
+                    .append(JsonUtil.esc(model))
+                    .append("\"}");
         }
         sb.append('}');
         return postJson(ApiConfig.userSyncUrl(uuid), sb.toString(), "day_batch day=" + day);

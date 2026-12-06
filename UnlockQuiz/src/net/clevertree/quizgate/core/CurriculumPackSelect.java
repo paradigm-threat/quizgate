@@ -4,12 +4,22 @@ package net.clevertree.quizgate.core;
 public final class CurriculumPackSelect {
     private CurriculumPackSelect() {}
 
-    /** Prefer higher {@link CurriculumPack#version}; equal version prefers {@code a}. */
+    /**
+     * Prefer higher {@link CurriculumPack#version}. Equal version: keep {@code a}
+     * when content SHA matches (or either SHA is unknown); if both SHAs are set
+     * and differ, prefer {@code b} so a stale offline copy cannot override the
+     * APK at the same version number (e.g. old {@code wrongBehavior}).
+     */
     public static CurriculumPack preferNewer(CurriculumPack a, CurriculumPack b) {
         if (a == null) return b;
         if (b == null) return a;
         if (a.version > b.version) return a;
         if (b.version > a.version) return b;
+        String as = a.contentSha256 == null ? "" : a.contentSha256.trim();
+        String bs = b.contentSha256 == null ? "" : b.contentSha256.trim();
+        if (!as.isEmpty() && !bs.isEmpty() && !as.equalsIgnoreCase(bs)) {
+            return b;
+        }
         return a;
     }
 

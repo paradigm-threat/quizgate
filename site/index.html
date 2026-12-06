@@ -40,9 +40,11 @@
       <a href="#daily-loop">Daily loop</a>
       <a href="#similar">Similar tools</a>
       <a href="#free">Forever free</a>
+      <a href="/curricula">Curricula</a>
       <a href="/mission">Mission</a>
       <a href="/pedagogy">Pedagogy</a>
       <a href="/support">Support</a>
+      <a href="https://admin.quizgate.app/">Parents</a>
       <a href="#brand">Brand</a>
       <a class="top-cta" href="https://github.com/paradigm-threat/quizgate">Source</a>
     </nav>
@@ -55,7 +57,7 @@
       <p class="lead">Hard quizzes unlock screen time. Correct answers earn the next stretch — with a closed-loop SI that curates curricula, and parents who keep every final decision.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/paradigm-threat/quizgate">View on GitHub</a>
-        <a class="btn btn-outline" href="https://gitlab.com/clevertree/quizgate">GitLab mirror</a>
+        <a class="btn btn-outline" href="/curricula">Browse curricula &amp; questions</a>
       </div>
       <div class="hero-art">
         <img src="assets/illustrations/quizgate-hero.webp" width="1600" height="900" alt="Kids learning together in a bright, playful scene">
@@ -110,14 +112,14 @@
     <section id="si-different" class="story container">
       <span id="si" aria-hidden="true"></span>
       <div class="section-head">
-        <p class="eyebrow">Relay · Spot batch</p>
+        <p class="eyebrow">Relay · providers</p>
         <h2>Why is this SI different from other SIs?</h2>
-        <p class="section-sub">QuizGate uses the same Relay pattern as MyProblem and Clevertree Chat: batch <strong>SI (Super Intelligence, i.e. AI)</strong> on temporary hardware — not a permanent cloud tutor you only audit through a retention policy. Typical cloud AIs stay attached to always-on services; leftover retention is what you hope a vendor honored. Here leftover retention is the exception the rules chose to keep.</p>
+        <p class="section-sub">QuizGate uses the same Relay pattern as MyProblem and Clevertree Chat: batch <strong>SI (Super Intelligence, i.e. AI)</strong> from posted rules + knowledge on metered providers (Groq / Bedrock / peers) — not a permanent cloud tutor you only audit through a retention policy, and not a batch GPU fleet. Gifts to a future educational nonprofit may fund free public AI; we aim to publish what requests cost.</p>
       </div>
       <div class="story-grid">
         <article class="card story-card">
-          <h3>Ephemeral batch hardware</h3>
-          <p>Jobs run on interruptible Rackspace Spot GPUs (and similar temporary capacity). When the batch finishes — however long or detailed — the worker is decommissioned and scratch is destroyed, including inputs from apps, APIs, and other servers. Capacity exists only while the job runs, so thorough pack review stays cheap.</p>
+          <h3>Providers, not our GPU farm</h3>
+          <p>Curriculum and pack review call Groq / Bedrock / peers. We switch models when cost or quality underperforms. Scratch on Intake dies with the job; standing packs are only what rules publish.</p>
         </article>
         <article class="card story-card">
           <h3>Reconstructed SI, rules as memory</h3>
@@ -130,7 +132,7 @@
       </div>
       <div class="section-head" style="margin-top:28px">
         <h3>Why this is harder to hack than a policy-bound cloud SI</h3>
-        <p class="section-sub">An always-on cloud stack can publish any retention policy and still leave caches, temp disks, logs, and replicas that outlive the promise — and those layers can be breached later. Here the attack surface for raw batch inputs is mostly the live job. When the Spot worker dies, the scratch dies with it; there is no long-lived “AI server” holding last week’s uploads “just in case.” Absence of durable scratch is the control — not a policy you have to trust was never broken or bypassed. Low Spot cost is why that design stays practical.</p>
+        <p class="section-sub">An always-on cloud stack can publish any retention policy and still leave caches, temp disks, logs, and replicas that outlive the promise. Here raw batch inputs live on short-lived cache and provider calls; standing memory is only what rules publish into signed packs. We do not run a long-lived GPU AI server holding last week’s uploads. Tips and future nonprofit gifts help cover servers and metered AI.</p>
         <p class="section-sub">On QuizGate that means curriculum packs are batch-reviewed on temporary hardware; progress and gallery stay on-device; parents keep every final decision. Device SoT is what you chose to keep — not a cloud tutor profile retaining sessions forever.</p>
       </div>
     </section>
@@ -195,7 +197,7 @@
         </article>
         <article class="card story-card">
           <h3>Next</h3>
-          <p>Tip = user progress on the shared Relay queue (Phase 1 Cursor-as-batch → Phase 2 Spot). Bunny per-repo media. Optional pack-author aggregate review. Curriculum-pack authoring stays outside tip drain.</p>
+          <p>Tip = user progress on the shared Relay queue (Phase 1 Cursor-as-batch → Phase 2 CPU + providers). Bunny per-repo media. Optional pack-author aggregate review. Curriculum-pack authoring stays outside tip drain.</p>
         </article>
       </div>
     </section>
@@ -247,7 +249,7 @@
           <p>Continual, worldwide human process: stay within educational norms; no controversial topics out of context; age-fit only.</p>
         </article>
       </div>
-      <p class="section-sub" style="margin-top:22px"><a href="/mission">Mission</a> · <a href="/pedagogy">Pedagogy</a> · <a href="/support">Support</a></p>
+      <p class="section-sub" style="margin-top:22px"><a href="/curricula">Curricula</a> · <a href="/mission">Mission</a> · <a href="/pedagogy">Pedagogy</a> · <a href="/support">Support</a></p>
     </section>
 
     <section id="similar" class="story container">
@@ -468,14 +470,31 @@
     <span>© Clevertree · QuizGate</span>
     <span>
       <a href="/#si-different">We say SI (Super Intelligence, i.e. AI).</a> ·
+      <a href="/curricula">Curricula</a> ·
       <a href="/mission">Mission</a> ·
       <a href="/pedagogy">Pedagogy</a> ·
       <a href="/support">Support</a> ·
       <a href="/privacy">Privacy</a> ·
-      <a href="https://myproblem.app/extension">Relay for Networkers</a> ·
+      <a href="https://clevertree.chat/extension">Clevertree Chat</a> ·
       <a href="https://github.com/paradigm-threat/quizgate">GitHub</a>
     </span>
   </footer>
   <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="https://api.clevertree.chat/fronts/room/tokens.css">
+  <link rel="stylesheet" href="https://api.clevertree.chat/fronts/room/clevertree-room.css">
+  <script src="https://api.clevertree.chat/fronts/room/context-tags.js" defer></script>
+  <script src="https://api.clevertree.chat/fronts/room/channel-route.js" defer></script>
+  <script src="https://api.clevertree.chat/fronts/room/clevertree-room.js" defer></script>
+  <script src="https://api.clevertree.chat/fronts/room/chat-launcher.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.ClevertreeChatLauncher) {
+        ClevertreeChatLauncher.mountButton(null, {
+          apiBase: 'https://api.clevertree.chat',
+          url: location.href
+        });
+      }
+    });
+  </script>
 </body>
 </html>

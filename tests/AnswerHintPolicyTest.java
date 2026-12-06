@@ -40,6 +40,20 @@ public class AnswerHintPolicyTest {
 
         Assert.eq(AnswerHintPolicy.DEFAULT_DELAY_MS,
                 AnswerHintPolicy.clampMs(-1, AnswerHintPolicy.DEFAULT_DELAY_MS), "clamp");
-        System.out.println("AnswerHintPolicyTest OK");
+
+        java.util.Random rng = new java.util.Random(42L);
+        int lo = AnswerHintPolicy.DEFAULT_DELAY_MIN_MS;
+        int hi = AnswerHintPolicy.DEFAULT_DELAY_MAX_MS;
+        int minSeen = Integer.MAX_VALUE;
+        int maxSeen = Integer.MIN_VALUE;
+        for (int i = 0; i < 200; i++) {
+            int d = AnswerHintPolicy.sampleDelayMs(rng);
+            Assert.isTrue(d >= lo && d <= hi, "sample in range d=" + d);
+            if (d < minSeen) minSeen = d;
+            if (d > maxSeen) maxSeen = d;
+        }
+        Assert.isTrue(maxSeen > minSeen, "1–5s delay varies across asks");
+        Assert.eq(lo, AnswerHintPolicy.sampleDelayMs(null), "null rng → min");
+        System.out.println("AnswerHintPolicyTest OK minSeen=" + minSeen + " maxSeen=" + maxSeen);
     }
 }

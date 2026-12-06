@@ -118,8 +118,9 @@ Names, emails, phones, account IDs, precise location, contacts, Wi‑Fi SSIDs, I
 
 ## Enabling upload
 
-1. Intake at `https://api.quizgate.app` + batch writer for `quizgate-users` ([DATA_PLANE.md](DATA_PLANE.md)) — live.
+1. Intake at `https://api.quizgate.app` uploads day-batches to **Bunny inbox** ([DATA_PLANE.md](DATA_PLANE.md)) — tip stays profile-only and SI-gated.
 2. Parent opts in: onboarding **Share anonymous progress**, or Parents checkbox (same pref). Optional parent email registers for admin.quizgate.app.
-3. On-open async sync POSTs each pending day to `/v1/users/{uuid}/sync` (optional `day` for backfill); Intake upserts `{batches}/{day}/{uuid}.json` (LWW). Tip gets profile/settings only.
-4. `RemoteSettingsPull` GETs profile after a successful sync / while opted in.
-5. Keep Play Data safety + privacy policy updated before flipping the compile kill-switch or shipping store builds that advertise remote sync.
+3. On-open async sync POSTs each pending day to `/v1/users/{uuid}/sync` (optional `day` for backfill); Intake PUTs Bunny `quizgate/inbox/batch/{uuid}/{day}/day.json` (LWW). Routine drain does **not** tip-commit.
+4. **Tip profile pull** (`RemoteSettingsPull`): frequent while opted in — Hard **unlock exit**, Setup/Parents focus, and fresh quiz start (no held ask). Min gap **60s**. Skips unchanged tip bodies via `updated_at_ms`. **Curriculum-affecting** keys (`curriculum_id`, level, mix, pack levels, auto level-up, level-up gates) are **deferred** while an ask is held and applied on `clearHeldAsk` / unlock so the active question cannot swap mid-session. Interval / performance / hints may apply immediately. Day-batch upload is **not** the primary profile trigger (last-resort only).
+5. **Shared pack sync** (`CurriculumIndexClient`): open-path ≤**1×/day**; installs only when index version/`contentSha256` is newer. Manual Sync now still forces.
+6. Keep Play Data safety + privacy policy updated before flipping the compile kill-switch or shipping store builds that advertise remote sync.

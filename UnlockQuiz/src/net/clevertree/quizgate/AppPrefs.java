@@ -3,6 +3,9 @@ package net.clevertree.quizgate;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class AppPrefs {
     private static final String NAME = "unlock_quiz";
     private final SharedPreferences sp;
@@ -110,6 +113,86 @@ public final class AppPrefs {
         CurriculumStore.clearCache();
     }
 
+    /**
+     * Progression level for a specific pack. The active pack uses
+     * {@link #getCurriculumLevel()}; mix packs default to 0 until set.
+     */
+    public int getPackCurriculumLevel(String packId) {
+        if (packId == null || packId.isEmpty()) return getCurriculumLevel();
+        if (packId.equals(getActiveCurriculumId())) return getCurriculumLevel();
+        return Math.max(0, sp.getInt(packLevelKey(packId), 0));
+    }
+
+    public void setPackCurriculumLevel(String packId, int level) {
+        if (packId == null || packId.isEmpty()) return;
+        if (packId.equals(getActiveCurriculumId())) {
+            setCurriculumLevel(level);
+            return;
+        }
+        sp.edit().putInt(packLevelKey(packId), Math.max(0, level)).apply();
+        CurriculumStore.clearCache();
+    }
+
+    private static String packLevelKey(String packId) {
+        return "pack_level_" + packId;
+    }
+
+    /**
+     * Extra curriculum packs merged into the ask pool with the active pack
+     * (comma-separated ids). Empty = active pack only. Each pack keeps its own
+     * level via {@link #getPackCurriculumLevel(String)}.
+     */
+    public List<String> getMixCurriculumIds() {
+        return parseCsvIds(sp.getString("mix_curriculum_ids", ""));
+    }
+
+    public void setMixCurriculumIds(String csv) {
+        sp.edit().putString("mix_curriculum_ids", normalizeCsvIds(csv)).apply();
+        CurriculumStore.clearCache();
+    }
+
+    public String getMixCurriculumIdsCsv() {
+        return normalizeCsvIds(sp.getString("mix_curriculum_ids", ""));
+    }
+
+    /**
+     * Combined percent of asks drawn from {@link #getMixCurriculumIds()}
+     * (active pack gets the rest). Default 50 (equal with one mix pack).
+     * Clamped to 1–99.
+     */
+    public int getMixAskPct() {
+        return net.clevertree.quizgate.core.CatalogMix.clampMixAskPct(
+                sp.getInt("mix_ask_pct", 50));
+    }
+
+    public void setMixAskPct(int pct) {
+        sp.edit().putInt("mix_ask_pct",
+                net.clevertree.quizgate.core.CatalogMix.clampMixAskPct(pct)).apply();
+        CurriculumStore.clearCache();
+    }
+
+    static List<String> parseCsvIds(String csv) {
+        List<String> out = new ArrayList<>();
+        if (csv == null || csv.trim().isEmpty()) return out;
+        for (String part : csv.split(",")) {
+            String id = part.trim();
+            if (id.isEmpty()) continue;
+            if (!out.contains(id)) out.add(id);
+        }
+        return out;
+    }
+
+    static String normalizeCsvIds(String csv) {
+        List<String> ids = parseCsvIds(csv);
+        if (ids.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(ids.get(i));
+        }
+        return sb.toString();
+    }
+
     /** Level-up soft gate: min accuracy % of answered (right/(right+wrong)). */
     public int getLevelUpMinAccuracyPct() {
         return net.clevertree.quizgate.core.LevelUpPolicy.parseMinAccuracyPct(
@@ -146,6 +229,18 @@ public final class AppPrefs {
     public void setLevelUpMaxSkipPct(int pct) {
         sp.edit().putInt("level_up_max_skip_pct",
                 net.clevertree.quizgate.core.LevelUpPolicy.parseMaxSkipPct(pct)).apply();
+    }
+
+    /**
+     * When true (default), device bumps {@link #getCurriculumLevel()} after a
+     * day meets {@link net.clevertree.quizgate.core.LevelUpPolicy} soft gates.
+     */
+    public boolean isAutoLevelUpEnabled() {
+        return sp.getBoolean("auto_level_up", true);
+    }
+
+    public void setAutoLevelUpEnabled(boolean v) {
+        sp.edit().putBoolean("auto_level_up", v).apply();
     }
 
     /** Idle MC hint mode: off / until_first_correct / always. */
@@ -440,9 +535,23 @@ public final class AppPrefs {
         return sp.getBoolean("pending_screen_lock", false);
     }
 
+    /** Epoch millis when pending was first set; 0 if not pending / legacy unset. */
+    public long getPendingScreenLockAtMs() {
+        return sp.getLong("pending_screen_lock_at_ms", 0L);
+    }
+
     public void setPendingScreenLock(boolean pending) {
         // commit(): Accessibility screen-off/on and BootReceiver must see this immediately.
-        sp.edit().putBoolean("pending_screen_lock", pending).commit();
+        SharedPreferences.Editor ed = sp.edit().putBoolean("pending_screen_lock", pending);
+        if (pending) {
+            // Keep the original stamp across repeated screen-off while still pending.
+            if (sp.getLong("pending_screen_lock_at_ms", 0L) <= 0L) {
+                ed.putLong("pending_screen_lock_at_ms", System.currentTimeMillis());
+            }
+        } else {
+            ed.putLong("pending_screen_lock_at_ms", 0L);
+        }
+        ed.commit();
     }
 
     /**
@@ -552,13 +661,50 @@ public final class AppPrefs {
         return PerformanceMode.isSlim(this);
     }
 
-    /** Last successful remote profile pull from api.quizgate.app (0 = never). */
+    /** Last successful remote profile pull attempt from api.quizgate.app (0 = never). */
     public long getLastRemoteProfileAt() {
         return sp.getLong("last_remote_profile_at", 0L);
     }
 
     public void setLastRemoteProfileAt(long ms) {
         sp.edit().putLong("last_remote_profile_at", Math.max(0L, ms)).apply();
+    }
+
+    /**
+     * Tip {@code updated_at_ms} last seen on a successful profile GET (0 = never).
+     * Used to skip unchanged tip bodies.
+     */
+    public long getLastRemoteProfileUpdatedAt() {
+        return sp.getLong("last_remote_profile_updated_at", 0L);
+    }
+
+    public void setLastRemoteProfileUpdatedAt(long ms) {
+        sp.edit().putLong("last_remote_profile_updated_at", Math.max(0L, ms)).apply();
+    }
+
+    /**
+     * Deferred curriculum slice of tip profile (JSON) while an ask is held.
+     * Empty when none pending.
+     */
+    public String getPendingProfileJson() {
+        return sp.getString("pending_profile_json", "");
+    }
+
+    public void setPendingProfileJson(String json) {
+        if (json == null || json.trim().isEmpty()) {
+            sp.edit().remove("pending_profile_json").apply();
+        } else {
+            sp.edit().putString("pending_profile_json", json).apply();
+        }
+    }
+
+    public void clearPendingProfileJson() {
+        sp.edit().remove("pending_profile_json").apply();
+    }
+
+    public boolean hasPendingProfile() {
+        String j = getPendingProfileJson();
+        return j != null && !j.trim().isEmpty();
     }
 
     /**
@@ -653,4 +799,73 @@ public final class AppPrefs {
             sp.edit().putString("post_unlock_play_offer_day", d).apply();
         }
     }
+
+    /**
+     * Persist the in-flight ask so rotation / process death cannot pick a new
+     * question. Cleared on correct, consoling, skip-to-next, or round end.
+     * Uses commit() so a mid-rotate recreate sees the same ask.
+     */
+    public void holdActiveAsk(String sessionId, String trigger, long startedAt,
+                              int missStreak, int correctInRound, boolean playMode,
+                              String qid, String format, String spoken, String display,
+                              String correctChoice, boolean statementTrue, long shownAtMs,
+                              String choiceOrderCsv) {
+        sp.edit()
+                .putBoolean("held_ask_active", true)
+                .putString("held_ask_session_id", sessionId == null ? "" : sessionId)
+                .putString("held_ask_trigger", trigger == null ? "" : trigger)
+                .putLong("held_ask_started_at", startedAt)
+                .putInt("held_ask_miss", Math.max(0, missStreak))
+                .putInt("held_ask_correct_in_round", Math.max(0, correctInRound))
+                .putBoolean("held_ask_play", playMode)
+                .putString("held_ask_qid", qid == null ? "" : qid)
+                .putString("held_ask_format", format == null ? "" : format)
+                .putString("held_ask_spoken", spoken == null ? "" : spoken)
+                .putString("held_ask_display", display == null ? "" : display)
+                .putString("held_ask_correct", correctChoice == null ? "" : correctChoice)
+                .putBoolean("held_ask_statement_true", statementTrue)
+                .putLong("held_ask_shown_at", Math.max(0L, shownAtMs))
+                .putString("held_ask_choice_order", choiceOrderCsv == null ? "" : choiceOrderCsv)
+                .commit();
+    }
+
+    public boolean hasHeldAsk() {
+        return sp.getBoolean("held_ask_active", false)
+                && !sp.getString("held_ask_qid", "").isEmpty();
+    }
+
+    public void clearHeldAsk() {
+        sp.edit()
+                .putBoolean("held_ask_active", false)
+                .remove("held_ask_session_id")
+                .remove("held_ask_trigger")
+                .remove("held_ask_started_at")
+                .remove("held_ask_miss")
+                .remove("held_ask_correct_in_round")
+                .remove("held_ask_play")
+                .remove("held_ask_qid")
+                .remove("held_ask_format")
+                .remove("held_ask_spoken")
+                .remove("held_ask_display")
+                .remove("held_ask_correct")
+                .remove("held_ask_statement_true")
+                .remove("held_ask_shown_at")
+                .remove("held_ask_choice_order")
+                .commit();
+    }
+
+    public String getHeldAskSessionId() { return sp.getString("held_ask_session_id", ""); }
+    public String getHeldAskTrigger() { return sp.getString("held_ask_trigger", ""); }
+    public long getHeldAskStartedAt() { return sp.getLong("held_ask_started_at", 0L); }
+    public int getHeldAskMiss() { return sp.getInt("held_ask_miss", 0); }
+    public int getHeldAskCorrectInRound() { return sp.getInt("held_ask_correct_in_round", 0); }
+    public boolean getHeldAskPlay() { return sp.getBoolean("held_ask_play", false); }
+    public String getHeldAskQid() { return sp.getString("held_ask_qid", ""); }
+    public String getHeldAskFormat() { return sp.getString("held_ask_format", ""); }
+    public String getHeldAskSpoken() { return sp.getString("held_ask_spoken", ""); }
+    public String getHeldAskDisplay() { return sp.getString("held_ask_display", ""); }
+    public String getHeldAskCorrect() { return sp.getString("held_ask_correct", ""); }
+    public boolean getHeldAskStatementTrue() { return sp.getBoolean("held_ask_statement_true", true); }
+    public long getHeldAskShownAt() { return sp.getLong("held_ask_shown_at", 0L); }
+    public String getHeldAskChoiceOrder() { return sp.getString("held_ask_choice_order", ""); }
 }

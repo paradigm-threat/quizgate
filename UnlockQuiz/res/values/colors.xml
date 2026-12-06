@@ -17,8 +17,24 @@
     <color name="quiz_scrim">#D9F7F1E8</color>
     <!-- Distinct from cream bg so Skip stays obvious. -->
     <color name="skip_fill">#B8D0DC</color>
-    <color name="surface_setup_card">#E8F0F5</color>
+    <color name="surface_setup_card">#E2EEE5</color>
     <color name="surface_setup_row">#FFFFFF</color>
+    <!-- Unified Design Kit v2 (Parents / Setup). Quiz kid UI keeps cream above. -->
+    <color name="kit_bg">#F2F6F3</color>
+    <color name="kit_surface">#FFFFFF</color>
+    <color name="kit_sage">#E2EEE5</color>
+    <color name="kit_ink">#243B36</color>
+    <color name="kit_muted">#52635D</color>
+    <color name="kit_forest">#245C45</color>
+    <color name="kit_forest_dark">#194733</color>
+    <color name="kit_border">#CBD8CE</color>
+    <color name="kit_control">#74897C</color>
+    <color name="kit_warn_bg">#F8E9DC</color>
+    <color name="kit_warn">#814A25</color>
+    <color name="kit_danger">#9C3C36</color>
+    <color name="kit_danger_bg">#FBEAE7</color>
+    <color name="kit_line">#DFE7E0</color>
+    <color name="kit_on_forest">#FFFFFF</color>
     <color name="surface_onboard_panel">#FFFCF7</color>
     <color name="onboard_wash">#55E8A060</color>
     <color name="body_muted">#3D5A6A</color>

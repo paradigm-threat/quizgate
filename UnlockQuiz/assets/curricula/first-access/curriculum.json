@@ -17,7 +17,7 @@
   ],
   "roundSize": 1,
   "earnMinutesPerCorrect": 2,
-  "wrongBehavior": "next",
+  "wrongBehavior": "disable",
   "consolingUnlock": true,
   "maxWrong": 3,
   "items": [
@@ -63,7 +63,6 @@
       "correct": "5",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 4,
@@ -111,7 +110,6 @@
       "correct": "7",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 4,
@@ -159,7 +157,6 @@
       "correct": "9",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 4,
@@ -172,7 +169,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "3, 2, 1, _",
       "promptMedia": null,
       "choices": [
@@ -184,7 +181,6 @@
       "correct": "0",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 1,
@@ -197,7 +193,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "4, 3, 2, _",
       "promptMedia": null,
       "choices": [
@@ -209,7 +205,6 @@
       "correct": "1",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 1,
@@ -222,7 +217,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "5, 4, 3, _",
       "promptMedia": null,
       "choices": [
@@ -234,7 +229,6 @@
       "correct": "2",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 1,
@@ -247,7 +241,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "6, 5, 4, _",
       "promptMedia": null,
       "choices": [
@@ -259,7 +253,6 @@
       "correct": "3",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 1,
@@ -284,7 +277,6 @@
       "correct": "D",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -332,7 +324,6 @@
       "correct": "F",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -380,7 +371,6 @@
       "correct": "H",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -393,7 +383,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "9, 8, 7, _",
       "promptMedia": null,
       "choices": [
@@ -405,7 +395,6 @@
       "correct": "6",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -418,7 +407,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "8, 7, 6, _",
       "promptMedia": null,
       "choices": [
@@ -430,7 +419,6 @@
       "correct": "5",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -443,7 +431,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "7, 6, 5, _",
       "promptMedia": null,
       "choices": [
@@ -455,7 +443,6 @@
       "correct": "4",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -468,7 +455,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "6, 5, 4, _",
       "promptMedia": null,
       "choices": [
@@ -480,7 +467,6 @@
       "correct": "3",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -493,7 +479,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "5, 4, 3, _",
       "promptMedia": null,
       "choices": [
@@ -505,7 +491,6 @@
       "correct": "2",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -518,7 +503,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "4, 3, 2, _",
       "promptMedia": null,
       "choices": [
@@ -530,7 +515,6 @@
       "correct": "1",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -543,7 +527,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "3, 2, 1, _",
       "promptMedia": null,
       "choices": [
@@ -555,7 +539,6 @@
       "correct": "0",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 3,
@@ -637,7 +620,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "F, E, D, _",
       "promptMedia": null,
       "choices": [
@@ -649,7 +632,6 @@
       "correct": "C",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -662,7 +644,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "E, D, C, _",
       "promptMedia": null,
       "choices": [
@@ -674,7 +656,6 @@
       "correct": "B",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -687,7 +668,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "D, C, B, _",
       "promptMedia": null,
       "choices": [
@@ -699,7 +680,6 @@
       "correct": "A",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -712,7 +692,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "G, F, E, _",
       "promptMedia": null,
       "choices": [
@@ -724,7 +704,6 @@
       "correct": "D",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -737,7 +716,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "H, G, F, _",
       "promptMedia": null,
       "choices": [
@@ -749,7 +728,6 @@
       "correct": "E",
       "formats": [
         "choice",
-        "true_false",
         "equation"
       ],
       "weight": 2,
@@ -1054,7 +1032,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "O, N, M, _",
       "promptMedia": null,
       "choices": [
@@ -1079,7 +1057,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "N, M, L, _",
       "promptMedia": null,
       "choices": [
@@ -1104,7 +1082,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "P, O, N, _",
       "promptMedia": null,
       "choices": [
@@ -1129,7 +1107,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "M, L, K, _",
       "promptMedia": null,
       "choices": [
@@ -1154,7 +1132,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "9, 8, 7, _",
       "promptMedia": null,
       "choices": [
@@ -1179,7 +1157,7 @@
         "seq_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "8, 7, 6, _",
       "promptMedia": null,
       "choices": [
@@ -1444,7 +1422,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "O, N, M, _",
       "promptMedia": null,
       "choices": [
@@ -1468,7 +1446,7 @@
         "letter_reverse"
       ],
       "type": "access",
-      "spoken": "What comes next going down?",
+      "spoken": "What comes next?",
       "symbolic": "N, M, L, _",
       "promptMedia": null,
       "choices": [

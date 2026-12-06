@@ -52,6 +52,7 @@ public final class HardGate {
         prefs.setPendingScreenLock(false);
         prefs.beginUnlockGrace(now);
         QuizLaunch.cancelNotification(ctx);
+        PendingLockNotif.clear(ctx);
         if (!prefs.isHardSessionActive()) return;
         prefs.setHardSessionActive(false);
         String note = reason == null || reason.isEmpty() ? "ended" : reason;

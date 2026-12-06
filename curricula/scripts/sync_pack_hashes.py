@@ -46,6 +46,9 @@ def patch_index(
     locale: str,
     min_app_version: int,
     bundled: bool,
+    asks_url: str = "",
+    asks_sha256: str = "",
+    asks_size_bytes: int = 0,
 ) -> None:
     text = path.read_text()
     data = json.loads(text)
@@ -68,6 +71,10 @@ def patch_index(
         obj["sizeBytes"] = size
         obj["packUrl"] = pack_url
         obj["bundled"] = bundled
+        if asks_url:
+            obj["asksUrl"] = asks_url
+            obj["asksSha256"] = asks_sha256
+            obj["asksSizeBytes"] = asks_size_bytes
         updated = True
 
     def walk(obj):
@@ -109,6 +116,65 @@ def rebuild_qgpack(pack_dir: Path, version: int) -> None:
         print(f"wrote {out.relative_to(ROOT)}")
 
 
+def _ensure_ask_catalog_classes() -> Path:
+    """Compile AskCatalog CLI into build/ask-catalog-classes (idempotent)."""
+    out = ROOT / "build" / "ask-catalog-classes"
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = out / ".stamp"
+    src_core = ROOT / "UnlockQuiz" / "src" / "net" / "clevertree" / "quizgate" / "core"
+    main_java = ROOT / "tests" / "AskCatalogMain.java"
+    newest = max(
+        (p.stat().st_mtime for p in src_core.glob("*.java")),
+        default=0,
+    )
+    newest = max(newest, main_java.stat().st_mtime)
+    if stamp.is_file() and stamp.stat().st_mtime >= newest:
+        return out
+    sources = sorted(src_core.glob("*.java"))
+    sources = [p for p in sources if p.name != "AnonUserId.java"]
+    cmd = [
+        "javac",
+        "--release",
+        "17",
+        "-d",
+        str(out),
+        *[str(p) for p in sources],
+        str(main_java),
+    ]
+    subprocess.check_call(cmd, cwd=str(ROOT))
+    stamp.write_text(f"{newest}\n")
+    return out
+
+
+def generate_asks_catalog(pack_dir: Path, pack_id: str, version: int) -> tuple[str, int]:
+    """Enumerate asks via Java AskCatalog; write pack asks.json + site packs copy."""
+    classes = _ensure_ask_catalog_classes()
+    pack_asks = pack_dir / "asks.json"
+    site_name = f"{pack_id}-v{version}-asks.json"
+    site_asks = SITE / "packs" / site_name
+    site_asks.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.check_call(
+        [
+            "java",
+            "-cp",
+            str(classes),
+            "AskCatalogMain",
+            str(pack_dir),
+            "-o",
+            str(pack_asks),
+        ],
+        cwd=str(ROOT),
+    )
+    shutil.copy2(pack_asks, site_asks)
+    # Also mirror under curricula/packs for repo SoT
+    repo_packs = CURRICULA / "packs"
+    repo_packs.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(pack_asks, repo_packs / site_name)
+    sha, size = sha_and_size(pack_asks)
+    print(f"wrote asks {pack_asks.relative_to(ROOT)} + {site_asks.relative_to(ROOT)} sha={sha[:12]}")
+    return sha, size
+
+
 def sync_pack(pack_dir: Path) -> None:
     curriculum = pack_dir / "curriculum.json"
     manifest = pack_dir / "manifest.json"
@@ -129,6 +195,34 @@ def sync_pack(pack_dir: Path) -> None:
         shutil.copy2(manifest, asset_dir / "manifest.json")
         print(f"synced assets {asset_dir.relative_to(ROOT)}")
 
+    asks_sha, asks_size = generate_asks_catalog(pack_dir, pack_id, version)
+    asks_url = f"{PACK_BASE_URL}/{pack_id}-v{version}-asks.json"
+
+    # Static pack browse page: /curricula/{id}/ (avoids rewrite clash with packs/)
+    pack_page_src = SITE / "pack.html"
+    if pack_page_src.is_file():
+        dest_dir = SITE / pack_id
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pack_page_src, dest_dir / "index.html")
+        print(f"wrote browse {dest_dir.relative_to(ROOT)}/index.html")
+
+    stats_dir = SITE / "stats"
+    stats_dir.mkdir(parents=True, exist_ok=True)
+    stats_path = stats_dir / f"{pack_id}.json"
+    if not stats_path.is_file():
+        seed = {
+            "schema": "quizgate.public_curriculum_stats.v1",
+            "pack_id": pack_id,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "days_included": [],
+            "batch_files": 0,
+            "by_question": {},
+            "by_format": {},
+            "by_config": {},
+        }
+        stats_path.write_text(json.dumps(seed, indent=2) + "\n")
+        print(f"seeded empty stats {stats_path.relative_to(ROOT)}")
+
     for index in (CURRICULA / "index.json", SITE / "index.json"):
         if index.is_file():
             patch_index(
@@ -145,6 +239,9 @@ def sync_pack(pack_dir: Path) -> None:
                 locale=str(man.get("locale") or "en"),
                 min_app_version=int(man.get("minAppVersion") or 1),
                 bundled=True,
+                asks_url=asks_url,
+                asks_sha256=asks_sha,
+                asks_size_bytes=asks_size,
             )
 
     rebuild_qgpack(pack_dir, version)

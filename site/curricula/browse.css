@@ -1,0 +1,42 @@
+.browse-main{padding:28px 0 64px}
+.browse-main h1{font-size:clamp(32px,4.5vw,48px);letter-spacing:-.05em;margin:14px 0 12px;font-weight:900}
+.browse-main .lead{max-width:720px}
+.muted{color:var(--muted)}
+.small{font-size:13px;font-weight:750}
+.pack-list{display:grid;gap:14px;margin-top:22px}
+.pack-card{
+  display:block;text-decoration:none;padding:22px 24px;
+  background:var(--surface);border:1px solid var(--outline);border-radius:var(--radius-md);
+  box-shadow:var(--shadow);color:inherit;transition:transform .14s,border-color .14s
+}
+.pack-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+.pack-card h2{margin:0 0 6px;font-size:22px;letter-spacing:-.03em}
+.pack-id{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:800}
+.pack-desc{margin:0 0 10px;color:var(--muted);font-size:14px;max-width:70ch}
+.pack-meta{margin:0;font-size:12px;font-weight:850;color:var(--text)}
+.crumb{margin:0 0 8px;font-size:14px;font-weight:800}
+.crumb a{text-decoration:none;color:var(--muted)}
+.crumb a:hover{color:var(--text)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:20px 0 12px}
+.toolbar input[type=search]{
+  flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--outline);
+  border-radius:12px;background:var(--surface);font-weight:700
+}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:850;color:var(--muted)}
+.toolbar select{padding:9px 12px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);font-weight:750}
+.table-wrap{overflow:auto;border:1px solid var(--outline);border-radius:16px;background:var(--surface)}
+.asks-table{width:100%;border-collapse:collapse;font-size:13px}
+.asks-table th,.asks-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--outline);vertical-align:top}
+.asks-table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2)}
+.asks-table tbody tr{cursor:pointer}
+.asks-table tbody tr:hover{background:var(--surface-2)}
+.asks-table code{font-size:12px}
+.asks-table .sym{white-space:nowrap}
+.asks-table .stats{color:var(--muted);font-size:12px;font-weight:750;max-width:220px}
+.ask-detail{margin-top:22px;padding:18px 20px;background:var(--surface-2);border-radius:16px;border:1px solid var(--outline)}
+.ask-detail h2{margin:0 0 10px;font-size:18px}
+.ask-detail pre{margin:0 0 14px;white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:320px;overflow:auto}
+@media(max-width:700px){
+  .asks-table th:nth-child(1),.asks-table td:nth-child(1),
+  .asks-table th:nth-child(6),.asks-table td:nth-child(6){display:none}
+}

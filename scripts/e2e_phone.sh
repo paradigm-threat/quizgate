@@ -65,12 +65,20 @@ echo "Gate mode: hard"
 "${ADB[@]}" install -r "$APK"
 
 enable_a11y() {
-  # Samsung may drop the binding after force-stop; re-assert for Hard smoke.
-  # Prefer fully-qualified service id (matches Settings → Enabled services).
-  local component="$PKG/$PKG.QuizGateAccessibilityService"
-  "${ADB[@]}" shell settings put secure enabled_accessibility_services "$component" >/dev/null 2>&1 || true
-  "${ADB[@]}" shell settings put secure accessibility_enabled 1 >/dev/null 2>&1 || true
-  sleep 0.8
+  # Samsung One UI clears ENABLED_ACCESSIBILITY_SERVICES on force-stop.
+  # Retry until bound — a single settings put often races the package monitor.
+  if [[ -x "$ROOT/scripts/ensure_a11y.sh" ]]; then
+    SERIAL="$SERIAL" "$ROOT/scripts/ensure_a11y.sh" || true
+    return 0
+  fi
+  local component="$PKG/$PKG.QuizGateAccessibilityService" i cur
+  for i in 1 2 3 4 5 6 7 8; do
+    "${ADB[@]}" shell settings put secure enabled_accessibility_services "$component" >/dev/null 2>&1 || true
+    "${ADB[@]}" shell settings put secure accessibility_enabled 1 >/dev/null 2>&1 || true
+    sleep 0.35
+    cur=$("${ADB[@]}" shell settings get secure enabled_accessibility_services 2>/dev/null | tr -d '\r')
+    [[ "$cur" == *"$PKG"* ]] && return 0
+  done
 }
 
 # Zero unlock grace in prefs. Caller should force-stop first so the process cannot
@@ -311,7 +319,10 @@ sleep 2.5
 dump_has 'Please answer this question'
 echo "alarm receiver OK"
 # Hard would reintercept Home; clear for dumpsys section.
+# Samsung clears ENABLED_ACCESSIBILITY_SERVICES on force-stop — re-arm so the
+# device is left ready for a real day session (do not leave a11y null after PASS).
 "${ADB[@]}" shell am force-stop "$PKG"
+enable_a11y
 sleep 1
 
 echo "== Battery / exact-alarm status =="

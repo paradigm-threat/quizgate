@@ -102,3 +102,49 @@ export async function sendTwoFactorEmail(to, code, { uuidHint } = {}) {
     text,
   });
 }
+
+/**
+ * Sent once parent email is registered (after tip commit of email_hash).
+ * Includes UUID + admin URL so parents can finish web sign-in easily.
+ */
+export async function sendParentRegisteredEmail(to, { uuid } = {}) {
+  const adminUrl = "https://admin.quizgate.app";
+  const id = String(uuid || "").toLowerCase();
+  const text = [
+    "QuizGate parent admin is ready for this tablet.",
+    "",
+    "You (or someone using this email) enabled remote management in the QuizGate app.",
+    "",
+    "Device UUID (keep this — you need it to sign in):",
+    id || "(missing)",
+    "",
+    "Open Parent Admin:",
+    adminUrl,
+    "",
+    "Sign in with this email and the UUID above. We will email a one-time code.",
+    "",
+    "There is no account directory — only people who know the UUID and this email can request a code.",
+    "To stop sharing, turn off remote management in QuizGate on the tablet (Parents / Setup).",
+    "",
+    "If you did not set this up, you can ignore this message.",
+    "",
+    "— QuizGate (Clevertree)",
+  ].join("\n");
+  const html = [
+    "<p><strong>QuizGate parent admin is ready for this tablet.</strong></p>",
+    "<p>You (or someone using this email) enabled remote management in the QuizGate app.</p>",
+    "<p><strong>Device UUID</strong> (keep this — you need it to sign in):</p>",
+    `<p style="font-family:monospace;font-size:14px;word-break:break-all">${id || "(missing)"}</p>`,
+    `<p><a href="${adminUrl}">Open Parent Admin</a></p>`,
+    "<p>Sign in with this email and the UUID above. We will email a one-time code.</p>",
+    "<p>There is no account directory. To stop sharing, turn off remote management in QuizGate on the tablet (Parents / Setup).</p>",
+    "<p style=\"color:#52635d;font-size:13px\">If you did not set this up, you can ignore this message.</p>",
+    "<p>— QuizGate (Clevertree)</p>",
+  ].join("\n");
+  return sendMail({
+    to,
+    subject: "QuizGate: parent admin ready for your tablet",
+    text,
+    html,
+  });
+}

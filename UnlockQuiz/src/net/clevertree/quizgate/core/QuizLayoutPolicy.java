@@ -2,7 +2,7 @@ package net.clevertree.quizgate.core;
 
 /**
  * Pure layout math for the quiz column: keep question + answers readable at any
- * viewport size / orientation. Used by {@code QuizPanView} and JVM regression tests.
+ * viewport size / orientation. Used by {@code AskPagerView} and JVM regression tests.
  *
  * <p>The column is vertically centered in the usable band (viewport minus stats
  * reserves). When the panel is taller than that band, it pins to the top of the

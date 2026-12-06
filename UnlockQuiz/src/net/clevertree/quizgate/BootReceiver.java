@@ -53,12 +53,13 @@ public class BootReceiver extends BroadcastReceiver {
         } catch (Throwable t) {
             Log.w(AlarmScheduler.TAG, "boot diag", t);
         }
+        if (interactive && prefs.isPendingScreenLock()) {
+            // Resume or stale-clear before arming (arm no-ops while pending).
+            ScreenLockGate.reconcilePendingLock(context, "boot_" + action);
+        }
         if (interactive && !prefs.isPendingScreenLock()) {
             AlarmScheduler.armWhileInteractive(context);
-        } else if (interactive && prefs.isPendingScreenLock()) {
-            // Booted / time changed while interactive with a prior pending lock — open quiz.
-            ScreenLockGate.onWake(context, "boot_" + action);
-        } else {
+        } else if (!interactive) {
             Log.i(AlarmScheduler.TAG, "boot: screen off — pending, no wake alarms action=" + action);
         }
         // Pause + notify if Accessibility is off; otherwise keep the alarm just set.

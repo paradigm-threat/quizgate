@@ -3,8 +3,11 @@ package net.clevertree.quizgate;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,6 +21,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -52,6 +56,9 @@ public class SetupActivity extends Activity {
     private CheckBox remoteManagement;
     private EditText parentEmail;
     private TextView uuidLine;
+    private TextView pillArmed;
+    private TextView pillA11y;
+    private ScrollView setupScroll;
     private Spinner curriculumSpinner;
     private Spinner tierSpinner;
     private Spinner perfModeSpinner;
@@ -107,6 +114,9 @@ public class SetupActivity extends Activity {
         addWidget = findViewById(R.id.btn_add_widget);
         reqList = findViewById(R.id.setup_req_list);
         reqCard = findViewById(R.id.setup_req_card);
+        pillArmed = findViewById(R.id.setup_pill_armed);
+        pillA11y = findViewById(R.id.setup_pill_a11y);
+        setupScroll = findViewById(R.id.setup_scroll);
         Button syncNow = findViewById(R.id.btn_sync_now);
 
         AppPrefs prefs = new AppPrefs(this);
@@ -128,6 +138,19 @@ public class SetupActivity extends Activity {
         if (remoteSave != null) {
             remoteSave.setOnClickListener(v -> saveRemoteManagement());
         }
+        Button done = findViewById(R.id.btn_setup_done);
+        if (done != null) {
+            done.setOnClickListener(v -> finish());
+        }
+        Button copyUuid = findViewById(R.id.btn_copy_uuid);
+        if (copyUuid != null) {
+            copyUuid.setOnClickListener(v -> copyDeviceUuid());
+        }
+        Button openAdmin = findViewById(R.id.btn_open_admin);
+        if (openAdmin != null) {
+            openAdmin.setOnClickListener(v -> openParentAdmin());
+        }
+        bindSectionRail();
         bindPerfModeSpinner();
         syncNow.setOnClickListener(v -> {
             if (!prefs.isSyncEnabled()) {
@@ -160,6 +183,55 @@ public class SetupActivity extends Activity {
         refreshScheduleLabels();
         refreshStatus();
         CurriculumIndexClient.syncIfEnabled(this);
+    }
+
+    private void bindSectionRail() {
+        bindRail(R.id.rail_health, R.id.setup_section_health);
+        bindRail(R.id.rail_learning, R.id.setup_section_learning);
+        bindRail(R.id.rail_schedule, R.id.setup_section_schedule);
+        bindRail(R.id.rail_remote, R.id.setup_section_remote);
+        bindRail(R.id.rail_permissions, R.id.setup_req_card);
+        bindRail(R.id.rail_advanced, R.id.setup_section_advanced);
+    }
+
+    private void bindRail(int buttonId, int sectionId) {
+        View btn = findViewById(buttonId);
+        if (btn == null) return;
+        btn.setOnClickListener(v -> scrollToSection(sectionId));
+    }
+
+    private void scrollToSection(int sectionId) {
+        if (setupScroll == null) return;
+        View section = findViewById(sectionId);
+        if (section == null) return;
+        setupScroll.post(() -> {
+            int y = section.getTop();
+            View parent = (View) section.getParent();
+            while (parent != null && parent != setupScroll) {
+                y += parent.getTop();
+                if (!(parent.getParent() instanceof View)) break;
+                parent = (View) parent.getParent();
+            }
+            setupScroll.smoothScrollTo(0, Math.max(0, y - dp(8)));
+        });
+    }
+
+    private void copyDeviceUuid() {
+        String uuid = AnonUserId.getOrCreate(this);
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (cm != null) {
+            cm.setPrimaryClip(ClipData.newPlainText("Device UUID", uuid));
+        }
+        Toast.makeText(this, R.string.setup_uuid_copied, Toast.LENGTH_LONG).show();
+    }
+
+    private void openParentAdmin() {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(BuildFingerprint.ADMIN_URL));
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, BuildFingerprint.ADMIN_URL, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void bindPerfModeSpinner() {
@@ -379,11 +451,39 @@ public class SetupActivity extends Activity {
         // Parent is in Setup — never keep a stale hard confine from e2e / process death.
         HardGate.clearSessionQuiet(this);
         A11yArm.reconcile(this, "setup_resume");
+        // Stale/orphan clear + notif only — do not auto-launch Hard over Parents.
+        // Orphan = pending with no held ask after quiet hard clear → re-arms schedule.
+        ScreenLockGate.reconcilePendingLock(this, "setup_resume", false);
         refreshStatus();
+        bindPendingQuizTap();
         countdownHandler.removeCallbacks(countdownTick);
         countdownHandler.post(countdownTick);
         // Parents screen is interactive — flush opted-in progress (throttled).
         Diag.flushAfterInteractiveSession(this);
+        // Frequent tip profile pull so admin curriculum/settings enforce quickly.
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.applyPendingIfSafe(this);
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.maybePullAsync(this, "setup");
+    }
+
+    /**
+     * When a held Hard ask is still waiting, tapping the “quiz waiting” countdown
+     * opens it (same as the pending notification) without auto-covering Parents.
+     */
+    private void bindPendingQuizTap() {
+        if (nextQuiz == null) return;
+        AppPrefs p = new AppPrefs(this);
+        boolean waiting = p.isArmed() && p.isPendingScreenLock() && p.hasHeldAsk();
+        if (!waiting) {
+            nextQuiz.setOnClickListener(null);
+            nextQuiz.setClickable(false);
+            return;
+        }
+        nextQuiz.setClickable(true);
+        nextQuiz.setOnClickListener(v -> {
+            Intent open = QuizLaunch.quizIntent(this, "wake");
+            open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            startActivity(open);
+        });
     }
 
     @Override protected void onPause() {
@@ -501,10 +601,15 @@ public class SetupActivity extends Activity {
         if (minutesJar != null) {
             minutesJar.setText("Minutes jar: " + p.getMinutesBalance());
         }
+        boolean a11yOn = GateMode.isAccessibilityEnabled(this);
+        boolean a11yPaused = p.isArmed() && !a11yOn;
+        boolean pendingLock = p.isArmed() && p.isPendingScreenLock() && !a11yPaused;
+        refreshStatusPills(p.isArmed(), a11yOn, pendingLock);
         StringBuilder sb = new StringBuilder();
-        boolean a11yPaused = p.isArmed() && !GateMode.isAccessibilityEnabled(this);
         if (a11yPaused) {
             sb.append(getString(R.string.setup_status_a11y_paused_title));
+        } else if (pendingLock) {
+            sb.append(getString(R.string.setup_status_pending_lock_title));
         } else {
             sb.append(p.isArmed() ? "Armed" : "Not armed");
         }
@@ -513,13 +618,54 @@ public class SetupActivity extends Activity {
         sb.append(" (").append(Scheduler.formatWindow(p.getIntervalMs(), p.getJitterMs())).append(")");
         sb.append("\n+ morning gate");
         sb.append("\nCurriculum: ").append(p.getActiveCurriculumId());
+        sb.append(" · L").append(p.getCurriculumLevel());
+        java.util.List<String> mix = p.getMixCurriculumIds();
+        if (!mix.isEmpty()) {
+            sb.append(" + mix~").append(p.getMixAskPct()).append("% ");
+            for (int i = 0; i < mix.size(); i++) {
+                if (i > 0) sb.append(',');
+                String mid = mix.get(i);
+                sb.append(mid).append(" L").append(p.getPackCurriculumLevel(mid));
+            }
+        }
         sb.append(" · tier ").append(p.getActiveTier());
         if (a11yPaused) {
             sb.append("\n").append(getString(R.string.setup_status_a11y_paused));
+        } else if (pendingLock) {
+            sb.append("\n").append(getString(R.string.setup_status_pending_lock));
         }
         sb.append("\nSync: ").append(p.isSyncEnabled() ? "on (any network)" : "off");
         sb.append("\nMath entry: ").append(p.getMathEntryMode());
-        status.setText(sb.toString());
+        if (status != null) status.setText(sb.toString());
+    }
+
+    private void refreshStatusPills(boolean armed, boolean a11yOn, boolean pendingLock) {
+        if (pillArmed != null) {
+            if (pendingLock) {
+                pillArmed.setText(R.string.setup_pill_pending);
+                pillArmed.setBackgroundResource(R.drawable.kit_pill_off);
+                pillArmed.setTextColor(getResources().getColor(R.color.kit_warn, getTheme()));
+            } else if (armed) {
+                pillArmed.setText(R.string.setup_pill_armed);
+                pillArmed.setBackgroundResource(R.drawable.kit_pill_on);
+                pillArmed.setTextColor(getResources().getColor(R.color.kit_forest, getTheme()));
+            } else {
+                pillArmed.setText(R.string.setup_pill_not_armed);
+                pillArmed.setBackgroundResource(R.drawable.kit_pill_off);
+                pillArmed.setTextColor(getResources().getColor(R.color.kit_danger, getTheme()));
+            }
+        }
+        if (pillA11y != null) {
+            if (a11yOn) {
+                pillA11y.setText(R.string.setup_pill_a11y_on);
+                pillA11y.setBackgroundResource(R.drawable.kit_pill_on);
+                pillA11y.setTextColor(getResources().getColor(R.color.kit_forest, getTheme()));
+            } else {
+                pillA11y.setText(R.string.setup_pill_a11y_off);
+                pillA11y.setBackgroundResource(R.drawable.kit_pill_off);
+                pillA11y.setTextColor(getResources().getColor(R.color.kit_danger, getTheme()));
+            }
+        }
     }
 
     private void refreshRequirements() {
@@ -584,7 +730,7 @@ public class SetupActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setText(titleRes);
-        title.setTextColor(getResources().getColor(R.color.header, getTheme()));
+        title.setTextColor(getResources().getColor(R.color.kit_ink, getTheme()));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
         textCol.addView(title);
@@ -615,7 +761,7 @@ public class SetupActivity extends Activity {
 
         TextView detail = new TextView(this);
         detail.setText(detailRes);
-        detail.setTextColor(getResources().getColor(R.color.header, getTheme()));
+        detail.setTextColor(getResources().getColor(R.color.kit_muted, getTheme()));
         detail.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         detail.setPadding(dp(30), dp(4), 0, 0);
         row.addView(detail);
@@ -633,12 +779,27 @@ public class SetupActivity extends Activity {
         final String email = parentEmail != null ? parentEmail.getText().toString().trim() : "";
         prefs.setParentEmail(email);
         if (!enable) {
+            if (prefs.isRemoteManagementEnabled()) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.setup_remote_disable_title)
+                        .setMessage(R.string.setup_remote_disable_body)
+                        .setPositiveButton(R.string.setup_remote_disable_confirm, (d, w) -> {
+                            prefs.setRemoteManagementEnabled(false);
+                            if (remoteManagement != null) remoteManagement.setChecked(false);
+                            Toast.makeText(this, R.string.setup_remote_saved, Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton(R.string.setup_remote_disable_cancel, (d, w) -> {
+                            if (remoteManagement != null) remoteManagement.setChecked(true);
+                        })
+                        .show();
+                return;
+            }
             prefs.setRemoteManagementEnabled(false);
             Toast.makeText(this, R.string.setup_remote_saved, Toast.LENGTH_SHORT).show();
             return;
         }
         prefs.setRemoteManagementEnabled(true);
-        Toast.makeText(this, "Saving…", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.setup_remote_saving, Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             boolean ok = RemoteRegister.register(SetupActivity.this, true,
                     email.contains("@") ? email : null);
@@ -650,8 +811,7 @@ public class SetupActivity extends Activity {
                     Toast.makeText(this, R.string.setup_remote_saved, Toast.LENGTH_LONG).show();
                     if (uuidLine != null) {
                         uuidLine.setText(getString(R.string.setup_uuid_line,
-                                AnonUserId.getOrCreate(this))
-                                + "\n" + BuildFingerprint.ADMIN_URL);
+                                AnonUserId.getOrCreate(this)));
                     }
                 } else {
                     Toast.makeText(this, R.string.setup_remote_failed, Toast.LENGTH_LONG).show();
@@ -665,6 +825,12 @@ public class SetupActivity extends Activity {
         AppPrefs p = new AppPrefs(this);
         if (p.isArmed() && !GateMode.isAccessibilityEnabled(this)) {
             nextQuiz.setText(R.string.setup_next_quiz_a11y_paused);
+            refreshScheduleHealth(p);
+            return;
+        }
+        if (p.isArmed() && p.isPendingScreenLock()) {
+            nextQuiz.setText(R.string.setup_next_quiz_pending_lock);
+            bindPendingQuizTap();
             refreshScheduleHealth(p);
             return;
         }

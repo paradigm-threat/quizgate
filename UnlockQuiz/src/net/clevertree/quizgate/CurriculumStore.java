@@ -13,7 +13,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Loads bundled + installed curriculum packs; prefers the higher version. */
 public final class CurriculumStore {
@@ -35,7 +37,10 @@ public final class CurriculumStore {
     public static CurriculumPack getActive(Context ctx) {
         AppPrefs prefs = new AppPrefs(ctx);
         String id = prefs.getActiveCurriculumId();
-        String key = id + "|" + prefs.getActiveTier() + "|L" + prefs.getCurriculumLevel();
+        // Active pack object is rules/metadata (wrongBehavior, roundSize). Ask pool
+        // mixing lives in CatalogLoader and includes mix ids + per-pack levels.
+        String key = id + "|" + prefs.getActiveTier() + "|L" + prefs.getCurriculumLevel()
+                + "|mix=" + prefs.getMixCurriculumIdsCsv();
         if (activeCached != null && key.equals(activeCacheKey)) return activeCached;
         CurriculumPack pack = loadById(ctx, id);
         if (pack == null) pack = loadBundled(ctx, "basic-math");
@@ -47,7 +52,8 @@ public final class CurriculumStore {
 
     /**
      * Prefer the newer of installed {@code files/curricula/{id}/} vs APK assets.
-     * Tie-break: matching contentSha prefers installed (synced offline copy).
+     * Same version + matching SHA keeps installed; same version + different SHA
+     * prefers APK so a stale offline copy cannot pin old pack flags.
      */
     public static CurriculumPack loadById(Context ctx, String id) {
         if (id == null || id.isEmpty()) id = "basic-math";
@@ -124,16 +130,26 @@ public final class CurriculumStore {
 
     public static List<CurriculumPack> listInstalledAndBundled(Context ctx) {
         List<CurriculumPack> out = new ArrayList<>();
-        CurriculumPack best = loadById(ctx, "basic-math");
-        if (best != null) out.add(best);
+        Set<String> seen = new HashSet<>();
+        // Prefer stable order: first-access (UI basics) then basic-math, then others.
+        for (String id : new String[] {"first-access", "basic-math"}) {
+            CurriculumPack p = loadById(ctx, id);
+            if (p == null) continue;
+            out.add(p);
+            seen.add(id);
+        }
         File root = installedDir(ctx);
         File[] kids = root.listFiles();
         if (kids != null) {
             for (File d : kids) {
                 if (!d.isDirectory()) continue;
-                if ("basic-math".equals(d.getName())) continue;
+                if (seen.contains(d.getName())) continue;
                 try {
-                    out.add(loadById(ctx, d.getName()));
+                    CurriculumPack p = loadById(ctx, d.getName());
+                    if (p != null) {
+                        out.add(p);
+                        seen.add(d.getName());
+                    }
                 } catch (Exception ignored) {}
             }
         }

@@ -31,11 +31,12 @@ Not a Relay-style “node in every place” network. Global **use** means:
 
 1. **Hardware & deployment** so families and partners can actually run QuizGate (devices, install support, practical rollout — not commercial SaaS fees).
 2. **Access infrastructure** — modest regional servers / CDN for curriculum and updates where needed for good access (not geo-political Relay vision).
-3. **Curriculum at world scale** — every language and education-worthy subject band that families need. That cannot be “AI dump only”; it needs **real research**, educators, and time.
-4. **Legal & licensing** — education-oriented licenses and rights so packs stay lawful.
-5. **Guardrails** — continual process, with people worldwide, so content stays within educational norms: no spillover into controversial topics out of context, and nothing that would not be deemed education-worthy for the age band.
+3. **Metered AI for free public educational use** — Groq / Bedrock / peer APIs that power SI help (practice coaching, curation, transcription, and related educational processing) **without a paywall**. Gifts cover **per-request AI cost** and the CPU hosts that queue it. We aim to **publicize what requests cost** so donors see compute, not a subscription. **No batch GPU fleet** — providers only ([MyProblem `providers-ai.md`](../../../myproblem/docs/providers-ai.md)).
+4. **Curriculum at world scale** — every language and education-worthy subject band that families need. That cannot be “AI dump only”; it needs **real research**, educators, and time.
+5. **Legal & licensing** — education-oriented licenses and rights so packs stay lawful.
+6. **Guardrails** — continual process, with people worldwide, so content stays within educational norms: no spillover into controversial topics out of context, and nothing that would not be deemed education-worthy for the age band.
 
-That continual worldwide curriculum + compliance work is why donations matter later; the MVP itself stays forever free with no ads and no IAP.
+That continual worldwide curriculum + free educational AI + compliance work is why donations matter later; the MVP itself stays forever free with no ads and no IAP. Clevertree LLC products (e.g. MyProblem) use **voluntary gratuities**, not this nonprofit’s deductible gifts.
 
 ## Relationship to Clevertree LLC
 1. **IP:** Written assign or license of QuizGate code, name, store listings, domains to the nonprofit when it exists.

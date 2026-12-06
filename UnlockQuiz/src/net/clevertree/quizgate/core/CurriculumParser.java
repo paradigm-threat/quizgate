@@ -19,7 +19,7 @@ public final class CurriculumParser {
 
         int roundSize = intOpt(curriculumJson, "roundSize", 3);
         int earn = intOpt(curriculumJson, "earnMinutesPerCorrect", 2);
-        String wrong = strOpt(curriculumJson, "wrongBehavior", "next");
+        String wrong = strOpt(curriculumJson, "wrongBehavior", "disable");
         boolean consoling = boolOpt(curriculumJson, "consolingUnlock", true);
         int maxWrong = intOpt(curriculumJson, "maxWrong", QuizSession.MAX_WRONG);
 

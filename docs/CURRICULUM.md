@@ -28,21 +28,54 @@ A zip containing:
 
 Index: `https://quizgate.app/curricula/index.json`
 
+Public browser (no login): [`https://quizgate.app/curricula`](https://quizgate.app/curricula) — pack list + every ask configuration (spoken / symbolic / correct / format) from the same Java presentation library the APK uses.
+
 Source tree in this repo: [`curricula/`](../curricula/). Bundled copy: `UnlockQuiz/assets/curricula/basic-math/`.
+
+### Ask catalog (`asks.json`)
+
+Java SoT: [`MathPresentation`](../UnlockQuiz/src/net/clevertree/quizgate/core/MathPresentation.java) / [`AccessPad`](../UnlockQuiz/src/net/clevertree/quizgate/core/AccessPad.java) / [`AskCatalog`](../UnlockQuiz/src/net/clevertree/quizgate/core/AskCatalog.java).
+
+- `sync_pack_hashes.py` compiles and runs `AskCatalogMain` → `curricula/{id}/asks.json` and `site/curricula/packs/{id}-v{N}-asks.json`.
+- Index entries include `asksUrl` + `asksSha256`.
+- CI golden: `python3 curricula/scripts/check_asks_golden.py` (via `./scripts/run_regression.sh`) fails if the committed file drifts from a fresh enumeration.
+- Schema `quizgate.asks.v1`: one row per pack × question × format × true/false claim variant (`config_id` = stable hash). No randomness in the file.
+
+### Public aggregate stats (no UUIDs)
+
+Private Intake day batches (`by_question` / `by_format` per uuid) stay on the cache PVC. Batch SI rolls them up with:
+
+```bash
+QUIZGATE_BATCH_DIR=/var/quizgate/cache/batches \
+  node data-plane/batch/aggregatePublicStats.mjs --out site/curricula/stats
+# or on drain: QUIZGATE_PUBLIC_STATS_OUT=/path/to/site/curricula/stats
+```
+
+Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, optional `by_config`) — served next to asks on the public browse UI. Tip / UUID profiles remain private (admin only).
 
 ### Shared pack sync (all users) + offline
 
-1. Edit pack under `curricula/` → `python3 curricula/scripts/sync_pack_hashes.py` refreshes sha, `.qgpack`, and **index** (`version`, `packUrl`, `description`, `updatedAt`).
+1. Edit pack under `curricula/` → `python3 curricula/scripts/sync_pack_hashes.py` refreshes sha, `.qgpack`, **asks catalog**, and **index** (`version`, `packUrl`, `asksUrl`, `description`, `updatedAt`).
 2. Deploy site (`./scripts/deploy_site.sh --prod`) so `quizgate.app` serves the same pack to everyone.
-3. Devices with **curriculum sync** enabled (default on) pull the index on Setup / Sync now, and throttled (~6h) on app open (`Diag.syncDayBatchesOnOpen` → `CurriculumIndexClient`). Any network is fine. `bundled: true` means “also in APK”, **not** “skip updates”.
-4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack. `CurriculumStore` loads the **higher version** of installed vs APK assets.
+3. Devices with **curriculum sync** enabled (default on) pull the index on Setup / Sync now, and throttled (**≤1×/day**) on app open (`Diag.syncDayBatchesOnOpen` → `CurriculumIndexClient`). Any network is fine. `bundled: true` means “also in APK”, **not** “skip updates”.
+4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack — never re-downloads an unchanged sha. `CurriculumStore` loads the **higher version** of installed vs APK assets.
+5. **Admin tip profile** (active pack id, levels, mix) pulls separately and more often — unlock / Setup / fresh quiz start — with curriculum keys deferred while an ask is held ([`TELEMETRY.md`](TELEMETRY.md) · [`REMOTE_ADMIN.md`](REMOTE_ADMIN.md)).
 
-**first-access v1** (pre-math): `type: "access"` sequence items (~75% numbers / ~25% letters). Equation asks use a shared digit/letter pad (single-key attempt, up to 3 tries → one stats outcome). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+**first-access v2** (pre-math): `type: "access"` sequence items (~75% numbers / ~25% letters). Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+
+### Wrong-answer behavior (`wrongBehavior`)
+
+| Value | Effect |
+|-------|--------|
+| **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3) then submits one wrong outcome. |
+| `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
+
+Forward ask-carousel navigation is armed ~1s after each settled ask. Both bundled packs ship `wrongBehavior: "disable"`.
 
 | Level | Contents |
 |------:|----------|
-| **0** | Forward count-on (answers 0–9) + **~20% reverse** numbers; **~25%** letter next within **A–I**; mostly `choice`, some equation/T/F |
-| **1** | Reverse-focused numbers + letter reverse within A–I; still ~25% letters |
+| **0** | Forward count-on (answers 0–9) + **~20% reverse** numbers; **~25%** letter next within **A–I**; `choice`+`equation` only (no opaque T/F) |
+| **1** | Reverse-focused numbers + letter reverse within A–I; still ~25% letters; `choice`+`equation` only |
 | **2** | Patterns (alternate / pairs / skip-by-2 / echo) + harder letter reverse; equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
 | **3** | Same skills with **randomized / non-adjacent pad** (readiness for chaos before basic-math) |
 
@@ -63,13 +96,29 @@ Source tree in this repo: [`curricula/`](../curricula/). Bundled copy: `UnlockQu
 
 ### Idle answer hints (multiple-choice)
 
-While today’s stats-day **right count is 0** (default `hint_mode=until_first_correct`), choice asks run a battery-safe ladder (`AnswerHintPolicy`): soft pulse on the correct tile (3s delay, 0.5s pulse, every 3s) → strong enlarge at 12s → one-shot count-blocks vignette at 18s. Slim/reduced motion skips strong/blocks. Admin overrides: `hint_mode`, `hint_delay_ms`, `hint_pulse_ms`, `hint_period_ms`, `hint_strong_after_ms`, `hint_blocks_after_ms`, `hint_blocks_enabled`.
+Idle correct-control hints (`AnswerHintPolicy`): soft pulse (3s delay, 0.5s pulse, every 3s) → strong enlarge at 12s → optional one-shot count-blocks at 18s (math addends only). Count-blocks use large teaching-block value colors (1=red … 10=light; not a branded set), auto-size to the quiz column, and stack/wrap so every unit cube stays on-screen (never clip or drop cubes). Applies to **choice tiles, digit/letter pad keys, and T/F marks**. Default gate `hint_mode=until_first_correct` (today’s right count still 0). **`first-access` L0** forces always-on hints; **L1+** uses the configured mode. First soft pulse waits a **random 1–5s** (not a fixed countdown). Device **`auto_level_up`** (default on) bumps `curriculum_level` when today’s stats clear soft gates (cap L3). Slim/reduced motion skips strong/blocks. Admin overrides: `hint_mode`, `hint_delay_ms` (legacy midpoint), `hint_pulse_ms`, `hint_period_ms`, `hint_strong_after_ms`, `hint_blocks_after_ms`, `hint_blocks_enabled`, `auto_level_up`.
 
 No color / “which one is red” items (later pack). Division deferred.
 
 Optional per-item `weight` (integer ≥1, default 1): `QuestionPicker` uses weighted random selection so rarer skills stay uncommon as the pool grows. basic-math sets addition `weight: 2` and subtraction/multiplication typically `weight: 1`.
 
 Age **`tier`** (K / 1) remains a separate filter (`active_tier`); levels are the primary “how deep” control.
+
+### Multi-pack ask mix
+
+Optional device pref `mix_curriculum_ids` (comma-separated pack ids, e.g. `basic-math`) merges those packs into the ask pool with the **active** pack (`active_curriculum_id`). `CatalogMix` equalizes item weights **within** each pack, then applies pack shares so a larger intro catalog does not drown math.
+
+`first-access` itself has **0** math items (sequences only). Real math comes from mixing `basic-math`. Device catalog ids for math often look like short legacy ids (`a01`, `a02`…) even though canonical asks use `bm.k.a01` — both are basic-math.
+
+Per-pack depth / mix rate:
+
+| Pref | Meaning |
+|------|---------|
+| `curriculum_level` | Level for the **active** pack (can soft-gate level-up) |
+| `pack_level_{id}` | Level for a mix pack (default **0**) |
+| `mix_ask_pct` | Combined % of asks from mix packs (1–99, default **50**). Active gets the rest. |
+
+Example (Alena): active `first-access` at **L1** (auto level-up on); `mix_curriculum_ids=basic-math`, `mix_ask_pct≈15`, `pack_level_basic-math=0`; L1+ hints after random **1–5s** (`until_first_correct`).
 
 ## Level-up eligibility (soft gates)
 
@@ -97,11 +146,23 @@ Catalog items stay **one logical question** (operands + op + correct result). Th
 | `access` | `equation` · `true_false` · `choice` (sequences; equation always uses pad) |
 | other | `equation` (fill / multiple-choice as today) |
 
-- **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately.
-- **`true_false`** — show a full statement with filled blank; child taps ✓ / ✗. For math/access the blank is correct or a small offset / neighbor. Own UI — not the pad.
-- **`choice`** — same blank prompt; always show shuffled catalog `choices` (one correct). Ignores digit-pad pref for that ask.
+- **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately. Access sequences use ASCII blank `_` (not □ — reads as a broken glyph on some devices).
+- **`true_false`** — child taps ✓ / ✗. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
+- **`choice`** — same blank prompt as equation (access: `_`); always show shuffled catalog `choices` (one correct). Ignores digit-pad pref for that ask.
 
-**Skip:** every ask shows a Skip control. It logs `skipped`, then immediately presents another catalog item. After a skip the picker soft-biases toward easier formats (`true_false` / `choice`) and a different op-kind when the pool allows — still randomized so consecutive skips can land on yes/no again (no fixed ladder).
+### Ask clarity checklist (agents + CI)
+
+Forbidden regressions (caught by `AskClarityTest`, `check_ask_clarity.py`, AccessPad/MathPresentation tests):
+
+| Bad | Good |
+|-----|------|
+| `6, 7, 8, 11` + “Is this correct?” | `6, 7, 8 → 11` + “Does 11 come next?” |
+| Sequence blank shown as □ (broken-looking glyph) | `6, 7, 8, _` |
+| first-access L0/L1 allowing `true_false` | L0/L1 `formats: ["choice","equation"]` only |
+
+After any Random / mutate / pack formats change: fuzz tests + regenerate asks + browse `/curricula` TF filter.
+
+**Ask carousel:** swipe or chevrons move between asks. Back restores the same presented ask. A committed forward leave of an unanswered ask logs `skipped` once per qid (partial drags under 50% cancel with no log). Newly generated asks use `nextAfterSkip` soft bias toward easier formats (`true_false` / `choice`) and a different op-kind when the pool allows.
 
 Optional per-item `formats` overrides the type defaults (basic-math L0 uses `["choice"]` only). Stats may log `render_format` on quiz events (token only).
 

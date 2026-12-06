@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * QuizGate batch SI — sole permanent writer of quizgate-users tip.
- * Drains Intake PVC queue; commits profile.json as quizgate-batch.
- * Day aggregates live on cache PVC batches/ (Intake) — not tip days/events.
+ * Drains Intake queue; day-batches live on Bunny inbox (local mirror optional).
+ * Routine progress_sync / intake_gather never tip-commit — SI merges standing
+ * profile changes intentionally (admin_settings / remote_register, or
+ * QUIZGATE_BATCH_APPLY_TIP=1 after review).
  */
 import { fileURLToPath } from "node:url";
 import { listPending, leaseJob, completeJob, pendingCount } from "../lib/queue.mjs";
@@ -16,6 +18,13 @@ import {
 } from "../lib/userStore.mjs";
 import { checkInbox, planAdminEmailAction } from "../lib/inboundMail.mjs";
 import { evaluateLevelUp } from "../lib/levelUpPolicy.mjs";
+import {
+  aggregatePublicStats,
+  writePublicStats,
+} from "../lib/publicCurriculumStats.mjs";
+import { sendParentRegisteredEmail, smtpConfigured } from "../lib/mail.mjs";
+import { normalizeEmail } from "../lib/emailHash.mjs";
+import { diffProfileSummary, formatCommitMessage } from "../lib/profileDiff.mjs";
 
 function scoreReadiness(today, recentQuiz, settings = {}) {
   const asked = Number(today?.asked || 0);
@@ -60,15 +69,13 @@ function scoreReadiness(today, recentQuiz, settings = {}) {
   };
 }
 
-function applyProgressSync(job) {
+function proposeProgressProfile(job) {
   const uuid = job.user_uuid;
-  if (!isUuid(uuid)) throw new Error("invalid_uuid");
   const p = job.payload || {};
   const existing = loadProfile(uuid);
   const isNew = !existing;
-  const profile = existing || emptyProfile(uuid);
-  // TODO(SI): score from cache PVC day batches ({QUIZGATE_CACHE_DIR}/batches/{day}/{uuid}.json)
-  // instead of job payload once batch scanner lands — never persist day/event trails on tip.
+  const profile = existing ? structuredClone(existing) : emptyProfile(uuid);
+  // Score from job payload (Bunny day-batch already uploaded by Intake).
   const before = JSON.stringify({
     curriculum_id: profile.curriculum_id,
     settings: profile.settings,
@@ -89,10 +96,19 @@ function applyProgressSync(job) {
       ...(profile.content_hints || []).slice(-8),
       `consider_level:${readiness.next_level}`,
     ];
-    // Soft gates only *suggest* a level — SI / parent apply curriculum_level.
-    // Auto-bump raced SI withholds and forced L0→L1 on thin eligible days.
+    // Auto level-up: apply soft-gate bump into tip settings (device also bumps locally).
+    const maxLevel = 3;
+    const next = Math.min(maxLevel, Math.floor(Number(readiness.next_level)));
+    if (Number.isFinite(next) && next >= 0) {
+      profile.settings = profile.settings || {};
+      const cur = Number(profile.settings.curriculum_level);
+      const base = Number.isFinite(cur) && cur >= 0 ? Math.floor(cur) : 0;
+      if (next > base) {
+        profile.settings.curriculum_level = next;
+        readiness.reasons.push("auto_level_applied");
+      }
+    }
   }
-  // Frequency: slow only when *answered* accuracy is weak (ignore abandoned shown).
   const asked = Number(p.today?.asked || 0);
   const right = Number(p.today?.right || 0);
   const wrong = Number(p.today?.wrong || 0);
@@ -116,60 +132,96 @@ function applyProgressSync(job) {
     content_hints: profile.content_hints || [],
   });
   const standingChanged = isNew || before !== after;
-  // Tip write only on standing change (new user, level bump, settings/hints).
-  // Do not tip-commit readiness-only “we looked” refreshes — ledger done_empty.
-  if (!standingChanged) {
+  return {
+    uuid,
+    profile,
+    readiness,
+    standingChanged,
+    payload_ref: p.payload_ref || null,
+    storage: p.storage || null,
+  };
+}
+
+function applyProgressSync(job) {
+  const uuid = job.user_uuid;
+  if (!isUuid(uuid)) throw new Error("invalid_uuid");
+  const proposal = proposeProgressProfile(job);
+  // Default: never tip-commit from routine sync — batches stay on Bunny.
+  // Set QUIZGATE_BATCH_APPLY_TIP=1 only after intentional SI review.
+  const applyTip = process.env.QUIZGATE_BATCH_APPLY_TIP === "1";
+  if (!applyTip || !proposal.standingChanged) {
     return {
       tip_commit: false,
       done_empty: true,
-      readiness,
-      curriculum_id: profile.curriculum_id,
-      settings: profile.settings,
+      readiness: proposal.readiness,
+      curriculum_id: proposal.profile.curriculum_id,
+      settings: proposal.profile.settings,
+      proposal: {
+        standing_changed: proposal.standingChanged,
+        curriculum_id: proposal.profile.curriculum_id,
+        settings: proposal.profile.settings,
+        content_hints: proposal.profile.content_hints || [],
+        readiness: proposal.readiness,
+      },
+      payload_ref: proposal.payload_ref,
+      storage: proposal.storage,
     };
   }
 
-  // Tip: profile/settings/readiness only — no days.jsonl / events.jsonl (PII-ish time trails).
+  const beforeTip = loadProfile(uuid);
   commitUserFiles(
     uuid,
-    { "profile.json": JSON.stringify(profile, null, 2) + "\n" },
-    `batch: progress_sync ${uuid}`,
+    { "profile.json": JSON.stringify(proposal.profile, null, 2) + "\n" },
+    formatCommitMessage(
+      `batch: progress_sync ${uuid}`,
+      diffProfileSummary(beforeTip, proposal.profile),
+    ),
     SERVICE_ID,
   );
   return {
     tip_commit: true,
     done_empty: false,
-    readiness,
-    curriculum_id: profile.curriculum_id,
-    settings: profile.settings,
+    readiness: proposal.readiness,
+    curriculum_id: proposal.profile.curriculum_id,
+    settings: proposal.profile.settings,
+    payload_ref: proposal.payload_ref,
+    storage: proposal.storage,
   };
 }
 
 function applyIntakeGather(job) {
-  /** Lightweight skill: note gather-only; may add content_hints without inventing PII. */
-  const uuid = job.user_uuid;
-  const profile = loadProfile(uuid) || emptyProfile(uuid);
-  profile.updated_at_ms = Date.now();
-  profile.content_hints = [
-    ...(profile.content_hints || []).slice(-10),
-    "intake_gather_ok",
-  ];
-  commitUserFiles(
-    uuid,
-    { "profile.json": JSON.stringify(profile, null, 2) + "\n" },
-    `batch: intake_gather ${uuid}`,
-    SERVICE_ID,
-  );
-  return { ok: true };
+  /** Gather ack only — day-batch already on Bunny; no tip mutation. */
+  const p = job.payload || {};
+  return {
+    ok: true,
+    tip_commit: false,
+    done_empty: true,
+    payload_ref: p.payload_ref || null,
+    storage: p.storage || null,
+    day: p.day || null,
+  };
 }
 
 function applyContentResearch(job) {
+  /** Propose content hints; tip only when QUIZGATE_BATCH_APPLY_TIP=1. */
   const uuid = job.user_uuid;
+  const hints = [
+    job.kind === "photo" ? "safe_study_visual" : "safe_study_audio",
+    "original_safe_content_stub",
+  ];
+  if (process.env.QUIZGATE_BATCH_APPLY_TIP !== "1") {
+    return {
+      ok: true,
+      tip_commit: false,
+      done_empty: true,
+      proposal: { content_hints: hints },
+    };
+  }
   const profile = loadProfile(uuid) || emptyProfile(uuid);
   profile.updated_at_ms = Date.now();
   profile.content_hints = [
     ...(profile.content_hints || []).slice(-10),
-    job.kind === "photo" ? "safe_study_visual" : "safe_study_audio",
-    "original_safe_content_stub",
+    ...hints,
   ];
   commitUserFiles(
     uuid,
@@ -177,34 +229,81 @@ function applyContentResearch(job) {
     `batch: content_research ${uuid}`,
     SERVICE_ID,
   );
-  return { ok: true, hints: profile.content_hints.slice(-3) };
+  return { ok: true, tip_commit: true, hints: profile.content_hints.slice(-3) };
 }
 
-function applyRemoteRegister(job) {
+async function applyRemoteRegister(job) {
   const uuid = job.user_uuid;
   if (!isUuid(uuid)) throw new Error("invalid_uuid");
-  const profile = loadProfile(uuid) || emptyProfile(uuid);
+  const before = loadProfile(uuid) || emptyProfile(uuid);
+  const profile = JSON.parse(JSON.stringify(before));
+  const prevWelcomeHash = profile.admin?.welcome_sent_for_hash || null;
   profile.updated_at_ms = Date.now();
+  const nextHash = job.email_hash || profile.admin?.email_hash || null;
   profile.remote_ai = Boolean(job.ai_enabled);
   profile.admin = {
+    ...(profile.admin || {}),
     ai_enabled: Boolean(job.ai_enabled),
-    human_enabled: Boolean(job.human_enabled && job.email_hash),
-    email_hash: job.email_hash || profile.admin?.email_hash || null,
+    human_enabled: Boolean(job.human_enabled && nextHash),
+    email_hash: nextHash,
     updated_at_ms: Date.now(),
   };
   commitUserFiles(
     uuid,
     { "profile.json": JSON.stringify(profile, null, 2) + "\n" },
-    `batch: remote_register ${uuid}`,
+    formatCommitMessage(
+      `batch: remote_register ${uuid}`,
+      diffProfileSummary(before, profile),
+    ),
     SERVICE_ID,
   );
-  return { ok: true, admin: profile.admin };
+
+  // Welcome mail after tip has email_hash. notify_email is queue-only (never tip).
+  // Send once per hash (welcome_sent_for_hash); re-register with same email won't spam.
+  let welcome_email = null;
+  const notify = normalizeEmail(job.notify_email || "");
+  const shouldWelcome =
+    Boolean(notify && notify.includes("@")) &&
+    Boolean(nextHash) &&
+    Boolean(profile.admin?.human_enabled) &&
+    prevWelcomeHash !== nextHash;
+  if (shouldWelcome) {
+    if (!smtpConfigured()) {
+      welcome_email = { ok: false, error: "smtp_not_configured" };
+    } else {
+      try {
+        const sent = await sendParentRegisteredEmail(notify, { uuid });
+        welcome_email = { ok: true, messageId: sent.messageId };
+        const beforeWelcome = JSON.parse(JSON.stringify(profile));
+        profile.admin.welcome_sent_for_hash = nextHash;
+        profile.updated_at_ms = Date.now();
+        commitUserFiles(
+          uuid,
+          { "profile.json": JSON.stringify(profile, null, 2) + "\n" },
+          formatCommitMessage(
+            `batch: remote_register welcome_sent ${uuid}`,
+            diffProfileSummary(beforeWelcome, profile),
+          ),
+          SERVICE_ID,
+        );
+      } catch (err) {
+        // Tip already committed — do not fail the job solely for mail.
+        welcome_email = { ok: false, error: String(err?.message || err) };
+        console.error("welcome_email_failed", uuid, err?.message || err);
+      }
+    }
+  } else if (notify && prevWelcomeHash === nextHash) {
+    welcome_email = { ok: true, skipped: "already_sent_for_hash" };
+  }
+
+  return { ok: true, tip_commit: true, admin: profile.admin, welcome_email };
 }
 
 function applyAdminSettings(job) {
   const uuid = job.user_uuid;
   if (!isUuid(uuid)) throw new Error("invalid_uuid");
-  const profile = loadProfile(uuid) || emptyProfile(uuid);
+  const before = loadProfile(uuid) || emptyProfile(uuid);
+  const profile = JSON.parse(JSON.stringify(before));
   const patch = job.patch || {};
   profile.updated_at_ms = Date.now();
   if (patch.curriculum_id) profile.curriculum_id = String(patch.curriculum_id);
@@ -274,6 +373,28 @@ function applyAdminSettings(job) {
   if (patch.hint_blocks_enabled != null && patch.hint_blocks_enabled !== "") {
     profile.settings.hint_blocks_enabled = Boolean(patch.hint_blocks_enabled);
   }
+  if (patch.mix_curriculum_ids != null && patch.mix_curriculum_ids !== "") {
+    profile.settings.mix_curriculum_ids = String(patch.mix_curriculum_ids)
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(",");
+  }
+  if (patch.mix_ask_pct != null && patch.mix_ask_pct !== "") {
+    const n = Number(patch.mix_ask_pct);
+    if (Number.isFinite(n) && n >= 1 && n <= 99) {
+      profile.settings.mix_ask_pct = Math.floor(n);
+    }
+  }
+  if (patch.auto_level_up != null && patch.auto_level_up !== "") {
+    profile.settings.auto_level_up = Boolean(patch.auto_level_up);
+  }
+  if (patch.pack_levels && typeof patch.pack_levels === "object") {
+    profile.settings.pack_levels = {
+      ...(profile.settings.pack_levels || {}),
+      ...patch.pack_levels,
+    };
+  }
   if (Array.isArray(patch.content_hints)) {
     profile.content_hints = patch.content_hints.slice(-20);
   }
@@ -285,10 +406,18 @@ function applyAdminSettings(job) {
   commitUserFiles(
     uuid,
     { "profile.json": JSON.stringify(profile, null, 2) + "\n" },
-    `batch: admin_settings ${uuid}`,
+    formatCommitMessage(
+      `batch: admin_settings ${uuid}`,
+      diffProfileSummary(before, profile),
+    ),
     SERVICE_ID,
   );
-  return { ok: true, settings: profile.settings, curriculum_id: profile.curriculum_id };
+  return {
+    ok: true,
+    tip_commit: true,
+    settings: profile.settings,
+    curriculum_id: profile.curriculum_id,
+  };
 }
 
 export async function drainOnce(limit = 8) {
@@ -302,7 +431,9 @@ export async function drainOnce(limit = 8) {
       if (leased.type === "progress_sync") result = applyProgressSync(leased);
       else if (leased.type === "intake_gather") result = applyIntakeGather(leased);
       else if (leased.type === "realtime_followup") result = applyContentResearch(leased);
-      else if (leased.type === "remote_register") result = applyRemoteRegister(leased);
+      else if (leased.type === "remote_register") {
+        result = await applyRemoteRegister(leased);
+      }
       else if (leased.type === "admin_settings") result = applyAdminSettings(leased);
       else result = { skipped: true, type: leased.type };
       completeJob(leased.id, result);
@@ -312,7 +443,10 @@ export async function drainOnce(limit = 8) {
       results.push({ id: leased.id, ok: false, error: String(err?.message || err) });
     }
   }
-  if (results.some((r) => r.ok) && process.env.QUIZGATE_PUBLISH_REMOTES) {
+  if (
+    results.some((r) => r.ok && r.result?.tip_commit === true) &&
+    process.env.QUIZGATE_PUBLISH_REMOTES
+  ) {
     try {
       publishRemotes();
     } catch (err) {
@@ -345,15 +479,31 @@ export function pollInboundInbox() {
   }
 }
 
+/**
+ * Optional: roll day-batch by_question/by_format into public site stats (no UUIDs).
+ * Set QUIZGATE_PUBLIC_STATS_OUT to site/curricula/stats (or leave unset to skip).
+ */
+export function refreshPublicCurriculumStats() {
+  const outDir = process.env.QUIZGATE_PUBLIC_STATS_OUT;
+  if (!outDir) return null;
+  const days = Number(process.env.QUIZGATE_PUBLIC_STATS_DAYS || 30);
+  const stats = aggregatePublicStats({ days });
+  const written = writePublicStats(outDir, stats);
+  return { packs: Object.keys(stats).length, written: written.length, outDir };
+}
+
 async function main() {
   const limit = Number(process.env.QUIZGATE_BATCH_LIMIT || 16);
   const out = await drainOnce(limit);
   const inbox = pollInboundInbox();
   if (inbox) out.inbound_mail = inbox;
-  console.log(JSON.stringify(out, null, 2));
-  if (process.env.QUIZGATE_BATCH_DECOMMISSION === "1" && out.pending_left === 0) {
-    console.log("batch_idle_decommission_signal");
+  try {
+    const pub = refreshPublicCurriculumStats();
+    if (pub) out.public_curriculum_stats = pub;
+  } catch (err) {
+    out.public_curriculum_stats = { ok: false, error: String(err?.message || err) };
   }
+  console.log(JSON.stringify(out, null, 2));
 }
 
 const isMain =
