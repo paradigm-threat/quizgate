@@ -178,7 +178,88 @@ public final class ScreenLockGate {
         prefs.setPendingScreenLock(false);
         prefs.beginUnlockGrace(System.currentTimeMillis());
         QuizLaunch.cancelNotification(app);
+        PendingLockNotif.clear(app);
         AlarmScheduler.armWhileInteractive(app);
+    }
+
+    /**
+     * Heal stuck pending Hard: clear if stale, optionally re-present the quiz.
+     * Never turns the screen on. Setup should call with {@code mayLaunch=false}
+     * so Parents is not covered by the quiz.
+     */
+    public static void reconcilePendingLock(Context ctx, String reason) {
+        reconcilePendingLock(ctx, reason, true);
+    }
+
+    public static void reconcilePendingLock(Context ctx, String reason, boolean mayLaunch) {
+        if (ctx == null) return;
+        Context app = ctx.getApplicationContext();
+        AppPrefs prefs = new AppPrefs(app);
+        if (!prefs.isArmed()) return;
+        long now = System.currentTimeMillis();
+        boolean pending = prefs.isPendingScreenLock();
+        if (!pending) {
+            PendingLockNotif.clear(app);
+            return;
+        }
+
+        long pendingAt = prefs.getPendingScreenLockAtMs();
+        // Prefer held-ask start when the pending stamp is missing (pre-stamp builds).
+        if (pendingAt <= 0L && prefs.hasHeldAsk()) {
+            pendingAt = prefs.getHeldAskStartedAt();
+        }
+        TimeZone zone = TimeZone.getDefault();
+        int barrier = prefs.getStatsDayBarrierHour();
+        boolean sameStatsDay = pendingAt <= 0L
+                || StatsDayPolicy.dayKey(pendingAt, zone, barrier)
+                .equals(StatsDayPolicy.dayKey(now, zone, barrier));
+        String why = reason == null ? "reconcile" : reason;
+
+        if (ScreenLockPolicy.shouldClearStalePending(
+                prefs.isArmed(), pending, pendingAt, now, sameStatsDay)) {
+            clearPendingAndRearm(app, prefs, now, zone, why, "pending_stale");
+            return;
+        }
+
+        // Parents / focus with hard session already cleared and nothing held:
+        // pending would block arm forever — heal as orphan.
+        if (ScreenLockPolicy.shouldClearOrphanPending(
+                prefs.isArmed(), pending, prefs.isHardSessionActive(), prefs.hasHeldAsk())) {
+            clearPendingAndRearm(app, prefs, now, zone, why, "pending_orphan");
+            return;
+        }
+
+        if (!mayLaunch) {
+            PendingLockNotif.show(app);
+            return;
+        }
+        boolean interactive = isInteractive(app);
+        boolean inGrace = prefs.inUnlockGrace(now);
+        if (ScreenLockPolicy.shouldResumePendingHard(
+                prefs.isArmed(), pending, interactive, inGrace)) {
+            PendingLockNotif.show(app);
+            onWake(app, "pending_resume_" + why);
+        }
+    }
+
+    /** Clear held/pending, end hard quietly via endSession, re-arm while interactive. */
+    private static void clearPendingAndRearm(Context app, AppPrefs prefs, long now,
+                                             TimeZone zone, String why, String kind) {
+        prefs.clearHeldAsk();
+        HardGate.endSession(app, kind);
+        if (isInteractive(app)) {
+            AlarmScheduler.armWhileInteractive(app, kind + "_" + why);
+        }
+        PendingLockNotif.clear(app);
+        Log.i(AlarmScheduler.TAG, kind + "_clear reason=" + why);
+        try {
+            Diag.schedule(app, new DiagnosticsStore.ScheduleEvent(
+                    now, zone, DiagnosticsStore.KIND_SKIP_FIRE, kind,
+                    "lock", prefs.nextAlarmAt(), prefs.getIntervalMs(), prefs.getJitterMs(),
+                    null, kind + "_clear reason=" + why));
+        } catch (Throwable t) {
+            Log.w(AlarmScheduler.TAG, kind + " diag", t);
+        }
     }
 
     /**

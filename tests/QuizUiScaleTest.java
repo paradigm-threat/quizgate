@@ -15,6 +15,7 @@ public class QuizUiScaleTest {
         assertShortLandscapeShrinks();
         assertTabletPortraitComfortable();
         assertColumnNearFullBleed();
+        assertTextBoostCapsWithoutClipping();
         System.out.println("QuizUiScaleTest OK");
     }
 
@@ -94,9 +95,7 @@ public class QuizUiScaleTest {
                                 + " scale=" + s
                                 + " key=" + QuizUiScale.controlHeightDp(
                                 compact ? QuizUiScale.BASE_KEY_COMPACT_DP
-                                        : QuizUiScale.BASE_KEY_DP, s)
-                                + " skip=" + QuizUiScale.controlHeightDp(
-                                QuizUiScale.BASE_SKIP_DP, s));
+                                        : QuizUiScale.BASE_KEY_DP, s));
             }
         }
     }
@@ -151,13 +150,20 @@ public class QuizUiScaleTest {
     }
 
     private static void assertShortLandscapeShrinks() {
-        float s = QuizUiScale.scaleToFit(1920, 800, 2f, 120);
-        Assert.isTrue(s < 1.0f, "short land shrinks got=" + s);
+        // Without Skip column chrome, short landscape often fits near 1×; a
+        // shorter band still forces shrink.
+        float sTallish = QuizUiScale.scaleToFit(1920, 800, 2f, 120);
+        Assert.isTrue(sTallish <= QuizUiScale.MAX_SCALE + 0.001f,
+                "short land bounded got=" + sTallish);
         float usableDp = (800 - 120) / 2f;
-        Assert.isTrue(QuizUiScale.fitsUsableHeight(s, usableDp, true), "short land fits");
+        Assert.isTrue(QuizUiScale.fitsUsableHeight(sTallish, usableDp, true), "short land fits");
+        float s = QuizUiScale.scaleToFit(1920, 560, 2f, 120);
+        Assert.isTrue(s < 1.0f, "very short land shrinks got=" + s);
+        float usableShort = (560 - 120) / 2f;
+        Assert.isTrue(QuizUiScale.fitsUsableHeight(s, usableShort, true), "very short fits");
         if (QuizUiScale.isSupportedViewport(usableDp)) {
-            Assert.isTrue(QuizUiScale.controlsFullyClickable(s, true),
-                    "short land clickable scale=" + s);
+            Assert.isTrue(QuizUiScale.controlsFullyClickable(sTallish, true),
+                    "short land clickable scale=" + sTallish);
         }
     }
 
@@ -181,5 +187,45 @@ public class QuizUiScaleTest {
         Assert.isTrue(col >= 880 && col <= 920, "column px got=" + col);
         // Side inset ≥ 4% each side so rounded keys aren't edge-clipped.
         Assert.isTrue(col <= 920, "keep side margins");
+    }
+
+    /**
+     * Prompt text targets TEXT_MULT× control scale; pad/control scale stays on
+     * today's fit. Dual chrome must still fit usable height (no clip).
+     */
+    private static void assertTextBoostCapsWithoutClipping() {
+        int[][] sizes = {
+                {720, 1280},
+                {1280, 720},
+                {1200, 1920}, // SM_X210
+                {1920, 1200},
+                {1600, 2560},
+                {800, 480},
+        };
+        float[] densities = {1.5f, 2f, 2.75f};
+        for (int[] wh : sizes) {
+            for (float dens : densities) {
+                int statsPx = Math.round(56f * dens);
+                boolean compact = QuizUiScale.useCompactChrome(wh[0], wh[1], dens);
+                QuizUiScale.Scales sc = QuizUiScale.scalesToFit(
+                        wh[0], wh[1], dens, statsPx);
+                float usableDp = (wh[1] - statsPx) / dens;
+                float chrome = QuizUiScale.estimateWorstChromeDp(
+                        sc.control, sc.text, compact);
+                Assert.isTrue(chrome <= usableDp * QuizUiScale.FIT_SLACK + 0.5f,
+                        "dual no clip w=" + wh[0] + " h=" + wh[1] + " dens=" + dens
+                                + " c=" + sc.control + " t=" + sc.text
+                                + " chrome=" + chrome + " usable=" + usableDp);
+                Assert.isTrue(sc.control > 0f && sc.control <= QuizUiScale.MAX_SCALE + 0.001f,
+                        "control bounds " + sc.control);
+                // Roomy tablet portrait: ≥2× text and pad scale stays comfortable.
+                if (wh[0] == 1200 && wh[1] == 1920 && dens == 1.5f) {
+                    Assert.isTrue(sc.text >= sc.control * 1.9f,
+                            "tablet text ≥2× got t=" + sc.text + " c=" + sc.control);
+                    Assert.isTrue(sc.control >= 0.95f,
+                            "tablet control stays comfortable got=" + sc.control);
+                }
+            }
+        }
     }
 }

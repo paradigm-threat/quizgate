@@ -1,11 +1,24 @@
 /**
- * Ephemeral day-batch aggregates for SI — live on cache PVC, never the Relay tip.
- * Path: {QUIZGATE_BATCH_DIR|QUIZGATE_CACHE_DIR/batches}/{YYYY-MM-DD}/{uuid}.json
+ * Day-batch aggregates for SI — Bunny inbox is SoT (MyProblem gather pattern).
+ * Local path under {QUIZGATE_BATCH_DIR|CACHE/batches}/{day}/{uuid}.json is an
+ * optional mirror for public-stats aggregation / offline tests — never the tip.
  */
-import { mkdirSync, writeFileSync, readFileSync, existsSync, renameSync } from "node:fs";
+import {
+  mkdirSync,
+  writeFileSync,
+  readFileSync,
+  existsSync,
+  renameSync,
+  readdirSync,
+} from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isUuid } from "./userStore.mjs";
+import {
+  bunnyConfigured,
+  putDayBatchInbox,
+  getDayBatchInbox,
+} from "./bunnyInbox.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CACHE = join(__dirname, "../.data/cache");
@@ -187,24 +200,31 @@ function keepOrReplace(nextRaw, prevVal, normalize) {
   return normalize(nextRaw);
 }
 
-export function writeDayBatch(
+/** Coarse device label only (e.g. "Samsung SM-X210") — no serials / IMEI. */
+export function normalizeDevice(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const model = String(raw.model || "")
+    .trim()
+    .slice(0, 64)
+    .replace(/[\\/\0]/g, "");
+  if (!model) return null;
+  const out = { model };
+  const family = String(raw.family || "")
+    .trim()
+    .slice(0, 32)
+    .replace(/[\\/\0]/g, "");
+  if (family) out.family = family;
+  return out;
+}
+
+/** Build LWW day-batch record from previous + incoming fields (no I/O). */
+export function buildDayBatch(
   uuid,
-  { today, curriculum_id, day, by_question, by_format, schedule, latency } = {}
+  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {},
+  prev = null,
 ) {
   if (!isUuid(uuid)) throw new Error("invalid_uuid");
   const dayKey = assertDayKey(day || utcDayKey());
-  const fp = dayBatchPath(uuid, dayKey);
-  mkdirSync(dirname(fp), { recursive: true });
-
-  let prev = null;
-  if (existsSync(fp)) {
-    try {
-      prev = JSON.parse(readFileSync(fp, "utf8"));
-    } catch {
-      prev = null;
-    }
-  }
-
   const now = Date.now();
   const byQ = keepOrReplace(
     by_question,
@@ -222,6 +242,7 @@ export function writeDayBatch(
     normalizeSchedule
   );
   const lat = keepOrReplace(latency, normalizeLatency(prev?.latency), normalizeLatency);
+  const dev = keepOrReplace(device, normalizeDevice(prev?.device), normalizeDevice);
   const rec = {
     schema: DAY_BATCH_SCHEMA,
     user_uuid: uuid,
@@ -238,10 +259,34 @@ export function writeDayBatch(
   if (byFmt) rec.by_format = byFmt;
   if (sched) rec.schedule = sched;
   if (lat) rec.latency = lat;
+  if (dev) rec.device = dev;
+  return rec;
+}
 
-  const tmp = `${fp}.${process.pid}.${now}.tmp`;
+function writeLocalMirror(uuid, rec) {
+  const fp = dayBatchPath(uuid, rec.day);
+  mkdirSync(dirname(fp), { recursive: true });
+  const tmp = `${fp}.${process.pid}.${rec.received_at_ms}.tmp`;
   writeFileSync(tmp, JSON.stringify(rec, null, 2) + "\n");
   renameSync(tmp, fp);
+  return fp;
+}
+
+/**
+ * Local-only upsert (tests / offline mirror). Prefer {@link upsertDayBatch}.
+ */
+export function writeDayBatch(
+  uuid,
+  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {}
+) {
+  const dayKey = assertDayKey(day || utcDayKey());
+  const prev = readDayBatch(uuid, dayKey);
+  const rec = buildDayBatch(
+    uuid,
+    { today, curriculum_id, day: dayKey, by_question, by_format, schedule, latency, device },
+    prev,
+  );
+  writeLocalMirror(uuid, rec);
   return rec;
 }
 
@@ -254,4 +299,82 @@ export function readDayBatch(uuid, day = utcDayKey()) {
   } catch {
     return null;
   }
+}
+
+/** Local mirror day-batches for a UUID (newest last). Used by admin stats. */
+export function listDayBatchesForUuid(uuid, limit = 90) {
+  if (!isUuid(uuid)) return [];
+  const root = batchesRoot();
+  if (!existsSync(root)) return [];
+  let days;
+  try {
+    days = readdirSync(root)
+      .filter((d) => DAY_RE.test(d))
+      .sort();
+  } catch {
+    return [];
+  }
+  const out = [];
+  for (const day of days) {
+    const rec = readDayBatch(uuid, day);
+    if (rec) out.push(rec);
+  }
+  if (limit > 0 && out.length > limit) return out.slice(-limit);
+  return out;
+}
+
+/**
+ * Upsert day-batch: Bunny inbox is SoT when configured; local cache is a mirror.
+ * Dev without BUNNY_STORAGE_API_KEY writes local only unless QUIZGATE_REQUIRE_BUNNY=1.
+ */
+export async function upsertDayBatch(
+  uuid,
+  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {}
+) {
+  const dayKey = assertDayKey(day || utcDayKey());
+  let prev = readDayBatch(uuid, dayKey);
+  if (bunnyConfigured()) {
+    const remote = await getDayBatchInbox(uuid, dayKey);
+    if (remote && (!prev || nonNegInt(remote.sync_count) >= nonNegInt(prev.sync_count))) {
+      prev = remote;
+    }
+  }
+  const rec = buildDayBatch(
+    uuid,
+    { today, curriculum_id, day: dayKey, by_question, by_format, schedule, latency, device },
+    prev,
+  );
+
+  let bunny = null;
+  if (bunnyConfigured()) {
+    bunny = await putDayBatchInbox({ uuid, day: dayKey, body: rec });
+    if (!bunny.ok) {
+      if (process.env.QUIZGATE_REQUIRE_BUNNY === "1") {
+        const err = new Error(bunny.error || "bunny_upload_failed");
+        err.code = bunny.error;
+        err.detail = bunny.detail;
+        throw err;
+      }
+    }
+  } else if (process.env.QUIZGATE_REQUIRE_BUNNY === "1") {
+    const err = new Error("bunny_not_configured");
+    err.code = "bunny_not_configured";
+    throw err;
+  }
+
+  // Mirror for public-stats aggregate + offline SI — not the durable SoT.
+  const mirror = process.env.QUIZGATE_BATCH_LOCAL_MIRROR !== "0";
+  let local_path = null;
+  if (mirror) local_path = writeLocalMirror(uuid, rec);
+
+  return {
+    ...rec,
+    storage: bunny?.ok ? "bunny" : "local",
+    bunny: bunny?.ok
+      ? { path: bunny.path, url: bunny.url, sha256: bunny.sha256 }
+      : bunny && !bunny.ok
+        ? { error: bunny.error, detail: bunny.detail }
+        : null,
+    local_path,
+  };
 }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="sunshine" data-icon-variant="gate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curricula — QuizGate</title>
+  <meta name="description" content="Browse every published QuizGate curriculum pack and the ask configurations the app can present. Public aggregate stats; no accounts.">
+  <meta name="theme-color" content="#F6C445">
+  <link rel="canonical" href="https://quizgate.app/curricula">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icons/gate/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/product.css">
+  <link rel="stylesheet" href="/curricula/browse.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="nav container">
+    <a class="nav-brand" href="/">
+      <img src="/assets/icons/gate/favicon-96x96.png" width="48" height="48" alt="">
+      <span>QuizGate</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/curricula" aria-current="page">Curricula</a>
+      <a href="/pedagogy">Pedagogy</a>
+      <a href="/mission">Mission</a>
+      <a href="/support">Support</a>
+      <a class="top-cta" href="https://github.com/paradigm-threat/quizgate">Source</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container browse-main">
+    <p class="tag"><span class="tag-dot" aria-hidden="true"></span> Public · no login</p>
+    <h1>Curricula &amp; questions</h1>
+    <p class="lead">Every signed pack the devices can install, with the same ask configurations the APK presents (from the Java catalog). Aggregate public stats when available — no device UUIDs. Sequence true/false must stay explicit (<code>stem → claim</code>, “Does N come next?”)—never an opaque filled list.</p>
+    <p id="indexMeta" class="muted small"></p>
+    <div id="packList" class="pack-list" aria-live="polite">Loading packs…</div>
+  </main>
+
+  <footer class="footer container">
+    <span>© Clevertree · QuizGate</span>
+    <span><a href="/pedagogy">Pedagogy</a> · <a href="/privacy">Privacy</a></span>
+  </footer>
+
+  <script type="module">
+    const list = document.getElementById('packList');
+    const meta = document.getElementById('indexMeta');
+    try {
+      const res = await fetch('/curricula/index.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('index ' + res.status);
+      const data = await res.json();
+      const packs = Array.isArray(data.curricula) ? data.curricula : [];
+      meta.textContent = packs.length
+        ? `Updated ${data.updatedAt || '—'} · ${packs.length} pack${packs.length === 1 ? '' : 's'}`
+        : 'No packs in index.';
+      if (!packs.length) {
+        list.textContent = 'No curricula published yet.';
+      } else {
+        list.innerHTML = '';
+        for (const p of packs) {
+          const a = document.createElement('a');
+          a.className = 'pack-card';
+          a.href = `/curricula/${encodeURIComponent(p.id)}`;
+          a.innerHTML = `
+            <h2>${escapeHtml(p.title || p.id)}</h2>
+            <p class="pack-id">${escapeHtml(p.id)} · v${p.version ?? '?'}</p>
+            <p class="pack-desc">${escapeHtml(p.description || '')}</p>
+            <p class="pack-meta">Ages ${p.ageMin ?? '?'}–${p.ageMax ?? '?'} · ${p.bundled ? 'bundled' : 'download'}</p>`;
+          list.appendChild(a);
+        }
+      }
+    } catch (e) {
+      list.textContent = 'Could not load curriculum index.';
+      console.error(e);
+    }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+  </script>
+</body>
+</html>

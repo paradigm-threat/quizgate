@@ -45,7 +45,7 @@ Env: `QUIZGATE_BATCH_QUEUE_ROOT`.
 | `leased_by` / `leased_at_ms` | Worker claim |
 | `result` | `empty` \| `tip_commit` \| `failed` |
 | `tip_commit` | Tip sha or `null` |
-| `payload_ref` | PVC path or embedded lean counts |
+| `payload_ref` | Bunny inbox path (or local mirror path) / embedded lean counts |
 | `notes` | Short machine tokens; **full SI prose in the ledger git commit message** |
 
 ### States
@@ -61,20 +61,21 @@ Env: `QUIZGATE_BATCH_QUEUE_ROOT`.
 
 ## Two-phase Cursor (Phase 1)
 
-1. **Run A (drain):** lease job → read day aggregates (PVC or payload) → apply
-   level-up soft gates ([`CURRICULUM.md`](CURRICULUM.md)) → propose tip commit
-   **only if** standing fields change → ledger commit with full notes in
-   **commit message**. Do **not** push tip remotes.
+1. **Run A (drain):** lease job → read day aggregates (Bunny `payload_ref` or
+   job payload) → apply level-up soft gates ([`CURRICULUM.md`](CURRICULUM.md)) →
+   record proposal / `done_empty` (default drain does **not** tip-commit) →
+   ledger commit with full notes in **commit message**. Do **not** push tip
+   remotes until intentional merge.
 2. **Run B (validate / merge):** recheck rules (no illicit level bump, no PII,
-   job id present) → push tip only if a non-empty sound tip commit exists →
-   finalize ledger / Intake PVC job.
+   job id present) → tip-commit + push **only** if SI wants a standing change →
+   finalize ledger.
 
 ## Hot path vs durable path
 
-- **Now:** Intake upserts PVC day batches (`DATA_PLANE.md`); durable ledger
-  stores envelopes + states. Cursor/Spot claim via ledger.
-- **Next:** embed lean aggregates in the job JSON so workers need not mount PVC.
-  Keep PVC until that path is proven.
+- **Now:** Intake upserts **Bunny** day-batches (`DATA_PLANE.md`); optional local
+  mirror for public-stats; durable ledger stores envelopes + states.
+- Tip git is never the batch store — batches stay on Bunny until SI wants a
+  standing profile merge.
 
 ## Mesh intent
 

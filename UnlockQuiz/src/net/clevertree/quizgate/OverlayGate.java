@@ -21,7 +21,8 @@ import android.view.WindowManager;
  * </ol>
  *
  * <p>Quiz UI is centered; this class does not reserve corners or chase PiP
- * position. System PiP cannot be force-closed — kids can pan the quiz column.
+ * position. System PiP cannot be force-closed; leave/expand counts as bypass
+ * and Accessibility reintercepts while the Hard lock is active.
  *
  * <p><b>Sleep is sacred:</b> never set {@code FLAG_KEEP_SCREEN_ON} or
  * {@code FLAG_TURN_SCREEN_ON}. Power-off must leave the tablet off; Hard quiz

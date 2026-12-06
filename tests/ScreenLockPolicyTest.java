@@ -64,8 +64,43 @@ public class ScreenLockPolicyTest {
 
         Assert.eq(1, ScreenLockPolicy.lockRoundSize(), "lock roundSize is 1");
         Assert.eq(120_000L, ScreenLockPolicy.UNLOCK_GRACE_MS, "grace 120s");
+        Assert.eq(3L * 60L * 60L * 1000L, ScreenLockPolicy.PENDING_STALE_MS, "pending stale 3h");
 
-        long now = 1_000_000L;
+        Assert.isTrue(ScreenLockPolicy.shouldResumePendingHard(true, true, true, false),
+                "interactive pending → resume");
+        Assert.isTrue(!ScreenLockPolicy.shouldResumePendingHard(true, true, false, false),
+                "screen off → no resume launch");
+        Assert.isTrue(!ScreenLockPolicy.shouldResumePendingHard(true, true, true, true),
+                "grace → no resume");
+        Assert.isTrue(!ScreenLockPolicy.shouldResumePendingHard(true, false, true, false),
+                "!pending → no resume");
+
+        long now = 5_000_000L;
+        Assert.isTrue(ScreenLockPolicy.isPendingStale(true, 0L, now, true),
+                "missing stamp → stale heal");
+        Assert.isTrue(ScreenLockPolicy.isPendingStale(true, now - ScreenLockPolicy.PENDING_STALE_MS - 1,
+                now, true), "past TTL → stale");
+        Assert.isTrue(!ScreenLockPolicy.isPendingStale(true, now - 60_000L, now, true),
+                "fresh pending → not stale");
+        Assert.isTrue(ScreenLockPolicy.isPendingStale(true, now - 60_000L, now, false),
+                "stats day crossed → stale");
+        Assert.isTrue(!ScreenLockPolicy.isPendingStale(false, 0L, now, false),
+                "!pending → not stale");
+        Assert.isTrue(ScreenLockPolicy.shouldClearStalePending(true, true, 0L, now, true),
+                "armed+stale → clear");
+        Assert.isTrue(!ScreenLockPolicy.shouldClearStalePending(false, true, 0L, now, true),
+                "disarmed → no clear");
+
+        Assert.isTrue(ScreenLockPolicy.shouldClearOrphanPending(true, true, false, false),
+                "pending + no hard + no held → orphan");
+        Assert.isTrue(!ScreenLockPolicy.shouldClearOrphanPending(true, true, false, true),
+                "held ask → keep pending for resume");
+        Assert.isTrue(!ScreenLockPolicy.shouldClearOrphanPending(true, true, true, false),
+                "hard active → not orphan");
+        Assert.isTrue(!ScreenLockPolicy.shouldClearOrphanPending(true, false, false, false),
+                "!pending → not orphan");
+
+        now = 1_000_000L;
         Assert.isTrue(ScreenLockPolicy.inUnlockGrace(now, now + 1), "inside grace");
         Assert.isTrue(!ScreenLockPolicy.inUnlockGrace(now, now), "at expiry not in grace");
         Assert.isTrue(!ScreenLockPolicy.inUnlockGrace(now, 0L), "no grace");

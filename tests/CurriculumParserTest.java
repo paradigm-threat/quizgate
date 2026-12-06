@@ -49,7 +49,7 @@ public class CurriculumParserTest {
         CurriculumPack escaped = CurriculumParser.parse(
                 "{\"id\":\"t\",\"title\":\"t\",\"version\":1,\"ageMin\":4,\"ageMax\":7,\"difficultyRank\":1,\"locale\":\"en\"}",
                 "{\"id\":\"t\",\"title\":\"t\",\"tiers\":[],\"roundSize\":1,\"earnMinutesPerCorrect\":1,"
-                        + "\"wrongBehavior\":\"next\",\"consolingUnlock\":true,\"maxWrong\":3,\"items\":["
+                        + "\"wrongBehavior\":\"disable\",\"consolingUnlock\":true,\"maxWrong\":3,\"items\":["
                         + escapedItem + "]}");
         Assert.eq("2 × 2 = _", escaped.catalog.byId("esc").symbolic, "unicode escape decode");
 

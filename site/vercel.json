@@ -15,7 +15,12 @@
       "permanent": false
     }
   ],
-  "rewrites": [],
+  "rewrites": [
+    {
+      "source": "/curricula",
+      "destination": "/curricula/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/robots.txt",

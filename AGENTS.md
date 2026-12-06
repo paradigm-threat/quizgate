@@ -16,6 +16,15 @@ Concise orientation for coding agents. Prefer updating existing docs over adding
 
 Other agents land schedule, onboarding, performance, telemetry, and media fixes concurrently. `git pull` (GitLab) before large edits; do not revert unrelated local work.
 
+## Never force-stop the app (hard rule)
+
+**Do not** `adb shell am force-stop net.clevertree.quizgate` (or Settings → Force stop). On Samsung One UI this **clears Accessibility** (`enabled_accessibility_services`), which disarms Hard locks (`arm_blocked` / a11y off) and breaks the next real session.
+
+- Prefer: `adb install -r` without force-stop; `am start` / `am start -W` to reopen; finish activities with Back / unlock paths.
+- To clear a stuck quiz UI without force-stop: start Setup or Home over it (`am start -n …/.SetupActivity`), or answer/skip the ask.
+- If a **legacy script** still force-stops, it must run `SERIAL=<id> ./scripts/ensure_a11y.sh` immediately after and verify Accessibility is bound — agents writing new scripts must **not** add force-stop.
+- Details: [`docs/ACCESSIBILITY.md`](docs/ACCESSIBILITY.md).
+
 ## Product defaults (verify in code)
 
 | Area | Default / fact |
@@ -23,19 +32,35 @@ Other agents land schedule, onboarding, performance, telemetry, and media fixes 
 | Schedule | 40±10 min → fire window 30–50 min while interactive; quiet 20:00–07:00; morning 07:00. Minutes jar adds free time on top of that window (never shrinks it). Screen off cancels alarms + sets `pending_screen_lock`; wake opens Hard quiz (no idle RTC wake). Never `KEEP_SCREEN_ON` / `TURN_SCREEN_ON` — power-off stays off; a11y/onStop reintercept only while interactive |
 | Re-arm | Boot / `MY_PACKAGE_REPLACED` / `TIME_SET` / wake-skip (grace or !pending) via `armWhileInteractive` only while interactive and not pending; else pend lock. Accessibility off cancels alarms, keeps arm intent, posts a pause notification (`arm_blocked`, not silent `boot_skip`); restoring Accessibility re-arms under the same interactive / !pending rule |
 | Gate mode | Hard-only: Accessibility confine during active scheduled lock; Home/Back never bypass. Widget/Setup `TRIGGER_PLAY` is unlocked practice |
-| Never stack locks | One Hard session → one unlock (roundSize 1). After unlock: 120s grace blocks reintercept while the screen stays on; pending cleared; FSI notif cancelled. Intentional screen-off clears grace + always pends; wake opens Hard quiz. ScreenLockGate registers from app start (not only a11y) |
+| Ask hold | Rotation must **not** pick a new question — same ask until answered/skipped. Belt: `configChanges` + `onConfigurationChanged` rebind (stable MC order) + prefs `holdActiveAsk` + ignore mid-ask `onNewIntent`. Device-test after APK install. |
+| Wrong answer | Default pack `wrongBehavior: disable` — **MC / true-false only**: wrong control greys; same ask until correct, swipe to another ask, or consoling (`maxWrong`, default 3). Fill-in (math digit pad / access pad) still advances after error chrome; access pad greys keys locally for up to 3 tries then one wrong. Ask carousel: interactive swipe (50% commit); skip stats once per qid on committed forward leave; forward nav armed ~1s after each settle. Legacy `next` advances all formats. |
+| Never stack locks | One Hard session → one unlock (roundSize 1). After unlock: 120s grace blocks reintercept while the screen stays on; pending cleared; FSI notif cancelled. Intentional screen-off clears grace + always pends; wake opens Hard quiz. ScreenLockGate registers from app start (not only a11y). Stuck pending (overnight / dead battery): `reconcilePendingLock` re-shows quiz while interactive, or clears after **3h** / stats-day barrier (`pending_stale`) and re-arms; Setup focus clears **orphan** pending (no held ask after quiet hard clear) and offers tap-to-open when a held ask remains — never auto-launches over Parents |
 | Grants (`ScheduleAuth`) | exact → notif → battery → **Accessibility** (Arm-critical) → overlay → FSI → usage. Overlay/FSI recommended for launch |
 | Performance | Pref `auto` (default) / `performance` / `slim`; Auto → Slim on weak device, low battery, saver |
 | Stats | `files/stats/` capped JSONL; day rollups 90d; stats day barrier default **5 AM** local (`StatsDayPolicy` / admin `stats_day_barrier_hour`); Intake day-batch on open (async): closed days once, today ≤1×/day; no schedule |
+| Profile / packs | Tip `profile.json` pull on Hard unlock / Setup / fresh quiz start (60s gap; curriculum keys deferred while ask held). Shared pack index sync ≤1×/day; install only newer version/sha |
 | Time earn | Standalone rapid-fire jar minutes: `TimeEarnPolicy` bands + session cap (default 120m, admin `time_earn_cap_minutes`); play success **Earn more time** when remaining &lt; cap. Hard unlock: ~40% once/local-day offer of the same continue/Quit chrome (`PostUnlockPlayOfferPolicy`); Quit stays on lock restore path; further earns push jar onto the already-armed next alarm |
 | Media | Usage access for return-to-app; pre-pause+settle before quiz foreground; resume after unlock; API 31+ hide overlays |
-| Quiz UI | Centered in usable band; `QuizUiScale.scaleToFit` keeps chrome inside viewport (shrink if needed, never clip); DayNight colors + `UiContrastTest` (WCAG AA); 2D pan; overlays via MediaGate + OverlayGate |
-| Curriculum | bundled **`first-access`** (pre-math UI readiness: number/letter sequences, pad rush-blockers) + `basic-math` v8. Default device pack remains selectable; Alena uses first-access. first-access levels: L0 forward+~20% reverse+~25% letters A–I; L1 reverse-focus; L2 patterns + answer-centered letter pad; L3 randomized pad readiness. basic-math: L0 sums ≤5 MC only → L3 multiply. Idle MC hints until first correct/day. Level-up soft gates default **75%** / **≥5** correct / **skips ≤ answered**. Anti-mash: prefer pad/equation mix + latency bands; high asked + chance-level right + choice-only = rush |
+| Quiz UI | Centered in usable band; `QuizUiScale.scalesToFit` — pad/tiles on control scale, prompts up to 2× then capped so chrome never clips; DayNight colors + `UiContrastTest` (WCAG AA); ask carousel swipe (finger-follow, 50% commit) + chevron hints (no Skip button); overlays via MediaGate + OverlayGate + a11y |
+| Curriculum | bundled **`first-access`** (pre-math UI readiness: number/letter sequences, pad rush-blockers) + `basic-math` v8. Default device pack remains selectable; Alena: **active `first-access` L1+** (`auto_level_up` on; L0 always-on hints, L1+ hints after **random 1–5s**) + **`mix_curriculum_ids=basic-math`** at **`mix_ask_pct≈15`** (first-access has 0 math items; per-pack levels via `curriculum_level` / `pack_level_{id}`, math pinned L0 until ready). first-access levels: L0 forward+~20% reverse+~25% letters A–I; L1 reverse-focus; L2 patterns + answer-centered letter pad; L3 randomized pad readiness. basic-math: L0 sums ≤5 MC only → L3 multiply. Idle hints on MC **and** pad/T/F; first-access forces always-on hints; other packs default until first correct/day. Level-up soft gates default **75%** / **≥5** correct / **skips ≤ answered**. Anti-mash: wrong disables controls (not next-ask); prefer pad/equation mix + latency bands; high asked + chance-level right + choice-only = rush |
+| Ask clarity | **Never** present access sequences as an opaque filled list + “Is this correct?” (e.g. `6, 7, 8, 11`). Choice/equation keep visible blank `_` (not □). Access true/false = `stem → token` + “Does N come next?”. first-access L0–L1: no `true_false` in pack `formats`. Math TF may keep “Is this correct?” on a full equation. Public browse: https://quizgate.app/curricula (catalog from Java `AskCatalog`, same as APK). |
+
+## Ask clarity — keep looking
+
+Whenever you touch `MathPresentation`, `AccessPad`, `RenderFormat`, pack `formats`, quiz UI symbolic/spoken, or regenerate `asks.json`:
+
+1. Re-read the forbidden case: filled sequence without blank/claim + math TF spoken.
+2. Run / extend **random** coverage — bugs often only appear on `Random` false-token paths, not golden fixtures:
+   - `AskClarityTest` (catalog + fuzz)
+   - `AccessPadTest` / `MathPresentationTest`
+   - `python3 curricula/scripts/check_ask_clarity.py` + `check_asks_golden.py`
+3. Spot-check https://quizgate.app/curricula/{pack} filtered to `true_false` after deploy.
+4. Do **not** dual-port presentation to JS without locking to the same `asks.json` golden.
 
 ## Key docs
 
 - [`README.md`](README.md) — build, install, behavior overview
-- [`docs/batch-phases.md`](docs/batch-phases.md) — same SI procedure as MyProblem/Clevertree; tip = anonymous user; Phase 1 Cursor two-pass / Phase 2 Spot
+- [`docs/batch-phases.md`](docs/batch-phases.md) — same SI procedure as MyProblem/Clevertree; tip = anonymous user; Phase 1 Cursor two-pass / Phase 2 CPU + providers
 - [`docs/BATCH_QUEUE.md`](docs/BATCH_QUEUE.md) — durable per-app job ledger (not the tip)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — Auto / Performance / Slim
 - [`docs/TELEMETRY.md`](docs/TELEMETRY.md) — diagnostics paths + payload (live-debug)
@@ -47,11 +72,14 @@ Other agents land schedule, onboarding, performance, telemetry, and media fixes 
 ## Device smoke (manual)
 
 ```bash
-SERIAL=<id> ./scripts/e2e_phone.sh
+SERIAL=<id> ./scripts/e2e_phone.sh   # re-arms a11y after any legacy force-stop
+SERIAL=<id> ./scripts/ensure_a11y.sh # run alone if Accessibility was cleared
 # Wireless debugging: pair port ≠ connect port
 #   adb pair <ip>:<pairing_port> <code>
 #   adb connect <ip>:<connect_port>
 ```
+
+Agents: do **not** force-stop for smoke — install `-r` + `am start` only (see hard rule above).
 
 Dump local stats (debuggable / run-as):
 

@@ -8,6 +8,12 @@ cd "$ROOT"
 echo "== Validate curriculum packs =="
 python3 curricula/scripts/validate_packs.py
 
+echo "== Ask catalog golden =="
+python3 curricula/scripts/check_asks_golden.py
+
+echo "== Ask clarity (no opaque sequences) =="
+python3 curricula/scripts/check_ask_clarity.py
+
 echo "== SI batch review (heuristic) =="
 python3 curricula/scripts/si_batch_review.py
 
@@ -17,10 +23,10 @@ echo "== Unit tests =="
 echo "== Data-plane JS tests =="
 (
   cd "$ROOT/data-plane"
-  node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs
+  node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/publicCurriculumStats.test.mjs
 )
 
-# Optional device gate: MC/Skip fully on-screen and tappable.
+# Optional device gate: MC tiles + next-ask chevron on-screen and tappable.
 if [[ -n "${SERIAL:-}" ]]; then
   echo "== Device: quiz controls visible (SERIAL=$SERIAL) =="
   "$ROOT/scripts/assert_quiz_controls_visible.sh"

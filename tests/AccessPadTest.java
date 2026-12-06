@@ -18,6 +18,8 @@ public class AccessPadTest {
         testRandomLettersIncludeCorrect();
         testAccessFormatsAllowed();
         testAccessTrueFalseLetter();
+        testAccessChoiceKeepsBlankBox();
+        testAccessTrueFalseNumber();
         testAccessIsCorrectLetter();
         System.out.println("AccessPadTest OK");
     }
@@ -67,10 +69,31 @@ public class AccessPadTest {
     private static void testAccessTrueFalseLetter() {
         Question q = access("fa01", "A, B, C, _", "D", Arrays.asList("D", "C", "E", "B"));
         PresentedQuestion t = MathPresentation.trueFalse(q, true, new Random(1L));
-        Assert.isTrue(t.displaySymbolic.contains("D"), "true shows D");
+        Assert.eq("A, B, C → D", t.displaySymbolic, "true claim");
+        Assert.eq("Does D come next?", t.spoken, "true spoken");
         PresentedQuestion f = MathPresentation.trueFalse(q, false, new Random(2L));
-        Assert.isTrue(!f.displaySymbolic.endsWith("D") || !f.statementTrue, "false differs");
         Assert.isTrue(!f.statementTrue, "false flag");
+        Assert.isTrue(f.displaySymbolic.contains(" → "), "arrow claim");
+        Assert.isTrue(!f.displaySymbolic.equals("A, B, C → D"), "false token differs");
+        Assert.isTrue(f.spoken.startsWith("Does ") && f.spoken.endsWith(" come next?"),
+                "false spoken=" + f.spoken);
+    }
+
+    private static void testAccessChoiceKeepsBlankBox() {
+        Question q = access("fa01", "6, 7, 8, _", "9", Arrays.asList("9", "8", "7", "6"));
+        PresentedQuestion p = MathPresentation.choice(q);
+        Assert.eq("6, 7, 8, " + MathPresentation.ACCESS_BLANK, p.displaySymbolic, "box blank");
+        Assert.eq("What comes next?", p.spoken, "spoken unchanged");
+    }
+
+    private static void testAccessTrueFalseNumber() {
+        Question q = access("fa02", "6, 7, 8, _", "9", Arrays.asList("9", "8", "7", "6"));
+        PresentedQuestion bad = MathPresentation.trueFalse(q, false, new Random(7L));
+        Assert.isTrue(bad.displaySymbolic.startsWith("6, 7, 8 → "), "stem+arrow");
+        Assert.isTrue(!bad.displaySymbolic.equals("6, 7, 8, 11")
+                        && !bad.displaySymbolic.matches("6, 7, 8, \\d+"),
+                "not opaque filled list: " + bad.displaySymbolic);
+        Assert.isTrue(bad.spoken.startsWith("Does "), "spoken=" + bad.spoken);
     }
 
     private static void testAccessIsCorrectLetter() {

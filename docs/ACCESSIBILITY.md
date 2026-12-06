@@ -41,8 +41,17 @@ the JVM contrast catalog is the CI stand-in.
 - Dark: light icons on near-black bars; Setup/stats cards use dark surfaces (never white rows with light text).
 - Never hardcode `#FFFFFF` labels on cream fills — use `@color/header` / `@color/on_accent`.
 
-## Do not force-stop to “refresh”
+## Never force-stop QuizGate
 
-`adb shell am force-stop net.clevertree.quizgate` clears the Accessibility
-service on Samsung. Prefer `am start` / install `-r` without force-stop when
-testing UI.
+`adb shell am force-stop net.clevertree.quizgate` (and Settings → Force stop)
+clears `ENABLED_ACCESSIBILITY_SERVICES` on Samsung One UI. That disarms Hard
+locks until Accessibility is turned back on. **Agents must never force-stop**
+this package — see `AGENTS.md`.
+
+Use `adb install -r`, `am start` / `am start -W`, or navigate away (Setup /
+Home) instead. Do not “refresh” the process with force-stop.
+
+Legacy scripts that still force-stop (e.g. older `e2e_phone.sh` paths) **must**
+call `SERIAL=<id> ./scripts/ensure_a11y.sh` (or `enable_a11y`) immediately after
+and confirm the service is bound before leaving the device. New scripts must
+not add force-stop.

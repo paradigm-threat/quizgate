@@ -16,6 +16,13 @@ public final class ScreenLockPolicy {
      */
     public static final long UNLOCK_GRACE_MS = 120_000L;
 
+    /**
+     * Pending / held Hard older than this (or past the stats day barrier) is
+     * cleared so a dead overnight quiz cannot leave {@code next_alarm_at=0}
+     * forever. Prefer re-showing the quiz while still fresh.
+     */
+    public static final long PENDING_STALE_MS = 3L * 60L * 60L * 1000L;
+
     private ScreenLockPolicy() {}
 
     /** Armed devices always pend a lock when the screen turns off (even in grace). */
@@ -92,5 +99,46 @@ public final class ScreenLockPolicy {
     /** Lock/wake/interval sessions unlock on one correct answer (never multi-jail rounds). */
     public static int lockRoundSize() {
         return 1;
+    }
+
+    /**
+     * Interactive entry (app start / a11y back / Setup / boot) should re-present
+     * a waiting Hard quiz — not only try to arm (arm no-ops while pending).
+     */
+    public static boolean shouldResumePendingHard(boolean armed, boolean pending,
+                                                  boolean interactive, boolean inUnlockGrace) {
+        return armed && pending && interactive && !inUnlockGrace;
+    }
+
+    /**
+     * True when a pending lock is too old to keep blocking the schedule.
+     *
+     * @param pendingAtMs when pending was set ({@code 0} = unknown legacy → treat stale)
+     * @param sameStatsDay false when pendingAt and now fall on different stats days
+     */
+    public static boolean isPendingStale(boolean pending, long pendingAtMs, long nowMs,
+                                         boolean sameStatsDay) {
+        if (!pending) return false;
+        if (pendingAtMs <= 0L) return true; // legacy / missing stamp — heal stuck schedules
+        if (!sameStatsDay) return true;
+        return nowMs - pendingAtMs >= PENDING_STALE_MS;
+    }
+
+    /** Stale pending should clear + re-arm, not relaunch an hours-old held ask. */
+    public static boolean shouldClearStalePending(boolean armed, boolean pending,
+                                                 long pendingAtMs, long nowMs,
+                                                 boolean sameStatsDay) {
+        return armed && isPendingStale(pending, pendingAtMs, nowMs, sameStatsDay);
+    }
+
+    /**
+     * Pending with no hard session and no held ask — nothing left to resume.
+     * Typical after Parents {@code clearSessionQuiet}: keep pending only when a
+     * held ask can still be opened; otherwise clear so the schedule can re-arm.
+     */
+    public static boolean shouldClearOrphanPending(boolean armed, boolean pending,
+                                                   boolean hardSessionActive,
+                                                   boolean hasHeldAsk) {
+        return armed && pending && !hardSessionActive && !hasHeldAsk;
     }
 }

@@ -2,6 +2,7 @@ package net.clevertree.quizgate;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
@@ -14,6 +15,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
@@ -26,11 +28,14 @@ import android.widget.TextView;
 
 import net.clevertree.quizgate.core.AccessPad;
 import net.clevertree.quizgate.core.AnswerHintPolicy;
+import net.clevertree.quizgate.core.CountBlocksLayout;
 import net.clevertree.quizgate.core.Catalog;
 import net.clevertree.quizgate.core.DiagBreadcrumb;
 import net.clevertree.quizgate.core.DiagnosticsStore;
+import net.clevertree.quizgate.core.CurriculumIds;
 import net.clevertree.quizgate.core.CurriculumPack;
 import net.clevertree.quizgate.core.DigitAnswer;
+import net.clevertree.quizgate.core.MathPresentation;
 import net.clevertree.quizgate.core.PostUnlockPlayOfferPolicy;
 import net.clevertree.quizgate.core.PresentedQuestion;
 import net.clevertree.quizgate.core.Question;
@@ -43,6 +48,7 @@ import net.clevertree.quizgate.core.StatsEvent;
 import net.clevertree.quizgate.core.StatsStore;
 import net.clevertree.quizgate.core.SystemClock;
 import net.clevertree.quizgate.core.TimeEarnPolicy;
+import net.clevertree.quizgate.core.WrongBehavior;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -63,6 +69,24 @@ public class QuizActivity extends Activity {
     public static final String EXTRA_FORCE_POST_UNLOCK_OFFER = "force_post_unlock_offer";
     /** Kid opened QuizGate from the launcher — practice mode, not a soft lock. */
     public static final String TRIGGER_PLAY = "play";
+    /** Bundle keys — hold the current ask across process death / unexpected recreate. */
+    private static final String STATE_ASK_ACTIVE = "ask_active";
+    private static final String STATE_SESSION_ID = "ask_session_id";
+    private static final String STATE_TRIGGER = "ask_trigger";
+    private static final String STATE_STARTED_AT = "ask_started_at";
+    private static final String STATE_MISS = "ask_miss";
+    private static final String STATE_CORRECT_IN_ROUND = "ask_correct_in_round";
+    private static final String STATE_QID = "ask_qid";
+    private static final String STATE_FORMAT = "ask_format";
+    private static final String STATE_SPOKEN = "ask_spoken";
+    private static final String STATE_DISPLAY = "ask_display";
+    private static final String STATE_CORRECT_CHOICE = "ask_correct_choice";
+    private static final String STATE_STATEMENT_TRUE = "ask_statement_true";
+    private static final String STATE_PLAY_MODE = "ask_play_mode";
+    private static final String STATE_SHOWN_AT = "ask_shown_at";
+    private static final String STATE_DIGITS = "ask_digits";
+    private static final String STATE_CHOICE_ORDER = "ask_choice_order";
+    private static final String STATE_DISABLED = "ask_disabled_choices";
     private static final int ERROR_COUNTDOWN_SEC = 3;
     private static final int FAIL_COUNTDOWN_SEC = 6;
     private static final long FADE_MS = 450;
@@ -119,8 +143,10 @@ public class QuizActivity extends Activity {
     private boolean lastCorrectTimeEarnApplied;
     private int lastEarnGrantedMinutes;
     private View btnEarnMoreTime;
-    /** Resolution scale for text/buttons (tablets ~1.5–1.85× phones). */
+    /** Control scale (digit pad / tiles) — fit-constrained, not text-boosted. */
     private float uiScale = 1f;
+    /** Prompt text scale (header/spoken/symbolic/skip/choice marks); up to 2× controls. */
+    private float textScale = 1f;
 
     private TextView spoken;
     private TextView symbolic;
@@ -131,9 +157,13 @@ public class QuizActivity extends Activity {
     private int balloonCyclesLeft;
     private LinearLayout choices;
     private LinearLayout digitPad;
-    private View btnSkipQuestion;
-    private QuizPanView quizPan;
+    private AskPagerView quizPan;
     private View quizPanel;
+    private View quizPeekPanel;
+    private TextView peekSpoken;
+    private TextView peekSymbolic;
+    private View btnAskPrev;
+    private View btnAskNext;
     private View quizStatsBar;
     private TextView quizStatsMood;
     private TextView quizStatsAsked;
@@ -158,9 +188,13 @@ public class QuizActivity extends Activity {
     private DigitAnswer digitAnswer = new DigitAnswer();
     /** Access-pack equation pad: single-key tries (outcome-only stats). */
     private boolean accessPadMode;
+    /** Local wrong-key greys before one session {@link #onChoice} (fill-in advances). */
     private int accessPadFails;
     private static final int ACCESS_PAD_MAX_FAILS = 3;
     private static final long ACCESS_PAD_ERROR_MS = 1000L;
+    /** Delay before forward carousel nav is armed after each settled ask. */
+    private static final long NAV_ARM_DELAY_MS = 1000L;
+    private Runnable navArmRunnable;
     private String symbolicTemplate = "";
     private Runnable countdownTick;
     private Runnable pulseAnim;
@@ -171,6 +205,12 @@ public class QuizActivity extends Activity {
     private int successPhotoIndex;
     /** False until the current question gets a correct/wrong tap. */
     private boolean currentAnswered;
+    /** Stable MC tile order for the held ask (survives rotate rebind). */
+    private List<Integer> heldChoiceOrder;
+    /** Wrong choices already greyed on the held ask (MC/TF/pad). */
+    private final java.util.LinkedHashSet<String> disabledChoices = new java.util.LinkedHashSet<>();
+    /** Per-carousel-slot UI restore (choice order + disabled greys). */
+    private final java.util.HashMap<Integer, SlotUiState> slotUiByIndex = new java.util.HashMap<>();
 
     private final MapColors colors = new MapColors();
     private TextView quizStatsWrong;
@@ -217,17 +257,59 @@ public class QuizActivity extends Activity {
         questionBalloon = findViewById(R.id.question_balloon);
         choices = findViewById(R.id.choices);
         digitPad = findViewById(R.id.digit_pad);
-        btnSkipQuestion = findViewById(R.id.btn_skip_question);
-        if (btnSkipQuestion != null) {
-            btnSkipQuestion.setOnClickListener(v -> onSkipQuestion());
-        }
         quizPan = findViewById(R.id.quiz_pan);
         quizPanel = findViewById(R.id.quiz_panel);
+        quizPeekPanel = findViewById(R.id.quiz_peek_panel);
+        peekSpoken = findViewById(R.id.peek_spoken);
+        peekSymbolic = findViewById(R.id.peek_symbolic);
+        btnAskPrev = findViewById(R.id.btn_ask_prev);
+        btnAskNext = findViewById(R.id.btn_ask_next);
+        if (quizPan != null) {
+            quizPan.setPages(quizPanel, quizPeekPanel);
+            quizPan.setCallback(new AskPagerView.Callback() {
+                @Override public boolean canDragForward() {
+                    return canNavigateCarousel(true);
+                }
+                @Override public boolean canDragBack() {
+                    return canNavigateCarousel(false);
+                }
+                @Override public void onPreparePeek(boolean towardNext) {
+                    saveCurrentSlotUi();
+                    bindPeekForDirection(towardNext);
+                }
+                @Override public void onCommitForward() {
+                    settleCarouselForward();
+                }
+                @Override public void onCommitPrev() {
+                    settleCarouselPrev();
+                }
+                @Override public void onCancelSwipe() {
+                    // Prepared peek retained for reuse; no stats.
+                }
+            });
+        }
+        if (btnAskPrev != null) {
+            btnAskPrev.setOnClickListener(v -> {
+                if (quizPan != null && canNavigateCarousel(false) && !quizPan.isGestureBusy()) {
+                    saveCurrentSlotUi();
+                    quizPan.animateCommit(false, null);
+                }
+            });
+        }
+        if (btnAskNext != null) {
+            btnAskNext.setOnClickListener(v -> {
+                if (quizPan != null && canNavigateCarousel(true) && !quizPan.isGestureBusy()) {
+                    saveCurrentSlotUi();
+                    quizPan.animateCommit(true, null);
+                }
+            });
+        }
         quizStatsBar = findViewById(R.id.quiz_stats_bar);
         refreshUiScale();
         applyQuizChrome();
         applyQuizTypeScale();
         // Fire-and-forget: upload any missing day batches (weeks/months OK).
+        // Profile pull is unlock/Setup-primary; fresh quiz start pulls below when no hold.
         Diag.syncDayBatchesOnOpen(this);
         quizStatsMood = findViewById(R.id.quiz_stats_mood);
         quizStatsAsked = findViewById(R.id.quiz_stats_asked);
@@ -300,6 +382,11 @@ public class QuizActivity extends Activity {
         }
 
         stats = Diag.stats(this);
+        boolean hadHeldAsk = prefs != null && prefs.hasHeldAsk();
+        // Fresh session: apply deferred tip curriculum before loading the pack/catalog.
+        if (!hadHeldAsk) {
+            net.clevertree.quizgate.telemetry.RemoteSettingsPull.applyPendingIfSafe(this);
+        }
         activePack = CurriculumStore.getActive(this);
         catalog = CatalogLoader.get(this);
         picker = new QuestionPicker(catalog, random);
@@ -313,7 +400,266 @@ public class QuizActivity extends Activity {
             // Digit-pad / MC e2e stays on equation entry UI.
             picker.preferFormat(RenderFormat.EQUATION);
         }
+        // Rotation / process restore: keep the same ask until answered — never startRound.
+        if (savedInstanceState != null && restoreHeldAsk(savedInstanceState)) {
+            return;
+        }
+        if (hadHeldAsk && restoreHeldAskFromPrefs()) {
+            // Held ask: do not pull/apply curriculum mid-question.
+            return;
+        }
+        // Background tip pull for next sessions; current pick uses prefs after pending apply.
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.maybePullAsync(this, "quiz_start");
         startRound(trigger);
+    }
+
+    @Override public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        // Manifest configChanges keeps this instance alive; re-fit chrome for land/port
+        // without picking a new question.
+        OverlayGate.apply(this);
+        refreshUiScale();
+        applyQuizChrome();
+        applyQuizTypeScale();
+        if (session == null || session.isEnded() || finishing || inTransition) return;
+        PresentedQuestion cur = session.getCurrent();
+        if (cur == null) return;
+        // Persist before any view rebuild — OEM recreate mid-rotate still recovers.
+        persistHeldAsk();
+        String digits = digitAnswer != null ? digitAnswer.value() : "";
+        boolean reveal = quizPanel == null || quizPanel.getVisibility() == View.VISIBLE;
+        // Rebind same PresentedQuestion (stable choice order + disabled set).
+        bindQuestion(cur, reveal);
+        restoreDigitBuffer(digits);
+        reapplyDisabledChoices();
+        Log.i(AlarmScheduler.TAG, "configChanged held qid=" + cur.id()
+                + " format=" + (cur.format != null ? cur.format.id : ""));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        persistHeldAsk();
+        if (session == null || session.isEnded() || finishing) return;
+        PresentedQuestion cur = session.getCurrent();
+        if (cur == null || cur.question == null) return;
+        outState.putBoolean(STATE_ASK_ACTIVE, true);
+        outState.putString(STATE_SESSION_ID, session.getSessionId());
+        outState.putString(STATE_TRIGGER, session.getTrigger());
+        outState.putLong(STATE_STARTED_AT, session.getStartedAt());
+        outState.putInt(STATE_MISS, session.getMissStreak());
+        outState.putInt(STATE_CORRECT_IN_ROUND, session.getCorrectInRound());
+        outState.putString(STATE_QID, cur.id());
+        outState.putString(STATE_FORMAT, cur.format != null ? cur.format.id : "");
+        outState.putString(STATE_SPOKEN, cur.spoken);
+        outState.putString(STATE_DISPLAY, cur.displaySymbolic);
+        outState.putString(STATE_CORRECT_CHOICE, cur.correctChoice);
+        outState.putBoolean(STATE_STATEMENT_TRUE, cur.statementTrue);
+        outState.putBoolean(STATE_PLAY_MODE, playMode);
+        outState.putLong(STATE_SHOWN_AT, questionShownAt);
+        if (digitAnswer != null && !digitAnswer.isEmpty()) {
+            outState.putString(STATE_DIGITS, digitAnswer.value());
+        }
+        if (heldChoiceOrder != null && !heldChoiceOrder.isEmpty()) {
+            outState.putIntegerArrayList(STATE_CHOICE_ORDER, new ArrayList<>(heldChoiceOrder));
+        }
+        if (!disabledChoices.isEmpty()) {
+            outState.putStringArrayList(STATE_DISABLED,
+                    new ArrayList<>(disabledChoices));
+        }
+    }
+
+    /**
+     * Rebuild session + UI for the saved ask. Returns false if the bundle is incomplete
+     * so the caller can fall through to {@link #startRound}.
+     */
+    private boolean restoreHeldAsk(Bundle state) {
+        if (state == null || !state.getBoolean(STATE_ASK_ACTIVE, false)) return false;
+        ArrayList<Integer> order = state.getIntegerArrayList(STATE_CHOICE_ORDER);
+        if (order != null) heldChoiceOrder = new ArrayList<>(order);
+        ArrayList<String> disabled = state.getStringArrayList(STATE_DISABLED);
+        disabledChoices.clear();
+        if (disabled != null) disabledChoices.addAll(disabled);
+        return applyHeldAsk(
+                state.getString(STATE_SESSION_ID),
+                state.getString(STATE_TRIGGER),
+                state.getLong(STATE_STARTED_AT, clock.nowMillis()),
+                state.getInt(STATE_MISS, 0),
+                state.getInt(STATE_CORRECT_IN_ROUND, 0),
+                state.getBoolean(STATE_PLAY_MODE, playMode),
+                state.getString(STATE_QID),
+                state.getString(STATE_FORMAT),
+                state.getString(STATE_SPOKEN),
+                state.getString(STATE_DISPLAY),
+                state.getString(STATE_CORRECT_CHOICE),
+                state.getBoolean(STATE_STATEMENT_TRUE, true),
+                state.getLong(STATE_SHOWN_AT, clock.nowMillis()),
+                state.getString(STATE_DIGITS, ""),
+                "bundle");
+    }
+
+    private boolean restoreHeldAskFromPrefs() {
+        if (prefs == null || !prefs.hasHeldAsk()) return false;
+        String orderCsv = prefs.getHeldAskChoiceOrder();
+        heldChoiceOrder = parseChoiceOrderCsv(orderCsv);
+        disabledChoices.clear();
+        return applyHeldAsk(
+                prefs.getHeldAskSessionId(),
+                prefs.getHeldAskTrigger(),
+                prefs.getHeldAskStartedAt(),
+                prefs.getHeldAskMiss(),
+                prefs.getHeldAskCorrectInRound(),
+                prefs.getHeldAskPlay(),
+                prefs.getHeldAskQid(),
+                prefs.getHeldAskFormat(),
+                prefs.getHeldAskSpoken(),
+                prefs.getHeldAskDisplay(),
+                prefs.getHeldAskCorrect(),
+                prefs.getHeldAskStatementTrue(),
+                prefs.getHeldAskShownAt(),
+                "",
+                "prefs");
+    }
+
+    private boolean applyHeldAsk(String sessionId, String trigger, long startedAt,
+                                 int miss, int correctInRound, boolean play,
+                                 String qid, String formatId, String spoken, String display,
+                                 String correctChoice, boolean statementTrue, long shownAt,
+                                 String digits, String source) {
+        if (qid == null || qid.isEmpty() || catalog == null) return false;
+        Question q = catalog.byId(qid);
+        if (q == null) return false;
+        RenderFormat fmt = RenderFormat.fromId(formatId);
+        if (fmt == null) fmt = RenderFormat.EQUATION;
+        PresentedQuestion hold = new PresentedQuestion(
+                q, fmt,
+                display != null ? display : q.symbolic,
+                spoken != null ? spoken : q.spoken,
+                correctChoice != null ? correctChoice : q.correct,
+                statementTrue);
+        if (sessionId == null || sessionId.isEmpty()) sessionId = UUID.randomUUID().toString();
+        if (trigger == null || trigger.isEmpty()) trigger = "interval";
+        if (startedAt <= 0L) startedAt = clock.nowMillis();
+        int roundSize = ScreenLockPolicy.lockRoundSize();
+        int maxWrong = activePack != null ? activePack.maxWrong : QuizSession.MAX_WRONG;
+        boolean consoling = activePack == null || activePack.consolingUnlock;
+        WrongBehavior wrong = WrongBehavior.fromId(
+                activePack != null ? activePack.wrongBehavior : null);
+        playMode = play;
+        session = QuizSession.continuing(
+                sessionId, trigger, startedAt, picker, roundSize, maxWrong, consoling, wrong,
+                hold, miss, correctInRound);
+        finishing = false;
+        unlockExitPrepared = false;
+        inTransition = false;
+        currentAnswered = false;
+        questionShownAt = shownAt > 0L ? shownAt : clock.nowMillis();
+        bindQuestion(hold);
+        restoreDigitBuffer(digits);
+        reapplyDisabledChoices();
+        persistHeldAsk();
+        Log.i(AlarmScheduler.TAG, "quiz ask held across recreate via=" + source
+                + " qid=" + qid + " format=" + fmt.id);
+        return true;
+    }
+
+    private void persistHeldAsk() {
+        if (prefs == null || session == null || session.isEnded() || finishing) return;
+        PresentedQuestion cur = session.getCurrent();
+        if (cur == null || cur.question == null) return;
+        prefs.holdActiveAsk(
+                session.getSessionId(),
+                session.getTrigger(),
+                session.getStartedAt(),
+                session.getMissStreak(),
+                session.getCorrectInRound(),
+                playMode,
+                cur.id(),
+                cur.format != null ? cur.format.id : "",
+                cur.spoken,
+                cur.displaySymbolic,
+                cur.correctChoice,
+                cur.statementTrue,
+                questionShownAt,
+                choiceOrderCsv());
+    }
+
+    private void clearHeldAsk() {
+        heldChoiceOrder = null;
+        disabledChoices.clear();
+        if (prefs != null) prefs.clearHeldAsk();
+        // Safe now: apply tip curriculum deferred while the ask was held.
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.applyPendingIfSafe(this);
+    }
+
+    private String choiceOrderCsv() {
+        if (heldChoiceOrder == null || heldChoiceOrder.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < heldChoiceOrder.size(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(heldChoiceOrder.get(i));
+        }
+        return sb.toString();
+    }
+
+    private static List<Integer> parseChoiceOrderCsv(String csv) {
+        if (csv == null || csv.isEmpty()) return null;
+        List<Integer> out = new ArrayList<>();
+        for (String p : csv.split(",")) {
+            try {
+                out.add(Integer.parseInt(p.trim()));
+            } catch (NumberFormatException ignored) {}
+        }
+        return out.isEmpty() ? null : out;
+    }
+
+    private void reapplyDisabledChoices() {
+        if (disabledChoices.isEmpty()) return;
+        for (String c : new ArrayList<>(disabledChoices)) {
+            disableWrongControl(findChoiceButton(c), c);
+        }
+    }
+
+    private Button findChoiceButton(String choice) {
+        if (choice == null) return null;
+        if (choices != null) {
+            Button b = findButtonWithChoice(choices, choice);
+            if (b != null) return b;
+        }
+        if (digitPad != null) {
+            return findButtonWithChoice(digitPad, choice);
+        }
+        return null;
+    }
+
+    private Button findButtonWithChoice(ViewGroup root, String choice) {
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View child = root.getChildAt(i);
+            if (child instanceof ViewGroup) {
+                Button nested = findButtonWithChoice((ViewGroup) child, choice);
+                if (nested != null) return nested;
+            }
+            if (child instanceof Button) {
+                Object tag = child.getTag(R.id.quiz_choice_token);
+                if (choice.equals(tag)) return (Button) child;
+                // Access pad / digit keys: text matches token.
+                CharSequence t = ((Button) child).getText();
+                if (t != null && AccessPad.normalizeToken(t.toString())
+                        .equals(AccessPad.normalizeToken(choice))) {
+                    return (Button) child;
+                }
+            }
+        }
+        return null;
+    }
+
+    private void restoreDigitBuffer(String digits) {
+        if (digits == null || digits.isEmpty() || digitAnswer == null) return;
+        digitAnswer.clear();
+        for (int i = 0; i < digits.length(); i++) {
+            char c = digits.charAt(i);
+            if (c >= '0' && c <= '9') digitAnswer.press(c - '0');
+        }
+        refreshSymbolic();
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -327,18 +673,20 @@ public class QuizActivity extends Activity {
         }
         String trigger = intent.getStringExtra(EXTRA_TRIGGER);
         if (trigger == null) trigger = TRIGGER_PLAY;
+        boolean adbForce = trigger.startsWith("adb_");
+        // Mid-ask: never replace the question (rotate/a11y reorder used to restart play).
+        if (session != null && !session.isEnded() && !finishing && !adbForce) {
+            Log.i(AlarmScheduler.TAG, "onNewIntent ignored — ask held qid="
+                    + (session.getCurrent() != null ? session.getCurrent().id() : "?")
+                    + " trigger=" + trigger);
+            return;
+        }
         playMode = TRIGGER_PLAY.equals(trigger);
         if (playMode) {
             HardGate.clearSessionQuiet(this);
             restorePreviousApp = false;
         }
         if (finishing || inTransition) return;
-        boolean adbForce = trigger.startsWith("adb_");
-        if (session != null && !session.isEnded()) {
-            // Soft-replace open play/lock while mid-question — ignore, except ADB smoke
-            // which must replace the round (singleInstance often delivers onNewIntent).
-            if (!playMode && !adbForce) return;
-        }
         if (intent.hasExtra("math_entry")) {
             prefs.setMathEntryMode(intent.getStringExtra("math_entry"));
         }
@@ -377,8 +725,14 @@ public class QuizActivity extends Activity {
         // Lock / wake / interval: one correct unlocks — never stack multi-question jails.
         // Play (widget): also one question so success can offer "another".
         int roundSize = ScreenLockPolicy.lockRoundSize();
+        WrongBehavior wrong = WrongBehavior.fromId(
+                activePack != null ? activePack.wrongBehavior : null);
+        clearHeldAsk();
+        slotUiByIndex.clear();
+        heldChoiceOrder = null;
+        disabledChoices.clear();
         session = new QuizSession(UUID.randomUUID().toString(), trigger, clock.nowMillis(), picker,
-                roundSize, activePack.maxWrong, activePack.consolingUnlock);
+                roundSize, activePack.maxWrong, activePack.consolingUnlock, wrong);
         finishing = false;
         unlockExitPrepared = false;
         inTransition = false;
@@ -390,6 +744,7 @@ public class QuizActivity extends Activity {
                 prefs.getResumePackage() != null, ""));
         logPresented("shown", session.getCurrent(), "", 0);
         bindQuestion(session.getCurrent());
+        persistHeldAsk();
     }
 
     @Override protected void onStop() {
@@ -413,6 +768,7 @@ public class QuizActivity extends Activity {
 
     @Override protected void onDestroy() {
         stopBalloonPulse();
+        cancelNavArm();
         if (mediaResumePending) {
             mediaResumePending = false;
             mediaGate.resumeAfterQuiz(this);
@@ -480,6 +836,15 @@ public class QuizActivity extends Activity {
     }
 
     private void bindQuestion(PresentedQuestion presented) {
+        bindQuestion(presented, true);
+    }
+
+    /**
+     * @param reveal when false, keep the panel invisible and leave any transition
+     *               overlay up — used so retry fade-out reveals the <em>next</em> ask
+     *               instead of flashing the previous one.
+     */
+    private void bindQuestion(PresentedQuestion presented, boolean reveal) {
         cancelAnswerHints();
         Question q = presented.question;
         spoken.setText(presented.spoken);
@@ -494,7 +859,8 @@ public class QuizActivity extends Activity {
                 || (!trueFalse && !choiceFormat
                 && "math".equals(q.type) && prefs.useDigitPadForMath());
         if (presented.displaySymbolic != null && !presented.displaySymbolic.isEmpty()) {
-            symbolicTemplate = trueFalse ? presented.displaySymbolic : q.symbolic;
+            // Prefer ask-time display (access _ blank / true-false → claim); not raw catalog.
+            symbolicTemplate = presented.displaySymbolic;
             symbolic.setVisibility(View.VISIBLE);
             if (trueFalse) {
                 symbolic.setText(presented.displaySymbolic);
@@ -530,18 +896,25 @@ public class QuizActivity extends Activity {
             choices.setVisibility(View.VISIBLE);
             buildMultipleChoice(q);
         }
-        quizPanel.setVisibility(View.VISIBLE);
-        quizPanel.setAlpha(1f);
-        hideTransitionOverlayImmediate();
         currentAnswered = false;
-        setSkipEnabled(true);
         applyQuizTypeScale();
         refreshQuizDayStats();
-        if (PerformanceMode.allowRichMotion(prefs)) {
-            startBalloonPulse(questionBalloon, BALLOON_INFLATED, 3);
-        }
-        if (choiceFormat) {
+        if (reveal) {
+            scheduleNavArm();
+            quizPanel.setVisibility(View.VISIBLE);
+            quizPanel.setAlpha(1f);
+            hideTransitionOverlayImmediate();
+            if (PerformanceMode.allowRichMotion(prefs)) {
+                startBalloonPulse(questionBalloon, BALLOON_INFLATED, 3);
+            }
+            // MC, pad, and T/F all share the idle correct-control pulse.
             scheduleAnswerHints(q);
+        } else {
+            // Laid out under the overlay; caller reveals after fade-out.
+            cancelNavArm();
+            setForwardNavArmed(false);
+            quizPanel.setVisibility(View.VISIBLE);
+            quizPanel.setAlpha(0f);
         }
     }
 
@@ -556,12 +929,41 @@ public class QuizActivity extends Activity {
             int margins = mlp == null ? dp(16) : mlp.topMargin + mlp.bottomMargin;
             statsReserve = quizStatsBar.getHeight() + margins;
         }
-        // Fit-first: never grow into clipping; may shrink on short screens.
-        uiScale = QuizUiScale.scaleToFit(
+        // Controls keep today's size; prompt text targets 2× then caps to viewport.
+        QuizUiScale.Scales scales = QuizUiScale.scalesToFit(
                 dm.widthPixels, dm.heightPixels, dm.density, statsReserve);
+        uiScale = scales.control;
+        textScale = scales.text;
     }
 
-    /** Size header/question/skip to the fit-constrained scale; formats rebuild with it. */
+    /** Cap prompt SP so a string never exceeds the quiz column width. */
+    private float fitPromptSp(float desiredSp, CharSequence sample) {
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        int colW = QuizUiScale.columnWidthPx(dm.widthPixels, uiScale);
+        String s = sample == null ? "" : sample.toString();
+        float approx = QuizUiScale.spFitWidthApprox(
+                desiredSp, colW, dm.density, s.length());
+        if (s.isEmpty() || colW <= 0) return approx;
+        android.graphics.Paint paint = new android.graphics.Paint();
+        paint.setTextSize(approx * dm.density);
+        if (paint.measureText(s) <= colW) return approx;
+        float lo = 8f;
+        float hi = approx;
+        float best = 8f;
+        for (int i = 0; i < 24; i++) {
+            float mid = (lo + hi) * 0.5f;
+            paint.setTextSize(mid * dm.density);
+            if (paint.measureText(s) <= colW) {
+                best = mid;
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        return best;
+    }
+
+    /** Size header/question/skip to the fit-constrained text scale; pad stays on uiScale. */
     private void applyQuizTypeScale() {
         refreshUiScale();
         float dens = getResources().getDisplayMetrics().density;
@@ -570,87 +972,180 @@ public class QuizActivity extends Activity {
                 dm.widthPixels, dm.heightPixels, dens);
         TextView header = findViewById(R.id.header);
         if (header != null) {
+            float sp = QuizUiScale.sp(compact ? 18f : 26f, textScale);
             header.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                    QuizUiScale.sp(compact ? 18f : 26f, uiScale));
+                    fitPromptSp(sp, header.getText()));
         }
         if (spoken != null) {
+            float sp = QuizUiScale.sp(compact ? 20f : 28f, textScale);
             spoken.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                    QuizUiScale.sp(compact ? 20f : 28f, uiScale));
+                    fitPromptSp(sp, spoken.getText()));
         }
         if (symbolic != null) {
+            float sp = QuizUiScale.sp(compact ? 24f : 36f, textScale);
             symbolic.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                    QuizUiScale.sp(compact ? 24f : 36f, uiScale));
+                    fitPromptSp(sp, symbolic.getText()));
         }
         if (digitAnswerView != null) {
+            float sp = QuizUiScale.sp(compact ? 32f : 44f, textScale);
             digitAnswerView.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                    QuizUiScale.sp(compact ? 32f : 44f, uiScale));
+                    fitPromptSp(sp, digitAnswerView.getText()));
             digitAnswerView.setMinHeight(QuizUiScale.scaledDp(
-                    compact ? 36 : 48, uiScale, dens));
+                    compact ? 36 : 48, textScale, dens));
         }
-        styleSkipButton();
+        refreshAskNavChrome();
     }
 
-    /** Skip stays tappable but within the fit budget (no oversized clip). */
-    private void styleSkipButton() {
-        if (btnSkipQuestion == null) return;
-        refreshUiScale();
-        float dens = getResources().getDisplayMetrics().density;
-        int screenW = getResources().getDisplayMetrics().widthPixels;
-        int colW = QuizUiScale.columnWidthPx(screenW, uiScale);
-        int h = QuizUiScale.scaledDp(QuizUiScale.BASE_SKIP_DP, uiScale, dens);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(colW, h);
-        lp.gravity = Gravity.CENTER_HORIZONTAL;
-        boolean compact = QuizUiScale.useCompactChrome(
-                screenW, getResources().getDisplayMetrics().heightPixels, dens);
-        lp.topMargin = QuizUiScale.scaledDp(compact ? 4 : 10, uiScale, dens);
-        lp.bottomMargin = QuizUiScale.scaledDp(compact ? 2 : 4, uiScale, dens);
-        btnSkipQuestion.setLayoutParams(lp);
-        if (btnSkipQuestion instanceof TextView) {
-            TextView skip = (TextView) btnSkipQuestion;
-            skip.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(18f, uiScale));
-            skip.setGravity(Gravity.CENTER);
-            skip.setPadding(
-                    QuizUiScale.scaledDp(16, uiScale, dens),
-                    QuizUiScale.scaledDp(8, uiScale, dens),
-                    QuizUiScale.scaledDp(16, uiScale, dens),
-                    QuizUiScale.scaledDp(8, uiScale, dens));
-            skip.setAlpha(0.88f);
-            GradientDrawable bg = new GradientDrawable();
-            bg.setCornerRadius(QuizUiScale.scaledDp(12, uiScale, dens));
-            bg.setStroke(QuizUiScale.scaledDp(2, uiScale, dens),
-                    getResources().getColor(R.color.button_stroke, getTheme()));
-            bg.setColor(getResources().getColor(R.color.skip_fill, getTheme()));
-            skip.setBackground(bg);
-            skip.setTextColor(getResources().getColor(R.color.header, getTheme()));
+    private static final class SlotUiState {
+        final List<Integer> choiceOrder;
+        final java.util.LinkedHashSet<String> disabled;
+        SlotUiState(List<Integer> order, java.util.LinkedHashSet<String> disabled) {
+            this.choiceOrder = order == null ? null : new ArrayList<>(order);
+            this.disabled = disabled == null
+                    ? new java.util.LinkedHashSet<>()
+                    : new java.util.LinkedHashSet<>(disabled);
         }
     }
 
-    /** Skip counts in stats, then immediately shows another ask (soft easier-format bias). */
-    private void onSkipQuestion() {
+    private boolean canNavigateCarousel(boolean forward) {
         if (session == null || session.isEnded() || finishing || inTransition || currentAnswered) {
+            return false;
+        }
+        if (quizPan != null && quizPan.isGestureBusy()) return false;
+        if (forward) {
+            return quizPan == null || quizPan.isForwardArmed();
+        }
+        return session.canGoPrev();
+    }
+
+    private void bindPeekForDirection(boolean towardNext) {
+        if (session == null) return;
+        PresentedQuestion peek = towardNext
+                ? session.peekOrPrepareNext()
+                : session.peekPrev();
+        bindPeekQuestion(peek);
+    }
+
+    private void bindPeekQuestion(PresentedQuestion q) {
+        if (peekSpoken == null) return;
+        if (q == null) {
+            peekSpoken.setText("");
+            if (peekSymbolic != null) {
+                peekSymbolic.setText("");
+                peekSymbolic.setVisibility(View.GONE);
+            }
             return;
         }
-        PresentedQuestion cur = session.getCurrent();
-        if (cur == null) return;
-        cancelAnswerHints();
-        setSkipEnabled(false);
-        setDigitPadEnabled(false);
-        if (playMode && timeEarnActive) {
-            ensureTimeEarnPolicy().recordSkip();
+        peekSpoken.setText(q.spoken);
+        if (peekSymbolic != null) {
+            if (q.displaySymbolic != null && !q.displaySymbolic.isEmpty()) {
+                peekSymbolic.setText(q.displaySymbolic);
+                peekSymbolic.setVisibility(View.VISIBLE);
+            } else {
+                peekSymbolic.setText("");
+                peekSymbolic.setVisibility(View.GONE);
+            }
         }
-        logPresented("skipped", cur, "", session.getMissStreak());
-        currentAnswered = true;
-        PresentedQuestion next = session.skip();
-        currentAnswered = false;
-        bindQuestion(next);
-        logPresented("shown", next, "", session.getMissStreak());
     }
 
-    private void setSkipEnabled(boolean enabled) {
-        if (btnSkipQuestion == null) return;
-        btnSkipQuestion.setEnabled(enabled);
-        btnSkipQuestion.setClickable(enabled);
-        btnSkipQuestion.setAlpha(enabled ? 0.72f : 0.35f);
+    private void saveCurrentSlotUi() {
+        if (session == null) return;
+        int idx = session.getHistoryIndex();
+        slotUiByIndex.put(idx, new SlotUiState(heldChoiceOrder, disabledChoices));
+    }
+
+    private void restoreSlotUi(int idx) {
+        SlotUiState st = slotUiByIndex.get(idx);
+        heldChoiceOrder = null;
+        disabledChoices.clear();
+        if (st != null) {
+            heldChoiceOrder = st.choiceOrder;
+            disabledChoices.addAll(st.disabled);
+        }
+    }
+
+    /** Committed forward settle: skip once if leaving unanswered, then bind neighbor. */
+    private void settleCarouselForward() {
+        if (session == null || session.isEnded() || finishing || inTransition) return;
+        PresentedQuestion leaving = session.getCurrent();
+        if (leaving == null) return;
+        saveCurrentSlotUi();
+        cancelAnswerHints();
+        cancelNavArm();
+        setDigitPadEnabled(false);
+        if (!currentAnswered && session.markSkippedOnce(leaving.id())) {
+            if (playMode && timeEarnActive) {
+                ensureTimeEarnPolicy().recordSkip();
+            }
+            logPresented("skipped", leaving, "", session.getMissStreak());
+        }
+        currentAnswered = false;
+        PresentedQuestion next = session.commitForward();
+        restoreSlotUi(session.getHistoryIndex());
+        bindQuestion(next);
+        persistHeldAsk();
+        logPresented("shown", next, "", session.getMissStreak());
+        refreshAskNavChrome();
+    }
+
+    private void settleCarouselPrev() {
+        if (session == null || session.isEnded() || finishing || inTransition) return;
+        if (!session.canGoPrev()) return;
+        saveCurrentSlotUi();
+        cancelAnswerHints();
+        cancelNavArm();
+        setDigitPadEnabled(false);
+        currentAnswered = false;
+        PresentedQuestion prev = session.commitPrev();
+        restoreSlotUi(session.getHistoryIndex());
+        bindQuestion(prev);
+        persistHeldAsk();
+        refreshAskNavChrome();
+    }
+
+    private void setForwardNavArmed(boolean armed) {
+        if (quizPan != null) quizPan.setForwardArmed(armed);
+        refreshAskNavChrome();
+    }
+
+    /** Disarm forward nav, then re-arm after {@link #NAV_ARM_DELAY_MS}. */
+    private void scheduleNavArm() {
+        setForwardNavArmed(false);
+        cancelNavArm();
+        navArmRunnable = () -> {
+            navArmRunnable = null;
+            if (!finishing && !inTransition && !currentAnswered
+                    && session != null && !session.isEnded()) {
+                setForwardNavArmed(true);
+            }
+        };
+        handler.postDelayed(navArmRunnable, NAV_ARM_DELAY_MS);
+    }
+
+    private void cancelNavArm() {
+        if (navArmRunnable != null) {
+            handler.removeCallbacks(navArmRunnable);
+            navArmRunnable = null;
+        }
+    }
+
+    private void refreshAskNavChrome() {
+        boolean back = session != null && !session.isEnded() && session.canGoPrev()
+                && !finishing && !inTransition;
+        boolean fwd = canNavigateCarousel(true);
+        if (btnAskPrev != null) {
+            btnAskPrev.setEnabled(back);
+            btnAskPrev.setClickable(back);
+            btnAskPrev.setAlpha(back ? 0.55f : 0.2f);
+            btnAskPrev.setVisibility(View.VISIBLE);
+        }
+        if (btnAskNext != null) {
+            boolean showFwd = session != null && !session.isEnded() && !finishing && !inTransition;
+            btnAskNext.setEnabled(fwd);
+            btnAskNext.setClickable(fwd);
+            btnAskNext.setAlpha(fwd ? 0.55f : 0.2f);
+            btnAskNext.setVisibility(showFwd ? View.VISIBLE : View.INVISIBLE);
+        }
     }
 
     private void refreshQuizDayStats() {
@@ -702,9 +1197,15 @@ public class QuizActivity extends Activity {
 
     private void buildMultipleChoice(Question q) {
         hintCorrectButton = null;
-        List<Integer> order = new ArrayList<>();
-        for (int i = 0; i < q.choices.size(); i++) order.add(i);
-        Collections.shuffle(order, random);
+        List<Integer> order;
+        if (heldChoiceOrder != null && heldChoiceOrder.size() == q.choices.size()) {
+            order = new ArrayList<>(heldChoiceOrder);
+        } else {
+            order = new ArrayList<>();
+            for (int i = 0; i < q.choices.size(); i++) order.add(i);
+            Collections.shuffle(order, random);
+            heldChoiceOrder = new ArrayList<>(order);
+        }
 
         refreshUiScale();
         float dens = getResources().getDisplayMetrics().density;
@@ -726,17 +1227,22 @@ public class QuizActivity extends Activity {
                 Button btn = styleChoiceButton(q.displayLabel(idx), colors.forChoice(q.type, choice),
                         colW, tile, false);
                 if (q.isCorrect(choice)) hintCorrectButton = btn;
-                btn.setOnClickListener(v -> onChoice(choice));
+                btn.setTag(R.id.quiz_choice_token, choice);
+                btn.setOnClickListener(v -> onChoice(choice, btn));
                 choices.addView(btn);
             }
             return;
         }
 
         // 2×2 grid of large tiles (4 options).
+        choices.setClipChildren(false);
+        choices.setClipToPadding(false);
         for (int row = 0; row < 2; row++) {
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER);
+            line.setClipChildren(false);
+            line.setClipToPadding(false);
             LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             line.setLayoutParams(lineLp);
@@ -748,7 +1254,8 @@ public class QuizActivity extends Activity {
                 Button btn = styleChoiceButton(q.displayLabel(idx), colors.forChoice(q.type, choice),
                         tile, tile, true);
                 if (q.isCorrect(choice)) hintCorrectButton = btn;
-                btn.setOnClickListener(v -> onChoice(choice));
+                btn.setTag(R.id.quiz_choice_token, choice);
+                btn.setOnClickListener(v -> onChoice(choice, btn));
                 LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) btn.getLayoutParams();
                 lp.setMargins(gap, gap, gap, gap);
                 btn.setLayoutParams(lp);
@@ -760,21 +1267,32 @@ public class QuizActivity extends Activity {
 
     /** Pickles-style True/False: green check + red X (not digit pad). */
     private void buildTrueFalseChoices() {
+        hintCorrectButton = null;
         refreshUiScale();
         int colW = QuizUiScale.columnWidthPx(
                 getResources().getDisplayMetrics().widthPixels, uiScale);
+        choices.setClipChildren(false);
+        choices.setClipToPadding(false);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER);
+        row.setClipChildren(false);
+        row.setClipToPadding(false);
         LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                 colW, LinearLayout.LayoutParams.WRAP_CONTENT);
         rowLp.gravity = Gravity.CENTER_HORIZONTAL;
         row.setLayoutParams(rowLp);
 
-        row.addView(styleTrueFalseButton(getString(R.string.choice_true_mark),
-                Color.parseColor("#27AE60"), PresentedQuestion.CHOICE_TRUE));
-        row.addView(styleTrueFalseButton(getString(R.string.choice_false_mark),
-                Color.parseColor("#E74C3C"), PresentedQuestion.CHOICE_FALSE));
+        String correct = session != null && session.getCurrent() != null
+                ? session.getCurrent().correctChoice : null;
+        Button trueBtn = styleTrueFalseButton(getString(R.string.choice_true_mark),
+                Color.parseColor("#27AE60"), PresentedQuestion.CHOICE_TRUE);
+        Button falseBtn = styleTrueFalseButton(getString(R.string.choice_false_mark),
+                Color.parseColor("#E74C3C"), PresentedQuestion.CHOICE_FALSE);
+        if (PresentedQuestion.CHOICE_TRUE.equals(correct)) hintCorrectButton = trueBtn;
+        if (PresentedQuestion.CHOICE_FALSE.equals(correct)) hintCorrectButton = falseBtn;
+        row.addView(trueBtn);
+        row.addView(falseBtn);
         choices.addView(row);
     }
 
@@ -788,7 +1306,10 @@ public class QuizActivity extends Activity {
         Button btn = new Button(this);
         btn.setText(mark);
         btn.setAllCaps(false);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(land ? 28f : 36f, uiScale));
+        // Marks stay ≤2× control so oval tiles do not clip when prompts max-out.
+        float markScale = Math.min(textScale, uiScale * QuizUiScale.TEXT_MULT);
+        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP,
+                QuizUiScale.sp(land ? 28f : 36f, markScale));
         btn.setTextColor(Color.WHITE);
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
@@ -796,6 +1317,7 @@ public class QuizActivity extends Activity {
         bg.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
                 getResources().getColor(R.color.button_stroke, getTheme()));
         btn.setBackground(bg);
+        btn.setTag(bg); // idle hint stroke pulse
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
         int m = QuizUiScale.scaledDp(land ? 8 : 12, uiScale, dens);
         lp.setMargins(m, m, m, m);
@@ -803,13 +1325,14 @@ public class QuizActivity extends Activity {
         btn.setGravity(Gravity.CENTER);
         btn.setContentDescription(PresentedQuestion.CHOICE_TRUE.equals(choice)
                 ? getString(R.string.choice_true) : getString(R.string.choice_false));
-        btn.setOnClickListener(v -> onChoice(choice));
+        btn.setTag(R.id.quiz_choice_token, choice);
+        btn.setOnClickListener(v -> onChoice(choice, btn));
         return btn;
     }
 
     /**
      * Stats chrome at the bottom; quiz column centered in the remaining band.
-     * Kids can still pan in 2D; {@link QuizPanView} snaps back if dragged too far.
+     * Overlay/PiP clearance is MediaGate + OverlayGate + Accessibility — not drag.
      */
     private void applyQuizChrome() {
         if (quizStatsBar != null) {
@@ -827,9 +1350,11 @@ public class QuizActivity extends Activity {
             quizStatsBar.post(() -> {
                 syncPanEdgeReserves();
                 // Re-fit once stats height is known so scale never assumes a short bar.
-                float before = uiScale;
+                float beforeC = uiScale;
+                float beforeT = textScale;
                 refreshUiScale();
-                if (Math.abs(before - uiScale) > 0.01f) {
+                if (Math.abs(beforeC - uiScale) > 0.01f
+                        || Math.abs(beforeT - textScale) > 0.01f) {
                     applyQuizTypeScale();
                 }
             });
@@ -857,6 +1382,7 @@ public class QuizActivity extends Activity {
 
     private void buildDigitPad() {
         // rows: 1 2 3 / 4 5 6 / 7 8 9 / Clear 0 OK — sizes follow fit-constrained uiScale
+        hintCorrectButton = null;
         refreshUiScale();
         float dens = getResources().getDisplayMetrics().density;
         boolean land = getResources().getConfiguration().orientation
@@ -876,15 +1402,29 @@ public class QuizActivity extends Activity {
                 {7, 8, 9},
                 {-1, 0, -2} // -1 clear, -2 enter/OK
         };
+        // Next digit to type (multi-digit RHS); empty buffer → first digit.
+        String correct = session != null && session.getCurrent() != null
+                ? session.getCurrent().correctChoice : null;
+        String typed = digitAnswer != null ? digitAnswer.value() : "";
+        Integer hintDigit = null;
+        if (correct != null && correct.matches("\\d+")
+                && typed.length() < correct.length()
+                && correct.startsWith(typed)) {
+            hintDigit = correct.charAt(typed.length()) - '0';
+        }
         int padW = QuizUiScale.columnWidthPx(screenW, uiScale);
         LinearLayout.LayoutParams padLp = new LinearLayout.LayoutParams(
                 padW, LinearLayout.LayoutParams.WRAP_CONTENT);
         padLp.gravity = Gravity.CENTER_HORIZONTAL;
         digitPad.setLayoutParams(padLp);
+        digitPad.setClipChildren(false);
+        digitPad.setClipToPadding(false);
         for (int[] row : rows) {
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER);
+            line.setClipChildren(false);
+            line.setClipToPadding(false);
             LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             line.setLayoutParams(lineLp);
@@ -899,16 +1439,19 @@ public class QuizActivity extends Activity {
                         getResources().getColor(R.color.button_stroke, getTheme()));
                 bg.setColor(getResources().getColor(R.color.button, getTheme()));
                 btn.setBackground(bg);
+                btn.setTag(bg); // idle hint stroke pulse
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, keyH, 1f);
                 lp.setMargins(keyMargin, keyMargin, keyMargin, keyMargin);
                 btn.setLayoutParams(lp);
                 if (key >= 0) {
                     btn.setText(String.valueOf(key));
+                    if (hintDigit != null && key == hintDigit) hintCorrectButton = btn;
                     final int d = key;
                     btn.setOnClickListener(v -> {
                         digitAnswer.press(d);
                         refreshDigitAnswer();
                         refreshSymbolic();
+                        maybeRetargetDigitPadHint();
                         maybeAutoSubmitDigit();
                     });
                 } else if (key == -1) {
@@ -918,6 +1461,7 @@ public class QuizActivity extends Activity {
                         digitAnswer.clear();
                         refreshDigitAnswer();
                         refreshSymbolic();
+                        maybeRetargetDigitPadHint();
                     });
                 } else {
                     btn.setText("OK");
@@ -932,11 +1476,44 @@ public class QuizActivity extends Activity {
         if (quizPan != null) quizPan.requestLayout();
     }
 
+    /** After a digit press/clear, move the idle hint to the next needed key. */
+    private void maybeRetargetDigitPadHint() {
+        if (digitPad == null || digitPad.getVisibility() != View.VISIBLE || accessPadMode) return;
+        String correct = session != null && session.getCurrent() != null
+                ? session.getCurrent().correctChoice : null;
+        if (correct == null || !correct.matches("\\d+")) return;
+        String typed = digitAnswer != null ? digitAnswer.value() : "";
+        cancelAnswerHints();
+        hintCorrectButton = null;
+        if (typed.length() >= correct.length() || !correct.startsWith(typed)) {
+            return;
+        }
+        int need = correct.charAt(typed.length()) - '0';
+        for (int i = 0; i < digitPad.getChildCount(); i++) {
+            View row = digitPad.getChildAt(i);
+            if (!(row instanceof ViewGroup)) continue;
+            ViewGroup line = (ViewGroup) row;
+            for (int j = 0; j < line.getChildCount(); j++) {
+                View child = line.getChildAt(j);
+                if (!(child instanceof Button)) continue;
+                Button btn = (Button) child;
+                CharSequence t = btn.getText();
+                if (t != null && t.length() == 1 && t.charAt(0) == ('0' + need)) {
+                    hintCorrectButton = btn;
+                    PresentedQuestion pq = session.getCurrent();
+                    if (pq != null) scheduleAnswerHints(pq.question);
+                    return;
+                }
+            }
+        }
+    }
+
     /**
      * Shared pad for access packs: letter or digit glyphs, single-key submit,
-     * up to {@link #ACCESS_PAD_MAX_FAILS} tries → one stats outcome.
+     * up to {@link #ACCESS_PAD_MAX_FAILS} local greys → one stats wrong outcome.
      */
     private void buildAccessPad(Question q) {
+        hintCorrectButton = null;
         refreshUiScale();
         float dens = getResources().getDisplayMetrics().density;
         boolean land = getResources().getConfiguration().orientation
@@ -949,7 +1526,9 @@ public class QuizActivity extends Activity {
                 uiScale, dens);
         float keySp = QuizUiScale.sp(compact ? 22f : 28f, uiScale);
         int keyMargin = QuizUiScale.scaledDp(compact ? 1 : 4, uiScale, dens);
-        List<String> glyphs = AccessPad.glyphsFor(q, prefs.getCurriculumLevel(), new Random());
+        String packForPad = CurriculumIds.fromQuestionIdOr(q.id, prefs.getActiveCurriculumId());
+        List<String> glyphs = AccessPad.glyphsFor(q,
+                prefs.getPackCurriculumLevel(packForPad), new Random());
         boolean letterPad = AccessPad.isLetterToken(q.correct);
         // 3×3 for letters (A–I / window); 3×3 + bottom 0-only row omitted for letters.
         // Digits: 1–9 then optional 0 as 4th row center (phone layout without Clear/OK).
@@ -958,6 +1537,8 @@ public class QuizActivity extends Activity {
                 padW, LinearLayout.LayoutParams.WRAP_CONTENT);
         padLp.gravity = Gravity.CENTER_HORIZONTAL;
         digitPad.setLayoutParams(padLp);
+        digitPad.setClipChildren(false);
+        digitPad.setClipToPadding(false);
 
         List<String> grid = new ArrayList<>();
         String zeroGlyph = null;
@@ -973,12 +1554,14 @@ public class QuizActivity extends Activity {
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER);
+            line.setClipChildren(false);
+            line.setClipToPadding(false);
             line.setLayoutParams(new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
             for (int c = 0; c < cols; c++) {
                 int idx = i + c;
                 if (idx >= grid.size()) break;
-                line.addView(makeAccessPadKey(grid.get(idx), keyH, keySp, keyMargin, dens, land));
+                line.addView(makeAccessPadKey(grid.get(idx), keyH, keySp, keyMargin, dens, land, q));
             }
             digitPad.addView(line);
         }
@@ -986,13 +1569,15 @@ public class QuizActivity extends Activity {
             LinearLayout line = new LinearLayout(this);
             line.setOrientation(LinearLayout.HORIZONTAL);
             line.setGravity(Gravity.CENTER);
+            line.setClipChildren(false);
+            line.setClipToPadding(false);
             line.setLayoutParams(new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
             // spacer | 0 | spacer
             View sp1 = new View(this);
             sp1.setLayoutParams(new LinearLayout.LayoutParams(0, keyH, 1f));
             line.addView(sp1);
-            line.addView(makeAccessPadKey(zeroGlyph, keyH, keySp, keyMargin, dens, land));
+            line.addView(makeAccessPadKey(zeroGlyph, keyH, keySp, keyMargin, dens, land, q));
             View sp2 = new View(this);
             sp2.setLayoutParams(new LinearLayout.LayoutParams(0, keyH, 1f));
             line.addView(sp2);
@@ -1002,7 +1587,7 @@ public class QuizActivity extends Activity {
     }
 
     private Button makeAccessPadKey(String glyph, int keyH, float keySp, int keyMargin,
-                                    float dens, boolean land) {
+                                    float dens, boolean land, Question q) {
         Button btn = new Button(this);
         btn.setAllCaps(false);
         btn.setText(glyph);
@@ -1014,11 +1599,15 @@ public class QuizActivity extends Activity {
                 getResources().getColor(R.color.button_stroke, getTheme()));
         bg.setColor(getResources().getColor(R.color.button, getTheme()));
         btn.setBackground(bg);
-        btn.setTag(bg);
+        btn.setTag(bg); // idle hint stroke pulse
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, keyH, 1f);
         lp.setMargins(keyMargin, keyMargin, keyMargin, keyMargin);
         btn.setLayoutParams(lp);
         final String token = glyph;
+        btn.setTag(R.id.quiz_choice_token, AccessPad.normalizeToken(glyph));
+        if (q != null && AccessPad.normalizeToken(glyph).equals(AccessPad.normalizeToken(q.correct))) {
+            hintCorrectButton = btn;
+        }
         btn.setOnClickListener(v -> onAccessPadKey(btn, token));
         return btn;
     }
@@ -1035,17 +1624,17 @@ public class QuizActivity extends Activity {
         // Show pressed glyph in the answer readout
         digitAnswerView.setText(choice);
         if (symbolicTemplate != null && !symbolicTemplate.isEmpty()) {
-            symbolic.setText(symbolicTemplate.replace("_", choice));
+            symbolic.setText(fillSymbolicBlank(symbolicTemplate, choice));
         }
         if (q.isCorrect(choice)) {
             // Success flash on the correct key, then submit once (outcome correct).
             flashAccessPadSuccess(btn, () -> {
                 setDigitPadEnabled(false);
-                onChoice(choice);
+                onChoice(choice, btn);
             });
             return;
         }
-        // Wrong: disable immediately; error anim; other keys stay clickable.
+        // Wrong: grey key locally; after N fails submit one wrong (fill-in advances).
         btn.setEnabled(false);
         btn.setAlpha(0.35f);
         accessPadFails++;
@@ -1056,7 +1645,7 @@ public class QuizActivity extends Activity {
         if (accessPadFails >= ACCESS_PAD_MAX_FAILS) {
             setDigitPadEnabled(false);
             // One wrong outcome only — not per-key stats.
-            onChoice(choice);
+            onChoice(choice, btn);
         }
     }
 
@@ -1127,8 +1716,11 @@ public class QuizActivity extends Activity {
         Button btn = new Button(this);
         btn.setText(label);
         btn.setAllCaps(false);
+        // Choice glyphs ≤2× control — tile height stays on uiScale (pad-sized).
+        float labelScale = Math.min(textScale, uiScale * QuizUiScale.TEXT_MULT);
         btn.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                QuizUiScale.sp(gridTile ? (compact ? 28f : 34f) : (compact ? 22f : 26f), uiScale));
+                QuizUiScale.sp(gridTile ? (compact ? 28f : 34f) : (compact ? 22f : 26f),
+                        labelScale));
         btn.setTextColor(getResources().getColor(R.color.header, getTheme()));
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(QuizUiScale.scaledDp(gridTile ? 22 : 18, uiScale, dens));
@@ -1148,7 +1740,10 @@ public class QuizActivity extends Activity {
     }
 
     private void scheduleAnswerHints(Question q) {
+        // Keep the correct control pointer; only cancel pending pulses / restore stroke.
+        Button keep = hintCorrectButton;
         cancelAnswerHints();
+        hintCorrectButton = keep;
         int todayRight = 0;
         try {
             if (stats != null) {
@@ -1156,20 +1751,52 @@ public class QuizActivity extends Activity {
             }
         } catch (Exception ignored) {}
         boolean rich = PerformanceMode.allowRichMotion(prefs);
+        // first-access L0: always-on hints for UI basics. L1+: configured mode.
+        // First pulse delay is random 1–5s so the wait cannot be gamed.
+        String mode = prefs.getHintMode();
+        String hintPack = q == null ? prefs.getActiveCurriculumId()
+                : CurriculumIds.fromQuestionIdOr(q.id, prefs.getActiveCurriculumId());
+        int faLevel = prefs.getPackCurriculumLevel(CurriculumIds.FIRST_ACCESS);
+        if (faLevel <= 0 && (CurriculumIds.FIRST_ACCESS.equals(hintPack)
+                || CurriculumIds.FIRST_ACCESS.equals(prefs.getActiveCurriculumId()))) {
+            mode = AnswerHintPolicy.MODE_ALWAYS;
+        }
+        int delayMs = AnswerHintPolicy.sampleDelayMs(random);
         hintConfig = AnswerHintPolicy.resolve(
-                prefs.getHintMode(), todayRight, rich,
-                prefs.getHintDelayMs(), prefs.getHintPulseMs(), prefs.getHintPeriodMs(),
+                mode, todayRight, rich,
+                delayMs, prefs.getHintPulseMs(), prefs.getHintPeriodMs(),
                 prefs.getHintStrongAfterMs(), prefs.getHintBlocksAfterMs(),
                 prefs.isHintBlocksEnabled());
         if (!hintConfig.enabled || hintCorrectButton == null) return;
         hintStrongDone = false;
         hintBlocksDone = false;
+        // Persistent accent outline so pad keys (not only MC tiles) read as hinted
+        // even between soft pulses.
+        applyHintIdleStroke(hintCorrectButton, true);
         handler.postDelayed(hintSoftPulseTick, hintConfig.delayMs);
         if (hintConfig.strongEnabled) {
             handler.postDelayed(hintStrongTick, hintConfig.strongAfterMs);
         }
-        if (hintConfig.blocksEnabled && AnswerHintPolicy.parseAddends(q.symbolic) != null) {
+        // Count-blocks only for math addend equations (not access sequences / pad).
+        if (hintConfig.blocksEnabled && q != null
+                && AnswerHintPolicy.parseAddends(q.symbolic) != null) {
             handler.postDelayed(hintBlocksTick, hintConfig.blocksAfterMs);
+        }
+    }
+
+    /** Accent (hinted) vs normal stroke on a GradientDrawable-tagged control. */
+    private void applyHintIdleStroke(Button btn, boolean hinted) {
+        if (btn == null) return;
+        Object tag = btn.getTag();
+        if (!(tag instanceof GradientDrawable)) return;
+        float dens = getResources().getDisplayMetrics().density;
+        GradientDrawable bg = (GradientDrawable) tag;
+        if (hinted) {
+            bg.setStroke(QuizUiScale.scaledDp(6, uiScale, dens),
+                    getResources().getColor(R.color.accent_dark, getTheme()));
+        } else {
+            bg.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
+                    getResources().getColor(R.color.button_stroke, getTheme()));
         }
     }
 
@@ -1181,12 +1808,8 @@ public class QuizActivity extends Activity {
             hintCorrectButton.animate().cancel();
             hintCorrectButton.setScaleX(1f);
             hintCorrectButton.setScaleY(1f);
-            Object tag = hintCorrectButton.getTag();
-            if (tag instanceof GradientDrawable) {
-                ((GradientDrawable) tag).setStroke(
-                        QuizUiScale.scaledDp(3, uiScale, getResources().getDisplayMetrics().density),
-                        getResources().getColor(R.color.button_stroke, getTheme()));
-            }
+            clearHintOverlay(hintCorrectButton);
+            applyHintIdleStroke(hintCorrectButton, false);
         }
         if (countBlocksRow != null) {
             ViewGroup parent = (ViewGroup) countBlocksRow.getParent();
@@ -1204,14 +1827,23 @@ public class QuizActivity extends Activity {
         float dens = getResources().getDisplayMetrics().density;
         Object tag = btn.getTag();
         final GradientDrawable bg = tag instanceof GradientDrawable ? (GradientDrawable) tag : null;
-        final int stroke = QuizUiScale.scaledDp(3, uiScale, dens);
-        final int fat = QuizUiScale.scaledDp(7, uiScale, dens);
-        final int strokeColor = getResources().getColor(R.color.button_stroke, getTheme());
+        final int fat = QuizUiScale.scaledDp(8, uiScale, dens);
         final int accent = getResources().getColor(R.color.accent_dark, getTheme());
-        if (bg != null) bg.setStroke(fat, accent);
+        final int fillNormal = getResources().getColor(R.color.button, getTheme());
+        final int fillPulse = getResources().getColor(R.color.accent, getTheme());
+        if (bg != null) {
+            bg.setStroke(fat, accent);
+            bg.setColor(fillPulse);
+            btn.setTextColor(Color.WHITE);
+        }
+        // Pad/MC keys scale past their cell — unclip every ancestor or edges shear off.
+        // Use elevation (not bringToFront): LinearLayout treats bringToFront as a
+        // child reorder and shuffled digit-pad rows (456 dropped below OK).
+        allowHintScaleOverflow(btn);
+        raiseHintOverlay(btn);
         btn.animate().cancel();
         btn.animate()
-                .scaleX(1.12f).scaleY(1.12f)
+                .scaleX(1.18f).scaleY(1.18f)
                 .setDuration(pulse / 2)
                 .setInterpolator(new OvershootInterpolator())
                 .withEndAction(() -> btn.animate()
@@ -1219,7 +1851,14 @@ public class QuizActivity extends Activity {
                         .setDuration(pulse / 2)
                         .setInterpolator(new DecelerateInterpolator())
                         .withEndAction(() -> {
-                            if (bg != null) bg.setStroke(stroke, strokeColor);
+                            clearHintOverlay(btn);
+                            if (bg != null) {
+                                bg.setColor(fillNormal);
+                                btn.setTextColor(getResources().getColor(
+                                        R.color.header, getTheme()));
+                                // Keep accent outline between pulses while hints are on.
+                                applyHintIdleStroke(btn, true);
+                            }
                             if (hintConfig.enabled && hintConfig.softRepeat
                                     && !currentAnswered && !finishing) {
                                 handler.postDelayed(hintSoftPulseTick, hintConfig.periodMs);
@@ -1244,6 +1883,8 @@ public class QuizActivity extends Activity {
         final int accent = getResources().getColor(R.color.accent_dark, getTheme());
         final float baseSp = btn.getTextSize() / dens;
         if (bg != null) bg.setStroke(fat, accent);
+        allowHintScaleOverflow(btn);
+        raiseHintOverlay(btn);
         btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, baseSp * 1.45f);
         btn.animate().cancel();
         btn.animate()
@@ -1255,12 +1896,75 @@ public class QuizActivity extends Activity {
                         .setDuration(380)
                         .setInterpolator(new DecelerateInterpolator())
                         .withEndAction(() -> {
+                            clearHintOverlay(btn);
                             btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, baseSp);
                             btn.setText(label);
                             if (bg != null) bg.setStroke(stroke, strokeColor);
                         })
                         .start())
                 .start();
+    }
+
+    /** Draw above siblings without changing LinearLayout child order. */
+    private void raiseHintOverlay(View btn) {
+        if (btn == null) return;
+        btn.setElevation(24f);
+        btn.setTranslationZ(24f);
+        ViewParent p = btn.getParent();
+        if (p instanceof View) {
+            ((View) p).setElevation(12f);
+            ((View) p).setTranslationZ(12f);
+        }
+    }
+
+    private void clearHintOverlay(View btn) {
+        if (btn == null) return;
+        btn.setElevation(0f);
+        btn.setTranslationZ(0f);
+        ViewParent p = btn.getParent();
+        if (p instanceof View) {
+            ((View) p).setElevation(0f);
+            ((View) p).setTranslationZ(0f);
+        }
+    }
+
+    /**
+     * Hint pulses scale keys/tiles past their layout box. Android clips by default
+     * on every {@link ViewGroup}, including pad rows — walk up and disable clipping.
+     */
+    private void allowHintScaleOverflow(View from) {
+        View v = from;
+        while (v != null) {
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                g.setClipChildren(false);
+                g.setClipToPadding(false);
+            }
+            ViewParent p = v.getParent();
+            v = p instanceof View ? (View) p : null;
+        }
+        if (digitPad != null) {
+            digitPad.setClipChildren(false);
+            digitPad.setClipToPadding(false);
+            for (int i = 0; i < digitPad.getChildCount(); i++) {
+                View row = digitPad.getChildAt(i);
+                if (row instanceof ViewGroup) {
+                    ((ViewGroup) row).setClipChildren(false);
+                    ((ViewGroup) row).setClipToPadding(false);
+                }
+            }
+        }
+        if (choices != null) {
+            choices.setClipChildren(false);
+            choices.setClipToPadding(false);
+            for (int i = 0; i < choices.getChildCount(); i++) {
+                View row = choices.getChildAt(i);
+                if (row instanceof ViewGroup) {
+                    ((ViewGroup) row).setClipChildren(false);
+                    ((ViewGroup) row).setClipToPadding(false);
+                }
+            }
+        }
     }
 
     private void runHintCountBlocks() {
@@ -1271,40 +1975,81 @@ public class QuizActivity extends Activity {
         int[] add = AnswerHintPolicy.parseAddends(pq.question.symbolic);
         if (add == null) return;
         hintBlocksDone = true;
-        ensureCountBlocksRow();
-        countBlocksRow.removeAllViews();
         float dens = getResources().getDisplayMetrics().density;
-        int block = QuizUiScale.scaledDp(14, uiScale, dens);
-        int gap = QuizUiScale.scaledDp(3, uiScale, dens);
-        int colorA = Color.parseColor("#3498DB");
-        int colorB = Color.parseColor("#E87A2E");
-        int colorEq = Color.parseColor("#27AE60");
-        appendBlockGroup(countBlocksRow, add[0], colorA, block, gap);
-        appendPlusLabel(countBlocksRow);
-        appendBlockGroup(countBlocksRow, add[1], colorB, block, gap);
-        TextView eq = new TextView(this);
-        eq.setText(" = ");
-        eq.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(22f, uiScale));
-        eq.setTextColor(getResources().getColor(R.color.header, getTheme()));
-        countBlocksRow.addView(eq);
-        appendBlockGroup(countBlocksRow, add[0] + add[1], colorEq, block, gap);
+        int screenW = getResources().getDisplayMetrics().widthPixels;
+        int screenH = getResources().getDisplayMetrics().heightPixels;
+        int avail = QuizUiScale.columnWidthPx(screenW, uiScale);
+        if (quizPanel != null && quizPanel.getWidth() > 0) {
+            avail = Math.min(avail, quizPanel.getWidth());
+        }
+        // Keep the strip under ~24% of screen so MC tiles / Skip stay visible.
+        int maxH = Math.max(
+                Math.round(CountBlocksLayout.HARD_MIN_BLOCK_DP * dens),
+                Math.round(screenH * 0.24f));
+        CountBlocksLayout.Plan plan = CountBlocksLayout.plan(
+                add[0], add[1], avail, maxH, dens);
+        ensureCountBlocksRow(plan.mode == CountBlocksLayout.Mode.STACKED);
+        countBlocksRow.removeAllViews();
+        if (plan.mode == CountBlocksLayout.Mode.STACKED) {
+            LinearLayout row1 = newHintBlockLine();
+            appendBlockGroup(row1, plan.left, plan.colorLeft(), plan);
+            appendOpLabel(row1, "+", plan);
+            appendBlockGroup(row1, plan.right, plan.colorRight(), plan);
+            countBlocksRow.addView(row1);
+            LinearLayout row2 = newHintBlockLine();
+            appendOpLabel(row2, "=", plan);
+            appendBlockGroup(row2, plan.sum, plan.colorSum(), plan);
+            countBlocksRow.addView(row2);
+        } else {
+            appendBlockGroup(countBlocksRow, plan.left, plan.colorLeft(), plan);
+            appendOpLabel(countBlocksRow, "+", plan);
+            appendBlockGroup(countBlocksRow, plan.right, plan.colorRight(), plan);
+            appendOpLabel(countBlocksRow, "=", plan);
+            appendBlockGroup(countBlocksRow, plan.sum, plan.colorSum(), plan);
+        }
+        // Sanity: every planned unit must be present (never drop cubes to "fit").
+        int drawn = countHintBlockViews(countBlocksRow);
+        if (drawn != plan.totalUnits()) {
+            Log.w(AlarmScheduler.TAG, "count blocks mismatch drawn=" + drawn
+                    + " expected=" + plan.totalUnits()
+                    + " a=" + plan.left + " b=" + plan.right);
+        }
         countBlocksRow.setAlpha(0f);
         countBlocksRow.animate().alpha(1f).setDuration(400).start();
     }
 
-    private void ensureCountBlocksRow() {
-        if (countBlocksRow != null) return;
+    private LinearLayout newHintBlockLine() {
+        LinearLayout line = new LinearLayout(this);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setGravity(Gravity.CENTER);
+        line.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return line;
+    }
+
+    private void ensureCountBlocksRow(boolean stacked) {
+        if (countBlocksRow != null) {
+            countBlocksRow.setOrientation(stacked
+                    ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+            return;
+        }
         countBlocksRow = new LinearLayout(this);
-        countBlocksRow.setOrientation(LinearLayout.HORIZONTAL);
-        countBlocksRow.setGravity(Gravity.CENTER);
+        countBlocksRow.setOrientation(stacked
+                ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        countBlocksRow.setGravity(Gravity.CENTER_HORIZONTAL);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(6);
-        lp.bottomMargin = dp(2);
+        lp.topMargin = dp(12);
+        lp.bottomMargin = dp(8);
         countBlocksRow.setLayoutParams(lp);
-        // Insert above the choice grid when possible.
-        ViewGroup parent = choices != null ? (ViewGroup) choices.getParent() : null;
+        countBlocksRow.setClipToPadding(false);
+        countBlocksRow.setClipChildren(false);
+        // Outside the balloon circle (circle clips children) — between equation and tiles.
+        ViewGroup parent = choices != null && choices.getParent() instanceof ViewGroup
+                ? (ViewGroup) choices.getParent() : null;
         if (parent != null) {
+            parent.setClipChildren(false);
+            parent.setClipToPadding(false);
             int idx = parent.indexOfChild(choices);
             parent.addView(countBlocksRow, Math.max(0, idx));
         } else if (questionBalloon instanceof ViewGroup) {
@@ -1312,31 +2057,85 @@ public class QuizActivity extends Activity {
         }
     }
 
-    private void appendBlockGroup(LinearLayout row, int n, int color, int size, int gap) {
+    /**
+     * One addend/sum group: wraps into rows of {@link CountBlocksLayout.Plan#maxPerRow}
+     * so large totals shrink/wrap instead of clipping.
+     */
+    private void appendBlockGroup(LinearLayout row, int n, int color,
+                                  CountBlocksLayout.Plan plan) {
+        if (n <= 0) return;
+        int size = plan.blockPx;
+        int gap = plan.gapPx;
+        int perRow = plan.maxPerRow;
+        if (perRow == Integer.MAX_VALUE) perRow = n;
         LinearLayout g = new LinearLayout(this);
-        g.setOrientation(LinearLayout.HORIZONTAL);
-        g.setGravity(Gravity.CENTER_VERTICAL);
+        g.setOrientation(LinearLayout.VERTICAL);
+        g.setGravity(Gravity.CENTER_HORIZONTAL);
+        int stroke = Math.max(2, size / 12);
+        int dark = Color.parseColor("#37474F");
+        boolean strokeDark = plan.needsDarkStroke(n);
+        LinearLayout line = null;
+        int inRow = 0;
         for (int i = 0; i < n; i++) {
+            if (line == null || inRow >= perRow) {
+                line = new LinearLayout(this);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setGravity(Gravity.CENTER);
+                g.addView(line);
+                inRow = 0;
+            }
             View b = new View(this);
             GradientDrawable d = new GradientDrawable();
             d.setShape(GradientDrawable.RECTANGLE);
-            d.setCornerRadius(size / 4f);
+            d.setCornerRadius(Math.max(4f, size / 5f));
             d.setColor(color);
+            if (strokeDark) {
+                d.setStroke(stroke, dark);
+            } else {
+                d.setStroke(Math.max(1, stroke / 2), Color.argb(40, 0, 0, 0));
+            }
             b.setBackground(d);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-            lp.setMargins(gap / 2, 0, gap / 2, 0);
+            int m = Math.max(1, gap / 2);
+            lp.setMargins(m, m, m, m);
             b.setLayoutParams(lp);
-            g.addView(b);
+            // Tag unit cubes so hierarchy walks can count them.
+            b.setTag("count_block");
+            line.addView(b);
+            inRow++;
         }
         row.addView(g);
     }
 
-    private void appendPlusLabel(LinearLayout row) {
-        TextView plus = new TextView(this);
-        plus.setText(" + ");
-        plus.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(22f, uiScale));
-        plus.setTextColor(getResources().getColor(R.color.header, getTheme()));
-        row.addView(plus);
+    private void appendOpLabel(LinearLayout row, String op, CountBlocksLayout.Plan plan) {
+        TextView label = new TextView(this);
+        label.setText(op);
+        // Match cube size — do NOT apply prompt textScale (that made +/= dominate
+        // and overflow the width the planner reserved).
+        float dens = getResources().getDisplayMetrics().density;
+        float sp = Math.max(20f, plan.blockPx / dens * 0.85f);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
+        label.setTextColor(getResources().getColor(R.color.header, getTheme()));
+        label.setPadding(plan.opPadPx, 0, plan.opPadPx, 0);
+        label.setGravity(Gravity.CENTER_VERTICAL);
+        label.setMinHeight(plan.blockPx);
+        row.addView(label);
+    }
+
+    /** Count unit cube views under a count-blocks container. */
+    private static int countHintBlockViews(ViewGroup root) {
+        if (root == null) return 0;
+        int n = 0;
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View c = root.getChildAt(i);
+            if (c instanceof ViewGroup) {
+                n += countHintBlockViews((ViewGroup) c);
+            } else if (c != null && "count_block".equals(c.getTag())) {
+                n++;
+            }
+        }
+        return n;
     }
 
     private void refreshDigitAnswer() {
@@ -1346,8 +2145,24 @@ public class QuizActivity extends Activity {
 
     private void refreshSymbolic() {
         if (symbolicTemplate == null || symbolicTemplate.isEmpty()) return;
-        String fill = digitAnswer.isEmpty() ? "_" : digitAnswer.value();
-        symbolic.setText(symbolicTemplate.replace("_", fill));
+        if (digitAnswer.isEmpty()) {
+            // Keep ACCESS_BLANK / legacy □ visible as the empty blank.
+            symbolic.setText(symbolicTemplate);
+            return;
+        }
+        symbolic.setText(fillSymbolicBlank(symbolicTemplate, digitAnswer.value()));
+    }
+
+    /** Fill access {@link MathPresentation#ACCESS_BLANK} (or legacy □) with the typed token. */
+    private static String fillSymbolicBlank(String template, String value) {
+        if (template == null) return "";
+        if (template.contains("□")) {
+            return template.replace("□", value);
+        }
+        if (template.contains(MathPresentation.ACCESS_BLANK)) {
+            return template.replace(MathPresentation.ACCESS_BLANK, value);
+        }
+        return template.replace("_", value);
     }
 
     /** If the pad already equals the correct value, submit without waiting for OK. */
@@ -1369,9 +2184,7 @@ public class QuizActivity extends Activity {
         try {
             choice = String.valueOf(Integer.parseInt(v));
         } catch (NumberFormatException ignored) {}
-        // Freeze pad so extra taps cannot double-submit during success.
-        setDigitPadEnabled(false);
-        onChoice(choice);
+        onChoice(choice, null);
     }
 
     private void setDigitPadEnabled(boolean enabled) {
@@ -1382,27 +2195,38 @@ public class QuizActivity extends Activity {
             if (row instanceof LinearLayout) {
                 LinearLayout line = (LinearLayout) row;
                 for (int j = 0; j < line.getChildCount(); j++) {
-                    line.getChildAt(j).setEnabled(enabled);
+                    View child = line.getChildAt(j);
+                    // Keep already-disabled wrong keys greyed when re-enabling the pad.
+                    if (enabled && child instanceof Button && child.getAlpha() < 0.5f) continue;
+                    child.setEnabled(enabled);
                 }
             } else if (row != null) {
+                if (enabled && row instanceof Button && row.getAlpha() < 0.5f) continue;
                 row.setEnabled(enabled);
             }
         }
     }
 
     private void onChoice(String choice) {
-        if (session.isEnded() || finishing || inTransition) return;
+        onChoice(choice, null);
+    }
+
+    private void onChoice(String choice, Button source) {
+        if (session == null || session.isEnded() || finishing || inTransition) return;
+        if (currentAnswered) return;
         PresentedQuestion q = session.getCurrent();
         cancelAnswerHints();
-        setSkipEnabled(false);
         long now = clock.nowMillis();
         lastAnswerLatencyMs = questionShownAt > 0 ? Math.max(0L, now - questionShownAt) : -1L;
         lastCorrectTimeEarnApplied = false;
         lastEarnGrantedMinutes = 0;
         QuizSession.AnswerResult result = session.answer(choice, now);
-        currentAnswered = true;
         if (result == QuizSession.AnswerResult.CORRECT_UNLOCK
                 || result == QuizSession.AnswerResult.CORRECT_ROUND_DONE) {
+            currentAnswered = true;
+            cancelNavArm();
+            setForwardNavArmed(false);
+            setDigitPadEnabled(false);
             logPresented("correct", q, choice, session.getMissStreak());
             int earn = activePack == null ? 0
                     : session.getCorrectInRound() * activePack.earnMinutesPerCorrect;
@@ -1413,26 +2237,98 @@ public class QuizActivity extends Activity {
             if (playMode && timeEarnActive) {
                 applyTimeEarnForLastCorrect();
             }
+            clearHeldAsk();
             showSuccessThenFinish();
             return;
         }
         if (result == QuizSession.AnswerResult.CORRECT_CONTINUE) {
+            currentAnswered = true;
+            cancelNavArm();
+            setForwardNavArmed(false);
             logPresented("correct", q, choice, session.getMissStreak());
             inTransition = true;
             handler.postDelayed(() -> {
                 inTransition = false;
                 currentAnswered = false;
+                slotUiByIndex.clear();
+                heldChoiceOrder = null;
+                disabledChoices.clear();
                 bindQuestion(session.getCurrent());
+                persistHeldAsk();
                 logPresented("shown", session.getCurrent(), "", session.getMissStreak());
             }, 350);
             return;
         }
         logPresented("wrong", q, choice, session.getMissStreak());
         if (result == QuizSession.AnswerResult.WRONG_CONSOLING) {
+            currentAnswered = true;
+            cancelNavArm();
+            setForwardNavArmed(false);
+            setDigitPadEnabled(false);
+            clearHeldAsk();
             showFailTransitionThenFinish();
             return;
         }
+        if (result == QuizSession.AnswerResult.WRONG_RETRY) {
+            // Same ask: grey out the wrong control; child can still pick another.
+            // Leave forward-nav arming alone — do not force-enable early.
+            if (choice != null) disabledChoices.add(choice);
+            disableWrongControl(source, choice);
+            currentAnswered = false;
+            persistHeldAsk();
+            if (q != null) scheduleAnswerHints(q.question);
+            return;
+        }
+        // Fill-in / legacy WRONG_CONTINUE — next ask after error chrome.
+        currentAnswered = true;
+        cancelNavArm();
+        setForwardNavArmed(false);
         showErrorTransitionThen(session.getCurrent());
+    }
+
+    /** Grey out a wrong MC/TF/pad key; for digit-compose OK, clear and keep trying. */
+    private void disableWrongControl(Button source, String choice) {
+        if (source != null) {
+            source.setEnabled(false);
+            source.setAlpha(0.35f);
+            playAccessPadError(source);
+            if (accessPadMode) {
+                digitAnswer.clear();
+                refreshDigitAnswer();
+                refreshSymbolic();
+            }
+            return;
+        }
+        // Math digit pad (OK submit): clear typed value, re-enable pad for another try.
+        if (digitPad != null && digitPad.getVisibility() == View.VISIBLE) {
+            digitAnswer.clear();
+            refreshDigitAnswer();
+            refreshSymbolic();
+            setDigitPadEnabled(true);
+            // Soft-disable digit keys that match a fully-wrong single-digit guess.
+            if (choice != null && choice.length() == 1 && Character.isDigit(choice.charAt(0))) {
+                disableDigitKey(choice.charAt(0));
+            }
+        }
+    }
+
+    private void disableDigitKey(char digit) {
+        if (digitPad == null) return;
+        for (int i = 0; i < digitPad.getChildCount(); i++) {
+            View row = digitPad.getChildAt(i);
+            if (!(row instanceof ViewGroup)) continue;
+            ViewGroup line = (ViewGroup) row;
+            for (int j = 0; j < line.getChildCount(); j++) {
+                View child = line.getChildAt(j);
+                if (!(child instanceof Button)) continue;
+                Button btn = (Button) child;
+                CharSequence t = btn.getText();
+                if (t != null && t.length() == 1 && t.charAt(0) == digit) {
+                    btn.setEnabled(false);
+                    btn.setAlpha(0.35f);
+                }
+            }
+        }
     }
 
     private void showErrorTransitionThen(PresentedQuestion next) {
@@ -1441,12 +2337,53 @@ public class QuizActivity extends Activity {
         applyErrorStyle();
         transitionTitle.setText(R.string.wrong_title);
         preparePhotoBackground(false);
-        fadeInTransition(() -> startCountdown(ERROR_COUNTDOWN_SEC, R.string.retry_in, false, () ->
-                fadeOutTransition(() -> {
-                    inTransition = false;
-                    bindQuestion(next);
-                    logPresented("shown", next, "", session.getMissStreak());
-                })));
+        // Hide the failed ask immediately so it never peeks under the retry chrome
+        // or flashes again when the overlay lifts for the next question.
+        hideQuizPanelForTransition();
+        fadeInTransition(() -> startCountdown(ERROR_COUNTDOWN_SEC, R.string.retry_in, false, () -> {
+            // Install next ask under the cover (panel stays alpha 0), then lift overlay.
+            bindQuestion(next, /* reveal= */ false);
+            fadeOutTransition(() -> {
+                inTransition = false;
+                slotUiByIndex.clear();
+                heldChoiceOrder = null;
+                disabledChoices.clear();
+                revealBoundQuestion(next);
+                persistHeldAsk();
+                logPresented("shown", next, "", session.getMissStreak());
+            });
+        }));
+    }
+
+    /** Show a question already bound with {@code reveal=false}. */
+    private void revealBoundQuestion(PresentedQuestion presented) {
+        if (quizPanel != null) {
+            quizPanel.setVisibility(View.VISIBLE);
+            quizPanel.setAlpha(1f);
+        }
+        scheduleNavArm();
+        if (PerformanceMode.allowRichMotion(prefs)) {
+            startBalloonPulse(questionBalloon, BALLOON_INFLATED, 3);
+        }
+        if (presented != null) {
+            scheduleAnswerHints(presented.question);
+        }
+    }
+
+    /** Drop the old ask from view while retry / success chrome covers the screen. */
+    private void hideQuizPanelForTransition() {
+        if (quizPanel == null) return;
+        quizPanel.animate().cancel();
+        quizPanel.setAlpha(0f);
+        // Clear copy so a partial-alpha frame cannot show the previous stem.
+        if (spoken != null) spoken.setText("");
+        if (symbolic != null) {
+            symbolic.setText("");
+            symbolicTemplate = "";
+        }
+        if (digitAnswerView != null) digitAnswerView.setText("");
+        if (choices != null) choices.removeAllViews();
+        if (digitPad != null) digitPad.removeAllViews();
     }
 
     private void showFailTransitionThenFinish() {
@@ -1566,12 +2503,30 @@ public class QuizActivity extends Activity {
                 transitionPlayPrompt.setText(promptRes);
             }
             transitionPlayPrompt.setVisibility(View.VISIBLE);
+            // Prompt under Great job — keep readable next to 2× CTA labels.
+            transitionPlayPrompt.setTextSize(TypedValue.COMPLEX_UNIT_SP, 40);
         }
         if (transitionPlayActions != null) transitionPlayActions.setVisibility(View.VISIBLE);
+        // Great-job / play CTAs: 2× prior label sizes (layout heights match).
+        setPlayCtaTextSize(R.id.btn_earn_more_time, 40f);
+        setPlayCtaTextSize(R.id.btn_ask_another, 36f);
+        setPlayCtaTextSize(R.id.btn_quit_play, 44f);
+        setPlayCtaTextSize(R.id.btn_view_stats, 34f);
+        View parents = findViewById(R.id.btn_play_parents);
+        if (parents instanceof TextView) {
+            ((TextView) parents).setTextSize(TypedValue.COMPLEX_UNIT_SP, 30f);
+        }
         updateEarnMoreTimeButton(successPath);
         transitionRetryLabel.setVisibility(View.GONE);
         transitionCountdown.setVisibility(View.GONE);
         transitionTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 40);
+    }
+
+    private void setPlayCtaTextSize(int id, float sp) {
+        View v = findViewById(id);
+        if (v instanceof TextView) {
+            ((TextView) v).setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        }
     }
 
     private void hidePlayChoiceChrome() {
@@ -1919,9 +2874,13 @@ public class QuizActivity extends Activity {
         quizPanel.animate().cancel();
         transitionOverlay.animate().cancel();
         transitionOverlay.setVisibility(View.VISIBLE);
+        // Never leave the previous ask ghosted under the overlay (was 0.15f).
+        if (quizPanel != null) {
+            quizPanel.animate().cancel();
+            quizPanel.setAlpha(0f);
+        }
         if (!PerformanceMode.allowRichMotion(prefs)) {
             transitionOverlay.setAlpha(1f);
-            quizPanel.setAlpha(0.15f);
             photoOverlay.setScaleX(1f);
             photoOverlay.setScaleY(1f);
             transitionMessage.setScaleX(1f);
@@ -1932,7 +2891,6 @@ public class QuizActivity extends Activity {
         transitionOverlay.setAlpha(0f);
         photoOverlay.setScaleX(1f);
         photoOverlay.setScaleY(1f);
-        quizPanel.animate().alpha(0.15f).setDuration(FADE_MS).start();
         // Short Ken Burns only — long animations block UIAutomator idle / make dumps flaky
         photoOverlay.setScaleX(1f);
         photoOverlay.setScaleY(1f);
@@ -1966,9 +2924,14 @@ public class QuizActivity extends Activity {
         stopPhotoFlash();
         photoOverlay.animate().cancel();
         photoOverlayB.animate().cancel();
+        // Keep quiz panel hidden during the lift — caller reveals after binding the
+        // next ask (or finishing). Restoring alpha here flashed the previous question.
+        if (quizPanel != null) {
+            quizPanel.animate().cancel();
+            quizPanel.setAlpha(0f);
+        }
         if (!PerformanceMode.allowRichMotion(prefs)) {
             hideTransitionOverlayImmediate();
-            quizPanel.setAlpha(1f);
             if (after != null) after.run();
             return;
         }
@@ -1977,11 +2940,9 @@ public class QuizActivity extends Activity {
                 .setDuration(FADE_MS)
                 .withEndAction(() -> {
                     hideTransitionOverlayImmediate();
-                    quizPanel.setAlpha(1f);
                     if (after != null) after.run();
                 })
                 .start();
-        quizPanel.animate().alpha(1f).setDuration(FADE_MS).start();
     }
 
     private void hideTransitionOverlayImmediate() {
@@ -2231,6 +3192,9 @@ public class QuizActivity extends Activity {
         AlarmScheduler.scheduleAfterSessionEnd(this);
         // Active quiz UI only — no idle/background upload.
         Diag.flushAfterInteractiveSession(this);
+        // Primary tip profile pull: after unlock, ask already cleared — admin curriculum applies.
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.applyPendingIfSafe(this);
+        net.clevertree.quizgate.telemetry.RemoteSettingsPull.maybePullAsync(this, "unlock");
         // Do not ForegroundApp.restore() here — that would steal focus mid-celebration.
         // Restore runs in completeUnlockExit when the party has had its hold time.
         Log.i(AlarmScheduler.TAG, "unlock exit prepared during celebration");
@@ -2323,7 +3287,7 @@ public class QuizActivity extends Activity {
             latency = Math.max(0L, now - questionShownAt);
         }
         String sessionType = playMode ? StatsStore.SESSION_PLAY : StatsStore.SESSION_LOCK;
-        String curriculumId = prefs.getActiveCurriculumId();
+        String curriculumId = CurriculumIds.fromQuestionIdOr(qid, prefs.getActiveCurriculumId());
         String trigger = session != null ? session.getTrigger() : "";
         boolean demo = StatsStore.isDemoTrigger(trigger);
         String format = renderFormat == null ? "" : renderFormat;
@@ -2349,6 +3313,41 @@ public class QuizActivity extends Activity {
         if ("shown".equals(type) || "correct".equals(type) || "wrong".equals(type) || "skipped".equals(type)) {
             refreshQuizDayStats();
             ScoreWidgetProvider.refreshAllOnAnswer(this);
+        }
+        if ("correct".equals(type) || "wrong".equals(type) || "skipped".equals(type)) {
+            maybeAutoLevelUp();
+        }
+    }
+
+    /** Bump active curriculum_level when today's stats clear soft gates. */
+    private void maybeAutoLevelUp() {
+        if (prefs == null || !prefs.isAutoLevelUpEnabled()) return;
+        try {
+            StatsStore.DayStats day = stats.dayStats(clock.nowMillis(), TimeZone.getDefault());
+            int before = prefs.getCurriculumLevel();
+            int after = net.clevertree.quizgate.core.AutoLevelUp.maybeBump(
+                    before, true,
+                    day.questionsAsked, day.answeredRight, day.answeredWrong, day.skipped,
+                    prefs.getLevelUpMinAccuracyPct(), prefs.getLevelUpMinCorrect(),
+                    prefs.getLevelUpMaxSkipPct());
+            if (after > before) {
+                prefs.setCurriculumLevel(after);
+                CatalogLoader.clearCache();
+                CurriculumStore.clearCache();
+                catalog = CatalogLoader.get(this);
+                picker = new QuestionPicker(catalog, random);
+                Log.i(AlarmScheduler.TAG, "auto_level_up " + before + "→" + after
+                        + " right=" + day.answeredRight + " wrong=" + day.answeredWrong
+                        + " skip=" + day.skipped);
+                Diag.breadcrumb(this, DiagBreadcrumb.builder(clock.nowMillis(),
+                                DiagnosticsStore.KIND_QUIZ)
+                        .curriculumId(prefs.getActiveCurriculumId())
+                        .outcome("auto_level_up")
+                        .message("L" + before + "→L" + after)
+                        .build());
+            }
+        } catch (Exception e) {
+            Log.w(AlarmScheduler.TAG, "auto_level_up failed", e);
         }
     }
 

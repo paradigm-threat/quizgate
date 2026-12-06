@@ -11,14 +11,17 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { enqueue, pendingCount, listPending } from "../lib/queue.mjs";
 import { cacheGet, cacheSet, cacheDedupePost } from "../lib/cache.mjs";
-import { writeDayBatch, assertDayKey } from "../lib/dayBatch.mjs";
+import {
+  upsertDayBatch,
+  assertDayKey,
+  listDayBatchesForUuid,
+} from "../lib/dayBatch.mjs";
 import {
   isUuid,
   loadProfile,
-  readEventsTail,
-  readDays,
   emptyProfile,
 } from "../lib/userStore.mjs";
+import { listProfileHistory } from "../lib/profileHistory.mjs";
 import { hashEmailForUuid, normalizeEmail } from "../lib/emailHash.mjs";
 import {
   requestOtp,
@@ -150,6 +153,17 @@ const server = createServer(async (req, res) => {
     return json(res, out.status || (out.ok ? 200 : 401), out);
   }
 
+  const adminHist = path.match(
+    /^\/v1\/admin\/users\/([0-9a-fA-F-]{36})\/profile\/history$/,
+  );
+  if (adminHist && isUuid(adminHist[1]) && req.method === "GET") {
+    const uuid = adminHist[1];
+    const auth = requireSessionForUuid(req.headers.authorization, uuid);
+    if (!auth.ok) return json(res, auth.status, { error: auth.error });
+    const lim = Number(url.searchParams.get("limit") || 40);
+    return json(res, 200, listProfileHistory(uuid, lim));
+  }
+
   const adminStats = path.match(/^\/v1\/admin\/users\/([0-9a-fA-F-]{36})\/(stats|profile)$/);
   if (adminStats && isUuid(adminStats[1])) {
     const uuid = adminStats[1];
@@ -172,8 +186,8 @@ const server = createServer(async (req, res) => {
           },
           updated_at_ms: profile.updated_at_ms,
         },
-        days: readDays(uuid),
-        events: readEventsTail(uuid, 100),
+        days: listDayBatchesForUuid(uuid, 90),
+        events: [],
       });
     }
     if (req.method === "GET" && kind === "profile") {
@@ -203,6 +217,17 @@ const server = createServer(async (req, res) => {
           level_up_min_accuracy_pct: body.level_up_min_accuracy_pct,
           level_up_min_correct: body.level_up_min_correct,
           level_up_max_skip_pct: body.level_up_max_skip_pct,
+          mix_curriculum_ids: body.mix_curriculum_ids,
+          mix_ask_pct: body.mix_ask_pct,
+          auto_level_up: body.auto_level_up,
+          pack_levels: body.pack_levels,
+          hint_mode: body.hint_mode,
+          hint_delay_ms: body.hint_delay_ms,
+          hint_pulse_ms: body.hint_pulse_ms,
+          hint_period_ms: body.hint_period_ms,
+          hint_strong_after_ms: body.hint_strong_after_ms,
+          hint_blocks_after_ms: body.hint_blocks_after_ms,
+          hint_blocks_enabled: body.hint_blocks_enabled,
           content_hints: body.content_hints,
         },
       });
@@ -227,13 +252,14 @@ const server = createServer(async (req, res) => {
       cacheSet("get", cacheKey, profile);
       return json(res, 200, profile, { "x-quizgate-cache": "miss" });
     }
-    if (u.rest === "events") {
-      const body = { user_uuid: u.uuid, lines: readEventsTail(u.uuid) };
-      cacheSet("get", cacheKey, body);
-      return json(res, 200, body);
-    }
-    if (u.rest === "days") {
-      const body = { user_uuid: u.uuid, lines: readDays(u.uuid) };
+    if (u.rest === "events" || u.rest === "days") {
+      // Tip no longer stores day/event trails — Bunny day-batches are SoT.
+      const body = {
+        user_uuid: u.uuid,
+        lines: [],
+        deprecated: true,
+        note: "use_bunny_day_batches",
+      };
       cacheSet("get", cacheKey, body);
       return json(res, 200, body);
     }
@@ -251,9 +277,11 @@ const server = createServer(async (req, res) => {
     const ai = payload.ai_enabled !== false && payload.remote_ai !== false;
     let emailHash = null;
     let human = false;
+    let notifyEmail = null;
     if (payload.email) {
       try {
-        emailHash = hashEmailForUuid(payload.email, u.uuid);
+        notifyEmail = normalizeEmail(payload.email);
+        emailHash = hashEmailForUuid(notifyEmail, u.uuid);
         human = true;
       } catch {
         return json(res, 400, { error: "invalid_email" });
@@ -265,7 +293,9 @@ const server = createServer(async (req, res) => {
       ai_enabled: ai,
       human_enabled: human,
       email_hash: emailHash,
-      // never enqueue plaintext email
+      // Ephemeral queue only — batch uses this to send welcome mail after tip
+      // commit of email_hash. Never written to tip profile.json.
+      notify_email: notifyEmail,
     });
     return json(res, 202, {
       ok: true,
@@ -308,10 +338,10 @@ const server = createServer(async (req, res) => {
         return json(res, 400, { error: "invalid_day" });
       }
     }
-    // Ephemeral day aggregate on cache PVC — never the Relay tip.
+    // Day aggregate → Bunny inbox (SoT); local mirror optional. Never the tip.
     let day_batch = null;
     try {
-      day_batch = writeDayBatch(u.uuid, {
+      day_batch = await upsertDayBatch(u.uuid, {
         today,
         curriculum_id: curriculumId,
         day,
@@ -319,11 +349,17 @@ const server = createServer(async (req, res) => {
         by_format: payload.by_format || payload.byFormat || null,
         schedule: payload.schedule || null,
         latency: payload.latency || null,
+        device: payload.device || null,
       });
     } catch (err) {
-      return json(res, 500, {
-        error: "day_batch_write_failed",
-        detail: String(err?.message || err),
+      const code = err?.code || "day_batch_write_failed";
+      const status =
+        code === "bunny_not_configured" || String(code).startsWith("bunny_")
+          ? 502
+          : 500;
+      return json(res, status, {
+        error: code,
+        detail: String(err?.detail || err?.message || err),
       });
     }
     const job = enqueue({
@@ -352,6 +388,10 @@ const server = createServer(async (req, res) => {
           payload.prefs?.jitter_ms ||
           null,
         built_at: payload.builtAt || payload.built_at || Date.now(),
+        // SI fuel: Bunny (or local mirror) ref — not tip git.
+        payload_ref: day_batch.bunny?.path || day_batch.local_path || null,
+        storage: day_batch.storage,
+        bunny_url: day_batch.bunny?.url || null,
       },
       skills: ["readiness", "frequency", "curriculum"],
     });
@@ -361,6 +401,11 @@ const server = createServer(async (req, res) => {
       parent_job: job.id,
       skills: ["ticket_gather"],
       note: "lightweight_intake",
+      payload: {
+        day: day_batch.day,
+        payload_ref: day_batch.bunny?.path || day_batch.local_path || null,
+        storage: day_batch.storage,
+      },
     });
     const result = {
       ok: true,
@@ -370,6 +415,8 @@ const server = createServer(async (req, res) => {
       day_batch: {
         day: day_batch.day,
         sync_count: day_batch.sync_count,
+        storage: day_batch.storage,
+        bunny_path: day_batch.bunny?.path || null,
       },
     };
     cacheSet("sync", `${u.uuid}:${hash}`, result);

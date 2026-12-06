@@ -40,7 +40,11 @@ public class CurriculumSyncTest {
         CurriculumPack v7 = pack(7, "sha7");
         Assert.eq(7, CurriculumPackSelect.preferNewer(v6, v7).version, "bundled newer");
         Assert.eq(7, CurriculumPackSelect.preferNewer(v7, v6).version, "installed newer");
-        Assert.isTrue(CurriculumPackSelect.preferNewer(v7, pack(7, "sha7")) == v7, "tie prefers first");
+        Assert.isTrue(CurriculumPackSelect.preferNewer(v7, pack(7, "sha7")) == v7, "tie same sha keeps first");
+        CurriculumPack stale = pack(7, "oldsha");
+        CurriculumPack apk = pack(7, "newsha");
+        Assert.isTrue(CurriculumPackSelect.preferNewer(stale, apk) == apk,
+                "same version different sha prefers second (APK)");
         Assert.isTrue(CurriculumPackSelect.preferNewer(v7, null) == v7, "null b");
         Assert.isTrue(CurriculumPackSelect.preferNewer(null, v6) == v6, "null a");
     }

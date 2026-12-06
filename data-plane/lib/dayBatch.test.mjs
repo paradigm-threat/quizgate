@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   writeDayBatch,
+  upsertDayBatch,
   normalizeLatency,
   readDayBatch,
   utcDayKey,
@@ -227,5 +228,32 @@ describe("dayBatch", () => {
 
   it("utcDayKey is YYYY-MM-DD", () => {
     assert.match(utcDayKey(Date.parse("2026-11-18T23:00:00Z")), /^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it("upsertDayBatch without Bunny key writes local mirror", async () => {
+    const root = mkdtempSync(join(tmpdir(), "qg-batches-up-"));
+    process.env.QUIZGATE_BATCH_DIR = root;
+    const prevKey = process.env.BUNNY_STORAGE_API_KEY;
+    const prevReq = process.env.QUIZGATE_REQUIRE_BUNNY;
+    delete process.env.BUNNY_STORAGE_API_KEY;
+    delete process.env.QUIZGATE_REQUIRE_BUNNY;
+    const uuid = "851f35c3-2432-4e44-81cd-84050a403e50";
+    try {
+      const rec = await upsertDayBatch(uuid, {
+        day: "2026-11-28",
+        today: { asked: 3, right: 2, wrong: 1, skipped: 0 },
+      });
+      assert.equal(rec.storage, "local");
+      assert.equal(rec.sync_count, 1);
+      assert.ok(rec.local_path);
+      assert.ok(existsSync(dayBatchPath(uuid, "2026-11-28")));
+    } finally {
+      delete process.env.QUIZGATE_BATCH_DIR;
+      if (prevKey == null) delete process.env.BUNNY_STORAGE_API_KEY;
+      else process.env.BUNNY_STORAGE_API_KEY = prevKey;
+      if (prevReq == null) delete process.env.QUIZGATE_REQUIRE_BUNNY;
+      else process.env.QUIZGATE_REQUIRE_BUNNY = prevReq;
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

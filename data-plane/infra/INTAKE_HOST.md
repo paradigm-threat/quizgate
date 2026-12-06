@@ -2,7 +2,7 @@
 
 Always-on process for **`https://api.quizgate.app`**.
 
-## Live (iad1)
+## Live (pub1)
 
 | Piece | Location |
 |-------|----------|
@@ -40,18 +40,17 @@ When `pending` queue depth/age warrants:
 
 ```bash
 node batch/drain.mjs
-# Spot: set QUIZGATE_BATCH_DECOMMISSION=1 when idle
-# iad1: sudo systemctl start quizgate-batch
+# pub1: sudo systemctl start quizgate-batch
 ```
 
 Publish tip after drain (optional):
 
 ```bash
-export QUIZGATE_PUBLISH_REMOTES=git://iad1.relaygateway.net:9418/quizgate-users.git
-# iad1 unit uses git://127.0.0.1:9418/quizgate-users.git
+export QUIZGATE_PUBLISH_REMOTES=git://pub1.relaygateway.net:9418/quizgate-users.git
+# pub1 unit uses git://127.0.0.1:9418/quizgate-users.git
 ```
 
-**Ownership (critical):** Relay bare repos under `/opt/relay/data/*.git` must stay **`relay:relay`**. Gateway / git-daemon / git-proxy run as `relay`. Never `chown` those trees to `ubuntu`, and never point `/var/quizgate/users` `origin` at the filesystem path of the bare repo — use `git://127.0.0.1:9418/quizgate-users.git` only. A filesystem push or `chown ubuntu:ubuntu` breaks SearchStore warm with “dubious ownership” (HTTP 409). Fix with `relay-ops fix-repo-ownership` (or `scripts/relay-assert-data-ownership.sh --fix` on the node). Do **not** add `git config safe.directory` as a workaround.
+**Ownership (critical):** Relay bare repos under `/opt/relay/data/*.git` must stay **`relay:relay`**. Gateway / git-daemon / git-proxy run as `relay`. Never `chown` those trees to `root` or another user, and never point `/var/quizgate/users` `origin` at the filesystem path of the bare repo — use `git://127.0.0.1:9418/quizgate-users.git` only. A filesystem push or wrong `chown` breaks SearchStore warm with “dubious ownership” (HTTP 409). Fix with `relay-ops fix-repo-ownership` (or `scripts/relay-assert-data-ownership.sh --fix` on the node). Do **not** add `git config safe.directory` as a workaround.
 
 ## Env
 
@@ -61,21 +60,25 @@ export QUIZGATE_PUBLISH_REMOTES=git://iad1.relaygateway.net:9418/quizgate-users.
 | `QUIZGATE_USERS_ROOT` | Checkout of tip repo |
 | `QUIZGATE_QUEUE_DIR` | Ephemeral job PVC |
 | `QUIZGATE_CACHE_DIR` | Request + media cache |
-| `QUIZGATE_BATCH_DIR` | Day-batch root (default `$QUIZGATE_CACHE_DIR/batches`) |
+| `QUIZGATE_BATCH_DIR` | Optional **local mirror** root (default `$QUIZGATE_CACHE_DIR/batches`) |
+| `BUNNY_STORAGE_API_KEY` | Bunny Storage API key (required in prod with `QUIZGATE_REQUIRE_BUNNY=1`) |
+| `BUNNY_STORAGE_ZONE` / `BUNNY_CDN_BASE` / `QUIZGATE_BUNNY_PATH_PREFIX` | Day-batch inbox (see `quizgate-users/media-upload.v1.json`) |
+| `QUIZGATE_REQUIRE_BUNNY` | `1` → fail sync if Bunny unavailable |
+| `QUIZGATE_BATCH_APPLY_TIP` | `1` → drain may tip-commit standing proposals (SI only) |
 | `QUIZGATE_OPS_SECRET` | Protect `/v1/queue/pending` |
-| `QUIZGATE_PUBLISH_REMOTES` | Comma-separated git:// remotes for batch |
+| `QUIZGATE_PUBLISH_REMOTES` | Comma-separated git:// remotes for batch (only after tip_commit) |
 
-Day aggregates: Intake upserts `{QUIZGATE_BATCH_DIR}/{YYYY-MM-DD}/{uuid}.json` on each `POST …/sync`. Tip stays profile-only; batch drain does not write `days.jsonl` / `events.jsonl`.
+Day aggregates: Intake **PUT**s Bunny `quizgate/inbox/batch/{uuid}/{day}/day.json` on each `POST …/sync` (MyProblem gather). Optional local mirror under `{QUIZGATE_BATCH_DIR}` for public-stats — **not** tip git. Tip stays profile-only; routine drain does **not** tip-commit.
 
-- One file per **uuid + day**; re-sync overwrites counts (last write wins) and bumps `sync_count`.
+- One object per **uuid + day**; re-sync overwrites (last write wins) and bumps `sync_count`.
 - `day` comes from the optional body field `day` (`YYYY-MM-DD`, for backfill / client local day); default is the UTC receive day. Bad keys → `400 invalid_day`.
 - `today` keeps `asked`/`right`/`wrong`/`skipped` plus `*_lock` / `*_play` splits when sent.
 
 Deploy code changes:
 
 ```bash
-rsync -az data-plane/intake data-plane/lib iad1.relaygateway.net:/opt/quizgate/data-plane/
-ssh iad1.relaygateway.net 'sudo systemctl restart quizgate-intake && curl -sS localhost:8791/health'
+rsync -az data-plane/intake data-plane/lib data-plane/batch root@pub1.relaygateway.net:/opt/quizgate/data-plane/
+ssh root@pub1.relaygateway.net 'systemctl restart quizgate-intake && systemctl start quizgate-batch && curl -sS localhost:8791/health'
 ```
 
 ## Sole tip writer

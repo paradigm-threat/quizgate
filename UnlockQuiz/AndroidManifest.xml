@@ -83,6 +83,7 @@
             android:turnScreenOn="true"
             android:resizeableActivity="false"
             android:supportsPictureInPicture="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
             android:theme="@style/Theme.UnlockQuiz.Fullscreen">
             <intent-filter>
                 <action android:name="net.clevertree.quizgate.FORCE_QUIZ"/>

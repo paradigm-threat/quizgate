@@ -143,8 +143,9 @@ public final class Diag {
     public static void flushLocalOnly(Context ctx) {
         try {
             AppPrefs prefs = new AppPrefs(ctx);
+            // Profile pull is unlock/Setup-primary; apply deferred only here.
             if (prefs.isRemoteUploadEnabled() || BuildFingerprint.TELEMETRY_UPLOAD_ENABLED) {
-                RemoteSettingsPull.maybePull(ctx);
+                RemoteSettingsPull.applyPendingIfSafe(ctx);
             }
             prefs.setLastRemoteFlushAt(System.currentTimeMillis());
         } catch (Exception e) {
@@ -213,7 +214,8 @@ public final class Diag {
             Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync need=" + need.size()
                     + " today=" + today);
             if (need.isEmpty()) {
-                RemoteSettingsPull.maybePull(app);
+                // Profile pull is unlock/Setup-primary — only apply deferred here.
+                RemoteSettingsPull.applyPendingIfSafe(app);
                 return;
             }
             String uuid = AnonUserId.getOrCreate(app);
@@ -272,7 +274,9 @@ public final class Diag {
             prefs.setLastRemoteFlushAt(System.currentTimeMillis());
             Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync_done ok=" + ok
                     + "/" + need.size());
-            RemoteSettingsPull.maybePull(app);
+            // Last-resort profile pull only if unlock/Setup have not pulled recently.
+            RemoteSettingsPull.applyPendingIfSafe(app);
+            RemoteSettingsPull.maybePull(app, "day_batch");
         } catch (Exception e) {
             Log.w(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync_failed", e);
         }

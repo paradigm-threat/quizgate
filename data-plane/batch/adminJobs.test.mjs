@@ -24,11 +24,24 @@ describe("admin jobs", () => {
         ai_enabled: true,
         human_enabled: true,
         email_hash,
+        // Without SMTP in tests, welcome_email should report smtp_not_configured
+        // (or skip). Tip must never store notify_email.
+        notify_email: "parent@example.com",
       });
-      await drainOnce(4);
+      const drained = await drainOnce(4);
       let p = loadProfile(uuid);
       assert.equal(p.admin.human_enabled, true);
       assert.equal(p.admin.email_hash, email_hash);
+      assert.equal(p.admin.notify_email, undefined);
+      const reg = drained.results.find((r) => r.ok && r.result?.admin);
+      assert.ok(reg);
+      assert.ok(reg.result.welcome_email);
+      // Local/CI may or may not have smtp.env — either path is fine.
+      if (reg.result.welcome_email.ok) {
+        assert.ok(reg.result.welcome_email.messageId);
+      } else {
+        assert.equal(reg.result.welcome_email.error, "smtp_not_configured");
+      }
 
       enqueue({
         type: "admin_settings",
@@ -58,6 +71,10 @@ describe("admin jobs", () => {
           level_up_min_correct: 8,
           level_up_max_skip_pct: 20,
           curriculum_level: 0,
+          mix_curriculum_ids: "basic-math",
+          mix_ask_pct: 15,
+          auto_level_up: true,
+          pack_levels: { "basic-math": 0 },
           hint_mode: "always",
           hint_delay_ms: 2500,
           hint_pulse_ms: 400,
@@ -73,6 +90,10 @@ describe("admin jobs", () => {
       assert.equal(p.settings.level_up_min_correct, 8);
       assert.equal(p.settings.level_up_max_skip_pct, 20);
       assert.equal(p.settings.curriculum_level, 0);
+      assert.equal(p.settings.mix_curriculum_ids, "basic-math");
+      assert.equal(p.settings.mix_ask_pct, 15);
+      assert.equal(p.settings.auto_level_up, true);
+      assert.equal(p.settings.pack_levels["basic-math"], 0);
       assert.equal(p.settings.hint_mode, "always");
       assert.equal(p.settings.hint_delay_ms, 2500);
       assert.equal(p.settings.hint_pulse_ms, 400);

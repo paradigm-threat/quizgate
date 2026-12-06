@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-24T11:37:53Z",
+  "updatedAt": "2026-12-03T12:47:49Z",
   "curricula": [
     {
       "id": "basic-math",
@@ -11,10 +11,13 @@
       "version": 8,
       "minAppVersion": 1,
       "description": "Level 0: easiest addition (sums \u22645, no zeros), 4-option MC grid only. L1: add within 10 + harder under-8 adds + easy subtract. L2: zero-identity + doubles/near-doubles + more subtract. L3: light multiply + \u00d70/\u00d71 identity. Idle answer hints until first correct of the day.",
-      "contentSha256": "024cbad191406c6b2dad189b9ca6c37630139c6bc3ec5292746ac95963cedfb5",
-      "sizeBytes": 46253,
+      "contentSha256": "5022d945c1ae870a9508402b1fc96171ea3c0810d46cde49bcb1504c54fe58c0",
+      "sizeBytes": 46256,
       "packUrl": "https://quizgate.app/curricula/packs/basic-math-v8.qgpack",
-      "bundled": true
+      "bundled": true,
+      "asksUrl": "https://quizgate.app/curricula/packs/basic-math-v8-asks.json",
+      "asksSha256": "dd764c1973579838f5bff5a8eec3e9448c1f259ce362ac47f740687ae98a00b8",
+      "asksSizeBytes": 187033
     },
     {
       "id": "first-access",
@@ -23,13 +26,16 @@
       "ageMax": 7,
       "difficultyRank": 5,
       "locale": "en",
-      "version": 1,
+      "version": 2,
       "minAppVersion": 1,
-      "description": "Pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
-      "contentSha256": "06eac0fdd0ec99f56d58cd796f24c603f8ab54e5045121393adf58492239e5ac",
-      "sizeBytes": 26980,
-      "packUrl": "https://quizgate.app/curricula/packs/first-access-v1.qgpack",
-      "bundled": true
+      "description": "Pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers. L0\u2013L1 choice+equation only (no opaque true/false fills); L2+ may use clarified true/false. L0 forward+light reverse+letters A\u2013I; L1 reverse-focus; L2 patterns+answer-centered pad; L3 randomized pad readiness.",
+      "contentSha256": "38f03a726b91055f5eefddee02aa57687b10cd5f5922af14e84f31963bef04c0",
+      "sizeBytes": 26235,
+      "packUrl": "https://quizgate.app/curricula/packs/first-access-v2.qgpack",
+      "bundled": true,
+      "asksUrl": "https://quizgate.app/curricula/packs/first-access-v2-asks.json",
+      "asksSha256": "8affd8a4194a822ea1085abc7ca182b8b7790368ef1d75389304051767d54dec",
+      "asksSizeBytes": 44525
     }
   ]
 }

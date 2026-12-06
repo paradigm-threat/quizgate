@@ -122,6 +122,7 @@ export function loadProfile(uuid) {
   return JSON.parse(readFileSync(p, "utf8"));
 }
 
+/** @deprecated Tip no longer stores event trails — Bunny day-batches are SoT. */
 export function readEventsTail(uuid, maxLines = 200) {
   const p = join(userDir(uuid), "events.jsonl");
   if (!existsSync(p)) return [];
@@ -129,6 +130,7 @@ export function readEventsTail(uuid, maxLines = 200) {
   return lines.slice(-maxLines);
 }
 
+/** @deprecated Tip no longer stores day rollups — Bunny day-batches are SoT. */
 export function readDays(uuid) {
   const p = join(userDir(uuid), "days.jsonl");
   if (!existsSync(p)) return [];

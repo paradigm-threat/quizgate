@@ -3,6 +3,8 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:background="@color/bg">
 
     <!-- Soft local-gallery backdrop (scrim keeps quiz readable) -->
@@ -18,22 +20,24 @@
         android:layout_height="match_parent"
                 android:background="@color/quiz_scrim"/>
 
-    <!-- 2D pan host: drag the question/answers anywhere; snap-back keeps
-         critical controls recoverable if panned too far off-screen. -->
-    <net.clevertree.quizgate.QuizPanView
+    <!-- Interactive ask carousel: finger-follow drag, 50% commit. -->
+    <net.clevertree.quizgate.AskPagerView
         android:id="@+id/quiz_pan"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:padding="0dp">
 
-        <!-- No host/panel padding: nested pads made portrait narrow and let the
-             pan clamp shove the question off-screen under the stats bar. -->
+        <!-- Current interactive ask column. -->
         <LinearLayout
             android:id="@+id/quiz_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:padding="0dp">
 
             <TextView
@@ -94,6 +98,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:layout_marginTop="8dp"/>
 
             <LinearLayout
@@ -102,32 +108,74 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="0dp"
                 android:visibility="gone"/>
-
-            <!-- Skip; runtime QuizUiScale keeps it inside the fit budget. -->
-            <TextView
-                android:id="@+id/btn_skip_question"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="4dp"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:gravity="center"
-                android:text="@string/quiz_skip"
-                android:textColor="@color/header"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:alpha="0.88"
-                android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="@string/quiz_skip_cd"/>
         </LinearLayout>
-    </net.clevertree.quizgate.QuizPanView>
+
+        <!-- Lightweight peek of neighbor ask during drag (non-interactive). -->
+        <LinearLayout
+            android:id="@+id/quiz_peek_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="24dp"
+            android:visibility="invisible">
+
+            <TextView
+                android:id="@+id/peek_spoken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/header"
+                android:textSize="28sp"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/peek_symbolic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/symbolic"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+        </LinearLayout>
+    </net.clevertree.quizgate.AskPagerView>
+
+    <TextView
+        android:id="@+id/btn_ask_prev"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginStart="4dp"
+        android:gravity="center"
+        android:text="‹"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="@color/header"
+        android:alpha="0.45"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/quiz_prev_cd"/>
+
+    <TextView
+        android:id="@+id/btn_ask_next"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="4dp"
+        android:gravity="center"
+        android:text="›"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="@color/header"
+        android:alpha="0.45"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/quiz_next_cd"/>
 
     <!-- Today's stats — opposite end from the initial UI anchor. -->
     <LinearLayout
@@ -310,49 +358,49 @@
                 <Button
                     android:id="@+id/btn_earn_more_time"
                     android:layout_width="match_parent"
-                    android:layout_height="60dp"
+                    android:layout_height="96dp"
                     android:backgroundTint="@color/success"
                     android:text="@string/play_earn_more_time"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
-                    android:textSize="20sp"
+                    android:textSize="40sp"
                     android:textStyle="bold"
                     android:visibility="gone"/>
 
                 <Button
                     android:id="@+id/btn_ask_another"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="96dp"
                     android:layout_marginTop="10dp"
                     android:backgroundTint="@color/accent"
                     android:text="@string/play_ask_another"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
-                    android:textSize="18sp"
+                    android:textSize="36sp"
                     android:textStyle="bold"/>
 
                 <Button
                     android:id="@+id/btn_quit_play"
                     android:layout_width="match_parent"
-                    android:layout_height="72dp"
+                    android:layout_height="112dp"
                     android:layout_marginTop="14dp"
                     android:backgroundTint="@color/symbolic"
                     android:text="@string/play_quit"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
-                    android:textSize="22sp"
+                    android:textSize="44sp"
                     android:textStyle="bold"/>
 
                 <Button
                     android:id="@+id/btn_view_stats"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="88dp"
                     android:layout_marginTop="12dp"
                     android:backgroundTint="@color/accent_dark"
                     android:text="@string/play_view_stats"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
-                    android:textSize="17sp"
+                    android:textSize="34sp"
                     android:textStyle="bold"/>
 
                 <TextView
@@ -363,7 +411,7 @@
                     android:padding="8dp"
                     android:text="@string/play_parents"
                     android:textColor="@color/transition_body"
-                    android:textSize="15sp"
+                    android:textSize="30sp"
                     android:textStyle="bold"/>
             </LinearLayout>
 

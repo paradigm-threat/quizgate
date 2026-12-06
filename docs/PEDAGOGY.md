@@ -15,7 +15,7 @@ QuizGate replaces stretches of idle tablet time with short, age-fit practice. Le
 |----------------|----------|--------|
 | **first-touch** (not built) | about **1–3** | Picture/audio taps only after UI exists: match-same, body/self, animal sounds, count 1–3, big/small — no reading gate |
 
-**Start kids on first-access, not basic-math**, until they can sit with the quiz UI (choice + true/false + pad) without mashing. Future packs publish their own `ageMin` / `ageMax`. **Levels** gate depth (default **0**); age tiers remain optional.
+**Start kids on first-access, not basic-math**, until they can sit with the quiz UI (choice + pad; L2+ may use clarified true/false) without mashing. Future packs publish their own `ageMin` / `ageMax`. **Levels** gate depth (default **0**); age tiers remain optional. Sequence asks always show a blank (“what comes next?”)—never an opaque filled list + “Is this correct?”. Agents must keep revalidating this on **random** presentation paths and on the public catalog ([quizgate.app/curricula](https://quizgate.app/curricula)); see **Ask clarity** in [`AGENTS.md`](../AGENTS.md) and the checklist in [`CURRICULUM.md`](CURRICULUM.md).
 
 ### Anti-outcome: rush / mash-to-unlock
 A day with **high asked**, **~chance-level rights**, **choice-only** (or almost no `equation`), many **fast** latencies, and/or frequent **consoling** unlocks usually means the child is pressing every tile until the three-wrong consoling path opens — not learning. Prefer packs and formats that require composing an answer on the pad, teach format literacy first, and review day-batch **latency bands** + `by_format` remotely. On-device `events.jsonl` already has `latency_ms`; uploads use bands only.

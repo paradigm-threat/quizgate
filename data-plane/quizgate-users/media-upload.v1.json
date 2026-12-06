@@ -1,0 +1,9 @@
+{
+  "schema": "myproblem.media-upload.v1",
+  "provider": "bunny",
+  "storage_zone": "myproblem-stills",
+  "cdn_host": "https://myproblem-stills.b-cdn.net",
+  "storage_host": "storage.bunnycdn.com",
+  "path_prefix": "quizgate",
+  "notes": "Uncurated day-batches: inbox/batch/{uuid}/{day}/day.json under path_prefix. Tip git stays profile-only; SI merges standing changes intentionally."
+}

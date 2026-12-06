@@ -72,6 +72,11 @@ public final class A11yArm {
             return;
         }
         clearBlocked(app);
+        // Pending Hard blocks arm — resume or stale-clear first, then arm if clear.
+        if (pending && a11y && interactive) {
+            ScreenLockGate.reconcilePendingLock(app, reason == null ? "a11y_restored" : reason);
+            pending = prefs.isPendingScreenLock();
+        }
         if (A11yArmPolicy.shouldRearmAfterA11yRestored(armed, a11y, interactive, pending)) {
             AlarmScheduler.armWhileInteractive(app, reason == null ? "a11y_restored" : reason);
         }

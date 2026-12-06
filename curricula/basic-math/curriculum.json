@@ -17,7 +17,7 @@
   ],
   "roundSize": 1,
   "earnMinutesPerCorrect": 2,
-  "wrongBehavior": "next",
+  "wrongBehavior": "disable",
   "consolingUnlock": true,
   "maxWrong": 3,
   "items": [
