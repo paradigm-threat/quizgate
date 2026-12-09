@@ -29,6 +29,8 @@
         <a class="btn btn-ghost" href="https://quizgate.app/curricula">Curricula</a>
       </div>
       <div class="top-actions hidden" id="topActionsDash">
+        <button id="btnKeepSignedIn" class="btn btn-secondary hidden" type="button" title="Remove the 12-hour session timeout on this computer">Keep signed in</button>
+        <button id="btnPasskey" class="btn btn-secondary hidden" type="button" title="Use Face ID / Windows Hello / device unlock for this computer">Add passkey</button>
         <button id="btnRefresh" class="btn btn-secondary" type="button">Refresh</button>
         <button id="btnLogout" class="btn btn-ghost" type="button">Sign out</button>
       </div>
@@ -74,9 +76,9 @@
           <h2>Sign in to your tablet</h2>
           <p class="sub">Use the details you set in QuizGate on the tablet.</p>
           <label for="uuid">Device UUID</label>
-          <input id="uuid" autocomplete="off" spellcheck="false" placeholder="Paste device UUID">
+          <input id="uuid" autocomplete="username" spellcheck="false" placeholder="Paste device UUID">
           <label for="email">Parent email</label>
-          <input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
           <div class="btn-row">
             <button id="btnOtp" class="btn" type="button">Send email code</button>
           </div>
@@ -92,6 +94,13 @@
           <label for="code">One-time code</label>
           <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter code">
           <input id="otpId" type="hidden">
+          <label class="remember-row" for="rememberDevice">
+            <input id="rememberDevice" type="checkbox">
+            <span>
+              <strong>Keep me signed in on this secure computer</strong>
+              <span class="remember-hint">No 12-hour timeout. Use only on a private device you trust. Sign out anytime.</span>
+            </span>
+          </label>
           <div class="btn-row">
             <button id="btnVerify" class="btn" type="button">Verify and continue</button>
             <button id="btnResend" class="btn btn-ghost" type="button">Resend code</button>
@@ -121,6 +130,7 @@
         </div>
       </div>
       <p id="dashMsg" class="msg" role="status"></p>
+      <p id="passkeyNote" class="hint passkey-note hidden" role="status"></p>
       <div id="queueStatus" class="queue-status hidden" role="status"></div>
 
       <div class="kpi-grid">

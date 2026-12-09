@@ -10,7 +10,7 @@
     },
     {
       "id": "1",
-      "label": "Grade 1–2",
+      "label": "Grade 1\u20132",
       "ageMin": 7,
       "ageMax": 8
     }
@@ -184,7 +184,7 @@
         "equation"
       ],
       "weight": 1,
-      "level": 0
+      "level": 2
     },
     {
       "id": "fa.k.nr432",
@@ -208,7 +208,7 @@
         "equation"
       ],
       "weight": 1,
-      "level": 0
+      "level": 2
     },
     {
       "id": "fa.k.nr543",
@@ -232,7 +232,7 @@
         "equation"
       ],
       "weight": 1,
-      "level": 0
+      "level": 2
     },
     {
       "id": "fa.k.nr654",
@@ -256,7 +256,7 @@
         "equation"
       ],
       "weight": 1,
-      "level": 0
+      "level": 2
     },
     {
       "id": "fa.k.lfABC",
@@ -451,7 +451,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr876",
@@ -475,7 +475,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr765",
@@ -499,7 +499,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr654",
@@ -523,7 +523,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr543",
@@ -547,7 +547,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr432",
@@ -571,7 +571,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nr321",
@@ -595,7 +595,7 @@
         "equation"
       ],
       "weight": 3,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1nf123",
@@ -688,7 +688,7 @@
         "equation"
       ],
       "weight": 2,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1lrEDC",
@@ -712,7 +712,7 @@
         "equation"
       ],
       "weight": 2,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1lrDCB",
@@ -736,7 +736,7 @@
         "equation"
       ],
       "weight": 2,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1lrGFE",
@@ -760,7 +760,7 @@
         "equation"
       ],
       "weight": 2,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1lrHGF",
@@ -784,7 +784,7 @@
         "equation"
       ],
       "weight": 2,
-      "level": 1
+      "level": 2
     },
     {
       "id": "fa.k.l1lfABC",

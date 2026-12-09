@@ -76,6 +76,8 @@ export const DEVICE_PLAYBOOKS = {
 /** Ops seed: known tablets (UUID → coarse model). Not a directory. */
 export const KNOWN_UUID_MODELS = {
   "2fa33c7a-0c45-436c-8a2a-bf5d48328c12": "Samsung SM-X210",
+  /** Synthetic tip fixture for admin/auth QA (not a physical tablet). */
+  "c0ffee00-5e11-4a11-9abc-def012345678": "Generic Android",
 };
 
 export function resolvePlaybook(modelOrFamily) {

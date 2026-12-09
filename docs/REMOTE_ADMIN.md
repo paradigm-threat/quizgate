@@ -24,7 +24,7 @@ Design kit (web): [`site/admin/design-kit/`](../site/admin/design-kit/) — toke
 2. **Enable remote management** turns on AI sync (runtime upload + profile pull).
 3. Optional **parent email** → server stores `sha256(pepper:email:uuid)` only — never plaintext email on the tip.
 4. When batch commits a new `email_hash` to the tip, it emails the parent (welcome): UUID + https://admin.quizgate.app. Plaintext address is queue-ephemeral (`notify_email`) for that send only.
-5. Human login: must know UUID **and** email matching the hash → 6-digit code via `clevertreellc@gmail.com` SMTP → session token.
+5. Human login: must know UUID **and** email matching the hash → 6-digit code via `clevertreellc@gmail.com` SMTP → session token (default **12h**). Optional **Keep me signed in on this secure computer** (verify checkbox or dashboard **Keep signed in**) issues a **persistent** session with no wall-clock expiry; Sign out deletes the server session file. On a trusted computer the browser also stores an **encrypted vault** (Web Crypto AES-GCM + IndexedDB) with the permanent token, device UUID, and parent email, plus optional **platform passkey** unlock (Face ID / Windows Hello). Identity autofill survives Sign out; the token vault does not. Use only on a private trusted device.
 6. **No user directory / search.** Wrong UUID → generic failure.
 7. Stats are read-only in admin. Writable settings (queued `admin_settings` → `quizgate-batch`) are **overrides only**: leave blank in the admin UI to keep the tip/device on **repo defaults**. Keys: curriculum, interval/jitter, performance preference, `time_earn_cap_minutes` (default 120), `stats_day_barrier_hour` (default **5**), `curriculum_level` (default **0**), `mix_curriculum_ids` (CSV extra packs in the ask pool), `mix_ask_pct` (1–99, default **50**; Alena ~**15**), `pack_levels` (object of per-mix-pack levels, default 0), `auto_level_up` (default **true**), level-up soft gates `level_up_min_accuracy_pct` (**75**), `level_up_min_correct` (**5**), skips default **`skipped ≤ right+wrong`** (optional `level_up_max_skip_pct`), idle MC hints `hint_mode` / `hint_delay_ms` (default **3000**) / `hint_pulse_ms` / `hint_period_ms` / `hint_strong_after_ms` / `hint_blocks_after_ms` / `hint_blocks_enabled`. See [`CURRICULUM.md`](CURRICULUM.md) · [`TIME_EARN.md`](TIME_EARN.md) · [`TELEMETRY.md`](TELEMETRY.md).
 8. App pulls `profile.json` when remote upload is enabled — **Hard unlock**, **Setup/Parents**, and **fresh quiz start** (60s min gap; skip unchanged `updated_at_ms`). Curriculum / level / mix keys defer while an ask is held so admin changes do not swap the active question. Only present settings keys are applied. Shared pack downloads remain ≤1×/day (version/sha uniqueness). Details: [`TELEMETRY.md`](TELEMETRY.md).
@@ -43,7 +43,9 @@ See [`EMAIL.md`](EMAIL.md). One secret: Gmail **App Password** for `clevertreell
 |--------|------|-------|
 | POST | `/v1/users/{uuid}/remote` | `{ ai_enabled, email? }` → queue `remote_register` |
 | POST | `/v1/admin/otp` | `{ uuid, email }` → send 2FA |
-| POST | `/v1/admin/verify` | `{ otp_id, code }` → Bearer token |
+| POST | `/v1/admin/verify` | `{ otp_id, code, remember? }` → Bearer token (`persistent` when `remember`) |
+| POST | `/v1/admin/session/persist` | Bearer → upgrade current session to no-expiry |
+| POST | `/v1/admin/session/logout` | Bearer → delete session file |
 | GET | `/v1/admin/users/{uuid}/stats` | Bearer required — profile summary + day-batches (uploaded progress) |
 | GET | `/v1/admin/users/{uuid}/profile/history` | Bearer — tip git history for `users/{uuid}/profile.json` (settings diffs; no email hash) |
 | PATCH | `/v1/admin/users/{uuid}/profile` | Bearer → `admin_settings` job (tip commit includes automatic changelog) |

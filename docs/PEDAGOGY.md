@@ -22,7 +22,7 @@ A day with **high asked**, **~chance-level rights**, **choice-only** (or almost 
 
 ## Learning objectives (first-access)
 1. **Sit and think** — use choice / true-false / pad without rushing every button.
-2. **What comes next** — forward and reverse number sequences (single digits); letter sequences A–I then wider.
+2. **What comes next** — forward number/letter sequences first (L0–L1); reverse sequences (e.g. D, C, B, _) from **L2+**.
 3. **Pad literacy** — enter the answer on the shared digit/letter pad (up to three tries per ask; outcome-only stats).
 4. **Chaos readiness (L3)** — still find the answer when the pad is shuffled / non-adjacent before moving to basic-math.
 

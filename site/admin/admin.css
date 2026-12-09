@@ -260,6 +260,39 @@ input.invalid {
   gap: 8px;
   margin-top: 16px;
 }
+.remember-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--soft);
+  cursor: pointer;
+  font-weight: 400;
+}
+.remember-row input {
+  margin-top: 3px;
+  width: auto;
+  flex-shrink: 0;
+}
+.remember-row strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+}
+.remember-hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.passkey-note {
+  margin: -8px 0 16px;
+  color: var(--muted);
+}
 .msg { margin-top: 12px; font-size: 14px; }
 .msg.ok { color: var(--forest); }
 .msg.err { color: var(--danger); }

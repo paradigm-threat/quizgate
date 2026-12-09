@@ -26,6 +26,8 @@ import { hashEmailForUuid, normalizeEmail } from "../lib/emailHash.mjs";
 import {
   requestOtp,
   verifyOtp,
+  persistSession,
+  revokeSession,
   requireSessionForUuid,
   purgeExpiredAuth,
 } from "../lib/adminAuth.mjs";
@@ -149,8 +151,20 @@ const server = createServer(async (req, res) => {
     } catch {
       return json(res, 400, { error: "invalid_json" });
     }
-    const out = verifyOtp(body.otp_id, body.code);
+    const out = verifyOtp(body.otp_id, body.code, {
+      remember: Boolean(body.remember),
+    });
     return json(res, out.status || (out.ok ? 200 : 401), out);
+  }
+
+  if (req.method === "POST" && path === "/v1/admin/session/persist") {
+    const out = persistSession(req.headers.authorization);
+    return json(res, out.status || (out.ok ? 200 : 401), out);
+  }
+
+  if (req.method === "POST" && path === "/v1/admin/session/logout") {
+    revokeSession(req.headers.authorization);
+    return json(res, 200, { ok: true });
   }
 
   const adminHist = path.match(

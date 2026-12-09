@@ -21,7 +21,6 @@ public class FirstAccessPackTest {
         Catalog l0 = pack.catalogFiltered("all", 0);
         Assert.isTrue(l0.size() >= 10, "L0 pool");
         boolean sawLetter = false;
-        boolean sawReverse = false;
         boolean sawAccess = false;
         boolean sawRead = false;
         for (Question q : l0.all()) {
@@ -32,11 +31,9 @@ public class FirstAccessPackTest {
                 if (q.correct.length() == 1 && Character.isLetter(q.correct.charAt(0))) {
                     sawLetter = true;
                 }
-                // Reverse count-down lives in the stem (e.g. 5, 4, 3, _) — spoken stays
-                // "What comes next?" for ask clarity.
-                if (looksReverseStem(q.symbolic)) {
-                    sawReverse = true;
-                }
+                // Reverse count/letter stems are L2+ only (too hard for L0/L1).
+                Assert.isTrue(!looksReverseStem(q.symbolic),
+                        "L0 must not include reverse stem id=" + q.id + " " + q.symbolic);
             } else {
                 sawRead = true;
                 Assert.eq(1, RenderFormat.allowedFor(q).size(), "read choice-only");
@@ -48,45 +45,69 @@ public class FirstAccessPackTest {
             Assert.isTrue(!RenderFormat.allowedFor(q).contains(RenderFormat.TRUE_FALSE),
                     "L0 no true_false id=" + q.id);
         }
-        // L1 pool = items with level<=1; every id in L1 must also ban true_false.
+        // L1 pool = items with level<=1; forward only; ban true_false.
         Catalog l1 = pack.catalogFiltered("all", 1);
         for (Question q : l1.all()) {
             Assert.isTrue(!RenderFormat.allowedFor(q).contains(RenderFormat.TRUE_FALSE),
                     "L0/L1 no true_false id=" + q.id);
+            if ("access".equals(q.type)) {
+                Assert.isTrue(!looksReverseStem(q.symbolic),
+                        "L1 must not include reverse stem id=" + q.id + " " + q.symbolic);
+            }
         }
         Assert.isTrue(sawAccess, "access items");
         Assert.isTrue(sawRead, "L0 has local-profile read items");
         Assert.isTrue(sawLetter, "L0 has letters");
-        Assert.isTrue(sawReverse, "L0 has reverse");
         Assert.isTrue(pack.catalog.byId("fa.k.rc.name") != null, "name ask");
         Assert.isTrue(pack.catalog.byId("fa.k.rc.live") != null, "live ask");
+
+        Catalog l2 = pack.catalogFiltered("all", 2);
+        boolean sawReverse = false;
+        boolean sawDcb = false;
+        for (Question q : l2.all()) {
+            if (looksReverseStem(q.symbolic)) sawReverse = true;
+            if (q.symbolic != null && q.symbolic.replace(" ", "").startsWith("D,C,B")) {
+                sawDcb = true;
+            }
+        }
+        Assert.isTrue(sawReverse, "L2+ has reverse");
+        Assert.isTrue(sawDcb, "L2+ has D,C,B letter reverse");
+        Assert.isTrue(l2.size() > l1.size(), "L2 adds reverse beyond L1");
 
         Catalog l3 = pack.catalogFiltered("all", 3);
         Assert.isTrue(l3.size() > l0.size(), "L3 includes lower levels");
         System.out.println("FirstAccessPackTest OK items=" + pack.catalog.size()
-                + " L0=" + l0.size() + " L3=" + l3.size());
+                + " L0=" + l0.size() + " L1=" + l1.size()
+                + " L2=" + l2.size() + " L3=" + l3.size());
     }
 
-    /** True when a numeric sequence stem decreases (reverse count-on). */
+    /** True when a numeric or letter sequence stem decreases (reverse count-on / alphabet). */
     private static boolean looksReverseStem(String symbolic) {
         if (symbolic == null || symbolic.isEmpty()) return false;
         String[] parts = symbolic.replace("_", "").replace("□", "").split(",");
         Integer prev = null;
         int steps = 0;
+        boolean anyLetter = false;
         for (String p : parts) {
             String t = p.trim();
             if (t.isEmpty()) continue;
+            int n;
             try {
-                int n = Integer.parseInt(t);
-                if (prev != null) {
-                    if (n >= prev) return false;
-                    steps++;
-                }
-                prev = n;
+                n = Integer.parseInt(t);
             } catch (NumberFormatException e) {
-                return false;
+                if (t.length() == 1 && Character.isLetter(t.charAt(0))) {
+                    n = Character.toUpperCase(t.charAt(0));
+                    anyLetter = true;
+                } else {
+                    return false;
+                }
             }
+            if (prev != null) {
+                if (n >= prev) return false;
+                steps++;
+            }
+            prev = n;
         }
-        return steps >= 1;
+        return steps >= 1 && (anyLetter || true);
     }
 }

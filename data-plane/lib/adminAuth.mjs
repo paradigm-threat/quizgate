@@ -20,6 +20,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = process.env.QUIZGATE_AUTH_DIR || join(__dirname, "../.data/auth");
 const OTP_TTL_MS = 10 * 60 * 1000;
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+/** Trusted-computer sessions: no wall-clock expiry (Sign out still revokes locally + file delete). */
+const REMEMBER_SESSION = true;
 
 function ensureDir(sub) {
   const d = join(AUTH_DIR, sub);
@@ -106,7 +108,12 @@ export async function requestOtp(uuid, email) {
   return { ok: true, otp_id: id, expires_in_s: Math.floor(OTP_TTL_MS / 1000) };
 }
 
-export function verifyOtp(otpId, code) {
+/**
+ * @param {string} otpId
+ * @param {string} code
+ * @param {{ remember?: boolean }} [opts] remember=true → no expiry (trusted computer)
+ */
+export function verifyOtp(otpId, code, opts = {}) {
   const fp = join(ensureDir("otp"), `${otpId}.json`);
   if (!existsSync(fp)) return { ok: false, error: "auth_failed", status: 401 };
   const rec = JSON.parse(readFileSync(fp, "utf8"));
@@ -126,21 +133,40 @@ export function verifyOtp(otpId, code) {
   } catch {
     /* */
   }
+  const remember = Boolean(opts.remember) && REMEMBER_SESSION;
+  return issueSession(rec.uuid, rec.email_norm, { remember });
+}
+
+function issueSession(uuid, emailNorm, { remember = false } = {}) {
   const token = randomBytes(32).toString("hex");
   const session = {
     token,
-    uuid: rec.uuid,
-    email_norm: rec.email_norm,
-    expires_at_ms: Date.now() + SESSION_TTL_MS,
+    uuid: String(uuid).toLowerCase(),
+    email_norm: emailNorm,
     created_at_ms: Date.now(),
+    persistent: Boolean(remember),
   };
+  if (remember) {
+    // No expires_at_ms — survives purge until Sign out deletes the file (client clears token).
+    session.expires_at_ms = null;
+  } else {
+    session.expires_at_ms = Date.now() + SESSION_TTL_MS;
+  }
   writeFileSync(join(ensureDir("sessions"), `${token}.json`), JSON.stringify(session));
   return {
     ok: true,
     token,
-    user_uuid: rec.uuid,
-    expires_in_s: Math.floor(SESSION_TTL_MS / 1000),
+    user_uuid: session.uuid,
+    persistent: session.persistent,
+    expires_in_s: remember ? null : Math.floor(SESSION_TTL_MS / 1000),
   };
+}
+
+function sessionExpired(session) {
+  if (!session) return true;
+  if (session.persistent) return false;
+  if (session.expires_at_ms == null) return false;
+  return Date.now() > session.expires_at_ms;
 }
 
 export function sessionFromAuthHeader(header) {
@@ -151,8 +177,12 @@ export function sessionFromAuthHeader(header) {
   if (!existsSync(fp)) return null;
   try {
     const session = JSON.parse(readFileSync(fp, "utf8"));
-    if (Date.now() > session.expires_at_ms) {
-      unlinkSync(fp);
+    if (sessionExpired(session)) {
+      try {
+        unlinkSync(fp);
+      } catch {
+        /* */
+      }
       return null;
     }
     return session;
@@ -170,6 +200,37 @@ export function requireSessionForUuid(header, uuid) {
   return { ok: true, session };
 }
 
+/** Upgrade the current Bearer session to a persistent (no-expiry) trusted-computer session. */
+export function persistSession(header) {
+  const session = sessionFromAuthHeader(header);
+  if (!session) return { ok: false, error: "unauthorized", status: 401 };
+  if (session.persistent) {
+    return { ok: true, persistent: true, already: true };
+  }
+  const fp = join(ensureDir("sessions"), `${session.token}.json`);
+  session.persistent = true;
+  session.expires_at_ms = null;
+  session.persisted_at_ms = Date.now();
+  writeFileSync(fp, JSON.stringify(session));
+  return { ok: true, persistent: true, already: false };
+}
+
+/** Revoke the Bearer session file (Sign out). */
+export function revokeSession(header) {
+  if (!header || !String(header).startsWith("Bearer ")) {
+    return { ok: true };
+  }
+  const token = String(header).slice(7).trim();
+  if (!token) return { ok: true };
+  const fp = join(ensureDir("sessions"), `${token}.json`);
+  try {
+    if (existsSync(fp)) unlinkSync(fp);
+  } catch {
+    /* */
+  }
+  return { ok: true };
+}
+
 export function purgeExpiredAuth() {
   for (const sub of ["otp", "sessions"]) {
     const dir = ensureDir(sub);
@@ -177,6 +238,9 @@ export function purgeExpiredAuth() {
       if (!name.endsWith(".json")) continue;
       try {
         const rec = JSON.parse(readFileSync(join(dir, name), "utf8"));
+        if (sub === "sessions" && (rec.persistent || rec.expires_at_ms == null)) {
+          continue;
+        }
         if (rec.expires_at_ms && Date.now() > rec.expires_at_ms) {
           unlinkSync(join(dir, name));
         }

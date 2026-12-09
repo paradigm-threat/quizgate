@@ -4,10 +4,26 @@ import {
   resolvePlaybook,
   latestDeviceModel,
 } from "/admin/devices.js";
+import {
+  saveTrustedSession,
+  loadTrustedSession,
+  clearTrustedSession,
+  clearAllTrusted,
+  saveIdentity,
+  loadIdentity,
+  platformPasskeyAvailable,
+  loadPasskeyMeta,
+  registerPasskey,
+  unlockWithPasskey,
+  removePasskey,
+  passkeysSupported,
+} from "/admin/trustedStore.js";
 
 const API = "https://api.quizgate.app";
 const TOKEN_KEY = "quizgate_admin_token";
 const UUID_KEY = "quizgate_admin_uuid";
+const PERSIST_KEY = "quizgate_admin_persist";
+const EMAIL_KEY = "quizgate_admin_email";
 const NICK_KEY = "quizgate_device_nicknames";
 const FAMILY_KEY = "quizgate_device_families";
 const QUEUE_KEY = "quizgate_admin_pending_overrides";
@@ -91,8 +107,120 @@ async function api(path, opts = {}) {
   if (token) headers.authorization = "Bearer " + token;
   const res = await fetch(API + path, Object.assign({}, opts, { headers }));
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "http_" + res.status);
+  if (!res.ok) {
+    const err = new Error(data.error || "http_" + res.status);
+    err.status = res.status;
+    err.code = data.error || "";
+    throw err;
+  }
   return data;
+}
+
+function isPersistentSession() {
+  return localStorage.getItem(PERSIST_KEY) === "1";
+}
+
+function setPersistentFlag(on) {
+  if (on) localStorage.setItem(PERSIST_KEY, "1");
+  else localStorage.removeItem(PERSIST_KEY);
+}
+
+function rememberedEmail() {
+  return localStorage.getItem(EMAIL_KEY) || "";
+}
+
+async function applySessionLocal({ token, uuid, email, persistent }) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  if (uuid) localStorage.setItem(UUID_KEY, uuid);
+  if (email) localStorage.setItem(EMAIL_KEY, email);
+  setPersistentFlag(Boolean(persistent));
+  if (persistent) {
+    try {
+      await saveTrustedSession({
+        token,
+        uuid,
+        email: email || rememberedEmail(),
+        persistent: true,
+      });
+    } catch (e) {
+      console.warn("trusted vault save failed", e);
+    }
+  }
+}
+
+function syncKeepSignedInButton() {
+  const btn = $("btnKeepSignedIn");
+  if (!btn) return;
+  const show = Boolean(localStorage.getItem(TOKEN_KEY)) && !isPersistentSession();
+  btn.classList.toggle("hidden", !show);
+  btn.disabled = false;
+  btn.textContent = "Keep signed in";
+}
+
+async function syncPasskeyButton() {
+  const btn = $("btnPasskey");
+  const note = $("passkeyNote");
+  if (!btn) return;
+  const loggedIn = Boolean(localStorage.getItem(TOKEN_KEY));
+  const supported = passkeysSupported() && (await platformPasskeyAvailable());
+  if (!loggedIn || !supported) {
+    btn.classList.add("hidden");
+    if (note) note.classList.add("hidden");
+    return;
+  }
+  btn.classList.remove("hidden");
+  const meta = await loadPasskeyMeta();
+  if (meta?.credentialId) {
+    btn.textContent = "Remove passkey";
+    btn.dataset.mode = "remove";
+    if (note) {
+      note.classList.remove("hidden");
+      note.textContent = "Passkey unlock is on for this computer.";
+    }
+  } else {
+    btn.textContent = "Add passkey";
+    btn.dataset.mode = "add";
+    if (note) {
+      note.classList.toggle("hidden", !isPersistentSession());
+      note.textContent = isPersistentSession()
+        ? "Optional: add a device passkey (Face ID / Windows Hello) to unlock this vault."
+        : "";
+    }
+  }
+}
+
+async function clearLocalSession({ wipeVault = true } = {}) {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(UUID_KEY);
+  localStorage.removeItem(PERSIST_KEY);
+  // Keep EMAIL_KEY + identity for autofill; wipe encrypted token vault.
+  if (wipeVault) {
+    try {
+      await clearTrustedSession();
+    } catch {
+      /* */
+    }
+  }
+}
+
+async function forceReauth(reason) {
+  await clearLocalSession({ wipeVault: true });
+  showLogin();
+  await prefillIdentity();
+  if (reason) msg($("loginMsg"), reason, false);
+}
+
+async function prefillIdentity() {
+  try {
+    const id = await loadIdentity();
+    if ($("uuid") && id?.uuid && !$("uuid").value) $("uuid").value = id.uuid;
+    if ($("email") && id?.email && !$("email").value) $("email").value = id.email;
+    else if ($("email") && !$("email").value && rememberedEmail()) {
+      $("email").value = rememberedEmail();
+    }
+  } catch {
+    /* */
+  }
 }
 
 function formatSyncTime(ms) {
@@ -605,6 +733,8 @@ function showPanel(uuid) {
   const nick = nickMap()[uuid] || "";
   $("nickname").value = nick;
   $("deviceTitle").textContent = nick || "Your tablet, at a glance";
+  syncKeepSignedInButton();
+  syncPasskeyButton();
   refreshStats();
 }
 
@@ -615,11 +745,17 @@ function showLogin() {
   $("topActionsDash").classList.add("hidden");
   $("credentialsStep").classList.remove("hidden");
   $("otpStep").classList.add("hidden");
+  syncKeepSignedInButton();
+  const pk = $("btnPasskey");
+  if (pk) pk.classList.add("hidden");
+  const note = $("passkeyNote");
+  if (note) note.classList.add("hidden");
 }
 
 async function refreshStats() {
   const uuid = localStorage.getItem(UUID_KEY);
   const out = $("statsOut");
+  syncKeepSignedInButton();
   try {
     const data = await api("/v1/admin/users/" + uuid + "/stats");
     lastStats = data;
@@ -635,7 +771,23 @@ async function refreshStats() {
     renderUploadedDays(days);
     refreshProfileHistory(uuid);
     out.textContent = JSON.stringify(redactStats(data), null, 2);
+    msg($("dashMsg"), "", true);
+    if (isPersistentSession()) {
+      const pk = await loadPasskeyMeta();
+      msg(
+        $("dashMsg"),
+        pk?.credentialId
+          ? "Trusted computer: permanent session + passkey vault unlock."
+          : "Trusted computer: permanent session stored with a modern browser key (IndexedDB).",
+        true,
+      );
+    }
+    syncPasskeyButton();
   } catch (e) {
+    if (e.status === 401 || e.code === "unauthorized") {
+      await forceReauth("Session ended — sign in again with your email code.");
+      return;
+    }
     out.textContent = String(e.message || e);
     msg($("dashMsg"), String(e.message || e), false);
   }
@@ -712,6 +864,8 @@ async function sendOtp() {
     $("btnOtp").disabled = true;
     const uuid = $("uuid").value.trim();
     const email = $("email").value.trim();
+    await saveIdentity({ uuid, email });
+    if (email) localStorage.setItem(EMAIL_KEY, email);
     const data = await api("/v1/admin/otp", {
       method: "POST",
       body: JSON.stringify({ uuid, email }),
@@ -764,21 +918,95 @@ function wire() {
   $("btnVerify").onclick = async () => {
     const el = $("loginMsg");
     try {
+      const remember = Boolean($("rememberDevice")?.checked);
+      const email = $("email").value.trim() || rememberedEmail();
       const data = await api("/v1/admin/verify", {
         method: "POST",
         body: JSON.stringify({
           otp_id: $("otpId").value,
           code: $("code").value.trim(),
+          remember,
         }),
       });
-      localStorage.setItem(TOKEN_KEY, data.token);
-      localStorage.setItem(UUID_KEY, data.user_uuid);
+      const persistent = Boolean(data.persistent || remember);
+      await applySessionLocal({
+        token: data.token,
+        uuid: data.user_uuid,
+        email,
+        persistent,
+      });
       showPanel(data.user_uuid);
+      if (persistent && (await platformPasskeyAvailable())) {
+        msg(
+          $("dashMsg"),
+          "Permanent session saved. You can Add passkey for Face ID / Windows Hello unlock.",
+          true,
+        );
+      }
     } catch (e) {
       msg(
         el,
         "We could not verify this sign-in. Check the details on your tablet and try again.",
       );
+    }
+  };
+
+  $("btnKeepSignedIn").onclick = async () => {
+    const btn = $("btnKeepSignedIn");
+    const el = $("dashMsg");
+    try {
+      btn.disabled = true;
+      btn.textContent = "Saving…";
+      const data = await api("/v1/admin/session/persist", { method: "POST", body: "{}" });
+      await applySessionLocal({
+        token: localStorage.getItem(TOKEN_KEY),
+        uuid: localStorage.getItem(UUID_KEY),
+        email: rememberedEmail() || $("email")?.value?.trim() || "",
+        persistent: Boolean(data.persistent),
+      });
+      syncKeepSignedInButton();
+      syncPasskeyButton();
+      msg(
+        el,
+        data.already
+          ? "Already kept signed in — vault refreshed on this computer."
+          : "Kept signed in. Permanent ID stored with a browser crypto key. Sign out anytime.",
+        true,
+      );
+    } catch (e) {
+      if (e.status === 401 || e.code === "unauthorized") {
+        await forceReauth("Session ended — sign in again with your email code.");
+        return;
+      }
+      msg(el, String(e.message || e), false);
+      btn.disabled = false;
+      btn.textContent = "Keep signed in";
+    }
+  };
+
+  $("btnPasskey").onclick = async () => {
+    const btn = $("btnPasskey");
+    const el = $("dashMsg");
+    try {
+      if (btn.dataset.mode === "remove") {
+        await removePasskey();
+        await syncPasskeyButton();
+        msg(el, "Passkey removed from this computer.", true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Waiting…";
+      await registerPasskey({
+        uuid: localStorage.getItem(UUID_KEY),
+        email: rememberedEmail(),
+      });
+      await syncPasskeyButton();
+      msg(el, "Passkey saved. Next visit can unlock this vault with your device key.", true);
+    } catch (e) {
+      msg(el, e.name === "NotAllowedError" ? "Passkey canceled." : String(e.message || e), false);
+      await syncPasskeyButton();
+    } finally {
+      btn.disabled = false;
     }
   };
 
@@ -843,9 +1071,18 @@ function wire() {
     }
   };
 
-  $("btnLogout").onclick = () => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(UUID_KEY);
+  $("btnLogout").onclick = async () => {
+    try {
+      await api("/v1/admin/session/logout", { method: "POST", body: "{}" });
+    } catch {
+      /* local clear still runs */
+    }
+    try {
+      await clearAllTrusted();
+    } catch {
+      /* */
+    }
+    await clearLocalSession({ wipeVault: true });
     location.reload();
   };
 
@@ -857,9 +1094,55 @@ function wire() {
   });
 }
 
-wire();
-if (localStorage.getItem(TOKEN_KEY) && localStorage.getItem(UUID_KEY)) {
-  showPanel(localStorage.getItem(UUID_KEY));
-} else {
-  showLogin();
+async function boot() {
+  wire();
+  await prefillIdentity();
+
+  // Prefer encrypted vault for permanent sessions.
+  let session = null;
+  try {
+    session = await loadTrustedSession();
+  } catch {
+    session = null;
+  }
+  if (session?.token && session?.uuid && session.persistent) {
+    const pk = await loadPasskeyMeta();
+    if (pk?.credentialId) {
+      try {
+        const unlocked = await unlockWithPasskey();
+        if (!unlocked.ok) {
+          showLogin();
+          msg(
+            $("loginMsg"),
+            unlocked.reason === "cancelled"
+              ? "Passkey unlock canceled. Sign in with email code, or try again."
+              : "Passkey unlock needed for this trusted computer.",
+            false,
+          );
+          return;
+        }
+      } catch (e) {
+        showLogin();
+        msg(
+          $("loginMsg"),
+          e.name === "NotAllowedError"
+            ? "Passkey unlock canceled."
+            : "Could not unlock with passkey — use email code.",
+          false,
+        );
+        return;
+      }
+    }
+    await applySessionLocal(session);
+    showPanel(session.uuid);
+    return;
+  }
+
+  if (localStorage.getItem(TOKEN_KEY) && localStorage.getItem(UUID_KEY)) {
+    showPanel(localStorage.getItem(UUID_KEY));
+  } else {
+    showLogin();
+  }
 }
+
+boot();

@@ -1295,6 +1295,21 @@ public class QuizActivity extends Activity {
         choices.addView(img);
     }
 
+    /**
+     * Framework/Material {@link Button} keeps default insets + font padding that
+     * shove single glyphs (digits, ✓/✗) toward the bottom of fixed-height tiles.
+     */
+    private static void centerQuizButtonLabel(Button btn) {
+        btn.setGravity(Gravity.CENTER);
+        btn.setIncludeFontPadding(false);
+        btn.setMinHeight(0);
+        btn.setMinimumHeight(0);
+        btn.setMinWidth(0);
+        btn.setMinimumWidth(0);
+        btn.setPadding(0, 0, 0, 0);
+        btn.setPaddingRelative(0, 0, 0, 0);
+    }
+
     private Button stylePictureChoiceButton(Question q, int choiceIndex, String choice,
                                             int tilePx, float dens) {
         String media = choiceIndex >= 0 && choiceIndex < q.choiceMedia.size()
@@ -1324,7 +1339,7 @@ public class QuizActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(tilePx, tilePx);
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         btn.setLayoutParams(lp);
-        btn.setGravity(Gravity.CENTER);
+        centerQuizButtonLabel(btn);
         btn.setTag(fallback);
         return btn;
     }
@@ -1401,7 +1416,7 @@ public class QuizActivity extends Activity {
         int m = QuizUiScale.scaledDp(land ? 8 : 12, uiScale, dens);
         lp.setMargins(m, m, m, m);
         btn.setLayoutParams(lp);
-        btn.setGravity(Gravity.CENTER);
+        centerQuizButtonLabel(btn);
         btn.setContentDescription(PresentedQuestion.CHOICE_TRUE.equals(choice)
                 ? getString(R.string.choice_true) : getString(R.string.choice_false));
         btn.setTag(R.id.quiz_choice_token, choice);
@@ -1522,6 +1537,7 @@ public class QuizActivity extends Activity {
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, keyH, 1f);
                 lp.setMargins(keyMargin, keyMargin, keyMargin, keyMargin);
                 btn.setLayoutParams(lp);
+                centerQuizButtonLabel(btn);
                 if (key >= 0) {
                     btn.setText(String.valueOf(key));
                     if (hintDigit != null && key == hintDigit) hintCorrectButton = btn;
@@ -1682,6 +1698,7 @@ public class QuizActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, keyH, 1f);
         lp.setMargins(keyMargin, keyMargin, keyMargin, keyMargin);
         btn.setLayoutParams(lp);
+        centerQuizButtonLabel(btn);
         final String token = glyph;
         btn.setTag(R.id.quiz_choice_token, AccessPad.normalizeToken(glyph));
         if (q != null && AccessPad.normalizeToken(glyph).equals(AccessPad.normalizeToken(q.correct))) {
@@ -1813,7 +1830,7 @@ public class QuizActivity extends Activity {
         int m = QuizUiScale.scaledDp(compact ? 4 : 6, uiScale, dens);
         lp.setMargins(m, m, m, m);
         btn.setLayoutParams(lp);
-        btn.setGravity(Gravity.CENTER);
+        centerQuizButtonLabel(btn);
         btn.setTag(bg); // GradientDrawable for idle hint stroke pulse
         return btn;
     }
