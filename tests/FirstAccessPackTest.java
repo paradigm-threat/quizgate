@@ -58,6 +58,14 @@ public class FirstAccessPackTest {
         Assert.isTrue(sawAccess, "access items");
         Assert.isTrue(sawRead, "L0 has local-profile read items");
         Assert.isTrue(sawLetter, "L0 has letters");
+        boolean sawTypeNumber = false;
+        boolean sawTypeLetter = false;
+        for (Question q : l0.all()) {
+            if ("Type this number.".equals(q.spoken)) sawTypeNumber = true;
+            if ("Type this letter.".equals(q.spoken)) sawTypeLetter = true;
+        }
+        Assert.isTrue(sawTypeNumber, "L0 has type-this-number echo");
+        Assert.isTrue(sawTypeLetter, "L0 has type-this-letter echo");
         Assert.isTrue(pack.catalog.byId("fa.k.rc.name") != null, "name ask");
         Assert.isTrue(pack.catalog.byId("fa.k.rc.live") != null, "live ask");
 

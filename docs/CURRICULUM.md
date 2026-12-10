@@ -86,9 +86,9 @@ Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled pac
 
 | Level | Contents |
 |------:|----------|
-| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; `choice`+`equation` only (no opaque T/F); optional read asks when local profile fields are set. **No reverse.** |
+| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; `choice`+`equation` only (no opaque T/F); optional read asks when local profile fields are set; **"Type this number/letter." echo** asks (v6+). **No reverse.** |
 | **1** | Harder forward numbers + forward letters A–I; `choice`+`equation` only. **No reverse.** |
-| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2 / echo); equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
+| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2); equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
 | **3** | Same skills with **randomized / non-adjacent pad** (readiness for chaos before basic-math) |
 
 **basic-math v9:** items carry a progression **`level`** (integer ≥0). Device pref `curriculum_level` (default **0**) includes items with `item.level <=` that value.

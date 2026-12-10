@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T20:37:14Z",
+  "updatedAt": "2026-12-10T22:59:30Z",
   "curricula": [
     {
       "id": "basic-math",
@@ -26,15 +26,15 @@
       "ageMax": 8,
       "difficultyRank": 10,
       "locale": "en",
-      "version": 5,
+      "version": 6,
       "minAppVersion": 1,
-      "description": "Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness.",
-      "contentSha256": "db89b182dfb4638aa32a7f3788bf7733b65dc0028dc82f46c9f0344350e36326",
+      "description": "Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only, plus type-this-number/letter echo asks from L0; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness.",
+      "contentSha256": "25e8b73dbea5782d96e4b2e6f6b2eae8234582e656e993b61c8448c33169a277",
       "sizeBytes": 27248,
-      "packUrl": "https://quizgate.app/curricula/packs/first-access-v5.qgpack",
+      "packUrl": "https://quizgate.app/curricula/packs/first-access-v6.qgpack",
       "bundled": true,
-      "asksUrl": "https://quizgate.app/curricula/packs/first-access-v5-asks.json",
-      "asksSha256": "0967487694ac1510c4023eec8397af5f185d87edba30aa996adafa725ea8fec9",
+      "asksUrl": "https://quizgate.app/curricula/packs/first-access-v6-asks.json",
+      "asksSha256": "0abab09421b1148229fd71f195b424302203b2703a4783ffde48bb5e193d98ab",
       "asksSizeBytes": 45067
     },
     {

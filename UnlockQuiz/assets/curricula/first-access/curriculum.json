@@ -1004,7 +1004,7 @@
         "choice"
       ],
       "weight": 2,
-      "level": 2
+      "level": 0
     },
     {
       "id": "fa.k.l2echo3",
@@ -1028,7 +1028,7 @@
         "choice"
       ],
       "weight": 2,
-      "level": 2
+      "level": 0
     },
     {
       "id": "fa.k.l2echoB",
@@ -1052,7 +1052,7 @@
         "choice"
       ],
       "weight": 2,
-      "level": 2
+      "level": 0
     },
     {
       "id": "fa.k.l2echoE",
@@ -1076,7 +1076,7 @@
         "choice"
       ],
       "weight": 2,
-      "level": 2
+      "level": 0
     },
     {
       "id": "fa.k.l2lrONM",
