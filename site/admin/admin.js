@@ -145,6 +145,13 @@ async function applySessionLocal({ token, uuid, email, persistent }) {
     } catch (e) {
       console.warn("trusted vault save failed", e);
     }
+  } else {
+    // A stale vault would win on the next boot and swap the signed-in device.
+    try {
+      await clearTrustedSession();
+    } catch {
+      /* */
+    }
   }
 }
 
@@ -204,8 +211,10 @@ async function clearLocalSession({ wipeVault = true } = {}) {
 }
 
 async function forceReauth(reason) {
+  const lastUuid = localStorage.getItem(UUID_KEY);
   await clearLocalSession({ wipeVault: true });
   showLogin();
+  if (lastUuid && $("uuid")) $("uuid").value = lastUuid;
   await prefillIdentity();
   if (reason) msg($("loginMsg"), reason, false);
 }
@@ -1103,6 +1112,16 @@ async function boot() {
   try {
     session = await loadTrustedSession();
   } catch {
+    session = null;
+  }
+  const lsToken = localStorage.getItem(TOKEN_KEY);
+  const lsUuid = localStorage.getItem(UUID_KEY);
+  if (session?.uuid && lsToken && lsUuid && lsUuid !== session.uuid) {
+    try {
+      await clearTrustedSession();
+    } catch {
+      /* */
+    }
     session = null;
   }
   if (session?.token && session?.uuid && session.persistent) {
