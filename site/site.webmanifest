@@ -2,12 +2,12 @@
   "id": "./",
   "name": "QuizGate — Clevertree",
   "short_name": "QuizGate",
-  "description": "Earn screen time by learning. Forever free — no ads, no IAP.",
+  "description": "Earn screen time by learning. Optionally connect your own AI. Forever free — no ads, no IAP.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFAF0",
-  "theme_color": "#F6C445",
+  "background_color": "#E8F5FF",
+  "theme_color": "#175A91",
   "icons": [
     {
       "src": "pwa-192.png",

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://quizgate.app/sitemap.xml

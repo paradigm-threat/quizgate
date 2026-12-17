@@ -5,8 +5,10 @@ Public hosts: **`*.quizgate.app` only**.
 | Host | Role |
 |------|------|
 | https://admin.quizgate.app | Parent dashboard (UUID + email + 2FA) — charts, device care, optional overrides |
-| https://api.quizgate.app | Intake: register, OTP, stats, settings patch |
+| https://api.quizgate.app | Intake: register, OTP, stats, settings patch, **parent MCP** (`/mcp`) |
 | App Setup | "Enable remote management" + optional parent email |
+
+**Bring your own agent:** after Parent Admin sign-in (prefer **Keep signed in**), point a personal Grok (or other MCP) connector at `https://api.quizgate.app/mcp` with your Bearer. You can run a **daily curation** of *your* account without a third-party bot. Instructions + copy-paste prompt: [`MCP.md`](MCP.md).
 
 ## Parent UX (admin)
 
@@ -49,3 +51,5 @@ See [`EMAIL.md`](EMAIL.md). One secret: Gmail **App Password** for `clevertreell
 | GET | `/v1/admin/users/{uuid}/stats` | Bearer required — profile summary + day-batches (uploaded progress) |
 | GET | `/v1/admin/users/{uuid}/profile/history` | Bearer — tip git history for `users/{uuid}/profile.json` (settings diffs; no email hash) |
 | PATCH | `/v1/admin/users/{uuid}/profile` | Bearer → `admin_settings` job (tip commit includes automatic changelog) |
+| GET | `/mcp?health=1` | Public MCP health (`mcpEnabled`, `toolCount`) |
+| POST | `/mcp` | MCP JSON-RPC (`tools/list`, `tools/call`, …) — Bearer scoped to your UUID; see [`MCP.md`](MCP.md) |

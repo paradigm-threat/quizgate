@@ -1,500 +1,335 @@
 <!doctype html>
-<html lang="en" data-theme="sunshine" data-icon-variant="gate">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuizGate — Earn screen time by learning | Clevertree</title>
-  <meta name="description" content="QuizGate is Clevertree’s forever-free Hard quiz lock for kids. Nonprofit intent if the MVP succeeds — curriculum, licenses, and educational guardrails worldwide. Parents decide. No ads, no IAP.">
-  <meta name="theme-color" content="#F6C445">
+  <title>QuizGate | Your AI, your child's learning</title>
+  <meta name="description" content="Run your own AI curation bot with QuizGate's MCP endpoint. Help guide your child's learning with a forever-free Android quiz lock and parent-controlled progress sharing.">
   <link rel="canonical" href="https://quizgate.app/">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="assets/icons/gate/favicon.svg" type="image/svg+xml" id="dynamic-favicon">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuizGate">
+  <meta property="og:title" content="Their screen time. Your AI. Your call.">
+  <meta property="og:description" content="Your own AI agent. A free Android quiz lock. Learning decisions stay with you.">
   <meta property="og:url" content="https://quizgate.app/">
-  <meta property="og:title" content="QuizGate — Earn screen time by learning">
-  <meta property="og:description" content="Forever free. Closed-loop SI. Parents decide. Hard quizzes unlock time on Android.">
-  <meta property="og:image" content="https://quizgate.app/social-og-1200x630.png">
+  <meta property="og:image" content="https://quizgate.app/assets/og-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuizGate: Their screen time. Your AI. Your call.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QuizGate — Earn screen time by learning">
-  <meta name="twitter:description" content="Forever free. Closed-loop SI. Parents decide.">
-  <meta name="twitter:image" content="https://quizgate.app/social-og-1200x630.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/themes.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/product.css">
+  <meta name="theme-color" content="#175A91">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/marketing/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/marketing.css">
 </head>
-<body>
-  <a class="sr-only" href="#main">Skip to content</a>
-  <header class="nav container">
-    <a class="nav-brand" href="/">
-      <img id="nav-icon" src="assets/icons/gate/favicon-96x96.png" width="48" height="48" alt="">
-      <span>QuizGate</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#choice">Choice</a>
-      <a href="#earn">How</a>
-      <a href="#daily-loop">Daily loop</a>
-      <a href="#similar">Similar tools</a>
-      <a href="#free">Forever free</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="QuizGate home"><img src="/assets/marketing/mark.svg" width="36" height="36" alt=""><span>QuizGate</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#your-ai">Your AI</a>
+      <a href="#get-started">Get started</a>
+      <a href="#learning">Learning</a>
+      <a href="#privacy">Privacy</a>
+      <a class="admin" href="https://admin.quizgate.app/">Parent Admin <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Parent-owned AI · QuizGate MCP</p>
+        <h1 id="hero-title">Their screen time.<br>Your AI.<br>Your call.</h1>
+        <p class="lead"><strong>Run your own curation bot for your child's learning.</strong> Connect your chosen AI agent to QuizGate's MCP endpoint to chat about progress, readiness and curriculum whenever you like.</p>
+        <p>Or schedule daily curation and short parent reports (in testing). The free Android Hard quiz lock makes practice earn screen time. You own the AI account and keep every decision.</p>
+        <a class="button" href="#get-started">Get Android app <span aria-hidden="true">→</span></a>
+        <p class="small">Forever-free Android app · No ads · No in-app purchases</p>
+      </div>
+      <figure>
+        <img src="/assets/marketing/hero-connection.svg" width="560" height="470" alt="Your own AI account connects through QuizGate MCP to the child's Android tablet. Chat on demand or daily curation in testing.">
+        <figcaption>Concept diagram · not app screenshots</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <span>Your AI subscription</span>
+      <span>Local-first by default</span>
+      <span>Override anytime</span>
+    </div>
+  </div>
+
+  <section class="section wrap" id="your-ai">
+    <span class="anchor-alias" id="daily-loop"></span>
+    <p class="eyebrow">01 / Your AI, your account</p>
+    <div class="section-head">
+      <h2>Two ways to guide learning.</h2>
+      <p class="lead">QuizGate supplies the lock, signed curricula and Model Context Protocol (MCP) endpoint. You choose and run the agent under your own account, not a Clevertree-hosted tutor.</p>
+    </div>
+    <div class="two">
+      <article class="card sky">
+        <span class="tag">On demand</span>
+        <h3>Ask whenever you want.</h3>
+        <p>Talk with your agent about the child's progress, readiness and what to practice next.</p>
+        <p class="quote">“What is going well, and what should we practice next?”</p>
+      </article>
+      <article class="card sun">
+        <span class="tag">Scheduled · in testing</span>
+        <h3>Make the daily review a routine.</h3>
+        <p>On a compatible agent, schedule daily curriculum curation and a short parent brief. Review its decisions and change them whenever you need to.</p>
+        <p class="quote">“Each morning, review progress, curate the next practice and give me a short brief.”</p>
+      </article>
+    </div>
+    <p class="note">Bring your own subscription. An approximately $8/month consumer AI setup is an example being tested, not a QuizGate fee or a guaranteed provider price. Grok, ChatGPT and other MCP agents are examples to evaluate; remote MCP, Bearer authentication and scheduling support vary by plan and provider. A parent or authorized volunteer may curate one device or many with one compatible account, subject to family authorization and provider limits.</p>
+  </section>
+
+  <section class="band" id="get-started">
+    <div class="wrap section">
+      <span class="anchor-alias" id="how"></span>
+      <p class="eyebrow">02 / Get started</p>
+      <div class="section-head">
+        <h2>From tablet to your own bot.</h2>
+        <p class="lead">Five steps to connect. Prefer to keep the quiz lock local? Stop after installing and setting it up.</p>
+      </div>
+      <div class="setup-grid">
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Install QuizGate</h3>
+              <p>Install the free Android app on your child's tablet and set up the Hard quiz lock.</p>
+              <a class="button" href="https://github.com/paradigm-threat/quizgate/releases">Get Android app <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Enable remote management</h3>
+              <p>On the tablet, enable remote management, save your parent email and copy the Device UUID. Keep the UUID secret — you need it to sign in to Parent Admin.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Sign in to Parent Admin</h3>
+              <p>Open <a href="https://admin.quizgate.app/">admin.quizgate.app</a>, sign in with Device UUID + parent email + the email code, then choose “Keep me signed in on this secure computer” on your trusted device.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Add MCP to your agent</h3>
+              <p>Use the endpoint and Bearer authentication in your agent's connection settings. The Bearer is your Parent Admin session token — not the Device UUID. Store it in the agent's vault if supported.</p>
+              <a href="#connect">Connect your bot →</a>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">5</span>
+            <div>
+              <h3>Chat or schedule</h3>
+              <p>Ask about learning anytime, or try a daily curation and brief schedule around 13:00 UTC (morning in many North American time zones). Choose the time that suits your family.</p>
+              <p class="small">Scheduled · in testing</p>
+            </div>
+          </li>
+        </ol>
+
+        <section class="connect" id="connect" aria-labelledby="connect-title">
+          <p class="eyebrow">Connection details</p>
+          <h2 id="connect-title">Connect your bot.</h2>
+          <p>In a compatible AI agent you control, add a remote MCP connection with Bearer authentication.</p>
+          <label for="mcp-url">MCP endpoint</label>
+          <div class="copy-row">
+            <input id="mcp-url" readonly value="https://api.quizgate.app/mcp" spellcheck="false" aria-label="MCP endpoint URL">
+            <button type="button" id="copy-url">Copy URL</button>
+          </div>
+          <p class="copy-status small" id="copy-status" role="status" aria-live="polite"></p>
+          <hr>
+          <p><strong>Authentication: Bearer</strong></p>
+          <p class="credential">Parent Admin session token → Bearer credential<br>After OTP sign-in with “Keep me signed in”<br>Vault or secret storage preferred</p>
+          <p class="warning">The Bearer is the Parent Admin session token — not the Device UUID. Treat it as a secret. Never paste it into a chat prompt, public report or screenshot.</p>
+          <p class="small">Use the agent's credential field, not this website. Connection settings and support vary. Do not include “Bearer” twice if your agent adds it automatically. Rotate by signing out of Parent Admin, signing in again, and updating the connector.</p>
+          <hr>
+          <p><strong>You're in control.</strong> Review or override curation in Parent Admin or on the tablet.</p>
+          <a class="button" href="https://admin.quizgate.app/">Open Parent Admin <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="learning">
+    <p class="eyebrow">03 / The learning loop</p>
+    <div class="section-head">
+      <h2>Practice first. Screen time follows.</h2>
+      <p class="lead">The Hard quiz lock uses Android Accessibility to make learning part of earning screen time. Signed curriculum packs support the practice; parents decide what belongs on the tablet.</p>
+    </div>
+    <div class="three">
+      <article class="card">
+        <span class="num">01 / PRACTICE</span>
+        <h3>Complete a quiz</h3>
+        <p>Work through a Hard quiz session.</p>
+      </article>
+      <article class="card">
+        <span class="num">02 / EARN</span>
+        <h3>Earn screen time</h3>
+        <p>Learning becomes part of the screen-time routine.</p>
+      </article>
+      <article class="card">
+        <span class="num">03 / ADJUST</span>
+        <h3>Review and curate</h3>
+        <p>You or your chosen agent can review progress and guide future practice. You keep the final decision.</p>
+      </article>
+    </div>
+    <div class="link-list">
+      <a href="/curricula">Browse curricula &amp; questions →</a>
+      <a href="/pedagogy">Learning approach →</a>
+    </div>
+  </section>
+
+  <section class="band" id="daily-brief">
+    <div class="wrap section split">
+      <div>
+        <p class="eyebrow">04 / A daily brief</p>
+        <h2>A little context for your morning.</h2>
+        <p class="lead">Your agent can help turn available progress into a short review and a proposed next step. Daily curation and reporting are in testing.</p>
+        <p class="muted">You choose the schedule, agent and report format. The brief is an example, not actual child data or a guaranteed report schema.</p>
+      </div>
+      <article class="brief">
+        <p class="eyebrow">Illustrative only · sample parent brief</p>
+        <h3>Today's learning review</h3>
+        <hr>
+        <p><strong>Progress:</strong> Reviewed the available practice history.</p>
+        <p><strong>Next practice:</strong> Suggested revisiting topics that need more practice.</p>
+        <p><strong>Your decision:</strong> Keep or change the proposed curriculum.</p>
+        <hr>
+        <p class="small">Example text only. Not a live report or screenshot.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap split" id="privacy">
+    <div>
+      <p class="eyebrow">05 / Privacy by choice</p>
+      <h2>Your data.<br>Your choice to share.</h2>
+      <p class="lead">The quiz lock is local-first. Your own AI connection is optional, and you control the account that processes the information you authorize.</p>
+      <a href="/privacy">Read the privacy policy →</a>
+    </div>
+    <div class="privacy-list">
+      <article class="card">
+        <h3>Local by default</h3>
+        <p>Keep using the quiz lock without enabling progress sharing or connecting an AI agent.</p>
+      </article>
+      <article class="card">
+        <h3>Minimized progress sharing</h3>
+        <p>Optional sync uses a UUID capability token. It grants access, so protect it as a secret. A UUID does not guarantee anonymity.</p>
+      </article>
+      <article class="card">
+        <h3>Your provider, your settings</h3>
+        <p>Your AI provider has its own terms, data handling and account controls. Check them before connecting.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap split" id="free">
+    <div>
+      <p class="eyebrow">06 / Forever free</p>
+      <h2>Free for families.</h2>
+      <p class="lead">The Android app is free forever, with no ads or in-app purchases. Optional external AI subscriptions are separate.</p>
+      <p>QuizGate is a Clevertree LLC project. A future QuizGate Educational Foundation and nonprofit status are goals, not current status.</p>
+      <a href="/mission">Read our mission →</a>
+    </div>
+    <div class="free-card">
+      <p class="eyebrow">The Android app</p>
+      <p class="price">$0<span> / forever</span></p>
+      <p>✓ No ads<br>✓ No in-app purchases<br>✓ No required AI subscription</p>
+      <p class="small">External AI costs are separate.</p>
+    </div>
+  </section>
+
+  <section class="section wrap faq" id="faq">
+    <p class="eyebrow">07 / Questions</p>
+    <h2>Frequently asked questions.</h2>
+    <details>
+      <summary>How do I connect MCP?</summary>
+      <p>Install QuizGate, enable remote management with your parent email, copy the Device UUID and sign in to Parent Admin (UUID + email + code, with Keep signed in). In a compatible agent, add <code>https://api.quizgate.app/mcp</code> and configure Bearer authentication with your <strong>Parent Admin session token</strong> — not the Device UUID — in its secure credential field or vault. See <a href="#connect">connection details</a>. Exact setup varies by agent.</p>
+    </details>
+    <details>
+      <summary>What is a Bearer?</summary>
+      <p>Bearer authentication uses a secret credential to authorize access. For QuizGate MCP, use the Parent Admin session token you get after OTP sign-in with “Keep me signed in.” The Device UUID is for signing in and scoping tools to your tablet — it is not the Bearer. Anyone with an accepted session token may access authorized device data. Keep it in a vault where supported, not in a chat prompt or shared document.</p>
+    </details>
+    <details>
+      <summary>What if I do nothing after installing?</summary>
+      <p>The quiz lock works locally without enabling progress sharing or connecting an AI account. You can set up the optional connection later if you choose.</p>
+    </details>
+    <details>
+      <summary>What does the daily brief look like?</summary>
+      <p>It might summarize available progress, suggest the next practice and flag a decision for you. See the <a href="#daily-brief">illustrative brief</a> above. The exact report depends on your agent and instructions; scheduled curation and reporting are in testing.</p>
+    </details>
+    <details>
+      <summary>Do I need an AI subscription?</summary>
+      <p>No. QuizGate's Android app is free forever. A compatible AI account is needed only for the optional agent connection; provider charges and plan capabilities vary.</p>
+    </details>
+    <details>
+      <summary>Can I use Grok or ChatGPT?</summary>
+      <p>They are examples of consumer AI agents to evaluate, not a compatibility guarantee. Confirm remote MCP, Bearer authentication and scheduling support on your particular plan before subscribing.</p>
+    </details>
+    <details>
+      <summary>Can I change what the AI decides?</summary>
+      <p>Yes. Parents keep the decisions and can override curation on the tablet or in Parent Admin.</p>
+    </details>
+    <details>
+      <summary>Which devices are supported?</summary>
+      <p>QuizGate is Android-first. This setup is for a child's Android tablet; no iOS support is promised.</p>
+    </details>
+  </section>
+
+  <div class="wrap" style="padding-bottom:48px">
+    <section class="closing" aria-label="Start">
+      <div>
+        <h2>Start with the tablet.</h2>
+        <p>Connect your own bot when you're ready.</p>
+      </div>
+      <a class="button" href="#get-started">Get Android app <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="#top"><img src="/assets/marketing/mark.svg" width="30" height="30" alt=""><span>QuizGate</span></a>
+      <p>By Clevertree LLC. Built for families.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/privacy">Privacy</a>
       <a href="/curricula">Curricula</a>
       <a href="/mission">Mission</a>
       <a href="/pedagogy">Pedagogy</a>
       <a href="/support">Support</a>
-      <a href="https://admin.quizgate.app/">Parents</a>
-      <a href="#brand">Brand</a>
-      <a class="top-cta" href="https://github.com/paradigm-threat/quizgate">Source</a>
+      <a href="https://github.com/paradigm-threat/quizgate">GitHub source</a>
     </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero container">
-      <p class="tag"><span class="tag-dot" aria-hidden="true"></span> Clevertree · forever free</p>
-      <h1>QuizGate</h1>
-      <p class="lead">Hard quizzes unlock screen time. Correct answers earn the next stretch — with a closed-loop SI that curates curricula, and parents who keep every final decision.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/paradigm-threat/quizgate">View on GitHub</a>
-        <a class="btn btn-outline" href="/curricula">Browse curricula &amp; questions</a>
-      </div>
-      <div class="hero-art">
-        <img src="assets/illustrations/quizgate-hero.webp" width="1600" height="900" alt="Kids learning together in a bright, playful scene">
-      </div>
-    </section>
-
-    <section id="gap" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">The gap</p>
-        <h2>Tablets can tutor — or they can distract</h2>
-        <p class="section-sub">Families already stitch together timers, blockers, and quiz apps so kids practice before they play. QuizGate is Clevertree’s forever-free, Android-first take: Hard Accessibility lock, local stats, closed-loop SI for curriculum packs, parents decide.</p>
-      </div>
-      <div class="story-grid">
-        <article class="card story-card">
-          <h3>Education earns time</h3>
-          <p>Right answers bank the next stretch of screen time. Learning is the gate — not an afterthought bolted onto a surveillance suite.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Android-first</h3>
-          <p>Family tablets and phones on Android need a clear education-first option: no ads, no IAP, no kid cloud profiles required.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Closed-loop SI</h3>
-          <p>SI batch-curates signed packs. Sync is optional. Nothing becomes an open generative feed on the child’s device.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="choice" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Raising kids</p>
-        <h2>A third choice.</h2>
-        <p class="section-sub">When you raise a child, you choose who helps. Hold everything yourself. Hand it to someone else. Or invite a stable, objective partner you can actually freeze and override.</p>
-      </div>
-      <div class="story-grid">
-        <article class="card story-card">
-          <h3>Hold the control</h3>
-          <p>Parents do it all. Noble — and brittle. Exhausting. Often incomplete when life gets loud.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Give it to somebody else</h3>
-          <p>School, daycare, apps, platforms. Third parties raise kids in ways you cannot fully see or freeze. Feeds change. Policies shift. The open internet does not wait for your consent.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Closed-loop SI</h3>
-          <p>Allow a completely objective, safe SI in a closed loop — not the greater internet’s ad and identity mesh. It does not change unless we publish a new curriculum pack. You can turn sync off. You always decide.</p>
-        </article>
-      </div>
-      <p class="section-sub" style="margin-top:22px">Letting others help raise kids is good when they are good people. Clevertree’s job is to make this SI the best “person” we can — curated, stable, parent-overridable. Preference and final calls stay with humans, especially parents.</p>
-    </section>
-
-    <section id="si-different" class="story container">
-      <span id="si" aria-hidden="true"></span>
-      <div class="section-head">
-        <p class="eyebrow">Relay · providers</p>
-        <h2>Why is this SI different from other SIs?</h2>
-        <p class="section-sub">QuizGate uses the same Relay pattern as MyProblem and Clevertree Chat: batch <strong>SI (Super Intelligence, i.e. AI)</strong> from posted rules + knowledge on metered providers (Groq / Bedrock / peers) — not a permanent cloud tutor you only audit through a retention policy, and not a batch GPU fleet. Gifts to a future educational nonprofit may fund free public AI; we aim to publish what requests cost.</p>
-      </div>
-      <div class="story-grid">
-        <article class="card story-card">
-          <h3>Providers, not our GPU farm</h3>
-          <p>Curriculum and pack review call Groq / Bedrock / peers. We switch models when cost or quality underperforms. Scratch on Intake dies with the job; standing packs are only what rules publish.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Reconstructed SI, rules as memory</h3>
-          <p>Each batch rebuilds the SI from programmed instructions: repo rule sets, and sometimes per-pack or per-ticket rules. It has no durable private memory of prior runs beyond those instructions and what the standing store already publishes. When the batch ends, that instance is gone.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Retain only by decision</h3>
-          <p>Nothing submitted for a batch becomes permanent until the SI — under those rules — decides it should, and humans publish the allowed signed pack. Everything else dies with the job. The kid app never becomes an open generative feed.</p>
-        </article>
-      </div>
-      <div class="section-head" style="margin-top:28px">
-        <h3>Why this is harder to hack than a policy-bound cloud SI</h3>
-        <p class="section-sub">An always-on cloud stack can publish any retention policy and still leave caches, temp disks, logs, and replicas that outlive the promise. Here raw batch inputs live on short-lived cache and provider calls; standing memory is only what rules publish into signed packs. We do not run a long-lived GPU AI server holding last week’s uploads. Tips and future nonprofit gifts help cover servers and metered AI.</p>
-        <p class="section-sub">On QuizGate that means curriculum packs are batch-reviewed on temporary hardware; progress and gallery stay on-device; parents keep every final decision. Device SoT is what you chose to keep — not a cloud tutor profile retaining sessions forever.</p>
-      </div>
-    </section>
-
-    <section id="daily-loop" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">How we improve</p>
-        <h2>Daily stats. Next-day patches. Corp speed without the corp.</h2>
-        <p class="section-sub">We run a daily loop on anonymous progress aggregates: review what kids actually did, assess the product, then ship curriculum and software updates—often the next day. A small A-team plus LLM agents works at the development cadence of a major organization. The edge is visibility: private, accurate, anonymous stats (on-device SoT; day-batch bands, formats, schedule health—not identity dossiers) so we can respond in near–real time when big product orgs cannot see or act that fast on privacy-preserving signals. Same method as <a href="https://myproblem.app/how-we-run">MyProblem</a>, <a href="https://clevertree.chat/">Clevertree Chat</a>, and <a href="https://clevertree.net/">Clevertree</a>.</p>
-      </div>
-      <div class="story-grid">
-        <article class="card story-card">
-          <h3>Anonymous accuracy</h3>
-          <p>Optional day batches carry counts and latency bands—not names, not packages, not free-text answers. Enough signal to spot rush-through days, format mix, and schedule health without building a surveillance profile.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Next-day curriculum &amp; APK</h3>
-          <p>When the numbers show a pack or UI is failing kids, we ship a signed pack bump or a sideload/release patch. Example: pre-math <strong>first-access</strong> sequences when multiple-choice alone invited button-mashing.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Toward self-serve patches</h3>
-          <p>North star: much of this loop becomes automated so a detailed user report can drive triage and an update without a developer in the middle. Parents still keep every final decision on the device. We are not claiming that automation is finished—only that it is the goal.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="earn" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Reward-based time</p>
-        <h2>Earn the next stretch — don’t race a timer</h2>
-        <p class="section-sub">QuizGate schedules Hard quizzes while the tablet is in use (about every 40 minutes ±10 minutes) and at morning check-in. One correct answer unlocks. Finish a round; correct answers fill a minutes jar. Sync curricula when you want — or keep the bundled basic-math pack offline forever.</p>
-      </div>
-      <div class="steps">
-        <article class="card step">
-          <div class="step-icon" aria-hidden="true">1</div>
-          <h3>Hard lock</h3>
-          <p>Scheduled quizzes stay on screen until unlock. Home and app-switch do not dismiss an active lock; widget practice stays free.</p>
-        </article>
-        <article class="card step">
-          <div class="step-icon" aria-hidden="true">2</div>
-          <h3>Earn minutes</h3>
-          <p>Complete the round to bank time. Bail early and nothing lands in the jar. Skipped and wrong stay visible in local stats.</p>
-        </article>
-        <article class="card step">
-          <div class="step-icon" aria-hidden="true">3</div>
-          <h3>Climb the ladder</h3>
-          <p>Basic math first, by age and difficulty. Progressive packs next — parent override always available.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="features" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Relay · features</p>
-        <h2>Now / Next</h2>
-        <p class="section-sub">Aligned with the shared Relay batch phases. A QuizGate <strong>tip</strong> is a whole user (progress over time) — same tip UUID shape as MyProblem problems and Clevertree topics. Why the SI stays ephemeral → <a href="#si-different">Why is this SI different?</a></p>
-      </div>
-      <div class="story-grid two">
-        <article class="card story-card">
-          <h3>Now</h3>
-          <p>Hard lock + local stats on-device. Signed curriculum packs with parent override. Device SoT for progress and gallery. Closed-loop SI — not an open generative feed.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Next</h3>
-          <p>Tip = user progress on the shared Relay queue (Phase 1 Cursor-as-batch → Phase 2 CPU + providers). Bunny per-repo media. Optional pack-author aggregate review. Curriculum-pack authoring stays outside tip drain.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="roadmap" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Curriculum</p>
-        <h2>Signed packs. Optional sync. Parent override.</h2>
-        <p class="section-sub">Curricula are versioned packs — not a live feed. The APK lists packs by age band and difficulty. Auto-sync can be turned off. SI batch curates what authors publish; parents choose what runs on the tablet.</p>
-      </div>
-      <div class="story-grid two">
-        <article class="card story-card">
-          <h3>Progressive system</h3>
-          <p>Start with early gates. As kids succeed, move to the next tier. Struggle signals stay local until you opt into aggregate review for pack authors.</p>
-        </article>
-        <article class="card story-card">
-          <h3>SI batch suggestions</h3>
-          <p>Optional batch reviews suggest “needs practice” vs “ready to advance” for curricula — never as a side-taking judge of your child. Parents decide.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="free" class="pledge container">
-      <div class="card pledge-card">
-        <p class="eyebrow">Clevertree policy</p>
-        <h2>Forever free. No ads. No IAP. Ever.</h2>
-        <p>QuizGate — and every Clevertree product — ships without ads, in-app purchases, or paywalls. Other free apps exist in this space; our pledge is permanent company policy, not a launch promo.</p>
-        <p class="pledge-note">Education earns time. Privacy stays local. Closed-loop SI curates packs; parents keep every final decision. We do not claim to be the only free app in this category.</p>
-      </div>
-    </section>
-
-    <section id="mission" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Direction</p>
-        <h2>Nonprofit intent — if the MVP succeeds</h2>
-        <p class="section-sub">We are <strong>not</strong> a recognized 501(c)(3) yet. QuizGate is an educational <strong>technique</strong> (short practice unlocks screen time). Clevertree LLC ships the forever-free MVP today. Our intent is a <strong>new educational nonprofit</strong> — working name QuizGate Educational Foundation, Inc., separate from Clevertree LLC — so gifts can fund curriculum, licenses, guardrails, and deployment for that program — not a paywall, and not the LLC’s other products.</p>
-      </div>
-      <div class="story-grid">
-        <article class="card story-card">
-          <h3>Use everywhere</h3>
-          <p>Hardware, install support, and modest access infrastructure so families can simply run QuizGate — not a Relay-style location network.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Languages &amp; curricula</h3>
-          <p>Real research and educators for every language and education-worthy subject band. AI can help; it cannot replace that work.</p>
-        </article>
-        <article class="card story-card">
-          <h3>Guardrails</h3>
-          <p>Continual, worldwide human process: stay within educational norms; no controversial topics out of context; age-fit only.</p>
-        </article>
-      </div>
-      <p class="section-sub" style="margin-top:22px"><a href="/curricula">Curricula</a> · <a href="/mission">Mission</a> · <a href="/pedagogy">Pedagogy</a> · <a href="/support">Support</a></p>
-    </section>
-
-    <section id="similar" class="story container">
-      <div class="section-head">
-        <p class="eyebrow">Landscape</p>
-        <h2>Similar products families already use</h2>
-        <p class="section-sub">Anything that turns practice into screen time — math unlocks, quiz gates, earn-minutes apps, or learning bolted onto parental controls — sits in the same neighborhood as QuizGate. This list is descriptive, not an endorsement. Platforms, pricing, and privacy change; check each product yourself.</p>
-      </div>
-
-      <h3 class="similar-heading">Earn minutes / quiz-to-unlock (kids)</h3>
-      <ul class="similar-list">
-        <li>
-          <a href="https://pickles.to/">Pickles</a>
-          <span class="similar-meta">iOS</span>
-          <p>Math earns minutes; Screen Time / Family Controls locking; free, no accounts, no tracking.</p>
-        </li>
-        <li>
-          <a href="https://screenwise.app/android-screen-time-app-kids">Screenwise</a>
-          <span class="similar-meta">Android</span>
-          <p>Parental-control suite with times-tables practice to earn minutes, app blocking, schedules; Play listing shows IAP.</p>
-        </li>
-        <li>
-          <a href="https://screenquest.tech/">ScreenQuest</a>
-          <span class="similar-meta">Android</span>
-          <p>Math, reading, vocabulary, puzzles Pre-K–8; practice earns time; optional app protection; subscription after trial.</p>
-        </li>
-        <li>
-          <a href="https://www.test4time.com/">Test 4 Time</a>
-          <span class="similar-meta">Android</span>
-          <p>Blocks selected apps; grade-level math; each correct answer earns a minute; subscription.</p>
-        </li>
-        <li>
-          <a href="https://play.google.com/store/apps/details?id=com.mathapplocker.dev">Math Applocker</a>
-          <span class="similar-meta">Android</span>
-          <p>Locks chosen apps behind math challenges on an interval; parental PIN; trial / paid.</p>
-        </li>
-        <li>
-          <a href="https://play.google.com/store/search?q=Solve2Open&amp;c=apps">Solve2Open</a>
-          <span class="similar-meta">Android</span>
-          <p>Add/subtract (and similar) to unlock selected apps; Accessibility-based; free / Families Policy listing.</p>
-        </li>
-        <li>
-          <a href="https://apps.apple.com/us/app/lockee-earn-screen-time/id6748570818">Lockee</a>
-          <span class="similar-meta">iOS</span>
-          <p>Grades 1–5 math for points redeemed as minutes; Family Controls blocking.</p>
-        </li>
-        <li>
-          <a href="https://solvetoplay.com/">Solve To Play</a>
-          <span class="similar-meta">iOS</span>
-          <p>Short math rounds unlock chosen apps/categories for a set window via Screen Time.</p>
-        </li>
-        <li>
-          <a href="https://apps.apple.com/app/think2unlock-screen-time-math/id6827974616">Think2Unlock</a>
-          <span class="similar-meta">iOS</span>
-          <p>Math facts (and optional vocab) every N minutes; free core; optional parent dashboard.</p>
-        </li>
-        <li>
-          <a href="https://www.applatchkids.com/">Applatch Kids</a>
-          <span class="similar-meta">iOS / Android (check store)</span>
-          <p>Curriculum-style maths/English/science quizzes unlock entertainment apps; parent device control; sleep window locks.</p>
-        </li>
-        <li>
-          <a href="https://tutorlock.com/">TutorLock</a>
-          <span class="similar-meta">Mobile</span>
-          <p>Questions across subjects before / during entertainment apps; custom parent/teacher questions.</p>
-        </li>
-        <li>
-          <span class="similar-name">LockdIn, Kids Focus, BrainKey, and similar “math locker” listings</span>
-          <span class="similar-meta">Android / iOS</span>
-          <p>Store apps that lock games until a quiz is passed — often trials, IAP, or subscriptions. Search your store for current names.</p>
-        </li>
-      </ul>
-
-      <h3 class="similar-heading">Same mechanic, not kids-first</h3>
-      <ul class="similar-list">
-        <li>
-          <a href="https://plugbrain.app/">PlugBrain</a>
-          <span class="similar-meta">Android · F-Droid / Play</span>
-          <p>Open-source math gate for distraction apps — adult / focus framing; free forever, offline.</p>
-        </li>
-        <li>
-          <a href="https://github.com/search?q=Scrolliosis+android">Scrolliosis</a>
-          <span class="similar-meta">Android · OSS</span>
-          <p>Custom knowledge-vault questions before scroll / unlock; self-hosted style learning gate.</p>
-        </li>
-      </ul>
-
-      <h3 class="similar-heading">Platform timers families combine with learning</h3>
-      <ul class="similar-list">
-        <li>
-          <a href="https://families.google.com/familylink/">Google Family Link</a>
-          <span class="similar-meta">Android</span>
-          <p>OS-level limits and approvals — often paired with a separate quiz or worksheet routine.</p>
-        </li>
-        <li>
-          <a href="https://support.apple.com/screen-time">Apple Screen Time / Family Controls</a>
-          <span class="similar-meta">iOS / iPadOS</span>
-          <p>System shields and Downtime; several earn-minutes apps above build on these APIs.</p>
-        </li>
-        <li>
-          <span class="similar-name">OEM kids / Digital Wellbeing modes</span>
-          <span class="similar-meta">Samsung, etc.</span>
-          <p>Device profiles and app timers without curriculum — still used the same way when parents add homework or flashcards first.</p>
-        </li>
-      </ul>
-
-      <h3 class="similar-heading">Practice apps parents use as the “earn” half</h3>
-      <ul class="similar-list">
-        <li>
-          <span class="similar-name">Khan Academy Kids, Prodigy, IXL, DreamBox, Mathletics, Zap Zap Math, Moose Math, Quick Math</span>
-          <span class="similar-meta">Multi-platform</span>
-          <p>Not unlock gates themselves — families often require a round here before Family Link / Screen Time unlocks play.</p>
-        </li>
-        <li>
-          <span class="similar-name">Duolingo ABC, Epic!, ABCmouse, Homer, Reading Eggs</span>
-          <span class="similar-meta">Multi-platform</span>
-          <p>Literacy / early-learning practice used the same “earn then play” household rule.</p>
-        </li>
-      </ul>
-
-      <p class="section-sub" style="margin-top:22px">QuizGate’s bet: Hard Accessibility lock on Android today, signed curriculum packs, closed-loop SI for authors, forever free — without turning into an ad-funded control suite. If you know another tool that fits this list, open an issue on <a href="https://github.com/paradigm-threat/quizgate">GitHub</a>.</p>
-    </section>
-
-    <section id="try" class="demo container">
-      <div class="section-head">
-        <p class="eyebrow">Try a taste</p>
-        <h2>A tiny quiz — just for fun</h2>
-        <p class="section-sub">Same spirit as the Android Hard lock. The real app uses your device gallery for backdrops and keeps stats on-device.</p>
-      </div>
-      <div class="demo-grid">
-        <div class="card quiz-panel">
-          <div class="quiz-top">
-            <span class="pill" id="quiz-count">Question 1 of 3</span>
-            <span class="pill">Demo</span>
-          </div>
-          <p class="question" id="quiz-question">Loading…</p>
-          <div class="quiz-options" id="quiz-options"></div>
-          <p class="quiz-response" id="quiz-feedback" role="status">Choose an answer to try the demo.</p>
-          <button class="btn btn-primary" id="quiz-next" type="button" hidden>Next question</button>
-        </div>
-        <aside class="card mini-panel">
-          <img class="demo-icon" id="demo-icon" src="assets/icons/gate/favicon-96x96.png" width="78" height="78" alt="">
-          <div>
-            <h3>On your tablet</h3>
-            <p>Sideload the Android APK today. Play Store / App Store submission comes after AAB signing and (for iOS) a real Screen Time build — see the docs.</p>
-          </div>
-          <div class="tip">Privacy: gallery photos stay on the device. Learning progress is local. <a href="/privacy">Read the privacy policy</a>.</div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="brand" class="showcase container">
-      <div class="section-head">
-        <p class="eyebrow">Brand kit</p>
-        <h2>Themes &amp; marks</h2>
-        <p class="section-sub">Production default is <strong>sunshine</strong> + the <strong>Gate</strong> mark. Switch live to preview the kit.</p>
-      </div>
-      <p class="selector-label">Theme</p>
-      <div class="choice-grid" role="group" aria-label="Theme">
-        <button type="button" class="theme-choice" data-set-theme="sunshine" aria-pressed="true">
-          <span class="swatch-line" aria-hidden="true"><span class="swatch" style="background:#F6C445"></span><span class="swatch" style="background:#FF8A5B"></span><span class="swatch" style="background:#64CBF2"></span></span>
-          <b>Sunshine</b><small>Default</small>
-        </button>
-        <button type="button" class="theme-choice" data-set-theme="sky" aria-pressed="false">
-          <span class="swatch-line" aria-hidden="true"><span class="swatch" style="background:#4BA3E3"></span><span class="swatch" style="background:#7ED0A5"></span><span class="swatch" style="background:#F6C445"></span></span>
-          <b>Sky</b><small>Cool day</small>
-        </button>
-        <button type="button" class="theme-choice" data-set-theme="twilight" aria-pressed="false">
-          <span class="swatch-line" aria-hidden="true"><span class="swatch" style="background:#6B5CE7"></span><span class="swatch" style="background:#FF8A5B"></span><span class="swatch" style="background:#F6C445"></span></span>
-          <b>Twilight</b><small>Evening</small>
-        </button>
-        <button type="button" class="theme-choice" data-set-theme="contrast" aria-pressed="false">
-          <span class="swatch-line" aria-hidden="true"><span class="swatch" style="background:#111"></span><span class="swatch" style="background:#FFF"></span><span class="swatch" style="background:#F6C445"></span></span>
-          <b>Contrast</b><small>High contrast</small>
-        </button>
-      </div>
-      <div class="controls">
-        <div>
-          <p class="selector-label">Icon mark</p>
-          <div class="icon-choice-grid" role="group" aria-label="Icon variant">
-            <button type="button" class="icon-choice" data-set-variant="gate" aria-pressed="true">
-              <img src="assets/icons/gate/favicon-96x96.png" width="63" height="63" alt=""><b>Gate</b>
-            </button>
-            <button type="button" class="icon-choice" data-set-variant="lock" aria-pressed="false">
-              <img src="assets/icons/lock/favicon-96x96.png" width="63" height="63" alt=""><b>Lock</b>
-            </button>
-            <button type="button" class="icon-choice" data-set-variant="open" aria-pressed="false">
-              <img src="assets/icons/open/favicon-96x96.png" width="63" height="63" alt=""><b>Open</b>
-            </button>
-          </div>
-        </div>
-        <div class="card preview-panel">
-          <img id="preview-icon" src="assets/icons/gate/pwa-192.png" width="100" height="100" alt="">
-          <div>
-            <h3>Live preview</h3>
-            <p id="icon-caption">Gate + Question</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="resources container card">
-      <div>
-        <h2 style="font-size:22px;margin:0">Open source</h2>
-        <p>Android Hard lock today. CI builds APK + unit tests on every push. Curriculum packs + SI batch curation are the next track. iOS Screen Time product comes later.</p>
-        <p class="section-sub" style="margin-top:12px">Helping neighbors keep local tips moving? That&apos;s a <strong>Networker</strong> role on MyProblem — the primary path is the <a href="https://myproblem.app/extension">Relay browser extension</a>.</p>
-      </div>
-      <div class="resource-tags">
-        <span>no ads</span>
-        <span>no IAP</span>
-        <span>closed-loop SI</span>
-        <span>local stats</span>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer container">
-    <span>© Clevertree · QuizGate</span>
-    <span>
-      <a href="/#si-different">We say SI (Super Intelligence, i.e. AI).</a> ·
-      <a href="/curricula">Curricula</a> ·
-      <a href="/mission">Mission</a> ·
-      <a href="/pedagogy">Pedagogy</a> ·
-      <a href="/support">Support</a> ·
-      <a href="/privacy">Privacy</a> ·
-      <a href="https://clevertree.chat/extension">Clevertree Chat</a> ·
-      <a href="https://github.com/paradigm-threat/quizgate">GitHub</a>
-    </span>
-  </footer>
-  <script src="js/main.js" defer></script>
-  <link rel="stylesheet" href="https://api.clevertree.chat/fronts/room/tokens.css">
-  <link rel="stylesheet" href="https://api.clevertree.chat/fronts/room/clevertree-room.css">
-  <script src="https://api.clevertree.chat/fronts/room/context-tags.js" defer></script>
-  <script src="https://api.clevertree.chat/fronts/room/channel-route.js" defer></script>
-  <script src="https://api.clevertree.chat/fronts/room/clevertree-room.js" defer></script>
-  <script src="https://api.clevertree.chat/fronts/room/chat-launcher.js" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.ClevertreeChatLauncher) {
-        ClevertreeChatLauncher.mountButton(null, {
-          apiBase: 'https://api.clevertree.chat',
-          url: location.href
-        });
-      }
-    });
-  </script>
+  </div>
+</footer>
+<script>
+(function () {
+  var field = document.getElementById("mcp-url");
+  var status = document.getElementById("copy-status");
+  var btn = document.getElementById("copy-url");
+  if (!field || !btn || !status) return;
+  btn.addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "URL copied.";
+    } catch (e) {
+      field.focus();
+      field.select();
+      status.textContent = "URL selected. Copy it manually.";
+    }
+  });
+})();
+</script>
 </body>
 </html>

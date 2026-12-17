@@ -8,7 +8,7 @@ Public hosts are **`*.quizgate.app` only**.
 |------|------|
 | https://quizgate.app | Marketing / curricula browser (Vercel) — public asks + aggregate stats |
 | https://admin.quizgate.app | Remote admin UI (UUID + email + 2FA) — see [REMOTE_ADMIN.md](REMOTE_ADMIN.md) |
-| https://api.quizgate.app | Always-on Intake (cache, enqueue, realtime, admin OTP) |
+| https://api.quizgate.app | Always-on Intake (cache, enqueue, realtime, admin OTP, **parent MCP** `/mcp`) |
 | `git://pub1.relaygateway.net:9418/quizgate-users.git` | Relay **tip** (branch `users`) — profile only; git history = settings change log (admin UI); no day-batch listing |
 | Bunny inbox `quizgate/inbox/batch/{uuid}/{day}/day.json` | Day-batch SoT (progress uploads); admin lists via Intake stats |
 | `quizgate-batch-queue` | Durable **job ledger** (queued / leased / done_empty / done) — see [`BATCH_QUEUE.md`](BATCH_QUEUE.md) |
@@ -26,7 +26,7 @@ Public hosts are **`*.quizgate.app` only**.
    - **Unique per uuid + day:** exactly one object per `(uuid, day)`. Re-syncs overwrite (last write wins) and bump `sync_count`.
    - **Day key:** optional body `day` (`YYYY-MM-DD`). When omitted, Intake uses the **UTC receive day**. Malformed `day` → `400 invalid_day`.
    - Identical bodies within 30s are deduped by the request cache (`deduped: true`, no `sync_count` bump).
-5. Batch SI drains jobs. Routine `progress_sync` / `intake_gather` return **`done_empty`** with a readiness **proposal** — **no tip commit**. Tip **`users/<uuid>/profile.json`** updates only for intentional standing changes (`remote_register`, `admin_settings`, or `QUIZGATE_BATCH_APPLY_TIP=1` after SI review). Readiness uses **level-up** soft gates (`levelUpPolicy.mjs`). Phase 1: **Cursor** two-phase (propose → validate → push). Tip never gets `days.jsonl` / `events.jsonl`.
+5. Batch SI drains jobs (host oneshot **or parent MCP** `curate_mine` for that UUID — [MCP.md](MCP.md)). Routine `progress_sync` / `intake_gather` return **`done_empty`** with a readiness **proposal** — **no tip commit**. Tip **`users/<uuid>/profile.json`** updates only for intentional standing changes (`remote_register`, `admin_settings`, or `QUIZGATE_BATCH_APPLY_TIP=1` after SI review). Readiness uses **level-up** soft gates (`levelUpPolicy.mjs`). Parents may bring their own agent for daily curation; Phase 1 Cursor remains available for fleet work. Tip never gets `days.jsonl` / `events.jsonl`.
 6. **Public curriculum stats (optional):** after drain, if `QUIZGATE_PUBLIC_STATS_OUT` is set, SI sums `by_question` / `by_format` across **local mirror** day-batch files into `site/curricula/stats/{packId}.json` — **no UUID keys**.
 7. App GETs `/v1/users/{uuid}/profile` for curriculum / frequency / performance preference. Pull cadence is **unlock / Setup / fresh quiz start** (60s min gap; skip if tip `updated_at_ms` unchanged). Curriculum-affecting keys defer while a Hard ask is held. Shared pack downloads stay ≤1×/day and uniqueness-checked by version/sha — see [`TELEMETRY.md`](TELEMETRY.md).
 8. **Admin visibility:** tip git history (`GET /v1/admin/users/{uuid}/profile/history`) surfaces standing settings commits with automatic changelogs; uploaded day-batches appear on the admin dashboard (**Uploaded statistics**) from `GET …/stats` — privacy disclosure links both. Tip never stores day rollups.
@@ -40,7 +40,9 @@ Realtime photo / ASR / TTS hit `/v1/users/{uuid}/realtime/{kind}` — results re
 | [`data-plane/quizgate-users/`](../data-plane/quizgate-users/) | Tip hooks + schema (not the job ledger) |
 | [`docs/BATCH_QUEUE.md`](BATCH_QUEUE.md) | Durable per-app job ledger design |
 | [`data-plane/.data/quizgate-batch-queue/`](../data-plane/.data/quizgate-batch-queue/) | Local dry-run ledger git root (`QUIZGATE_BATCH_QUEUE_ROOT`) |
-| [`data-plane/intake/server.mjs`](../data-plane/intake/server.mjs) | Always-on API |
+| [`data-plane/intake/server.mjs`](../data-plane/intake/server.mjs) | Always-on API + `/mcp` |
+| [`data-plane/lib/mcp.mjs`](../data-plane/lib/mcp.mjs) | Parent-owned MCP tools (`curate_mine`, …) |
+| [`docs/MCP.md`](MCP.md) | BYO agent setup + Grok daily prompt |
 | [`data-plane/batch/drain.mjs`](../data-plane/batch/drain.mjs) | Tip writer (`profile.json`) when standing change |
 | [`data-plane/batch/aggregatePublicStats.mjs`](../data-plane/batch/aggregatePublicStats.mjs) | Day-batch → public `site/curricula/stats/{pack}.json` |
 | [`data-plane/lib/publicCurriculumStats.mjs`](../data-plane/lib/publicCurriculumStats.mjs) | Aggregate helpers (no UUID leakage) |

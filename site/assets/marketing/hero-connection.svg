@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" role="img" aria-labelledby="title desc">
+<title id="title">Your AI account connected to QuizGate</title><desc id="desc">A conceptual diagram showing a parent-controlled AI account, a QuizGate MCP connection and the child's Android tablet. Not screenshots.</desc>
+<rect x="1" y="1" width="558" height="468" rx="28" fill="#E8F5FF" stroke="#B6D8F0"/>
+<g font-family="Lato,Arial,sans-serif" fill="#142B49">
+<text x="32" y="38" font-size="13" font-weight="700" letter-spacing="1.4">YOUR FAMILY'S SETUP</text>
+<rect x="32" y="58" width="496" height="172" rx="18" fill="white" stroke="#9BBEDC"/>
+<rect x="52" y="79" width="56" height="56" rx="15" fill="#FFE18B"/>
+<g fill="none" stroke="#142B49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M66 94h28v19H78l-7 6v-6h-5z"/><path d="M73 101h14m-14 6h9"/></g>
+<text x="124" y="97" font-size="14" font-weight="700" fill="#265A83">PARENT-CONTROLLED</text><text x="124" y="125" font-size="25" font-weight="800">Your own AI account</text>
+<rect x="52" y="153" width="213" height="48" rx="10" fill="#E8F5FF"/><text x="66" y="182" font-size="16" font-weight="700">Chat on demand</text>
+<rect x="277" y="153" width="231" height="48" rx="10" fill="#FFF1C9"/><text x="291" y="174" font-size="16" font-weight="700">Daily curation + brief</text><text x="291" y="191" font-size="12" fill="#514016">In testing</text>
+<path d="M280 230v22m0 57v22" stroke="#276CA8" stroke-width="3" stroke-dasharray="5 5"/>
+<rect x="125" y="252" width="310" height="57" rx="12" fill="#142B49"/><text x="280" y="275" text-anchor="middle" fill="white" font-size="17" font-weight="700">QuizGate MCP</text><text x="280" y="295" text-anchor="middle" fill="#D7ECFF" font-size="13">Authorized progress + curation</text>
+<rect x="32" y="331" width="496" height="107" rx="18" fill="white" stroke="#9BBEDC"/>
+<rect x="52" y="351" width="64" height="64" rx="12" fill="#FCE2DD"/><g fill="none" stroke="#142B49" stroke-width="3" stroke-linejoin="round"><rect x="72" y="361" width="24" height="42" rx="4"/><path d="M80 397h8m-10-20 4 4 8-9"/></g>
+<text x="132" y="369" font-size="14" font-weight="700" fill="#265A83">CHILD'S ANDROID TABLET</text><text x="132" y="394" font-size="23" font-weight="800">Hard quiz lock</text><text x="132" y="416" font-size="14" fill="#405975">Practice earns screen time</text>
+</g></svg>
