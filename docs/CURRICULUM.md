@@ -77,10 +77,10 @@ Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, option
 
 | Value | Effect |
 |-------|--------|
-| **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3) then submits one wrong outcome. |
+| **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **all** answer controls stay locked for `wrongChoiceLockMs` (default **1600**, clamped 200–10000) with a pulse on the remaining options, then only unselected controls re-enable — prevents mashing every choice. **Same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3, with the same lock between tries) then submits one wrong outcome. |
 | `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
 
-Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"`.
+Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`.
 
 ### first-access levels
 

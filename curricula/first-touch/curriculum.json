@@ -14,6 +14,7 @@
   "wrongBehavior": "disable",
   "consolingUnlock": true,
   "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
   "items": [
     {
       "id": "ft.t.col.red",

@@ -5,9 +5,9 @@
   "ageMax": 3,
   "difficultyRank": 1,
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "description": "Ages 1\u20133 picture taps: match-same, colors, shapes, animals, count 1\u20133, big/little. No reading gate; no letter/number pad. Requires picture-choice UI.",
-  "contentSha256": "83c70657ac9679e194a176eee16c63629c8951980bd47cb7571cc62eb6c5b8ac",
-  "sizeBytes": 13190
+  "contentSha256": "ce935d0a55975f38791d5a2bbb3d8d3118fe86fb29c22d1db8b868e88cbad0e9",
+  "sizeBytes": 13219
 }

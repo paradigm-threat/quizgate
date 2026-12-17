@@ -5,9 +5,9 @@
   "ageMax": 8,
   "difficultyRank": 20,
   "locale": "en",
-  "version": 9,
+  "version": 10,
   "minAppVersion": 1,
   "description": "Ages 5\u20138. Level 0: easiest addition (sums \u22645, no zeros), 4-option MC grid only. L1: add within 10 + harder under-8 adds + easy subtract. L2: zero-identity + doubles/near-doubles + more subtract. L3: light multiply + \u00d70/\u00d71 identity. Idle answer hints until first correct of the day.",
-  "contentSha256": "ff074781104d206c3e14a547b755f1fe7645cd6aada51549582eeaf2ff063192",
-  "sizeBytes": 46253
+  "contentSha256": "74f6dc3f53c9d7e64c4bb7b5666e7443c27bf505da56e76ea0310a35557d3edb",
+  "sizeBytes": 46377
 }

@@ -32,15 +32,23 @@ echo "== Data-plane JS tests =="
   node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/publicCurriculumStats.test.mjs
 )
 
-# Optional device gate: MC tiles + next-ask chevron on-screen and tappable.
+# Optional device gates (install -r + process kill; never force-stop).
+run_device_smokes() {
+  local ser="$1"
+  echo "== Device: quiz controls visible (SERIAL=$ser) =="
+  SERIAL="$ser" "$ROOT/scripts/assert_quiz_controls_visible.sh"
+  echo "== Device: wrong-choice mash lock (SERIAL=$ser) =="
+  SERIAL="$ser" "$ROOT/scripts/smoke_wrong_choice_lock.sh"
+  if [[ -x "$ROOT/scripts/ensure_a11y.sh" ]]; then
+    SERIAL="$ser" "$ROOT/scripts/ensure_a11y.sh" || true
+  fi
+}
 if [[ -n "${SERIAL:-}" ]]; then
-  echo "== Device: quiz controls visible (SERIAL=$SERIAL) =="
-  "$ROOT/scripts/assert_quiz_controls_visible.sh"
+  run_device_smokes "$SERIAL"
 elif command -v adb >/dev/null 2>&1; then
   DEV=$(adb devices 2>/dev/null | awk '/\tdevice$/{print $1; exit}')
   if [[ -n "${DEV:-}" ]]; then
-    echo "== Device: quiz controls visible (adb $DEV) =="
-    SERIAL="$DEV" "$ROOT/scripts/assert_quiz_controls_visible.sh"
+    run_device_smokes "$DEV"
   fi
 fi
 

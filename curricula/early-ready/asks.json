@@ -1,9 +1,9 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "early-ready",
-  "pack_version": 1,
+  "pack_version": 2,
   "pack_title": "Early Ready",
-  "content_sha256": "a7d83718f38869c9b607c826187a8e74918858ed9cbe938a80f697f3da266802",
+  "content_sha256": "7fde163806cc280e0bd19d06887b58a2882c77692dd4b6bd40a86bf8178815be",
   "ask_count": 46,
   "asks": [
     {"config_id":"1f5eb08d0e7f4a12","question_id":"er.t.c1a","level":0,"format":"choice","spoken":"How many?","display_symbolic":"•","correct_choice":"1","shown_token":"1","choices":["1","2","3"]},

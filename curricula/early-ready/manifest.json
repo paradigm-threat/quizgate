@@ -5,9 +5,9 @@
   "ageMax": 5,
   "difficultyRank": 3,
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "description": "Ages 3\u20135 text-safe readiness before first-access: count 1\u20133, opposites, silly yes/no, more/less, find-the-numeral, optional local name/place reads. Choice-only (no pad). Colors/shapes/match/animals wait for picture UI (first-touch).",
-  "contentSha256": "a7d83718f38869c9b607c826187a8e74918858ed9cbe938a80f697f3da266802",
-  "sizeBytes": 18689
+  "contentSha256": "7fde163806cc280e0bd19d06887b58a2882c77692dd4b6bd40a86bf8178815be",
+  "sizeBytes": 18781
 }

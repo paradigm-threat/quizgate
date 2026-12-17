@@ -10,7 +10,7 @@
     },
     {
       "id": "1",
-      "label": "Grade 1–2",
+      "label": "Grade 1\u20132",
       "ageMin": 7,
       "ageMax": 8
     }
@@ -20,6 +20,7 @@
   "wrongBehavior": "disable",
   "consolingUnlock": true,
   "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
   "items": [
     {
       "id": "bm.k.a01",
@@ -1524,7 +1525,7 @@
       ],
       "type": "math",
       "spoken": "What is two times two?",
-      "symbolic": "2 × 2 = _",
+      "symbolic": "2 \u00d7 2 = _",
       "promptMedia": null,
       "choices": [
         "3",
@@ -1548,7 +1549,7 @@
       ],
       "type": "math",
       "spoken": "What is two times three?",
-      "symbolic": "2 × 3 = _",
+      "symbolic": "2 \u00d7 3 = _",
       "promptMedia": null,
       "choices": [
         "5",
@@ -1572,7 +1573,7 @@
       ],
       "type": "math",
       "spoken": "What is two times four?",
-      "symbolic": "2 × 4 = _",
+      "symbolic": "2 \u00d7 4 = _",
       "promptMedia": null,
       "choices": [
         "6",
@@ -1596,7 +1597,7 @@
       ],
       "type": "math",
       "spoken": "What is two times five?",
-      "symbolic": "2 × 5 = _",
+      "symbolic": "2 \u00d7 5 = _",
       "promptMedia": null,
       "choices": [
         "8",
@@ -1620,7 +1621,7 @@
       ],
       "type": "math",
       "spoken": "What is three times three?",
-      "symbolic": "3 × 3 = _",
+      "symbolic": "3 \u00d7 3 = _",
       "promptMedia": null,
       "choices": [
         "6",
@@ -1644,7 +1645,7 @@
       ],
       "type": "math",
       "spoken": "What is three times two?",
-      "symbolic": "3 × 2 = _",
+      "symbolic": "3 \u00d7 2 = _",
       "promptMedia": null,
       "choices": [
         "5",
@@ -1668,7 +1669,7 @@
       ],
       "type": "math",
       "spoken": "What is one times five?",
-      "symbolic": "1 × 5 = _",
+      "symbolic": "1 \u00d7 5 = _",
       "promptMedia": null,
       "choices": [
         "1",
@@ -1692,7 +1693,7 @@
       ],
       "type": "math",
       "spoken": "What is four times two?",
-      "symbolic": "4 × 2 = _",
+      "symbolic": "4 \u00d7 2 = _",
       "promptMedia": null,
       "choices": [
         "6",
@@ -1716,7 +1717,7 @@
       ],
       "type": "math",
       "spoken": "What is five times one?",
-      "symbolic": "5 × 1 = _",
+      "symbolic": "5 \u00d7 1 = _",
       "promptMedia": null,
       "choices": [
         "4",
@@ -1740,7 +1741,7 @@
       ],
       "type": "math",
       "spoken": "What is three times one?",
-      "symbolic": "3 × 1 = _",
+      "symbolic": "3 \u00d7 1 = _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -2196,7 +2197,7 @@
       ],
       "type": "math",
       "spoken": "What is two times zero?",
-      "symbolic": "2 × 0 = _",
+      "symbolic": "2 \u00d7 0 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2220,7 +2221,7 @@
       ],
       "type": "math",
       "spoken": "What is zero times two?",
-      "symbolic": "0 × 2 = _",
+      "symbolic": "0 \u00d7 2 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2244,7 +2245,7 @@
       ],
       "type": "math",
       "spoken": "What is three times zero?",
-      "symbolic": "3 × 0 = _",
+      "symbolic": "3 \u00d7 0 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2268,7 +2269,7 @@
       ],
       "type": "math",
       "spoken": "What is zero times three?",
-      "symbolic": "0 × 3 = _",
+      "symbolic": "0 \u00d7 3 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2292,7 +2293,7 @@
       ],
       "type": "math",
       "spoken": "What is four times zero?",
-      "symbolic": "4 × 0 = _",
+      "symbolic": "4 \u00d7 0 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2316,7 +2317,7 @@
       ],
       "type": "math",
       "spoken": "What is zero times four?",
-      "symbolic": "0 × 4 = _",
+      "symbolic": "0 \u00d7 4 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2340,7 +2341,7 @@
       ],
       "type": "math",
       "spoken": "What is five times zero?",
-      "symbolic": "5 × 0 = _",
+      "symbolic": "5 \u00d7 0 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2364,7 +2365,7 @@
       ],
       "type": "math",
       "spoken": "What is zero times five?",
-      "symbolic": "0 × 5 = _",
+      "symbolic": "0 \u00d7 5 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2388,7 +2389,7 @@
       ],
       "type": "math",
       "spoken": "What is one times two?",
-      "symbolic": "1 × 2 = _",
+      "symbolic": "1 \u00d7 2 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2412,7 +2413,7 @@
       ],
       "type": "math",
       "spoken": "What is two times one?",
-      "symbolic": "2 × 1 = _",
+      "symbolic": "2 \u00d7 1 = _",
       "promptMedia": null,
       "choices": [
         "0",
@@ -2436,7 +2437,7 @@
       ],
       "type": "math",
       "spoken": "What is one times three?",
-      "symbolic": "1 × 3 = _",
+      "symbolic": "1 \u00d7 3 = _",
       "promptMedia": null,
       "choices": [
         "1",
@@ -2460,7 +2461,7 @@
       ],
       "type": "math",
       "spoken": "What is one times four?",
-      "symbolic": "1 × 4 = _",
+      "symbolic": "1 \u00d7 4 = _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -2484,7 +2485,7 @@
       ],
       "type": "math",
       "spoken": "What is four times one?",
-      "symbolic": "4 × 1 = _",
+      "symbolic": "4 \u00d7 1 = _",
       "promptMedia": null,
       "choices": [
         "2",

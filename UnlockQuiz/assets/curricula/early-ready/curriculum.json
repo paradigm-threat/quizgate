@@ -4,7 +4,7 @@
   "tiers": [
     {
       "id": "T",
-      "label": "Toddler–preschool",
+      "label": "Toddler\u2013preschool",
       "ageMin": 3,
       "ageMax": 5
     }
@@ -14,6 +14,7 @@
   "wrongBehavior": "disable",
   "consolingUnlock": true,
   "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
   "items": [
     {
       "id": "er.t.c1a",
@@ -23,7 +24,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "•",
+      "symbolic": "\u2022",
       "promptMedia": null,
       "choices": [
         "1",
@@ -45,7 +46,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• •",
+      "symbolic": "\u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "2",
@@ -67,7 +68,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• • •",
+      "symbolic": "\u2022 \u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "3",
@@ -89,7 +90,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "•",
+      "symbolic": "\u2022",
       "promptMedia": null,
       "choices": [
         "1",
@@ -111,7 +112,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• •",
+      "symbolic": "\u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "2",
@@ -133,7 +134,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• • •",
+      "symbolic": "\u2022 \u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "3",
@@ -727,7 +728,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "•",
+      "symbolic": "\u2022",
       "promptMedia": null,
       "choices": [
         "1",
@@ -750,7 +751,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• •",
+      "symbolic": "\u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "2",
@@ -773,7 +774,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• • •",
+      "symbolic": "\u2022 \u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "3",
@@ -980,7 +981,7 @@
       ],
       "type": "world",
       "spoken": "How many?",
-      "symbolic": "• •",
+      "symbolic": "\u2022 \u2022",
       "promptMedia": null,
       "choices": [
         "2",

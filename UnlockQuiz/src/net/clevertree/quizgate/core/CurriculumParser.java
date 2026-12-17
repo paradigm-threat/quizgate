@@ -22,6 +22,8 @@ public final class CurriculumParser {
         String wrong = strOpt(curriculumJson, "wrongBehavior", "disable");
         boolean consoling = boolOpt(curriculumJson, "consolingUnlock", true);
         int maxWrong = intOpt(curriculumJson, "maxWrong", QuizSession.MAX_WRONG);
+        int wrongLockMs = intOpt(curriculumJson, "wrongChoiceLockMs",
+                (int) WrongChoiceLockPolicy.DEFAULT_LOCK_MS);
 
         List<CurriculumPack.Tier> tiers = parseTiers(curriculumJson);
         List<Question> questions = new ArrayList<>();
@@ -29,7 +31,7 @@ public final class CurriculumParser {
         parseItems(curriculumJson, questions, meta);
         Catalog catalog = new Catalog(questions);
         return new CurriculumPack(id, title, ageMin, ageMax, difficultyRank, version, sha,
-                roundSize, earn, wrong, consoling, maxWrong, tiers, catalog, meta);
+                roundSize, earn, wrong, consoling, maxWrong, wrongLockMs, tiers, catalog, meta);
     }
 
     private static List<CurriculumPack.Tier> parseTiers(String json) {

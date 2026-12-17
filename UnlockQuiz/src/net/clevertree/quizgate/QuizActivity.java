@@ -50,6 +50,7 @@ import net.clevertree.quizgate.core.StatsStore;
 import net.clevertree.quizgate.core.SystemClock;
 import net.clevertree.quizgate.core.TimeEarnPolicy;
 import net.clevertree.quizgate.core.WrongBehavior;
+import net.clevertree.quizgate.core.WrongChoiceLockPolicy;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -196,6 +197,14 @@ public class QuizActivity extends Activity {
     /** Delay before forward carousel nav is armed after each settled ask. */
     private static final long NAV_ARM_DELAY_MS = 1000L;
     private Runnable navArmRunnable;
+    /**
+     * Blocks further answer taps (race + mash) until wrong-choice lock ends or
+     * the ask advances. Set at the start of {@link #onChoice}.
+     */
+    private boolean answerControlsLocked;
+    /** ElapsedRealtime deadline; mash taps before this are ignored even if UI lags. */
+    private long answerLockUntilElapsed;
+    private Runnable wrongChoiceUnlockRunnable;
     private String symbolicTemplate = "";
     private Runnable countdownTick;
     private Runnable pulseAnim;
@@ -846,6 +855,7 @@ public class QuizActivity extends Activity {
      *               instead of flashing the previous one.
      */
     private void bindQuestion(PresentedQuestion presented, boolean reveal) {
+        cancelWrongChoiceLockout();
         cancelAnswerHints();
         Question q = presented.question;
         spoken.setText(presented.spoken);
@@ -1712,7 +1722,7 @@ public class QuizActivity extends Activity {
         if (!accessPadMode || session == null || session.isEnded() || finishing || inTransition) {
             return;
         }
-        if (!btn.isEnabled()) return;
+        if (isAnswerTapLocked() || !btn.isEnabled()) return;
         PresentedQuestion q = session.getCurrent();
         if (q == null) return;
         String choice = AccessPad.normalizeToken(glyph);
@@ -1724,15 +1734,17 @@ public class QuizActivity extends Activity {
         }
         if (q.isCorrect(choice)) {
             // Success flash on the correct key, then submit once (outcome correct).
+            answerControlsLocked = true;
             flashAccessPadSuccess(btn, () -> {
                 setDigitPadEnabled(false);
-                onChoice(choice, btn);
+                onChoice(choice, btn, true);
             });
             return;
         }
         // Wrong: grey key locally; after N fails submit one wrong (fill-in advances).
         btn.setEnabled(false);
         btn.setAlpha(0.35f);
+        disabledChoices.add(choice);
         accessPadFails++;
         playAccessPadError(btn);
         digitAnswer.clear();
@@ -1742,7 +1754,10 @@ public class QuizActivity extends Activity {
             setDigitPadEnabled(false);
             // One wrong outcome only — not per-key stats.
             onChoice(choice, btn);
+            return;
         }
+        // Lock remaining keys briefly so mash cannot burn through the pad.
+        beginWrongChoiceLockout(btn);
     }
 
     private void playAccessPadError(Button btn) {
@@ -2304,12 +2319,29 @@ public class QuizActivity extends Activity {
     }
 
     private void onChoice(String choice) {
-        onChoice(choice, null);
+        onChoice(choice, null, false);
     }
 
     private void onChoice(String choice, Button source) {
+        onChoice(choice, source, false);
+    }
+
+    /**
+     * @param alreadyClaimed when true, {@link #answerControlsLocked} was set by the
+     *                       caller (e.g. access-pad success flash) — do not reject.
+     */
+    private void onChoice(String choice, Button source, boolean alreadyClaimed) {
         if (session == null || session.isEnded() || finishing || inTransition) return;
         if (currentAnswered) return;
+        if (!alreadyClaimed && isAnswerTapLocked()) {
+            Log.i("WrongChoiceLock", "reject mash choice=" + choice);
+            return;
+        }
+        // Claim the tap immediately so a second finger cannot race another answer.
+        answerControlsLocked = true;
+        // Hold the mash gate for the full lock window (survives accidental boolean clears).
+        answerLockUntilElapsed = android.os.SystemClock.elapsedRealtime()
+                + wrongChoiceLockMs();
         PresentedQuestion q = session.getCurrent();
         cancelAnswerHints();
         long now = clock.nowMillis();
@@ -2366,13 +2398,14 @@ public class QuizActivity extends Activity {
             return;
         }
         if (result == QuizSession.AnswerResult.WRONG_RETRY) {
-            // Same ask: grey out the wrong control; child can still pick another.
+            // Same ask: grey the wrong control, lock all controls ~1s, then
+            // re-enable only the remaining (unselected) options.
             // Leave forward-nav arming alone — do not force-enable early.
             if (choice != null) disabledChoices.add(choice);
             disableWrongControl(source, choice);
             currentAnswered = false;
             persistHeldAsk();
-            if (q != null) scheduleAnswerHints(q.question);
+            beginWrongChoiceLockout(source);
             return;
         }
         // Fill-in / legacy WRONG_CONTINUE — next ask after error chrome.
@@ -2385,7 +2418,7 @@ public class QuizActivity extends Activity {
     /** Grey out a wrong MC/TF/pad key; for digit-compose OK, clear and keep trying. */
     private void disableWrongControl(Button source, String choice) {
         if (source != null) {
-            source.setEnabled(false);
+            freezeAnswerButton(source);
             source.setAlpha(0.35f);
             playAccessPadError(source);
             if (accessPadMode) {
@@ -2404,6 +2437,232 @@ public class QuizActivity extends Activity {
             // Soft-disable digit keys that match a fully-wrong single-digit guess.
             if (choice != null && choice.length() == 1 && Character.isDigit(choice.charAt(0))) {
                 disableDigitKey(choice.charAt(0));
+            }
+        }
+    }
+
+    /**
+     * After a wrong tap: keep every answer control disabled for
+     * {@link WrongChoiceLockPolicy#LOCK_MS}, pulse the remaining options so the
+     * pause is visible, then re-enable only keys that are not permanently greyed.
+     */
+    private boolean isAnswerTapLocked() {
+        if (answerControlsLocked) return true;
+        return android.os.SystemClock.elapsedRealtime() < answerLockUntilElapsed;
+    }
+
+    /** Pack {@code wrongChoiceLockMs} (default 1600), clamped. */
+    private long wrongChoiceLockMs() {
+        long raw = activePack != null
+                ? activePack.wrongChoiceLockMs
+                : WrongChoiceLockPolicy.DEFAULT_LOCK_MS;
+        return WrongChoiceLockPolicy.clampMs(raw);
+    }
+
+    private void beginWrongChoiceLockout(Button wrongSource) {
+        cancelWrongChoiceUnlockOnly();
+        answerControlsLocked = true;
+        long lockMs = wrongChoiceLockMs();
+        answerLockUntilElapsed = android.os.SystemClock.elapsedRealtime() + lockMs;
+        cancelAnswerHints();
+        List<Button> buttons = allAnswerButtons();
+        boolean rich = prefs != null && PerformanceMode.allowRichMotion(prefs);
+        // Freeze the whole answer host first so sibling tiles cannot stay tappable.
+        if (choices != null && choices.getVisibility() == View.VISIBLE) {
+            choices.setEnabled(false);
+        }
+        if (digitPad != null && digitPad.getVisibility() == View.VISIBLE) {
+            digitPad.setEnabled(false);
+        }
+        for (Button b : buttons) {
+            b.animate().cancel();
+            freezeAnswerButton(b);
+            boolean grey = b == wrongSource || isPermanentlyGreyedChoice(b);
+            if (grey) {
+                b.setAlpha(0.35f);
+                b.setScaleX(1f);
+                b.setScaleY(1f);
+            } else if (!rich) {
+                b.setAlpha(0.55f);
+                b.setScaleX(1f);
+                b.setScaleY(1f);
+            } else {
+                // Pulse without touching enabled/clickable — those stay frozen.
+                b.setAlpha(1f);
+                b.setScaleX(1f);
+                b.setScaleY(1f);
+                b.animate()
+                        .alpha(0.45f).scaleX(0.94f).scaleY(0.94f)
+                        .setDuration(WrongChoiceLockPolicy.PULSE_IN_MS)
+                        .setInterpolator(new DecelerateInterpolator())
+                        .withEndAction(() -> {
+                            if (finishing || inTransition || currentAnswered) return;
+                            if (isPermanentlyGreyedChoice(b)) return;
+                            // Re-assert freeze; some OEM anim paths restore interactivity.
+                            freezeAnswerButton(b);
+                            b.animate()
+                                    .alpha(0.72f).scaleX(0.97f).scaleY(0.97f)
+                                    .setDuration(WrongChoiceLockPolicy.pulseHoldMs(lockMs))
+                                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                                    .start();
+                        })
+                        .start();
+            }
+            Log.i("WrongChoiceLock", "froze text=" + b.getText()
+                    + " grey=" + grey
+                    + " en=" + b.isEnabled()
+                    + " click=" + b.isClickable()
+                    + " lockMs=" + lockMs);
+        }
+        // Re-assert on the next looper pass after click dispatch finishes.
+        handler.post(() -> {
+            for (Button b : allAnswerButtons()) {
+                freezeAnswerButton(b);
+                if (isPermanentlyGreyedChoice(b) || b == wrongSource) {
+                    b.setAlpha(0.35f);
+                }
+            }
+            if (choices != null && choices.getVisibility() == View.VISIBLE) {
+                choices.setEnabled(false);
+            }
+            if (digitPad != null && digitPad.getVisibility() == View.VISIBLE) {
+                digitPad.setEnabled(false);
+            }
+        });
+        wrongChoiceUnlockRunnable = this::finishWrongChoiceLockout;
+        handler.postDelayed(wrongChoiceUnlockRunnable, lockMs);
+    }
+
+    private void finishWrongChoiceLockout() {
+        wrongChoiceUnlockRunnable = null;
+        if (finishing || inTransition || currentAnswered) {
+            answerControlsLocked = false;
+            return;
+        }
+        if (choices != null && choices.getVisibility() == View.VISIBLE) {
+            choices.setEnabled(true);
+        }
+        if (digitPad != null && digitPad.getVisibility() == View.VISIBLE) {
+            digitPad.setEnabled(true);
+        }
+        for (Button b : allAnswerButtons()) {
+            b.animate().cancel();
+            if (isPermanentlyGreyedChoice(b)) {
+                freezeAnswerButton(b);
+                b.setAlpha(0.35f);
+                b.setScaleX(1f);
+                b.setScaleY(1f);
+                continue;
+            }
+            thawAnswerButton(b);
+            b.setAlpha(1f);
+            b.setScaleX(1f);
+            b.setScaleY(1f);
+        }
+        answerControlsLocked = false;
+        PresentedQuestion q = session != null ? session.getCurrent() : null;
+        if (q != null) scheduleAnswerHints(q.question);
+    }
+
+    private static void freezeAnswerButton(Button b) {
+        if (b == null) return;
+        b.setEnabled(false);
+        b.setClickable(false);
+        b.setFocusable(false);
+    }
+
+    private static void thawAnswerButton(Button b) {
+        if (b == null) return;
+        b.setEnabled(true);
+        b.setClickable(true);
+        b.setFocusable(true);
+    }
+
+    private void cancelWrongChoiceUnlockOnly() {
+        if (wrongChoiceUnlockRunnable != null) {
+            handler.removeCallbacks(wrongChoiceUnlockRunnable);
+            wrongChoiceUnlockRunnable = null;
+        }
+    }
+
+    private void cancelWrongChoiceLockout() {
+        cancelWrongChoiceUnlockOnly();
+        answerControlsLocked = false;
+        answerLockUntilElapsed = 0L;
+        for (Button b : allAnswerButtons()) {
+            b.animate().cancel();
+            if (isPermanentlyGreyedChoice(b)) {
+                b.setEnabled(false);
+                b.setAlpha(0.35f);
+            } else {
+                b.setScaleX(1f);
+                b.setScaleY(1f);
+                // Leave enabled state to the caller (rebind rebuilds buttons).
+            }
+        }
+    }
+
+    private boolean isPermanentlyGreyedChoice(Button b) {
+        if (b == null) return false;
+        String token = choiceTokenOf(b);
+        if (token != null) {
+            for (String d : disabledChoices) {
+                if (token.equals(d)
+                        || AccessPad.normalizeToken(token).equals(AccessPad.normalizeToken(d))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static String choiceTokenOf(Button b) {
+        if (b == null) return null;
+        Object tag = b.getTag(R.id.quiz_choice_token);
+        if (tag != null) return String.valueOf(tag);
+        CharSequence t = b.getText();
+        if (t == null) return null;
+        String s = t.toString().trim();
+        return s.isEmpty() ? null : s;
+    }
+
+    private List<Button> allAnswerButtons() {
+        java.util.LinkedHashSet<Button> uniq = new java.util.LinkedHashSet<>();
+        // Prefer tokens from the current ask — reliable for MC / T/F grids.
+        PresentedQuestion pq = session != null ? session.getCurrent() : null;
+        if (pq != null && pq.question != null) {
+            Question q = pq.question;
+            if (pq.isTrueFalse()) {
+                Button t = findChoiceButton(PresentedQuestion.CHOICE_TRUE);
+                Button f = findChoiceButton(PresentedQuestion.CHOICE_FALSE);
+                if (t != null) uniq.add(t);
+                if (f != null) uniq.add(f);
+            } else if (q.choices != null) {
+                for (String c : q.choices) {
+                    Button b = findChoiceButton(c);
+                    if (b != null) uniq.add(b);
+                }
+            }
+        }
+        // Access / digit pad keys (and any MC tiles missed above).
+        if (choices != null && choices.getVisibility() == View.VISIBLE) {
+            collectButtons(choices, uniq);
+        }
+        if (digitPad != null && digitPad.getVisibility() == View.VISIBLE) {
+            collectButtons(digitPad, uniq);
+        }
+        return new ArrayList<>(uniq);
+    }
+
+    private static void collectButtons(ViewGroup root, java.util.Collection<Button> out) {
+        if (root == null) return;
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View child = root.getChildAt(i);
+            if (child instanceof ViewGroup) {
+                collectButtons((ViewGroup) child, out);
+            }
+            if (child instanceof Button) {
+                out.add((Button) child);
             }
         }
     }

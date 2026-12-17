@@ -53,6 +53,8 @@ echo "== A11yArmPolicyTest =="
 java -cp "$OUT" A11yArmPolicyTest
 echo "== ScreenLockPolicyTest =="
 java -cp "$OUT" ScreenLockPolicyTest
+echo "== WrongChoiceLockPolicyTest =="
+java -cp "$OUT" WrongChoiceLockPolicyTest
 echo "== CurriculumParserTest =="
 java -cp "$OUT" CurriculumParserTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
 echo "== FirstAccessPackTest =="

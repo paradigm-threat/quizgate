@@ -18,6 +18,11 @@ public final class CurriculumPack {
     public final String wrongBehavior;
     public final boolean consolingUnlock;
     public final int maxWrong;
+    /**
+     * Post-wrong anti-mash lock duration (ms). From curriculum.json
+     * {@code wrongChoiceLockMs}; see {@link WrongChoiceLockPolicy}.
+     */
+    public final int wrongChoiceLockMs;
     public final List<Tier> tiers;
     public final Catalog catalog;
     public final List<ItemMeta> itemMeta;
@@ -25,6 +30,16 @@ public final class CurriculumPack {
     public CurriculumPack(String id, String title, int ageMin, int ageMax, int difficultyRank,
                           int version, String contentSha256, int roundSize, int earnMinutesPerCorrect,
                           String wrongBehavior, boolean consolingUnlock, int maxWrong,
+                          List<Tier> tiers, Catalog catalog, List<ItemMeta> itemMeta) {
+        this(id, title, ageMin, ageMax, difficultyRank, version, contentSha256, roundSize,
+                earnMinutesPerCorrect, wrongBehavior, consolingUnlock, maxWrong,
+                (int) WrongChoiceLockPolicy.DEFAULT_LOCK_MS, tiers, catalog, itemMeta);
+    }
+
+    public CurriculumPack(String id, String title, int ageMin, int ageMax, int difficultyRank,
+                          int version, String contentSha256, int roundSize, int earnMinutesPerCorrect,
+                          String wrongBehavior, boolean consolingUnlock, int maxWrong,
+                          int wrongChoiceLockMs,
                           List<Tier> tiers, Catalog catalog, List<ItemMeta> itemMeta) {
         this.id = id;
         this.title = title;
@@ -38,6 +53,7 @@ public final class CurriculumPack {
         this.wrongBehavior = wrongBehavior == null ? "next" : wrongBehavior;
         this.consolingUnlock = consolingUnlock;
         this.maxWrong = Math.max(1, maxWrong);
+        this.wrongChoiceLockMs = (int) WrongChoiceLockPolicy.clampMs(wrongChoiceLockMs);
         this.tiers = Collections.unmodifiableList(new ArrayList<>(tiers));
         this.catalog = catalog;
         this.itemMeta = Collections.unmodifiableList(new ArrayList<>(itemMeta));

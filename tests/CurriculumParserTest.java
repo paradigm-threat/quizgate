@@ -22,6 +22,7 @@ public class CurriculumParserTest {
         Assert.eq("basic-math", pack.id, "pack id");
         Assert.isTrue(pack.catalog.size() >= 20, "enough items");
         Assert.isTrue(pack.roundSize >= 1, "round size");
+        Assert.eq(1600, pack.wrongChoiceLockMs, "wrongChoiceLockMs default pack");
         Question m01 = pack.catalog.byId("m01");
         Assert.isTrue(m01 != null, "legacy m01");
         Assert.eq("2", m01.correct, "m01 correct");

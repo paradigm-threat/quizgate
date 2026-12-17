@@ -10,7 +10,20 @@ PKG=net.clevertree.quizgate
 UI_DEV=/data/local/tmp/qg_vis_ui.xml
 UI_HOST="${TMPDIR:-/tmp}/qg_vis_ui_${SERIAL//[:]/_}.xml"
 
-"${ADB[@]}" shell am start -n "$PKG/.QuizActivity" --es TRIGGER_PLAY 1 >/dev/null
+# Fresh process so we do not land on success/consoling chrome from a prior run.
+"${ADB[@]}" shell input keyevent KEYCODE_HOME >/dev/null 2>&1 || true
+sleep 0.3
+pid=$("${ADB[@]}" shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+if [[ -n "${pid:-}" ]]; then
+  "${ADB[@]}" shell run-as "$PKG" kill -9 $pid >/dev/null 2>&1 \
+    || "${ADB[@]}" shell kill -9 $pid >/dev/null 2>&1 \
+    || true
+fi
+sleep 0.3
+"${ADB[@]}" shell am start -W -n "$PKG/.QuizActivity" \
+  --es trigger play \
+  --es force_qid fa.k.nf123 \
+  --es render_format choice >/dev/null
 sleep 2.2
 "${ADB[@]}" shell uiautomator dump "$UI_DEV" >/dev/null
 "${ADB[@]}" pull "$UI_DEV" "$UI_HOST" >/dev/null
