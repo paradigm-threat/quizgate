@@ -203,16 +203,19 @@ function keepOrReplace(nextRaw, prevVal, normalize) {
 /** Coarse device label only (e.g. "Samsung SM-X210") — no serials / IMEI. */
 export function normalizeDevice(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const model = String(raw.model || "")
+  let model = String(raw.model || "")
     .trim()
     .slice(0, 64)
     .replace(/[\\/\0]/g, "");
   if (!model) return null;
+  // Stable casing: "samsung SM-X210" → "Samsung SM-X210"
+  model = model.replace(/^([a-z])/, (c) => c.toUpperCase());
   const out = { model };
-  const family = String(raw.family || "")
+  let family = String(raw.family || "")
     .trim()
     .slice(0, 32)
     .replace(/[\\/\0]/g, "");
+  if (!family && /^Samsung\s+SM-X/i.test(model)) family = "samsung-tab";
   if (family) out.family = family;
   return out;
 }

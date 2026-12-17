@@ -19,7 +19,15 @@ Verify:
 ```bash
 curl -sS https://api.quizgate.app/health
 # {"ok":true,"service":"quizgate-intake",...,"tip_writer":"quizgate-batch"}
+curl -sS 'https://api.quizgate.app/mcp?health=1'
+# {"ok":true,"mcpEnabled":true,"toolCount":5,...}
 ```
+
+### Parent MCP + ops lock
+
+- Parent MCP: `POST /mcp` with Parent Admin Bearer — see [`docs/MCP.md`](../../docs/MCP.md).
+- Fleet `GET /v1/queue/pending` is **fail-closed**: set `QUIZGATE_OPS_SECRET` (or `QUIZGATE_MCP_OPS_TOKEN`) in `/etc/quizgate/smtp.env` (or a sibling env file loaded by the unit). Without it, the route returns 401.
+- Never commit ops secrets or parent Bearers.
 
 ## Process (local)
 
@@ -36,11 +44,14 @@ Reverse-proxy TLS → `127.0.0.1:8791` with Host `api.quizgate.app`.
 
 ## Batch wake
 
-When `pending` queue depth/age warrants:
+Parents can drain **their** pending jobs via MCP `curate_mine` ([`docs/MCP.md`](../../docs/MCP.md)).
+
+When fleet pending depth/age warrants (ops):
 
 ```bash
 node batch/drain.mjs
 # pub1: sudo systemctl start quizgate-batch
+# or MCP drain_all with ops Bearer / x-ops-secret
 ```
 
 Publish tip after drain (optional):

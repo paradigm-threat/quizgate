@@ -7,7 +7,14 @@
  * QUIZGATE_BATCH_APPLY_TIP=1 after review).
  */
 import { fileURLToPath } from "node:url";
-import { listPending, leaseJob, completeJob, pendingCount } from "../lib/queue.mjs";
+import {
+  listPending,
+  listPendingForUuid,
+  leaseJob,
+  completeJob,
+  pendingCount,
+  pendingCountForUuid,
+} from "../lib/queue.mjs";
 import {
   SERVICE_ID,
   isUuid,
@@ -26,7 +33,7 @@ import { sendParentRegisteredEmail, smtpConfigured } from "../lib/mail.mjs";
 import { normalizeEmail } from "../lib/emailHash.mjs";
 import { diffProfileSummary, formatCommitMessage } from "../lib/profileDiff.mjs";
 
-function scoreReadiness(today, recentQuiz, settings = {}) {
+export function scoreReadiness(today, recentQuiz, settings = {}) {
   const asked = Number(today?.asked || 0);
   const right = Number(today?.right || 0);
   const wrong = Number(today?.wrong || 0);
@@ -420,10 +427,9 @@ function applyAdminSettings(job) {
   };
 }
 
-export async function drainOnce(limit = 8) {
-  const pending = listPending(limit);
+async function processLeasedJobs(jobs) {
   const results = [];
-  for (const job of pending) {
+  for (const job of jobs) {
     const leased = leaseJob(job.id, SERVICE_ID);
     if (!leased) continue;
     try {
@@ -437,10 +443,15 @@ export async function drainOnce(limit = 8) {
       else if (leased.type === "admin_settings") result = applyAdminSettings(leased);
       else result = { skipped: true, type: leased.type };
       completeJob(leased.id, result);
-      results.push({ id: leased.id, ok: true, result });
+      results.push({ id: leased.id, type: leased.type, ok: true, result });
     } catch (err) {
       completeJob(leased.id, { ok: false, error: String(err?.message || err) });
-      results.push({ id: leased.id, ok: false, error: String(err?.message || err) });
+      results.push({
+        id: leased.id,
+        type: leased.type,
+        ok: false,
+        error: String(err?.message || err),
+      });
     }
   }
   if (
@@ -453,7 +464,30 @@ export async function drainOnce(limit = 8) {
       console.error("publish_failed", err?.message || err);
     }
   }
+  return results;
+}
+
+export async function drainOnce(limit = 8) {
+  const pending = listPending(limit);
+  const results = await processLeasedJobs(pending);
   return { drained: results.length, pending_left: pendingCount(), results };
+}
+
+/**
+ * Parent-scoped drain: only jobs whose {@code user_uuid} matches.
+ * Same tip rules as {@link drainOnce} (routine jobs default done_empty).
+ */
+export async function drainOnceForUuid(userUuid, limit = 8) {
+  const uuid = String(userUuid || "").toLowerCase();
+  const cap = Math.min(32, Math.max(1, Number(limit) || 8));
+  const pending = listPendingForUuid(uuid, cap);
+  const results = await processLeasedJobs(pending);
+  return {
+    drained: results.length,
+    user_uuid: uuid,
+    pending_left: pendingCountForUuid(uuid),
+    results,
+  };
 }
 
 /**

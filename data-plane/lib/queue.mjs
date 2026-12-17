@@ -54,6 +54,36 @@ export function listPending(limit = 32) {
   return out;
 }
 
+/**
+ * Pending jobs for one tip UUID (FIFO). Scans the pending bin; returns at most
+ * {@code limit} matches (not first N jobs globally).
+ */
+export function listPendingForUuid(userUuid, limit = 32) {
+  const want = String(userUuid || "").toLowerCase();
+  if (!want) return [];
+  const dir = binDir("pending");
+  const names = readdirSync(dir)
+    .filter((n) => n.endsWith(".json"))
+    .sort();
+  const out = [];
+  const cap = Math.max(0, Number(limit) || 32);
+  for (const name of names) {
+    if (out.length >= cap) break;
+    try {
+      const job = JSON.parse(readFileSync(join(dir, name), "utf8"));
+      if (String(job.user_uuid || "").toLowerCase() === want) out.push(job);
+    } catch {
+      /* skip corrupt */
+    }
+  }
+  return out;
+}
+
+/** Count pending jobs for one UUID (full scan). */
+export function pendingCountForUuid(userUuid) {
+  return listPendingForUuid(userUuid, Number.MAX_SAFE_INTEGER).length;
+}
+
 export function leaseJob(id, workerId = "batch") {
   const src = join(binDir("pending"), `${id}.json`);
   if (!existsSync(src)) return null;

@@ -32,6 +32,8 @@ import {
   purgeExpiredAuth,
 } from "../lib/adminAuth.mjs";
 import { smtpConfigured as mailReady } from "../lib/mail.mjs";
+import { handleMcpHttp, mcpHealthPublic } from "../lib/mcp.mjs";
+import { isOpsAuthorized, opsSecretConfigured } from "../lib/opsAuth.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -54,7 +56,7 @@ function json(res, status, body, extraHeaders = {}) {
     "cache-control": "no-store",
     "access-control-allow-origin": process.env.QUIZGATE_ADMIN_ORIGIN || "https://admin.quizgate.app",
     "access-control-allow-headers": "content-type, authorization",
-    "access-control-allow-methods": "GET,POST,PATCH,OPTIONS",
+    "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS",
     ...extraHeaders,
   });
   res.end(payload);
@@ -112,22 +114,47 @@ const server = createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && path === "/health") {
+    // Public health: no fleet pending counts (those are ops-scoped).
     return json(res, 200, {
       ok: true,
       service: "quizgate-intake",
       host: "api.quizgate.app",
-      pending_jobs: pendingCount(),
       tip_writer: "quizgate-batch",
       smtp: mailReady(),
+      mcp: mcpHealthPublic(),
     });
   }
 
+  // Parent-owned MCP (Streamable HTTP). Auth on tools/list + tools/call.
+  if (path === "/mcp") {
+    const raw =
+      req.method === "POST" ? await readBody(req) : Buffer.alloc(0);
+    const out = await handleMcpHttp(req.method, url, req.headers, raw);
+    if (out.handled) {
+      const cors = {
+        "access-control-allow-origin":
+          process.env.QUIZGATE_ADMIN_ORIGIN || "https://admin.quizgate.app",
+        "access-control-allow-headers":
+          "content-type, authorization, x-ops-secret",
+        "access-control-allow-methods": "GET,POST,DELETE,OPTIONS",
+        ...(out.headers || {}),
+      };
+      if (out.empty) {
+        res.writeHead(out.httpStatus || 204, cors);
+        return res.end();
+      }
+      return json(res, out.httpStatus || 200, out.body, cors);
+    }
+  }
+
   if (req.method === "GET" && path === "/v1/queue/pending") {
-    const secret = process.env.QUIZGATE_OPS_SECRET?.trim();
-    if (secret && req.headers["x-ops-secret"] !== secret) {
+    // Fail closed: ops secret required (no anonymous fleet job listing).
+    if (!opsSecretConfigured() || !isOpsAuthorized(req)) {
       return json(res, 401, { error: "unauthorized" });
     }
-    return json(res, 200, { jobs: listPending(Number(url.searchParams.get("limit") || 32)) });
+    return json(res, 200, {
+      jobs: listPending(Number(url.searchParams.get("limit") || 32)),
+    });
   }
 
   // ---------- Admin auth (no enumeration) ----------
