@@ -1,0 +1,22 @@
+---
+description: Keep quiz ask presentations clear — no opaque filled sequences
+globs: UnlockQuiz/src/net/clevertree/quizgate/core/{MathPresentation,AccessPad,AskCatalog,RenderFormat,QuestionPicker}.java,curricula/**/*,tests/{AskClarity,AskCatalog,AccessPad,MathPresentation,FirstAccessPack}Test.java,site/curricula/**
+alwaysApply: false
+---
+
+# Ask clarity (sequences / true-false)
+
+Forbidden: access sequence shown as an opaque finished list + math TF chrome, e.g. `6, 7, 8, 11` with spoken “Is this correct?”.
+
+Required:
+- choice/equation access: visible blank `□` (not raw `_` only)
+- access true/false: `stem → token` + “Does N come next?”
+- first-access L0–L1: no `true_false` in pack `formats`
+- math true/false may keep “Is this correct?” on a full equation (`a + b = n`)
+
+After Random / mutate / formats / asks changes:
+1. `AskClarityTest` + AccessPad/MathPresentation tests (include random fuzz)
+2. `python3 curricula/scripts/check_ask_clarity.py` and `check_asks_golden.py`
+3. Spot-check https://quizgate.app/curricula/{pack} filtered to `true_false`
+
+Site browse reads precomputed `asks.json` (Java SoT) — do not invent a second presentation port without golden lock. See `AGENTS.md` Ask clarity and `docs/CURRICULUM.md` checklist.

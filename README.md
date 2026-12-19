@@ -49,6 +49,7 @@ Production deploy (from monorepo root — required because Vercel rootDirectory 
 ./scripts/deploy_site.sh
 ```
 
+Publish plan (gates, tracks, first focus): [`docs/PUBLISH_PLAN.md`](docs/PUBLISH_PLAN.md).  
 Play Store setup + listing copy: [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`store/play/`](store/play/).  
 Store publish notes + competitor table: [`docs/STORE_PUBLISH.md`](docs/STORE_PUBLISH.md).  
 Performance Auto / Performance / Slim: [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).  

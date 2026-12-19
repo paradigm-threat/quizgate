@@ -3,6 +3,7 @@
 QuizGate is **not** submitted to Google Play or the Apple App Store in the current pass.
 This document captures what it takes, plus an honest competitor snapshot.
 
+**Publish plan (what to do first, tracks, checks):** [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md)  
 **Play Console walkthrough + listing copy + upload assets:**
 [`docs/PLAY_STORE.md`](PLAY_STORE.md) · [`store/play/`](../store/play/)
 

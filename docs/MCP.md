@@ -12,17 +12,18 @@ Families can curate **their own** QuizGate account with any MCP-capable agent (f
 
 Standing tip changes (level, mix, schedule overrides) still go through Parent Admin or the tablet. Daily MCP curation drains your pending progress jobs and reports proposals; routine jobs default to `done_empty` (no silent tip commit).
 
-## Setup (once)
+## Setup (once, only if connecting an agent)
 
-1. On the tablet: **Enable remote management**, save **Parent email**, copy **Device UUID**.
-2. Open [admin.quizgate.app](https://admin.quizgate.app), sign in with UUID + email + email code.
-3. Check **Keep me signed in on this secure computer** (persistent Bearer — best for a personal agent).
-4. From the browser (DevTools → Application / Network, or your password manager if you stored it): copy the session **Bearer** token from a successful `/v1/admin/verify` or subsequent API call (`Authorization: Bearer …`).
-5. In your agent connector, set:
-   - MCP URL: `https://api.quizgate.app/mcp`
-   - Header: `Authorization: Bearer <token>`
-6. Paste the **daily curation prompt** below as the agent system / standing instructions.
-7. Schedule the agent **daily** (suggested ~13:00 UTC / after morning tablet use).
+Parent Admin / the website is **optional** for daily family use. Typical parent path:
+
+1. On the tablet: turn on **Share anonymous progress**, save **Parent email**, copy **Device UUID**.
+2. In your agent: add MCP URL `https://api.quizgate.app/mcp`, paste the **daily curation prompt** below, and give Device UUID + parent email.
+3. When the email **2FA code** arrives, paste it back into the chat — that’s usually all. Prefer the agent’s vault/secret field for any session token it stores.
+4. Schedule the agent **daily** (suggested ~13:00 UTC / after morning tablet use).
+
+**Operator fallback** (if the agent cannot complete OTP itself): open [admin.quizgate.app](https://admin.quizgate.app), sign in once with Keep signed in, copy `Authorization: Bearer …` into the connector vault. Do not dig through DevTools unless you have to.
+
+**Scope:** UUID + anonymized quiz stats and curriculum / Hard lock settings only. This is **not** Android device remote control (no MDM, screen share, or control of other apps).
 
 **Rotate:** Parent Admin → Sign out (revokes server session) → sign in again → update the connector Bearer.  
 **Never** put the Bearer in a git repo, public chat, or URL query string.

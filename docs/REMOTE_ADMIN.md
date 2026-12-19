@@ -1,12 +1,14 @@
-# QuizGate remote management
+# QuizGate parent progress sharing (curriculum / lock)
+
+**Not Android device remote control.** Parent Admin and MCP use a Device UUID plus anonymized quiz stats to review learning and adjust **curriculum and Hard lock settings only**. There is no MDM, screen share, remote desktop, or control of other apps, files or the OS.
 
 Public hosts: **`*.quizgate.app` only**.
 
 | Host | Role |
 |------|------|
-| https://admin.quizgate.app | Parent dashboard (UUID + email + 2FA) — charts, device care, optional overrides |
+| https://admin.quizgate.app | Parent dashboard (UUID + email + 2FA) — anonymized charts, optional curriculum/lock overrides |
 | https://api.quizgate.app | Intake: register, OTP, stats, settings patch, **parent MCP** (`/mcp`) |
-| App Setup | "Enable remote management" + optional parent email |
+| App Setup | **Share anonymous progress** + optional parent email (tablet label) |
 
 **Bring your own agent:** after Parent Admin sign-in (prefer **Keep signed in**), point a personal Grok (or other MCP) connector at `https://api.quizgate.app/mcp` with your Bearer. You can run a **daily curation** of *your* account without a third-party bot. Instructions + copy-paste prompt: [`MCP.md`](MCP.md).
 
@@ -23,7 +25,7 @@ Design kit (web): [`site/admin/design-kit/`](../site/admin/design-kit/) — toke
 ## Model
 
 1. Device UUID is a capability token (`AnonUserId`).
-2. **Enable remote management** turns on AI sync (runtime upload + profile pull).
+2. **Share anonymous progress** (prefs still call this remote management internally) turns on anonymized progress upload + profile pull for curriculum / lock settings.
 3. Optional **parent email** → server stores `sha256(pepper:email:uuid)` only — never plaintext email on the tip.
 4. When batch commits a new `email_hash` to the tip, it emails the parent (welcome): UUID + https://admin.quizgate.app. Plaintext address is queue-ephemeral (`notify_email`) for that send only.
 5. Human login: must know UUID **and** email matching the hash → 6-digit code via `clevertreellc@gmail.com` SMTP → session token (default **12h**). Optional **Keep me signed in on this secure computer** (verify checkbox or dashboard **Keep signed in**) issues a **persistent** session with no wall-clock expiry; Sign out deletes the server session file. On a trusted computer the browser also stores an **encrypted vault** (Web Crypto AES-GCM + IndexedDB) with the permanent token, device UUID, and parent email, plus optional **platform passkey** unlock (Face ID / Windows Hello). Identity autofill survives Sign out; the token vault does not. Use only on a private trusted device.

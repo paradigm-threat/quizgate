@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy | QuizGate</title>
-  <meta name="description" content="QuizGate is local-first. Optional progress sync uses a UUID capability token. If you connect your own AI agent, that provider’s terms also apply.">
+  <meta name="description" content="QuizGate is local-first. Share anonymous progress uses a Device UUID and anonymized quiz stats for curriculum and lock settings only — not device remote control.">
   <link rel="canonical" href="https://quizgate.app/privacy">
   <meta name="theme-color" content="#175A91">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
   <p class="meta">Last updated: 17 December 2026</p>
 
   <div class="summary">
-    <p><strong>Summary.</strong> QuizGate is local-first. The Android quiz lock can be used without connecting an AI agent. Optional curriculum sync and optional progress sync are separate from the basic quiz-lock experience. Progress sync uses a UUID capability token and the QuizGate service at api.quizgate.app. If you connect your own AI agent through the MCP endpoint, your chosen AI provider may process the information you authorize under that provider’s own terms. Treat the capability token as a secret. The Android app has no ads or in-app purchases.</p>
+    <p><strong>Summary.</strong> QuizGate is local-first. The Android quiz lock can be used without connecting an AI/SI agent. Optional pack downloads and optional <strong>Share anonymous progress</strong> are separate from the basic quiz-lock experience. Progress sharing uses a Device UUID and anonymized quiz rollups at api.quizgate.app so a parent can review learning and adjust curriculum / lock settings only — not to remotely control the Android device, screen, files or other apps. If you connect your own AI/SI agent through the MCP endpoint, that provider’s terms apply to what you authorize. You can also curate without any bot. Treat the UUID and Parent Admin session as secrets. The Android app has no ads or in-app purchases.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -65,12 +65,13 @@
   <h2>Curriculum sync (optional)</h2>
   <p>If auto-sync is enabled, the app may download signed curriculum packs (questions and optional media) from Clevertree-hosted indexes. Sync can be turned off; bundled packs work offline. This is content sync only — not a child account.</p>
 
-  <h2>Anonymous progress sync (optional)</h2>
-  <p>When remote management / progress sharing is enabled, the app may sync anonymized learning progress to QuizGate’s data plane at <code>api.quizgate.app</code>. That design uses a random device UUID (capability token) — not your name, email, or advertising ID. A UUID grants access to that device’s synced data; it is not by itself proof of legal anonymization. Day rollups and coarse performance signals can help parents (and any agent they authorize) review readiness and curriculum choices.</p>
+  <h2>Share anonymous progress (optional)</h2>
+  <p>When <strong>Share anonymous progress</strong> is enabled on the tablet, the app may sync anonymized learning progress to QuizGate’s data plane at <code>api.quizgate.app</code>. That design uses a random Device UUID (capability token) — not your name, email, or advertising ID — plus day rollups and coarse performance signals. Parents (and any agent they authorize) can review readiness and adjust <strong>curriculum and Hard lock settings only</strong>.</p>
+  <p><strong>Not device remote control.</strong> This is not Android MDM, screen sharing, remote desktop or control of other apps, files or system settings. The UUID scopes access to that tablet’s QuizGate anonymized stats and standing quiz/lock preferences. A UUID grants access to those synced records; it is not by itself proof of legal anonymization.</p>
   <p>Parent email, if provided, is stored as a peppered hash for Parent Admin sign-in — not as a public directory. Treat the Device UUID and Parent Admin session as secrets.</p>
 
-  <h2>Parent-owned AI / MCP (optional)</h2>
-  <p>QuizGate exposes an MCP endpoint (<code>https://api.quizgate.app/mcp</code>) so a parent can connect an AI agent under their own subscription. Clevertree does not require a Clevertree-hosted tutor. MCP access uses Bearer authentication with the Parent Admin session token issued after Device UUID + parent email + one-time code sign-in (preferably with “Keep me signed in”). The Device UUID is not the Bearer credential; it identifies the tablet for sign-in and scopes tools to that device. When you connect an external agent, that provider’s terms, logging and retention apply to what you authorize the agent to access. QuizGate does not control those providers.</p>
+  <h2>Parent-owned AI/SI / MCP (optional)</h2>
+  <p>QuizGate exposes an MCP endpoint (<code>https://api.quizgate.app/mcp</code>) so a parent can connect an AI/SI agent under their own subscription — or skip the agent and curate themselves. Clevertree does not require a Clevertree-hosted tutor. The endpoint agent is up to you (SI, ordinary AI, or human). MCP access uses Bearer authentication with the Parent Admin session token issued after Device UUID + parent email + one-time code sign-in (preferably with “Keep me signed in”). The Device UUID is not the Bearer credential; it identifies the tablet for sign-in and scopes tools to that tablet’s anonymized progress and curriculum / lock settings — not to remote-control the device. When you connect an external agent, that provider’s terms, logging and retention apply to what you authorize the agent to access. QuizGate does not control those providers.</p>
 
   <h2>Children</h2>
   <p>QuizGate is intended for families with a parent or guardian. We do not knowingly collect personal information from children for marketing. Parents control device permissions.</p>

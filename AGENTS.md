@@ -66,6 +66,7 @@ Whenever you touch `MathPresentation`, `AccessPad`, `RenderFormat`, pack `format
 - [`docs/TELEMETRY.md`](docs/TELEMETRY.md) — diagnostics paths + payload (live-debug)
 - [`docs/DATA_PLANE.md`](docs/DATA_PLANE.md) — Intake + tip + ledger (compile upload flag OFF; runtime opt-in)
 - [`docs/MCP.md`](docs/MCP.md) — parent-owned MCP (`/mcp`) + BYO Grok daily curation prompt
+- [`docs/PUBLISH_PLAN.md`](docs/PUBLISH_PLAN.md) — Play sequencing, first gates, tracks  
 - [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`docs/STORE_PUBLISH.md`](docs/STORE_PUBLISH.md)
 - [`docs/CURRICULUM.md`](docs/CURRICULUM.md) · [`docs/WIDGET.md`](docs/WIDGET.md)
 - [`docs/PEDAGOGY.md`](docs/PEDAGOGY.md) · [`docs/501C3_PLAN.md`](docs/501C3_PLAN.md) · [`docs/TODO.md`](docs/TODO.md) · [`docs/nonprofit/`](docs/nonprofit/) — QuizGate technique → Educational Foundation (Form 1023 later; humans: `HUMAN_NEXT_STEPS.md`)

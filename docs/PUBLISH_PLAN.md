@@ -1,0 +1,191 @@
+# QuizGate publish plan
+
+**Date:** 2026-12-19  
+**Status:** planning — Android first; not submitted to Google Play yet.  
+**Publisher (near term):** Clevertree LLC. Nonprofit formation is independent and does **not** block store listing. See [`501C3_PLAN.md`](501C3_PLAN.md) and [`nonprofit/HUMAN_NEXT_STEPS.md`](nonprofit/HUMAN_NEXT_STEPS.md).
+
+This is the sequencing document. Console click-paths stay in [`PLAY_STORE.md`](PLAY_STORE.md). Competitor / Apple notes stay in [`STORE_PUBLISH.md`](STORE_PUBLISH.md). Listing paste fields: [`store/play/LISTING_COPY.txt`](../store/play/LISTING_COPY.txt).
+
+**Admin UX/UI is coming soon.** Do **not** hold the tablet app’s first Play test on the Parent Admin redesign. Parent Admin and MCP can stay available at the current URLs; listing copy should describe them honestly. A later Play / admin update can ship the new dashboard.
+
+---
+
+## Focus first
+
+Do these before any Play upload. Everything else can follow.
+
+1. **Play technical gates that currently block a new app**
+   - `targetSdkVersion` is still **34**. New Play apps must target **API 36** (Android 16) as of 2026-08-31; the 2026-11-01 extension window has passed. Bump compile/target to 36, rebuild, and retest Hard lock / overlay / exact alarms / Accessibility on a real tablet.
+   - Manifest currently has **`android:debuggable="true"`**. Store builds must not be debuggable.
+   - Play needs a signed **AAB** + **Play App Signing**. Today CI ships a **debug-signed sideload APK** only. Create a release keystore, keep it out of git, enroll Play App Signing.
+2. **Policy honesty**
+   - Live privacy page already describes optional **Share anonymous progress**. Listing copy / Data safety draft still say stats stay local and sync is off. Align Console forms with the APK: sharing is **off by default**, parent-opt-in, UUID-scoped, not MDM.
+   - Add an **in-app privacy policy link** (Setup / Remote & privacy). Reviewers and Families policy expect it.
+3. **Device QA on the real Hard-lock path**
+   - Galaxy Tab A9+ (SM-X210) plus one non-Samsung phone if possible.
+   - Onboarding → grants one at a time → Arm → scheduled lock → unlock → no stacked second lock → screen-off pending → wake quiz.
+   - Never Force stop (clears Accessibility on some Samsung One UI versions).
+
+Sideload from GitHub Actions can continue during this work. That is how we QA today.
+
+---
+
+## What not to wait for
+
+| Item | Why it can wait |
+|------|-----------------|
+| Parent Admin UI/UX redesign | Current admin works; redesign is a later release. Do not invent new admin features in the first store listing. |
+| MCP / BYO agent polish | Optional. Core lock works with sharing off and no agent. |
+| Apple / iOS | No production iOS QuizGate. Android is the market gap vs Pickles. |
+| Form 1023 / nonprofit filing | Explicitly deferred. Public copy stays “not a recognized 501(c)(3) yet.” |
+| Open testing / public production launch | After internal + closed test, Accessibility review, and a clean policy pack. |
+
+---
+
+## Recommended Play path (not “early access” first)
+
+Play does not need a special early-access product. Use the standard tracks:
+
+| Track | Who | Goal | Exit |
+|-------|-----|------|------|
+| **0. Sideload QA** | Us + known testers | Catch lock/OEM bugs with GitHub APK | Release-candidate APK/AAB passes device checklist |
+| **1. Internal testing** | Our Google accounts (up to 100) | Prove Play install, update, and signing | Install from Play; versionCode bump works |
+| **2. Closed testing** | Invited parents / teachers | Real family use; collect feedback | If the Play account is a **personal** account created after 2023-11-13: **≥12 testers opted in for 14 continuous days** before production. Org accounts still benefit from a closed test even when the 12/14 rule does not apply. |
+| **3. Production (or staged rollout)** | Public | Discoverable listing | Policy green; staged 20% → 100% if we want a quiet first week |
+
+**Open testing** is optional after closed test, if we want a larger public beta without full production. Skip it if closed testers already cover Samsung + one other OEM and review notes are stable.
+
+**Prefer an organization Play account** (Clevertree LLC + D-U-N-S) so the listing belongs to the brand and a new personal-account 12/14 gate is less likely. Confirm current Console rules at signup.
+
+Do **not** market the first Play build as a finished Parent Admin / SI product. Lead with: free Hard quiz lock, parent-configured, no ads, no IAP.
+
+---
+
+## Pre-publish checklist
+
+### A. Account and legal (human)
+
+- [ ] Play Console developer account exists; identity + payments profile complete ($25).
+- [ ] Prefer **organization** account under Clevertree LLC.
+- [ ] Monitored contact inbox (listing draft: `support@clevertree.net`) actually receives mail.
+- [ ] Privacy policy live: https://quizgate.app/privacy
+- [ ] Support page live: https://quizgate.app/support
+- [ ] Public copy does **not** claim current 501(c)(3) status.
+
+### B. Binary / build
+
+- [ ] `targetSdk` / `compileSdk` **36**; `minSdk` 26 can stay.
+- [ ] Release build is **not** `debuggable`.
+- [ ] `versionCode` / `versionName` scheme agreed (manifest is still `1` / `1.0`).
+- [ ] Release keystore created, backed up offline, **never committed**.
+- [ ] Play App Signing enrolled; first AAB uploaded to **internal** track.
+- [ ] Package name remains `net.clevertree.quizgate` forever.
+- [ ] `./scripts/run_regression.sh` green on the release candidate.
+- [ ] GitHub Actions sideload APK still builds (QA artifact). Play AAB is a separate human/CI job.
+
+### C. Product behavior (device)
+
+Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `am force-stop` QuizGate.
+
+- [ ] Fresh install / `pm clear` onboarding: photos, schedule, performance, grants one at a time.
+- [ ] Arm blocked until exact alarms, notifications, battery, **Accessibility**.
+- [ ] Scheduled Hard quiz stays until answered; Home/Back do not dismiss.
+- [ ] One correct answer unlocks; **no** immediate second Hard lock (120s grace).
+- [ ] Screen off cancels alarms; wake opens Hard quiz when pending.
+- [ ] Widget / Setup practice stays unlocked.
+- [ ] Ask hold survives rotation; wrong-answer anti-mash on MC/TF.
+- [ ] Share anonymous progress **off by default**; local-only path works with airplane / no email.
+- [ ] Share on: UUID + optional parent email; day-batch sync only while quiz or Parents is open.
+- [ ] Parent email welcome + admin OTP mail actually deliver (Gmail SMTP).
+- [ ] Curriculum sync optional; bundled pack works offline.
+- [ ] Samsung: Sleeping apps, notification High channel, battery unrestricted. Document OEM extras in reviewer notes.
+
+### D. Store listing and policy
+
+- [ ] Update [`LISTING_COPY.txt`](../store/play/LISTING_COPY.txt) so Data safety matches the shipping APK (optional UUID progress share, parent email hash, coarse device model, no ads SDKs, no child accounts).
+- [ ] Full description mentions optional Parent Admin / MCP **without** implying device remote control.
+- [ ] Accessibility declaration from [`PLAY_STORE.md`](PLAY_STORE.md) §7 pasted into Console.
+- [ ] Sensitive-permission notes for exact alarm, overlay, FSI, usage access, optional photos.
+- [ ] Target audience includes children (5–8) → **Families policy**.
+- [ ] IARC questionnaire completed.
+- [ ] Ads: **No**. IAP: **None**.
+- [ ] Graphics: icon 512, feature 1024×500, ≥2 screenshots. Recapture tablet frames if UI changed. Add **phone portraits** before phone-primary production.
+- [ ] Reviewer notes: no login; Test quiz now; parent override long-press; privacy URL.
+
+### E. Web surfaces that Play will click
+
+- [ ] https://quizgate.app — install CTA honest (GitHub sideload until Play is live; then Play URL).
+- [ ] Privacy last-updated date matches sharing/MCP behavior.
+- [ ] https://admin.quizgate.app — current UI is acceptable for closed test; redesign is not a gate.
+- [ ] https://api.quizgate.app — OTP SMTP configured on pub1; MCP health public.
+
+---
+
+## Execution order
+
+### Phase 1 — Unblock Play (engineering + policy copy)
+
+1. Target API 36 + non-debuggable release + AAB/keystore.
+2. Align listing / Data safety / in-app privacy link with optional sharing.
+3. Device smoke on SM-X210.
+4. Recapture screenshots if onboarding/setup changed since the last pack.
+
+**Owner mix:** agents can do 1–2 and listing copy; human owns keystore, Console, SMTP proof, and family-device QA.
+
+### Phase 2 — Internal testing
+
+1. Create the Play app (name QuizGate, Education, Free).
+2. Fill store listing + App content **before** inviting anyone outside the team.
+3. Upload AAB to internal testing; install from Play on the lab tablet.
+4. Confirm update path (`versionCode` +1).
+
+### Phase 3 — Closed testing (the real “early families” period)
+
+1. Recruit testers: known parents, not a public blast. Prefer ≥12 if the account type requires it.
+2. Send a one-page setup note: grants, Samsung Force-stop warning, optional sharing, how to reach support.
+3. Watch: lock reliability, grant drop-off, Accessibility review questions, sharing/OTP issues.
+4. Keep the track opted-in for the required window; do not churn testers mid-count.
+5. Ship bugfix AABs as needed. Parent Admin redesign may land here or after, as a normal update.
+
+### Phase 4 — Production
+
+1. Policy checklist green; no open Accessibility / Families blockers.
+2. Staged rollout if we want a buffer.
+3. Update quizgate.app install CTA to the Play URL.
+4. Collect usage notes / testimonials for the educational record (ongoing).
+
+### Later (explicitly out of first publish)
+
+- Parent Admin UX kit → implement → deploy admin.quizgate.app.
+- Phone-first screenshot set if tablet-only frames are not enough.
+- Open testing if closed test is too small.
+- iOS / Family Controls.
+- Nonprofit filing and Play publisher transfer (only after IP/board work).
+
+---
+
+## Review risk (plan for it)
+
+QuizGate is a Hard Accessibility lock for children. Expect questions. Answer with the prepared declaration: confine only during an active scheduled lock; not a screen reader; practice stays unlocked; no Device Admin; no ads.
+
+If review asks for a demo video, show: parent grants → Arm → scheduled quiz over another app → correct answer → return.
+
+---
+
+## Current snapshot (repo facts)
+
+| Fact | Now |
+|------|-----|
+| Play submission | Not submitted |
+| Distribution today | GitHub Actions sideload APK |
+| `targetSdk` | 34 — **below** Play’s API 36 rule for new apps |
+| `debuggable` | `true` in checked-in manifest — **must be false** for store |
+| AAB / release keystore | Not ready |
+| Privacy URL | Live; updated 2026-12-17 |
+| Share anonymous progress | Runtime opt-in; compile kill-switch still false |
+| Listing Data safety draft | Stale vs live sharing |
+| In-app privacy link | Not found in Android UI — confirm/add |
+| Parent Admin | Live at admin.quizgate.app; UX revision upcoming, not a publish gate |
+| iOS | Stub only |
+
+Update this table when Phase 1 lands.

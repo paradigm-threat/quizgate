@@ -1,5 +1,7 @@
 # Google Play setup — QuizGate
 
+**Sequencing, gates, and track choice:** [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md). This file is the Console walkthrough.
+
 Step-by-step to create the listing, upload graphics, and start testing.
 Copy-paste text lives in [`store/play/LISTING_COPY.txt`](../store/play/LISTING_COPY.txt).
 Upload-ready graphics live in [`store/play/upload/`](../store/play/upload/).
@@ -94,7 +96,7 @@ Also set:
 |---------|----------------|
 | Privacy policy | `https://quizgate.app/privacy` |
 | Ads | **No** |
-| Data safety | See draft in `LISTING_COPY.txt` (photos on-device; local stats; optional HTTPS curriculum sync; no ads SDKs). Local diagnostics: [`TELEMETRY.md`](TELEMETRY.md). Future anonymous progress sync (`api.quizgate.app`, UUID only): [`DATA_PLANE.md`](DATA_PLANE.md) — **upload OFF** until Data safety + privacy are updated for production. |
+| Data safety | See draft in `LISTING_COPY.txt` — **update before Console submit**. Live privacy already describes optional **Share anonymous progress** (UUID, day rollups, parent-email hash). Compile kill-switch stays off; runtime opt-in can upload. Local diagnostics: [`TELEMETRY.md`](TELEMETRY.md) · [`DATA_PLANE.md`](DATA_PLANE.md). |
 | Target audience | Include children (e.g. 5–8); Families policy applies |
 | Content rating | Complete IARC questionnaire (all “no” violence/sex/language/etc. for this app) |
 | News / COVID / Financial / Health | Not applicable |
@@ -121,7 +123,8 @@ Help: https://support.google.com/googleplay/android-developer/answer/9845334
 |------|--------|
 | Sideload **APK** (CI artifact) | Ready — **GitHub Actions** builds/uploads `QuizGate.apk` (GitLab CI off for quota) |
 | Play **AAB** + release keystore | **Not ready** — human Gradle/bundletool + Play App Signing; keep keystore out of git |
-| `targetSdk` 34 | Current manifest target |
+| `targetSdk` | Manifest still **34**. New Play apps must target **API 36** (Android 16). See [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md). |
+| Release `debuggable` | Manifest still `true` — store builds must ship `false` |
 | Privacy URL live | Yes |
 | Icon 512 + feature 1024×500 | Yes (`store/play/upload/`) |
 | Screenshots (≥2) | Yes — 7 tablet frames incl. success + stats; add phone portraits before phone-primary launch |
@@ -169,7 +172,7 @@ QuizGate ships a **Hard-only Accessibility lock** for scheduled quizzes. An Acce
 | **OEM extras** | Samsung Sleeping / Deep sleeping apps, notification channel importance, Doze — break schedule reliability. |
 | **Families / Designed for Families** | Stay honest: parent-configured educational interrupt; no Device Admin; Accessibility is quiz-confine-only during scheduled locks. |
 | **Closed-test / org account** | New personal accounts face the 12-tester / 14-day gate; org + D‑U‑N‑S is the path. |
-| **Data safety / privacy** | Upload OFF; anonymous local stats; Console forms must match the live privacy policy. |
+| **Data safety / privacy** | Sharing is opt-in; Console forms must match the live privacy policy and the shipping APK. |
 
 **Expectation:** lead the listing with Hard lock + Accessibility disclosure. Prefer precise claims over sounding like a full parental-control / MDM suite.
 

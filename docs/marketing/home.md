@@ -6,19 +6,19 @@ The HTML is the layout reference. Section IDs below are implementation notes. UR
 
 <!-- header -->
 
-[QuizGate](#top) · [Your AI](#your-ai) · [Get started](#get-started) · [Learning](#learning) · [Privacy](#privacy)
+[QuizGate](#top) · [Your SI](#your-si) · [Get started](#get-started) · [Learning](#learning) · [Privacy](#privacy) · [Why SI](#why-si)
 
 ---
 
 <!-- hero -->
 
-Parent-owned AI · QuizGate MCP
+Parent-owned AI/SI · QuizGate MCP
 
-# Their screen time. Your AI. Your call.
+# Their screen time. Your AI/SI. Your call.
 
-**Run your own curation bot for your child's learning.** Connect your chosen AI agent to QuizGate's MCP endpoint to chat about progress, readiness and curriculum whenever you like.
+**Run your own curation agent for your child's learning.** Connect your chosen AI/SI agent to QuizGate's MCP endpoint to chat about progress, readiness and curriculum whenever you like — or do the daily curation yourself.
 
-Or schedule daily curation and short parent reports (in testing). The free Android Hard quiz lock makes practice earn screen time. You own the AI account and keep every decision.
+Or schedule daily curation and short parent reports (in testing). The free Android Hard quiz lock makes practice earn screen time. You own the account (or the habit) and keep every decision. The endpoint agent is up to you.
 
 [Get Android app →](#get-started)
 
@@ -30,23 +30,23 @@ Concept diagram · not app screenshots
 
 <!-- trust strip -->
 
-Your AI subscription · Local-first by default · Override anytime
+Your AI/SI — or you · Local-first by default · Override anytime
 
 ---
 
-<!-- your-ai -->
+<!-- your-si (alias: your-ai) -->
 
-01 / Your AI, your account
+01 / Your AI/SI, your account
 
 ## Two ways to guide learning.
 
-QuizGate supplies the lock, signed curricula and Model Context Protocol (MCP) endpoint. You choose and run the agent under your own account, not a Clevertree-hosted tutor.
+QuizGate supplies the lock, signed curricula and Model Context Protocol (MCP) endpoint. You choose and run the agent under your own account — not a Clevertree-hosted tutor. SI is our shorter label for AI/SI; the endpoint agent is still yours.
 
 On demand
 
 ### Ask whenever you want.
 
-Talk with your agent about the child's progress, readiness and what to practice next.
+Talk with your SI about the child's progress, readiness and what to practice next.
 
 “What is going well, and what should we practice next?”
 
@@ -54,11 +54,11 @@ Scheduled · in testing
 
 ### Make the daily review a routine.
 
-On a compatible agent, schedule daily curriculum curation and a short parent brief. Review its decisions and change them whenever you need to.
+On a compatible agent, schedule daily curriculum curation and a short parent brief. Review its decisions and change them whenever you need to — or run that review yourself.
 
 “Each morning, review progress, curate the next practice and give me a short brief.”
 
-Bring your own subscription. An approximately $8/month consumer AI setup is an example being tested, not a QuizGate fee or a guaranteed provider price. Grok, ChatGPT and other MCP agents are examples to evaluate; remote MCP, Bearer authentication and scheduling support vary by plan and provider. A parent or authorized volunteer may curate one device or many with one compatible account, subject to family authorization and provider limits.
+You talk to **your** bot — Grok, ChatGPT or another AI/SI agent you already use — not a Clevertree tutor. Or skip the bot and curate as a parent. QuizGate stays free. Many consumer bots now offer free tiers with daily limits; a typical QuizGate curation chat usually fits those limits, so a totally free setup is available today. Paid plans are optional. Remote MCP, Bearer auth and scheduling still vary by provider and plan.
 
 ---
 
@@ -68,35 +68,35 @@ Bring your own subscription. An approximately $8/month consumer AI setup is an e
 
 ## From tablet to your own bot.
 
-Five steps to connect. Prefer to keep the quiz lock local? Stop after installing and setting it up.
+Stop whenever you want. The website is optional — the tablet lock works alone. Connecting an agent is mostly: paste instructions, then paste the email 2FA code when asked.
 
 1. ### Install QuizGate
 
    Install the free Android app on your child's tablet and set up the Hard quiz lock.
 
    [Get Android app →](https://github.com/paradigm-threat/quizgate/releases)
-2. ### Enable sharing
+2. ### Share anonymous progress (optional)
 
-   On the tablet, enable remote management, save your parent email and copy the Device UUID. Keep the UUID secret — you need it to sign in to Parent Admin.
-3. ### Sign in to Parent Admin
+   On the tablet, turn on **Share anonymous progress**, save your parent email and copy the Device UUID. That UUID only unlocks anonymized quiz stats and curriculum / lock settings — not remote control of the Android device.
+3. ### Parent Admin (optional)
 
-   Open [admin.quizgate.app](https://admin.quizgate.app/), sign in with Device UUID + parent email + the email code, then choose “Keep me signed in on this secure computer” on your trusted device.
-4. ### Add MCP to your agent
+   Skip unless you want the web charts or overrides. Daily learning and an optional AI agent do not require hanging out on the website.
+4. ### Drop instructions into your agent (optional)
 
-   Use the endpoint and Bearer authentication in your agent's connection settings. The Bearer is your Parent Admin session token — not the Device UUID. Store it in the agent's vault if supported.
+   Add the MCP endpoint, paste the standing instructions, and give the agent your Device UUID + parent email. When the email 2FA code arrives, paste that code back into the chat — that’s it. Prefer the agent’s vault if it offers one.
 
    [Connect your bot →](#connect)
-5. ### Chat or schedule
+5. ### Ask your favorite bot (optional)
 
-   Ask about learning anytime, or try a daily curation and brief schedule around 13:00 UTC (morning in many North American time zones). Choose the time that suits your family.
+   From here you chat with **your** bot — Grok Bot, ChatGPT or another agent you choose — not QuizGate support. Ask it about progress, curate curriculum, or schedule a daily review (for example around 13:00 UTC). QuizGate does not run that conversation. Many bots are free within daily limits that this light curation use usually stays under, so the whole path can stay $0.
 
-   Scheduled · in testing
+   Your bot · scheduled curation in testing
 
 Connection details
 
 ## Connect your bot.
 
-In a compatible AI agent you control, add a remote MCP connection with Bearer authentication.
+In a compatible AI agent you control: add this MCP URL, paste standing instructions, then answer with the email 2FA code when the agent asks.
 
 MCP endpoint
 
@@ -104,19 +104,20 @@ MCP endpoint
 
 ---
 
-**Authentication: Bearer**
+**What you give the agent**
 
-Parent Admin session token → Bearer credential  
-After OTP sign-in with “Keep me signed in”  
-Vault or secret storage preferred
+1. MCP URL (above)  
+2. Standing instructions (from the QuizGate docs)  
+3. Device UUID + parent email  
+4. The email 2FA code when asked — then you’re done
 
-The Bearer is the Parent Admin session token — not the Device UUID. Treat it as a secret. Never paste it into a chat prompt, public report or screenshot.
-
-Use the agent's credential field, not this website. Connection settings and support vary. Do not include “Bearer” twice if your agent adds it automatically. Rotate by signing out of Parent Admin, signing in again, and updating the connector.
+Treat UUID, email codes and any session token as secrets. Prefer a vault/secret field over pasting tokens into a public chat or screenshot. Setup varies by agent.
 
 ---
 
-**You're in control.** Review or override curation in Parent Admin or on the tablet.
+**Curriculum and lock only.** When used, the agent sees Device UUID–scoped anonymized progress for curriculum / Hard lock settings — not Android device remote control.
+
+**You're in control.** Override on the tablet anytime; Parent Admin is optional.
 
 [Open Parent Admin ↗](https://admin.quizgate.app/)
 
@@ -236,29 +237,33 @@ External AI costs are separate.
 
 How do I connect MCP?
 
-Install QuizGate, enable remote management with your parent email, copy the Device UUID and sign in to Parent Admin (UUID + email + code, with Keep signed in). In a compatible agent, add https://api.quizgate.app/mcp and configure Bearer authentication with your Parent Admin session token — not the Device UUID — in its secure credential field or vault. See [connection details](#connect). Exact setup varies by agent.
+Install QuizGate and turn on **Share anonymous progress** if you want cloud stats. Parent Admin is optional. To connect an agent: add https://api.quizgate.app/mcp, paste the standing instructions, give Device UUID + parent email, then paste the email 2FA code when the agent asks — that’s usually all. See [connection details](#connect). Exact setup varies by agent.
+
+Is this remote control of the tablet?
+
+No. QuizGate does not remotely control the Android device, screen, files or other apps. Share anonymous progress only sends a Device UUID–scoped anonymized stats feed so Parent Admin (and an optional agent you connect) can review learning and adjust curriculum / Hard lock settings. That is not MDM, screen sharing or device remote management.
 
 What is a Bearer?
 
-Bearer authentication uses a secret credential to authorize access. For QuizGate MCP, use the Parent Admin session token you get after OTP sign-in with “Keep me signed in.” The Device UUID is for signing in and scoping tools to your tablet — it is not the Bearer. Anyone with an accepted session token may access authorized device data. Keep it in a vault where supported, not in a chat prompt or shared document.
+Your job is usually: paste instructions, then paste the email 2FA code when asked. If the agent stores a session token afterward, keep it in a vault — not in a public chat. The Device UUID scopes anonymized stats and curriculum settings; it is not a device-control credential.
 
 What if I do nothing after installing?
 
-The quiz lock works locally without enabling progress sharing or connecting an AI account. You can set up the optional connection later if you choose.
+The quiz lock works locally without enabling progress sharing or connecting an AI/SI account. You can set up the optional connection later if you choose — or never connect a bot and curate yourself.
 
 What does the daily brief look like?
 
-It might summarize available progress, suggest the next practice and flag a decision for you. See the [illustrative brief](#daily-brief) above. The exact report depends on your agent and instructions; scheduled curation and reporting are in testing.
+That brief comes from **your** bot (for example Grok or ChatGPT), or from you if you curate by hand — not from QuizGate staff. It might summarize available progress, suggest the next practice and flag a decision for you. See the [illustrative brief](#daily-brief) above. Exact format depends on your agent and instructions; scheduled curation is in testing.
 
-Do I need an AI subscription?
+Do I need an AI/SI subscription?
 
-No. QuizGate's Android app is free forever. A compatible AI account is needed only for the optional agent connection; provider charges and plan capabilities vary.
+No. QuizGate’s Android app is free forever and does not sell AI/SI. Optional curation uses **your** favorite bot — or you. Many consumer bots offer free tiers with daily limits; light QuizGate curation usually fits those limits, so a totally free experience is available. Paid plans are optional; MCP and scheduling support still vary by provider.
 
 Can I use Grok or ChatGPT?
 
-They are examples of consumer AI agents to evaluate, not a compatibility guarantee. Confirm remote MCP, Bearer authentication and scheduling support on your particular plan before subscribing.
+Yes — those are examples of **your** AI/SI bots to try, not a Clevertree service. Confirm remote MCP, authentication and scheduling on your plan. Free tiers are often enough for this use; we do not guarantee every plan.
 
-Can I change what the AI decides?
+Can I change what the SI decides?
 
 Yes. Parents keep the decisions and can override curation on the tablet or in Parent Admin.
 
@@ -266,13 +271,37 @@ Which devices are supported?
 
 QuizGate is Android-first. This setup is for a child's Android tablet; no iOS support is promised.
 
+Why say AI/SI — and prefer SI?
+
+We introduce the idea as **AI/SI**, then prefer **SI** when a shorter term helps. See [Why we say SI](#why-si).
+
+---
+
+<!-- why-si -->
+
+08 / Why we say SI
+
+## AI/SI — then SI for short.
+
+We write **AI/SI** so both common labels are visible. When we need the shorter term, we prefer **SI** (superintelligence / system intelligence) over AI alone — it names the class of technology more clearly than a catch-all “AI.”
+
+### Clearer technology label
+
+AI is a broad marketing umbrella. SI points at capable, goal-directed systems that can plan and act — which is closer to what parents actually plug into an MCP endpoint.
+
+### The endpoint agent is up to you
+
+For QuizGate, it does not matter whether that agent is SI, ordinary AI, or straight-up human intelligence — for example a parent who does the daily curation by hand. We make the lock, curricula and MCP possible. Who sits at the end of that pipe is your choice.
+
+QuizGate does not require a Clevertree-hosted tutor or any particular intelligence. Connect Grok, ChatGPT, another SI, or skip the bot and curate yourself.
+
 ---
 
 <!-- div -->
 
 ## Start with the tablet.
 
-Connect your own bot when you're ready.
+Connect your own AI/SI — or curate yourself — when you're ready.
 
 [Get Android app →](#get-started)
 

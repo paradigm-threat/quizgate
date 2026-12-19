@@ -2,9 +2,9 @@
 
 ## Core promise
 
-**Their screen time. Your AI. Your call.**
+**Their screen time. Your AI/SI. Your call.**
 
-Run your own curation bot for your child's learning through QuizGate's MCP endpoint. Chat on demand, or schedule daily curriculum curation and a short parent brief (in testing). The forever-free Android Hard quiz lock is the enabling learning mechanism. The parent controls the AI subscription, the connection and every final decision.
+Run your own curation agent for your child's learning through QuizGate's MCP endpoint — or curate yourself. Chat on demand, or schedule daily curriculum curation and a short parent brief (in testing). The forever-free Android Hard quiz lock is the enabling learning mechanism. Introduce as **AI/SI**; prefer **SI** for the shorter term. The endpoint agent is up to you (SI, ordinary AI, or human). The parent keeps every final decision.
 
 ## Hierarchy and voice
 
@@ -14,14 +14,14 @@ Run your own curation bot for your child's learning through QuizGate's MCP endpo
 4. Explain optional sharing, external provider data handling and the secret Device UUID.
 5. Close with forever-free economics, nonprofit intent, FAQ and the same install path. GitHub is in the footer.
 
-Plain, calm, practical. Explain Model Context Protocol once. Use AI and parent-owned agent language. No hosted tutor pitch, no Relay essay, no ideological debate. Parents may use the lock alone. Never suggest a guaranteed provider integration or outcome.
+Plain, calm, practical. Explain Model Context Protocol once. Use AI/SI on first mention; prefer SI when short. Include why-SI note: clearer technology label; endpoint agent may be SI, AI, or human. No hosted tutor pitch, no Relay essay, no ideological debate. Parents may use the lock alone. Never suggest a guaranteed provider integration or outcome.
 
 ## Claim boundaries (retained and expanded)
 
 | Topic | Use | Avoid |
 |---|---|---|
 | Price | Forever-free Android app, no ads or IAP; roughly $8/month as an external consumer AI example being tested | QuizGate costs $8; all plans cost $8 or support MCP |
-| AI | Parent chooses and operates agent under own subscription; Grok and ChatGPT are examples to evaluate | Required Clevertree-hosted tutor or guaranteed compatibility |
+| AI/SI | Introduce as AI/SI; prefer SI for short; parent chooses agent (or human curation); Grok/ChatGPT are examples | Required Clevertree-hosted tutor; claiming SI means AGI is required |
 | Scheduling | Scheduled daily curation and short reports in testing; ~13:00 UTC example | Generally available on every plan; guaranteed delivery or fixed local time |
 | Privacy | Local-first, optional minimized progress sync, UUID capability token treated as a secret; external provider terms apply | Absolute anonymity, security or retention guarantees |
 | Credential | Bearer authentication; Device UUID credential in vault if supported; verify exact wire format before launch | Publishing a real UUID, putting a credential into chat, implying the marketing site accepts secrets |
