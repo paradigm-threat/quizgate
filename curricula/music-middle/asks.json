@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "music-middle",
+  "pack_version": 1,
+  "pack_title": "Music: Middle school",
+  "content_sha256": "aafdc2e39fc6e8ccccbe35d72cd83ad0d59c211344ab206068bc467fc65cde34",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"45693308e9d3f282","question_id":"music-middle.scales","level":0,"format":"choice","spoken":"How many different notes are in a major scale before the first note repeats?","display_symbolic":"","correct_choice":"Seven","shown_token":"Seven","choices":["Five","Six","Seven","Eight"]},
+    {"config_id":"1b127bbc77fec55c","question_id":"music-middle.intervals","level":0,"format":"choice","spoken":"What is the musical term for the distance between two pitches?","display_symbolic":"","correct_choice":"Interval","shown_token":"Interval","choices":["Interval","Tempo","Dynamic","Beat"]},
+    {"config_id":"b2328a293b14822f","question_id":"music-middle.keys","level":1,"format":"choice","spoken":"What does a key signature tell you to play sharp or flat by default?","display_symbolic":"","correct_choice":"Certain notes","shown_token":"Certain notes","choices":["Certain notes","Certain rhythms","Certain rests","Certain accents"]},
+    {"config_id":"f7acf63ba615141d","question_id":"music-middle.form","level":1,"format":"choice","spoken":"In A-B-A form, which section do you hear again after the contrasting section?","display_symbolic":"","correct_choice":"The opening section","shown_token":"The opening section","choices":["The opening section","The contrasting section","A new third section"]},
+    {"config_id":"eecac1c1252b74ad","question_id":"music-middle.dynamics","level":2,"format":"choice","spoken":"What does a crescendo tell a musician to do?","display_symbolic":"","correct_choice":"Get louder","shown_token":"Get louder","choices":["Get louder","Get softer","Speed up","Slow down"]},
+    {"config_id":"a27ccb1636df4881","question_id":"music-middle.conductor","level":2,"format":"choice","spoken":"What does a conductor signal with a cutoff gesture?","display_symbolic":"","correct_choice":"End the sound together","shown_token":"End the sound together","choices":["End the sound together","Enter together","Gradually speed up","Gradually get louder"]},
+    {"config_id":"39dcdca4d2a7aafd","question_id":"music-middle.world-music","level":3,"format":"choice","spoken":"Which string instrument is traditionally used in North Indian classical music?","display_symbolic":"","correct_choice":"Sitar","shown_token":"Sitar","choices":["Banjo","Mandolin","Sitar","Ukulele"]},
+    {"config_id":"467aed70f948d0ea","question_id":"music-middle.notation-rhythm","level":3,"format":"choice","spoken":"In four-four time, how many beats does a dotted half note last?","display_symbolic":"","correct_choice":"Three","shown_token":"Three","choices":["One","Two","Three","Four"]}
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "arts-early",
+  "title": "Arts: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Arts: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "arts-early.colors-primary",
+      "tier": "T",
+      "skills": [
+        "colors-primary"
+      ],
+      "type": "world",
+      "spoken": "Which is a primary paint color?",
+      "symbolic": "",
+      "choices": [
+        "Green",
+        "Yellow",
+        "Orange",
+        "Purple"
+      ],
+      "correct": "Yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-early.lines",
+      "tier": "T",
+      "skills": [
+        "lines"
+      ],
+      "type": "world",
+      "spoken": "What do we call a line that bends smoothly?",
+      "symbolic": "",
+      "choices": [
+        "Zigzag line",
+        "Straight line",
+        "Curved line"
+      ],
+      "correct": "Curved line",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "promptMedia": "media:topic.webp"
+    },
+    {
+      "id": "arts-early.shapes-art",
+      "tier": "T",
+      "skills": [
+        "shapes-art"
+      ],
+      "type": "world",
+      "spoken": "Which shape has three straight sides?",
+      "symbolic": "",
+      "choices": [
+        "Rectangle",
+        "Circle",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-early.tools",
+      "tier": "T",
+      "skills": [
+        "tools"
+      ],
+      "type": "world",
+      "spoken": "Which tool has bristles for spreading paint?",
+      "symbolic": "",
+      "choices": [
+        "Paintbrush",
+        "Crayon",
+        "Eraser",
+        "Pencil"
+      ],
+      "correct": "Paintbrush",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-early.self-portrait",
+      "tier": "T",
+      "skills": [
+        "self-portrait"
+      ],
+      "type": "world",
+      "spoken": "You draw a picture of yourself. What is it called?",
+      "symbolic": "",
+      "choices": [
+        "Landscape",
+        "Self-portrait",
+        "Still life"
+      ],
+      "correct": "Self-portrait",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-early.pattern",
+      "tier": "T",
+      "skills": [
+        "pattern"
+      ],
+      "type": "world",
+      "spoken": "Red, blue, red, blue. Which color comes next?",
+      "symbolic": "",
+      "choices": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ],
+      "correct": "Red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-early.sculpture",
+      "tier": "T",
+      "skills": [
+        "sculpture"
+      ],
+      "type": "world",
+      "spoken": "Which artwork can you walk around and see from all sides?",
+      "symbolic": "",
+      "choices": [
+        "A photo on a wall",
+        "A drawing on paper",
+        "A painting on a wall",
+        "A statue on a stand"
+      ],
+      "correct": "A statue on a stand",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-early.museum",
+      "tier": "T",
+      "skills": [
+        "museum"
+      ],
+      "type": "world",
+      "spoken": "How can you look at a painting safely at an art museum?",
+      "symbolic": "",
+      "choices": [
+        "Step back to see it",
+        "Touch the paint",
+        "Take it off the wall"
+      ],
+      "correct": "Step back to see it",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

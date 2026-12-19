@@ -1,0 +1,17 @@
+{
+  "id": "health-early-high",
+  "title": "Health: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 52,
+  "next": "health-late-high",
+  "prev": "health-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. Recall checks on nutrition, infection, stress, relationships, and safety.",
+  "contentSha256": "0559aa927c6eac70de9f8bf204dbc03803fd2d5eb2f81c6d4432781326040e44",
+  "sizeBytes": 5066
+}

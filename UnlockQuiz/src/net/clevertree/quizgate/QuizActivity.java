@@ -1290,10 +1290,8 @@ public class QuizActivity extends Activity {
     /** Optional prompt image above picture/text choices. */
     private void maybeAddPromptMedia(Question q, int colW, int tile) {
         if (q == null || !AskMedia.hasName(q.promptMedia)) return;
-        int resId = resolveDrawableId(q.promptMedia);
-        if (resId == 0) return;
         ImageView img = new ImageView(this);
-        img.setImageResource(resId);
+        if (!bindAskMedia(img, q, q.promptMedia)) return;
         img.setScaleType(ImageView.ScaleType.FIT_CENTER);
         img.setContentDescription(q.spoken);
         int h = Math.max(tile, tile * 3 / 4);
@@ -1324,11 +1322,11 @@ public class QuizActivity extends Activity {
                                             int tilePx, float dens) {
         String media = choiceIndex >= 0 && choiceIndex < q.choiceMedia.size()
                 ? q.choiceMedia.get(choiceIndex) : "";
-        int resId = resolveDrawableId(media);
+        android.graphics.drawable.Drawable art = resolveAskDrawable(q, media);
         String label = q.displayLabel(choiceIndex);
         Button btn = new Button(this);
         btn.setAllCaps(false);
-        btn.setText(resId != 0 ? "" : label);
+        btn.setText(art != null ? "" : label);
         btn.setContentDescription(label);
         btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, QuizUiScale.sp(22f, textScale));
         btn.setTextColor(getResources().getColor(R.color.header, getTheme()));
@@ -1337,8 +1335,7 @@ public class QuizActivity extends Activity {
         fallback.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
                 getResources().getColor(R.color.button_stroke, getTheme()));
         fallback.setColor(getResources().getColor(R.color.button, getTheme()));
-        if (resId != 0) {
-            android.graphics.drawable.Drawable art = getResources().getDrawable(resId, getTheme());
+        if (art != null) {
             android.graphics.drawable.LayerDrawable layered =
                     new android.graphics.drawable.LayerDrawable(
                             new android.graphics.drawable.Drawable[] { art, strokeOverlay(dens) });
@@ -1367,6 +1364,46 @@ public class QuizActivity extends Activity {
         String name = AskMedia.drawableName(ref);
         if (name.isEmpty()) return 0;
         return getResources().getIdentifier(name, "drawable", getPackageName());
+    }
+
+    private boolean bindAskMedia(ImageView img, Question q, String ref) {
+        android.graphics.drawable.Drawable art = resolveAskDrawable(q, ref);
+        if (art == null) return false;
+        img.setImageDrawable(art);
+        return true;
+    }
+
+    private android.graphics.drawable.Drawable resolveAskDrawable(Question q, String ref) {
+        if (q == null || !AskMedia.hasName(ref)) return null;
+        if (AskMedia.isPackMedia(ref)) {
+            String packId = CurriculumIds.fromQuestionIdOr(q.id, prefs.getActiveCurriculumId());
+            String file = AskMedia.rasterFileName(AskMedia.packFileName(ref));
+            Bitmap bmp = decodePackBitmap(packId, file);
+            if (bmp != null) {
+                return new android.graphics.drawable.BitmapDrawable(getResources(), bmp);
+            }
+        }
+        int resId = resolveDrawableId(ref);
+        if (resId == 0) return null;
+        return getResources().getDrawable(resId, getTheme());
+    }
+
+    private Bitmap decodePackBitmap(String packId, String fileName) {
+        if (packId == null || packId.isEmpty() || fileName == null || fileName.isEmpty()) {
+            return null;
+        }
+        if (!AskMedia.isRasterName(fileName)) return null;
+        java.io.File installed = CurriculumStore.installedMediaFile(this, packId, fileName);
+        if (installed != null) {
+            Bitmap bmp = android.graphics.BitmapFactory.decodeFile(installed.getAbsolutePath());
+            if (bmp != null) return bmp;
+        }
+        try (java.io.InputStream in = getAssets().open(
+                "curricula/" + packId + "/media/" + fileName)) {
+            return android.graphics.BitmapFactory.decodeStream(in);
+        } catch (Exception ignored) {
+            return null;
+        }
     }
 
     /** Pickles-style True/False: green check + red X (not digit pad). */

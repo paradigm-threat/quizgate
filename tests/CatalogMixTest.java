@@ -19,6 +19,8 @@ public class CatalogMixTest {
         Assert.isTrue(!CurriculumIds.isMathQuestionId("fa.k.nf123"), "not math fa");
         Assert.eq(null, CurriculumIds.fromQuestionId("other"), "unknown");
         Assert.eq("fallback", CurriculumIds.fromQuestionIdOr("x", "fallback"), "fallback");
+        Assert.eq("math-upper", CurriculumIds.fromQuestionId("math-upper.mult-facts"), "generated pack");
+        Assert.isTrue(CurriculumIds.isMathQuestionId("math-middle.integers"), "generated math");
 
         // Many light FA asks vs few BM asks — without mix equalization BM would be rare.
         Catalog fa = new Catalog(Arrays.asList(

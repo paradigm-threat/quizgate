@@ -21,7 +21,7 @@
       "destination": "/curricula/index.html"
     },
     {
-      "source": "/curricula/:packId((?!packs|stats|pack|index\\.json|browse\\.css).*)",
+      "source": "/curricula/:packId((?!packs|stats|pack|media|index\\.json|browse\\.css|catalog\\.json).*)",
       "destination": "/curricula/pack"
     }
   ],

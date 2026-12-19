@@ -1,0 +1,23 @@
+{
+  "id": "arts-early",
+  "title": "Arts: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 59,
+  "next": "arts-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138. Arts: Early grades.",
+  "contentSha256": "6d0e0c6f132f43a87eb3bf92508e94fe5b3175ac979e74dd955415d4b1e6caed",
+  "sizeBytes": 3952,
+  "formats": [
+    "choice",
+    "true_false"
+  ],
+  "mediaSha256": "b5057fcef13e05a948b474ea7a62a000b7c7b05da47ca5b6d62ffd5c22c0c9ff",
+  "mediaSizeBytes": 1180
+}

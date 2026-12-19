@@ -1,0 +1,17 @@
+{
+  "id": "language-early",
+  "title": "World languages: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 74,
+  "next": "language-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Spanish greetings, numbers, colors, family words, polite expressions, animals, days of the week, and classroom objects.",
+  "contentSha256": "a0101d5b0881cda5de2d98bb6758490bafee18c49b4c05ab9b5c912b04d16013",
+  "sizeBytes": 16504
+}

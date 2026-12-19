@@ -1,0 +1,205 @@
+{
+  "id": "language-late-high",
+  "title": "World languages: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "World languages: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "language-late-high.future",
+      "tier": "T",
+      "skills": [
+        "future"
+      ],
+      "type": "world",
+      "spoken": "What does \u00abMa\u00f1ana viajaremos a Lima\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tomorrow we will travel to Lima",
+        "Yesterday we traveled to Lima",
+        "We travel to Lima every year",
+        "Tomorrow they will travel to Lima"
+      ],
+      "correct": "Tomorrow we will travel to Lima",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-late-high.conditional",
+      "tier": "T",
+      "skills": [
+        "conditional"
+      ],
+      "type": "world",
+      "spoken": "What does \u00abYo comprar\u00eda ese libro\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "I bought that book",
+        "I am buying that book",
+        "I would buy that book",
+        "I will buy that book"
+      ],
+      "correct": "I would buy that book",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-late-high.perfect",
+      "tier": "T",
+      "skills": [
+        "perfect"
+      ],
+      "type": "world",
+      "spoken": "What does \u00abYa hemos visto esa pel\u00edcula\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "We are watching that movie now",
+        "We have already seen that movie",
+        "We will watch that movie soon",
+        "We used to watch that movie"
+      ],
+      "correct": "We have already seen that movie",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-late-high.relative",
+      "tier": "T",
+      "skills": [
+        "relative"
+      ],
+      "type": "world",
+      "spoken": "In \u00abEl libro que compr\u00e9 es corto\u00bb, what does \u00abque\u00bb refer to?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The purchase",
+        "The buyer",
+        "The length",
+        "The book"
+      ],
+      "correct": "The book",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-late-high.passive-se",
+      "tier": "T",
+      "skills": [
+        "passive-se"
+      ],
+      "type": "world",
+      "spoken": "What does \u00abSe venden entradas en la puerta\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tickets are sold at the door",
+        "Tickets are checked at the door",
+        "Tickets are sold in advance",
+        "Tickets are picked up at the door"
+      ],
+      "correct": "Tickets are sold at the door",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-late-high.literary-past",
+      "tier": "T",
+      "skills": [
+        "literary-past"
+      ],
+      "type": "world",
+      "spoken": "In \u00abMientras llov\u00eda, son\u00f3 el tel\u00e9fono\u00bb, which verb gives the background action?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "son\u00f3",
+        "llov\u00eda",
+        "llovi\u00f3",
+        "sonaba"
+      ],
+      "correct": "llov\u00eda",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-late-high.idioms",
+      "tier": "T",
+      "skills": [
+        "idioms"
+      ],
+      "type": "world",
+      "spoken": "In Spanish, what does \u00abechar una mano\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "to shake hands",
+        "to wave goodbye",
+        "to lend a hand",
+        "to raise your hand"
+      ],
+      "correct": "to lend a hand",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-late-high.ap-themes",
+      "tier": "T",
+      "skills": [
+        "ap-themes"
+      ],
+      "type": "world",
+      "spoken": "You missed the last word in a Spanish conversation. How do you ask the speaker to repeat it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u00bfQu\u00e9 significa esa palabra?",
+        "\u00bfC\u00f3mo se escribe esa palabra?",
+        "\u00bfPuedes repetir la \u00faltima palabra?",
+        "\u00bfPuedes darme un ejemplo?"
+      ],
+      "correct": "\u00bfPuedes repetir la \u00faltima palabra?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

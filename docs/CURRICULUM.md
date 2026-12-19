@@ -22,9 +22,12 @@ We say **SI** (Super Intelligence, i.e. AI) for the software that files, summari
 
 A zip containing:
 
-- `manifest.json` — id, title, ageMin/ageMax, difficultyRank, version, contentSha256, …
+- `manifest.json` — id, title, ageMin/ageMax, difficultyRank, version, contentSha256, optional `mediaSha256`, …
 - `curriculum.json` — tiers, round rules, earn rules, items[]
 - `SIGNATURE` — `UNSIGNED-BUNDLED` for APK assets; ed25519 over sha256 for published packs (Phase 1 accepts bundled + sha match)
+- optional `media/` — pack-hosted WebP/SVG (and raster fallbacks). Device loads WebP/PNG/JPEG from `files/curricula/{id}/media/` or APK assets; SVG is for web browse. first-touch still uses APK `drawable:` refs.
+
+Machine-readable topic inventory: [`curricula/catalog.json`](../curricula/catalog.json). Coverage means **at least one short ask per listed topic**, not a textbook. If a topic’s school status is unclear, it stays out.
 
 Index: `https://quizgate.app/curricula/index.json`
 
@@ -63,7 +66,9 @@ Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, option
 4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack — never re-downloads an unchanged sha. `CurriculumStore` loads the **higher version** of installed vs APK assets.
 5. **Admin tip profile** (active pack id, levels, mix) pulls separately and more often — unlock / Setup / fresh quiz start — with curriculum keys deferred while an ask is held ([`TELEMETRY.md`](TELEMETRY.md) · [`REMOTE_ADMIN.md`](REMOTE_ADMIN.md)).
 
-**Ladder (difficultyRank):** `first-touch` (1) → `early-ready` (3) → `first-access` (10) → `basic-math` (20).
+**Early on-ramp (difficultyRank):** `first-touch` (1) → `early-ready` (3) → `first-access` (10) → `basic-math` (20). After that, **subject ladders** continue independently (math: `basic-math` → `math-upper` → `math-middle` → `math-early-high` → `math-late-high`). Other subjects start at ages 5–8 starters and advance 8–10 / 10–13 / 13–15 / 15–18. New packs are `bundled: false` and sync from quizgate.app. Existing devices keep their active pack until a parent changes it (Alena stays `first-access` + `basic-math` mix).
+
+**Goal:** cover obvious, generally taught modern school topics through age 18 so regular practice can help a learner stay competitive with public school and work toward standardized-test readiness. Packs are short recall checks. Teaching bulk content is out of scope. Current packs, including the original four, are **testing · preliminary AI-generated templates**.
 
 **first-touch v1** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match-same, colors, shapes, animals, count 1–3, big/little. Choice-only; no pad.
 
@@ -161,7 +166,17 @@ Catalog items stay **one logical question** (operands + op + correct result). Th
 | `read` / `world` / `picture` | `choice` |
 | other | `equation` |
 
-Picture asks set `choiceMedia` (and optional `promptMedia`) to drawable names (`ft_red`, or `drawable:ft_red`). Quiz UI renders large picture tiles.
+Picture asks set `choiceMedia` (and optional `promptMedia`) to drawable names (`ft_red`, or `drawable:ft_red`) or pack files (`media:topic.webp`). Quiz UI renders large picture tiles and can show a prompt image on text multiple-choice. Images are optional and used when the topic is visual.
+
+**Shipped lock formats:** `choice` (default for new subject packs), `true_false` only with an explicit claim, `equation` / pad for math or sequences. Odd-one-out and one-blank cloze are ordinary MC. Not in the lock UI this pass: matching boards, drag-order, multi-select, free-text essays, long audio.
+
+**Later formats:** missing-addend blank, short prompt video, prompt audio. Animation later may consider animated WebP, animated SVG / AnimatedVectorDrawable, and Lottie — not SWF/Flash. Slim / reduced-motion stays still-image first. AVIF is optional later; `minSdk` 26 cannot assume AVIF decode.
+
+Regenerate one pack from the locked catalog:
+
+```bash
+./curricula/scripts/codex_generate_pack.sh math-middle
+```
 
 - **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately. Access sequences use ASCII blank `_` (not □ — reads as a broken glyph on some devices).
 - **`true_false`** — child taps ✓ / ✗. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
@@ -185,15 +200,17 @@ Optional per-item `formats` overrides the type defaults (basic-math L0 uses `["c
 
 ### Roadmap (not implemented)
 
-- **Missing addend / algebra blank** — e.g. `□ + 2 = 3` or `x + 2 = 3` (Pickles-style “fill the blank” on an addend). Same catalog row; new `RenderFormat` + presentation only. Biggest teach win before new subjects.
+- **Missing addend / algebra blank** — e.g. `□ + 2 = 3` or `x + 2 = 3` (Pickles-style “fill the blank” on an addend). Same catalog row; new `RenderFormat` + presentation only.
+- **Short prompt video** and **prompt audio**.
 - Compare / inequality cards and other Pickles templates as additional formats when the template engine grows.
 - **first-touch audio** — animal sounds / richer spoken-only stems beyond TTS.
+- Animated pack media (animated WebP, animated SVG / AnimatedVectorDrawable, Lottie).
 
 ## Sync
 
 - Pref `sync_enabled` (default on, Wi‑Fi-only downloads)
 - Pref `active_curriculum_id`, `active_tier`
-- Offline: bundled first-touch, early-ready, first-access, and basic-math always available
+- Offline: bundled first-touch, early-ready, first-access, and basic-math always available; older-band packs install from the shared index into `files/curricula/{id}/`
 
 ## SI batch
 

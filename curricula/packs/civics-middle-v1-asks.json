@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "civics-middle",
+  "pack_version": 1,
+  "pack_title": "Civics and economics: Middle school",
+  "content_sha256": "bc1f03b1b21ebc543e1fe90a2234626f72b0f97d800919c1defd7971f97c5b59",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"3188320319d33175","question_id":"civics-middle.federalism","level":0,"format":"choice","spoken":"What is the division of power between the U.S. national and state governments called?","display_symbolic":"","correct_choice":"Federalism","shown_token":"Federalism","choices":["Federalism","Separation of powers","Judicial review","Popular sovereignty"]},
+    {"config_id":"f549354b602a1d39","question_id":"civics-middle.amendment","level":3,"format":"choice","spoken":"What fraction of U.S. states must ratify a proposed constitutional amendment for it to take effect?","display_symbolic":"","correct_choice":"Three-fourths","shown_token":"Three-fourths","choices":["One-half","Two-thirds","Three-fourths","All states"]},
+    {"config_id":"5411a5c199aed2da","question_id":"civics-middle.courts","level":1,"format":"choice","spoken":"What does an appeals court typically review?","display_symbolic":"","correct_choice":"Whether a lower court made a legal error","shown_token":"Whether a lower court made a legal error","choices":["Whether to bring criminal charges","Whether a lower court made a legal error","Whether to pass a new law","Whether to pardon a defendant"]},
+    {"config_id":"0915c77515dc2e9f","question_id":"civics-middle.civil-criminal","level":1,"format":"choice","spoken":"A store sues a supplier for breaking a contract. What type of case is this?","display_symbolic":"","correct_choice":"Civil case","shown_token":"Civil case","choices":["Criminal case","Civil case","Military court case"]},
+    {"config_id":"953f2a7f021c25b8","question_id":"civics-middle.market","level":2,"format":"choice","spoken":"If demand for a product rises and supply stays the same, what usually happens to its price?","display_symbolic":"","correct_choice":"It rises","shown_token":"It rises","choices":["It falls","It stays the same","It rises"]},
+    {"config_id":"0b1f78c78a13ecc1","question_id":"civics-middle.opportunity-cost","level":2,"format":"choice","spoken":"You choose soccer practice over your next-best option, a movie. What is your opportunity cost?","display_symbolic":"","correct_choice":"The movie you gave up","shown_token":"The movie you gave up","choices":["The price of soccer shoes","The time spent at soccer practice","The movie you gave up"]},
+    {"config_id":"4a83fcc7b3311116","question_id":"civics-middle.media-civic","level":3,"format":"choice","spoken":"A post claims the city council passed a new rule. Which source best verifies the vote?","display_symbolic":"","correct_choice":"The council's official meeting minutes","shown_token":"The council's official meeting minutes","choices":["A screenshot of the headline","The council's official meeting minutes","A comment agreeing with the rule","The number of shares on the post"]},
+    {"config_id":"da0c310566a1ff66","question_id":"civics-middle.rights-resp","level":0,"format":"choice","spoken":"Which is a civic duty for eligible U.S. citizens who have been summoned?","display_symbolic":"","correct_choice":"Reporting for jury duty","shown_token":"Reporting for jury duty","choices":["Voting in a local election","Petitioning the government","Running for public office","Reporting for jury duty"]}
+  ]
+}

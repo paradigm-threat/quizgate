@@ -1,0 +1,463 @@
+{
+  "id": "science-early",
+  "title": "Science: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Science: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "science-early.living-nonliving",
+      "tier": "T",
+      "skills": [
+        "living-nonliving"
+      ],
+      "type": "world",
+      "spoken": "Which of these is alive?",
+      "symbolic": "",
+      "choices": [
+        "an oak tree",
+        "a rock",
+        "a toy car"
+      ],
+      "correct": "an oak tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "promptMedia": "media:topic.webp"
+    },
+    {
+      "id": "science-early.weather",
+      "tier": "T",
+      "skills": [
+        "weather"
+      ],
+      "type": "world",
+      "spoken": "What weather brings white flakes down from clouds?",
+      "symbolic": "",
+      "choices": [
+        "rain",
+        "snow",
+        "fog"
+      ],
+      "correct": "snow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early.senses",
+      "tier": "T",
+      "skills": [
+        "senses"
+      ],
+      "type": "world",
+      "spoken": "Which sense helps you see colors?",
+      "symbolic": "",
+      "choices": [
+        "smell",
+        "hearing",
+        "sight"
+      ],
+      "correct": "sight",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early.senses-hearing",
+      "tier": "T",
+      "skills": [
+        "senses"
+      ],
+      "type": "world",
+      "spoken": "Which sense helps you notice a bell ringing?",
+      "symbolic": "",
+      "choices": [
+        "hearing",
+        "taste",
+        "touch"
+      ],
+      "correct": "hearing",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early.day-night-sun",
+      "tier": "T",
+      "skills": [
+        "day-night"
+      ],
+      "type": "world",
+      "spoken": "What lights up the sky on a clear day?",
+      "symbolic": "",
+      "choices": [
+        "the Moon",
+        "the Sun",
+        "a streetlight"
+      ],
+      "correct": "the Sun",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early.plants-need",
+      "tier": "T",
+      "skills": [
+        "plants-need"
+      ],
+      "type": "world",
+      "spoken": "What do a plant's roots take in from damp soil?",
+      "symbolic": "",
+      "choices": [
+        "seeds",
+        "sunlight",
+        "water"
+      ],
+      "correct": "water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early.animal-groups-fish",
+      "tier": "T",
+      "skills": [
+        "animal-groups"
+      ],
+      "type": "world",
+      "spoken": "Which of these animals is a fish?",
+      "symbolic": "",
+      "choices": [
+        "a salmon",
+        "a frog",
+        "a duck"
+      ],
+      "correct": "a salmon",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early.weather-wind",
+      "tier": "T",
+      "skills": [
+        "weather"
+      ],
+      "type": "world",
+      "spoken": "What makes a flag flap on a breezy day?",
+      "symbolic": "",
+      "choices": [
+        "fog",
+        "wind",
+        "rain"
+      ],
+      "correct": "wind",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early.senses-smell",
+      "tier": "T",
+      "skills": [
+        "senses"
+      ],
+      "type": "world",
+      "spoken": "Which sense helps you notice the scent of a flower?",
+      "symbolic": "",
+      "choices": [
+        "taste",
+        "sight",
+        "smell"
+      ],
+      "correct": "smell",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early.push-pull",
+      "tier": "T",
+      "skills": [
+        "push-pull"
+      ],
+      "type": "world",
+      "spoken": "You roll a toy car away from you with your hand. Is that a push or a pull?",
+      "symbolic": "",
+      "choices": [
+        "a pull",
+        "a push",
+        "both"
+      ],
+      "correct": "a push",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early.living-nonliving-growth",
+      "tier": "T",
+      "skills": [
+        "living-nonliving"
+      ],
+      "type": "world",
+      "spoken": "Which can grow into a taller plant?",
+      "symbolic": "",
+      "choices": [
+        "a pencil",
+        "a pebble",
+        "a seedling"
+      ],
+      "correct": "a seedling",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.plants-need-light",
+      "tier": "T",
+      "skills": [
+        "plants-need"
+      ],
+      "type": "world",
+      "spoken": "What does a green plant use to make its own food?",
+      "symbolic": "",
+      "choices": [
+        "light",
+        "sound",
+        "sand"
+      ],
+      "correct": "light",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.animal-groups",
+      "tier": "T",
+      "skills": [
+        "animal-groups"
+      ],
+      "type": "world",
+      "spoken": "Which animal is a mammal?",
+      "symbolic": "",
+      "choices": [
+        "a goldfish",
+        "a dog",
+        "a robin"
+      ],
+      "correct": "a dog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.senses-taste",
+      "tier": "T",
+      "skills": [
+        "senses"
+      ],
+      "type": "world",
+      "spoken": "Which sense tells you that a lemon is sour?",
+      "symbolic": "",
+      "choices": [
+        "touch",
+        "hearing",
+        "taste"
+      ],
+      "correct": "taste",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.push-pull-wagon",
+      "tier": "T",
+      "skills": [
+        "push-pull"
+      ],
+      "type": "world",
+      "spoken": "You use a rope to bring a wagon closer. Is that a push or a pull?",
+      "symbolic": "",
+      "choices": [
+        "a pull",
+        "a push",
+        "both"
+      ],
+      "correct": "a pull",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.recycle",
+      "tier": "T",
+      "skills": [
+        "recycle"
+      ],
+      "type": "world",
+      "spoken": "You refill the same water bottle. What are you doing?",
+      "symbolic": "",
+      "choices": [
+        "recycling it",
+        "reusing it",
+        "throwing it away"
+      ],
+      "correct": "reusing it",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early.animal-groups-insect",
+      "tier": "T",
+      "skills": [
+        "animal-groups"
+      ],
+      "type": "world",
+      "spoken": "Which of these animals is an insect?",
+      "symbolic": "",
+      "choices": [
+        "a snail",
+        "a spider",
+        "an ant"
+      ],
+      "correct": "an ant",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-early.senses-touch",
+      "tier": "T",
+      "skills": [
+        "senses"
+      ],
+      "type": "world",
+      "spoken": "Which sense helps you tell that sandpaper feels rough?",
+      "symbolic": "",
+      "choices": [
+        "touch",
+        "smell",
+        "hearing"
+      ],
+      "correct": "touch",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-early.day-night",
+      "tier": "T",
+      "skills": [
+        "day-night"
+      ],
+      "type": "world",
+      "spoken": "What movement of Earth gives us day and night?",
+      "symbolic": "",
+      "choices": [
+        "Earth going around the Sun",
+        "Earth spinning",
+        "Earth moving toward the Moon"
+      ],
+      "correct": "Earth spinning",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-early.recycle-paper",
+      "tier": "T",
+      "skills": [
+        "recycle"
+      ],
+      "type": "world",
+      "spoken": "Old paper is turned into new paper. What is that called?",
+      "symbolic": "",
+      "choices": [
+        "reducing",
+        "reusing",
+        "recycling"
+      ],
+      "correct": "recycling",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-early.recycle-reduce",
+      "tier": "T",
+      "skills": [
+        "recycle"
+      ],
+      "type": "world",
+      "spoken": "Which choice uses less paper?",
+      "symbolic": "",
+      "choices": [
+        "drawing on both sides of one sheet",
+        "using a new sheet for each drawing",
+        "taking extra sheets just in case"
+      ],
+      "correct": "drawing on both sides of one sheet",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

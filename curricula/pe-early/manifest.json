@@ -1,0 +1,17 @@
+{
+  "id": "pe-early",
+  "title": "PE and safety: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 69,
+  "next": "pe-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum.",
+  "contentSha256": "94500e838b1a2b845fe4215bc154f1f3a386fe7996575573e82388dea96fba17",
+  "sizeBytes": 4164
+}

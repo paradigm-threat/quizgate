@@ -1,0 +1,3241 @@
+{
+  "schema": "quizgate.curriculum.catalog.v1",
+  "goal": "Cover obvious, generally taught school topics through age 18 so QuizGate practice can support public-school competitiveness and standardized-test readiness. Topic coverage, not exhaustive content. If a topic's school status is unclear, leave it out.",
+  "status": "testing",
+  "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum.",
+  "overlapRules": [
+    "Each topic id is owned by one pack.",
+    "A pack may not list a topic owned by another pack.",
+    "next/prev form subject ladders and must be reciprocal.",
+    "Do not silently change an existing device's active pack."
+  ],
+  "packs": [
+    {
+      "id": "first-touch",
+      "title": "First Touch",
+      "subject": "readiness",
+      "band": "toddler",
+      "ageMin": 1,
+      "ageMax": 3,
+      "difficultyRank": 1,
+      "next": "early-ready",
+      "prev": null,
+      "mix": [
+        "early-ready"
+      ],
+      "formats": [
+        "choice"
+      ],
+      "bundled": true,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "match-same",
+          "title": "Match the same picture"
+        },
+        {
+          "id": "colors",
+          "title": "Colors"
+        },
+        {
+          "id": "shapes",
+          "title": "Shapes"
+        },
+        {
+          "id": "animals",
+          "title": "Animals"
+        },
+        {
+          "id": "count-1-3",
+          "title": "Count 1 to 3"
+        },
+        {
+          "id": "size",
+          "title": "Big and little"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "early-ready",
+      "title": "Early Ready",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 3,
+      "next": "first-access",
+      "prev": "first-touch",
+      "mix": [
+        "first-touch",
+        "first-access"
+      ],
+      "formats": [
+        "choice"
+      ],
+      "bundled": true,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "count-1-3-ready",
+          "title": "Count 1 to 3"
+        },
+        {
+          "id": "opposites",
+          "title": "Opposites"
+        },
+        {
+          "id": "yes-no",
+          "title": "Yes and no world facts"
+        },
+        {
+          "id": "more-less",
+          "title": "More and less"
+        },
+        {
+          "id": "numerals",
+          "title": "Find the numeral"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "first-access",
+      "title": "First Access",
+      "subject": "readiness",
+      "band": "early-grades",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 10,
+      "next": "basic-math",
+      "prev": "early-ready",
+      "mix": [
+        "basic-math"
+      ],
+      "formats": [
+        "choice",
+        "equation",
+        "true_false"
+      ],
+      "bundled": true,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "sequences",
+          "title": "What comes next"
+        },
+        {
+          "id": "letters",
+          "title": "Letter sequences"
+        },
+        {
+          "id": "pad",
+          "title": "Pad entry"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "basic-math",
+      "title": "Basic Math",
+      "subject": "math",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 20,
+      "next": "math-upper",
+      "prev": "first-access",
+      "mix": [
+        "first-access",
+        "math-upper"
+      ],
+      "formats": [
+        "choice",
+        "equation",
+        "true_false"
+      ],
+      "bundled": true,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "add-within-10",
+          "title": "Addition within 10"
+        },
+        {
+          "id": "subtract-within-10",
+          "title": "Subtraction within 10"
+        },
+        {
+          "id": "multiply-intro",
+          "title": "Light multiplication"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "math-upper",
+      "title": "Math: Upper elementary",
+      "subject": "math",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 30,
+      "next": "math-middle",
+      "prev": "basic-math",
+      "mix": [
+        "basic-math",
+        "math-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "place-value-1000",
+          "title": "Place value to 1,000"
+        },
+        {
+          "id": "multi-digit-add",
+          "title": "Add and subtract multi-digit numbers"
+        },
+        {
+          "id": "mult-facts",
+          "title": "Multiplication facts"
+        },
+        {
+          "id": "div-facts",
+          "title": "Division facts"
+        },
+        {
+          "id": "fractions-intro",
+          "title": "Fractions as parts of a whole"
+        },
+        {
+          "id": "perimeter",
+          "title": "Perimeter of rectangles"
+        },
+        {
+          "id": "area-rect",
+          "title": "Area of rectangles"
+        },
+        {
+          "id": "elapsed-time",
+          "title": "Elapsed time"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "math-middle",
+      "title": "Math: Middle school",
+      "subject": "math",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 31,
+      "next": "math-early-high",
+      "prev": "math-upper",
+      "mix": [
+        "math-upper",
+        "math-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "integers",
+          "title": "Integers and absolute value"
+        },
+        {
+          "id": "ratios",
+          "title": "Ratios and rates"
+        },
+        {
+          "id": "percents",
+          "title": "Percents"
+        },
+        {
+          "id": "expressions",
+          "title": "Simple algebraic expressions"
+        },
+        {
+          "id": "one-step-eq",
+          "title": "One-step equations"
+        },
+        {
+          "id": "coordinate",
+          "title": "Coordinate plane"
+        },
+        {
+          "id": "mean-median",
+          "title": "Mean and median"
+        },
+        {
+          "id": "volume-prism",
+          "title": "Volume of rectangular prisms"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "math-early-high",
+      "title": "Math: Early high school",
+      "subject": "math",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 32,
+      "next": "math-late-high",
+      "prev": "math-middle",
+      "mix": [
+        "math-middle",
+        "math-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "linear-eq",
+          "title": "Linear equations"
+        },
+        {
+          "id": "slope",
+          "title": "Slope of a line"
+        },
+        {
+          "id": "inequalities",
+          "title": "Linear inequalities"
+        },
+        {
+          "id": "exponents",
+          "title": "Exponent rules"
+        },
+        {
+          "id": "pythagorean",
+          "title": "Pythagorean theorem"
+        },
+        {
+          "id": "functions-intro",
+          "title": "Function notation intro"
+        },
+        {
+          "id": "systems-intro",
+          "title": "Systems of equations intro"
+        },
+        {
+          "id": "angle-pairs",
+          "title": "Complementary and supplementary angles"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "math-late-high",
+      "title": "Math: Late high school",
+      "subject": "math",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 33,
+      "next": null,
+      "prev": "math-early-high",
+      "mix": [
+        "math-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "quadratics",
+          "title": "Quadratic equations"
+        },
+        {
+          "id": "trig-ratios",
+          "title": "Sine, cosine, tangent"
+        },
+        {
+          "id": "probability",
+          "title": "Basic probability"
+        },
+        {
+          "id": "exp-growth",
+          "title": "Exponential growth"
+        },
+        {
+          "id": "sequences",
+          "title": "Arithmetic sequences"
+        },
+        {
+          "id": "log-intro",
+          "title": "Logarithms intro"
+        },
+        {
+          "id": "circles",
+          "title": "Circle measures"
+        },
+        {
+          "id": "stats-spread",
+          "title": "Standard deviation idea"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "ela-early",
+      "title": "Reading and language: Early grades",
+      "subject": "ela",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 34,
+      "next": "ela-upper",
+      "prev": null,
+      "mix": [
+        "ela-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "phonics",
+          "title": "Letter-sound decoding"
+        },
+        {
+          "id": "sight-words",
+          "title": "Common sight words"
+        },
+        {
+          "id": "main-idea",
+          "title": "Main idea of a short text"
+        },
+        {
+          "id": "synonyms",
+          "title": "Synonyms"
+        },
+        {
+          "id": "punctuation",
+          "title": "End punctuation"
+        },
+        {
+          "id": "nouns-verbs",
+          "title": "Nouns and verbs"
+        },
+        {
+          "id": "context-clues",
+          "title": "Context clues"
+        },
+        {
+          "id": "sequence",
+          "title": "Story sequence"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "ela-upper",
+      "title": "Reading and language: Upper elementary",
+      "subject": "ela",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 35,
+      "next": "ela-middle",
+      "prev": "ela-early",
+      "mix": [
+        "ela-early",
+        "ela-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "prefixes",
+          "title": "Prefixes and suffixes"
+        },
+        {
+          "id": "cause-effect",
+          "title": "Cause and effect"
+        },
+        {
+          "id": "theme",
+          "title": "Theme of a story"
+        },
+        {
+          "id": "fact-opinion",
+          "title": "Fact and opinion"
+        },
+        {
+          "id": "paragraph",
+          "title": "Topic sentence"
+        },
+        {
+          "id": "homophones",
+          "title": "Homophones"
+        },
+        {
+          "id": "dictionary",
+          "title": "Dictionary skills"
+        },
+        {
+          "id": "summarize",
+          "title": "Summarizing"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "ela-middle",
+      "title": "Reading and language: Middle school",
+      "subject": "ela",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 36,
+      "next": "ela-early-high",
+      "prev": "ela-upper",
+      "mix": [
+        "ela-upper",
+        "ela-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "inference",
+          "title": "Inference"
+        },
+        {
+          "id": "figurative",
+          "title": "Simile and metaphor"
+        },
+        {
+          "id": "point-of-view",
+          "title": "Point of view"
+        },
+        {
+          "id": "text-structure",
+          "title": "Text structures"
+        },
+        {
+          "id": "evidence",
+          "title": "Citing text evidence"
+        },
+        {
+          "id": "greek-latin",
+          "title": "Common Greek and Latin roots"
+        },
+        {
+          "id": "claims",
+          "title": "Claim and support"
+        },
+        {
+          "id": "tone",
+          "title": "Tone"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "ela-early-high",
+      "title": "Reading and language: Early high school",
+      "subject": "ela",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 37,
+      "next": "ela-late-high",
+      "prev": "ela-middle",
+      "mix": [
+        "ela-middle",
+        "ela-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "rhetoric",
+          "title": "Ethos, pathos, logos"
+        },
+        {
+          "id": "irony",
+          "title": "Irony"
+        },
+        {
+          "id": "thesis",
+          "title": "Thesis statement"
+        },
+        {
+          "id": "counterclaim",
+          "title": "Counterclaim"
+        },
+        {
+          "id": "sonnet",
+          "title": "Poetry forms intro"
+        },
+        {
+          "id": "tragedy",
+          "title": "Tragedy and comedy"
+        },
+        {
+          "id": "citations",
+          "title": "Citing sources"
+        },
+        {
+          "id": "diction",
+          "title": "Word choice"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "ela-late-high",
+      "title": "Reading and language: Late high school",
+      "subject": "ela",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 38,
+      "next": null,
+      "prev": "ela-early-high",
+      "mix": [
+        "ela-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "satire",
+          "title": "Satire"
+        },
+        {
+          "id": "allusion",
+          "title": "Allusion"
+        },
+        {
+          "id": "synthesis",
+          "title": "Synthesizing sources"
+        },
+        {
+          "id": "rhetorical-analysis",
+          "title": "Rhetorical analysis"
+        },
+        {
+          "id": "research-question",
+          "title": "Research questions"
+        },
+        {
+          "id": "voice",
+          "title": "Author voice"
+        },
+        {
+          "id": "logical-fallacy",
+          "title": "Common logical fallacies"
+        },
+        {
+          "id": "revision",
+          "title": "Revision vs editing"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "science-early",
+      "title": "Science: Early grades",
+      "subject": "science",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 39,
+      "next": "science-upper",
+      "prev": null,
+      "mix": [
+        "science-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "living-nonliving",
+          "title": "Living and nonliving"
+        },
+        {
+          "id": "plants-need",
+          "title": "What plants need"
+        },
+        {
+          "id": "animal-groups",
+          "title": "Animal groups"
+        },
+        {
+          "id": "weather",
+          "title": "Weather types"
+        },
+        {
+          "id": "senses",
+          "title": "Five senses"
+        },
+        {
+          "id": "day-night",
+          "title": "Day and night"
+        },
+        {
+          "id": "push-pull",
+          "title": "Pushes and pulls"
+        },
+        {
+          "id": "recycle",
+          "title": "Reduce, reuse, recycle"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "science-upper",
+      "title": "Science: Upper elementary",
+      "subject": "science",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 40,
+      "next": "science-middle",
+      "prev": "science-early",
+      "mix": [
+        "science-early",
+        "science-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "life-cycle",
+          "title": "Life cycles"
+        },
+        {
+          "id": "ecosystem",
+          "title": "Habitats and ecosystems"
+        },
+        {
+          "id": "states-matter",
+          "title": "Solids, liquids, gases"
+        },
+        {
+          "id": "food-chain",
+          "title": "Food chains"
+        },
+        {
+          "id": "magnet",
+          "title": "Magnets"
+        },
+        {
+          "id": "earth-sun-moon",
+          "title": "Earth, sun, and moon"
+        },
+        {
+          "id": "simple-machine",
+          "title": "Simple machines"
+        },
+        {
+          "id": "human-body-systems",
+          "title": "Major body systems"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "science-middle",
+      "title": "Science: Middle school",
+      "subject": "science",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 41,
+      "next": "science-early-high",
+      "prev": "science-upper",
+      "mix": [
+        "science-upper",
+        "science-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "cells",
+          "title": "Plant and animal cells"
+        },
+        {
+          "id": "photosynthesis",
+          "title": "Photosynthesis"
+        },
+        {
+          "id": "atoms",
+          "title": "Atoms and elements"
+        },
+        {
+          "id": "newton",
+          "title": "Newton's laws intro"
+        },
+        {
+          "id": "energy-forms",
+          "title": "Forms of energy"
+        },
+        {
+          "id": "plate-tectonics",
+          "title": "Plate tectonics intro"
+        },
+        {
+          "id": "weather-climate",
+          "title": "Weather vs climate"
+        },
+        {
+          "id": "heredity-intro",
+          "title": "Inherited traits"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "science-early-high",
+      "title": "Science: Early high school",
+      "subject": "science",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 42,
+      "next": "science-late-high",
+      "prev": "science-middle",
+      "mix": [
+        "science-middle",
+        "science-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "scientific-method",
+          "title": "Scientific method"
+        },
+        {
+          "id": "periodic-table",
+          "title": "Periodic table"
+        },
+        {
+          "id": "chemical-physical",
+          "title": "Chemical vs physical change"
+        },
+        {
+          "id": "cell-division",
+          "title": "Mitosis intro"
+        },
+        {
+          "id": "dna-intro",
+          "title": "DNA intro"
+        },
+        {
+          "id": "waves",
+          "title": "Waves intro"
+        },
+        {
+          "id": "ecology-energy",
+          "title": "Energy in ecosystems"
+        },
+        {
+          "id": "climate-human",
+          "title": "Human effects on climate"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "science-late-high",
+      "title": "Science: Late high school",
+      "subject": "science",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 43,
+      "next": null,
+      "prev": "science-early-high",
+      "mix": [
+        "science-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "stoich-intro",
+          "title": "Chemical equations intro"
+        },
+        {
+          "id": "evolution",
+          "title": "Natural selection intro"
+        },
+        {
+          "id": "homeostasis",
+          "title": "Homeostasis"
+        },
+        {
+          "id": "electricity",
+          "title": "Basic circuits"
+        },
+        {
+          "id": "genetics-punnett",
+          "title": "Punnett squares intro"
+        },
+        {
+          "id": "astronomy",
+          "title": "Solar system"
+        },
+        {
+          "id": "scientific-notation",
+          "title": "Scientific notation"
+        },
+        {
+          "id": "lab-safety",
+          "title": "Lab safety"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "social-early",
+      "title": "Social studies and geography: Early grades",
+      "subject": "social",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 44,
+      "next": "social-upper",
+      "prev": null,
+      "mix": [
+        "social-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "maps-globe",
+          "title": "Maps and globes"
+        },
+        {
+          "id": "continents",
+          "title": "Continents"
+        },
+        {
+          "id": "community-helpers",
+          "title": "Community helpers"
+        },
+        {
+          "id": "cardinal",
+          "title": "Cardinal directions"
+        },
+        {
+          "id": "family-history",
+          "title": "Family and history"
+        },
+        {
+          "id": "rules-laws",
+          "title": "Rules and laws"
+        },
+        {
+          "id": "needs-wants",
+          "title": "Needs and wants"
+        },
+        {
+          "id": "holidays-civic",
+          "title": "Civic holidays"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "social-upper",
+      "title": "Social studies and geography: Upper elementary",
+      "subject": "social",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 45,
+      "next": "social-middle",
+      "prev": "social-early",
+      "mix": [
+        "social-early",
+        "social-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "us-regions",
+          "title": "U.S. regions"
+        },
+        {
+          "id": "branches-intro",
+          "title": "Three branches intro"
+        },
+        {
+          "id": "economy-goods",
+          "title": "Goods and services"
+        },
+        {
+          "id": "latitude",
+          "title": "Latitude and longitude"
+        },
+        {
+          "id": "native-history",
+          "title": "Indigenous peoples intro"
+        },
+        {
+          "id": "colonies",
+          "title": "Colonial America intro"
+        },
+        {
+          "id": "natural-resources",
+          "title": "Natural resources"
+        },
+        {
+          "id": "citizenship",
+          "title": "Citizenship basics"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "social-middle",
+      "title": "Social studies and geography: Middle school",
+      "subject": "social",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 46,
+      "next": "social-early-high",
+      "prev": "social-upper",
+      "mix": [
+        "social-upper",
+        "social-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "ancient-civ",
+          "title": "Ancient civilizations"
+        },
+        {
+          "id": "middle-ages",
+          "title": "Middle Ages intro"
+        },
+        {
+          "id": "renaissance",
+          "title": "Renaissance intro"
+        },
+        {
+          "id": "exploration",
+          "title": "Age of exploration"
+        },
+        {
+          "id": "revolution",
+          "title": "American Revolution"
+        },
+        {
+          "id": "constitution",
+          "title": "U.S. Constitution"
+        },
+        {
+          "id": "civil-war",
+          "title": "U.S. Civil War intro"
+        },
+        {
+          "id": "world-geo",
+          "title": "World geography"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "social-early-high",
+      "title": "Social studies and geography: Early high school",
+      "subject": "social",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 47,
+      "next": "social-late-high",
+      "prev": "social-middle",
+      "mix": [
+        "social-middle",
+        "social-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "industrial",
+          "title": "Industrial Revolution"
+        },
+        {
+          "id": "ww1",
+          "title": "World War I"
+        },
+        {
+          "id": "ww2",
+          "title": "World War II"
+        },
+        {
+          "id": "cold-war",
+          "title": "Cold War intro"
+        },
+        {
+          "id": "civil-rights",
+          "title": "Civil rights movement"
+        },
+        {
+          "id": "geo-regions",
+          "title": "World regions"
+        },
+        {
+          "id": "migration",
+          "title": "Migration"
+        },
+        {
+          "id": "primary-source",
+          "title": "Primary sources"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "social-late-high",
+      "title": "Social studies and geography: Late high school",
+      "subject": "social",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 48,
+      "next": null,
+      "prev": "social-early-high",
+      "mix": [
+        "social-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "imperialism",
+          "title": "Imperialism"
+        },
+        {
+          "id": "decolonization",
+          "title": "Decolonization"
+        },
+        {
+          "id": "globalization",
+          "title": "Globalization"
+        },
+        {
+          "id": "human-rights",
+          "title": "Human rights"
+        },
+        {
+          "id": "genocide-aware",
+          "title": "Genocide awareness"
+        },
+        {
+          "id": "un",
+          "title": "United Nations"
+        },
+        {
+          "id": "geo-econ",
+          "title": "Resources and trade routes"
+        },
+        {
+          "id": "historiography",
+          "title": "Interpreting history"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "health-early",
+      "title": "Health: Early grades",
+      "subject": "health",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 49,
+      "next": "health-upper",
+      "prev": null,
+      "mix": [
+        "health-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "hygiene",
+          "title": "Handwashing and hygiene"
+        },
+        {
+          "id": "food-groups",
+          "title": "Food groups"
+        },
+        {
+          "id": "exercise",
+          "title": "Daily movement"
+        },
+        {
+          "id": "sleep",
+          "title": "Sleep"
+        },
+        {
+          "id": "germs",
+          "title": "Germs"
+        },
+        {
+          "id": "safety-stranger",
+          "title": "Trusted adults"
+        },
+        {
+          "id": "teeth",
+          "title": "Dental care"
+        },
+        {
+          "id": "feelings",
+          "title": "Naming feelings"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "health-upper",
+      "title": "Health: Upper elementary",
+      "subject": "health",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 50,
+      "next": "health-middle",
+      "prev": "health-early",
+      "mix": [
+        "health-early",
+        "health-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "nutrition-label",
+          "title": "Nutrition basics"
+        },
+        {
+          "id": "puberty-intro",
+          "title": "Growing and changing"
+        },
+        {
+          "id": "first-aid",
+          "title": "Minor first aid"
+        },
+        {
+          "id": "medicine-safety",
+          "title": "Medicine safety"
+        },
+        {
+          "id": "internet-safety",
+          "title": "Online safety"
+        },
+        {
+          "id": "bullying",
+          "title": "Bullying"
+        },
+        {
+          "id": "sun-safety",
+          "title": "Sun safety"
+        },
+        {
+          "id": "water",
+          "title": "Hydration"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "health-middle",
+      "title": "Health: Middle school",
+      "subject": "health",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 51,
+      "next": "health-early-high",
+      "prev": "health-upper",
+      "mix": [
+        "health-upper",
+        "health-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "mental-health",
+          "title": "Mental health basics"
+        },
+        {
+          "id": "refusal",
+          "title": "Refusal skills"
+        },
+        {
+          "id": "cpr-aware",
+          "title": "Emergency awareness"
+        },
+        {
+          "id": "nutrition-sugar",
+          "title": "Sugar and drinks"
+        },
+        {
+          "id": "fitness-fitt",
+          "title": "Fitness components"
+        },
+        {
+          "id": "substances-intro",
+          "title": "Alcohol, tobacco, drugs"
+        },
+        {
+          "id": "consent-respect",
+          "title": "Respect and consent"
+        },
+        {
+          "id": "sleep-teens",
+          "title": "Teen sleep"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "health-early-high",
+      "title": "Health: Early high school",
+      "subject": "health",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 52,
+      "next": "health-late-high",
+      "prev": "health-middle",
+      "mix": [
+        "health-middle",
+        "health-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "nutrition-macros",
+          "title": "Macronutrients"
+        },
+        {
+          "id": "sti-aware",
+          "title": "Infectious disease basics"
+        },
+        {
+          "id": "stress",
+          "title": "Stress management"
+        },
+        {
+          "id": "cpr-steps",
+          "title": "CPR awareness"
+        },
+        {
+          "id": "media-literacy-health",
+          "title": "Health media claims"
+        },
+        {
+          "id": "relationships",
+          "title": "Healthy relationships"
+        },
+        {
+          "id": "injury-prevent",
+          "title": "Injury prevention"
+        },
+        {
+          "id": "vaccines",
+          "title": "Vaccines intro"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "health-late-high",
+      "title": "Health: Late high school",
+      "subject": "health",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 53,
+      "next": null,
+      "prev": "health-early-high",
+      "mix": [
+        "health-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "calories-balance",
+          "title": "Energy balance"
+        },
+        {
+          "id": "chronic-disease",
+          "title": "Chronic disease intro"
+        },
+        {
+          "id": "healthcare-system",
+          "title": "Getting care"
+        },
+        {
+          "id": "addiction",
+          "title": "Addiction awareness"
+        },
+        {
+          "id": "first-aid-advanced",
+          "title": "Emergency response"
+        },
+        {
+          "id": "public-health",
+          "title": "Public health"
+        },
+        {
+          "id": "decision-making",
+          "title": "Health decisions"
+        },
+        {
+          "id": "wellness-plan",
+          "title": "Wellness habits"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "computers-early",
+      "title": "Computer basics: Early grades",
+      "subject": "computers",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 54,
+      "next": "computers-upper",
+      "prev": null,
+      "mix": [
+        "computers-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "parts",
+          "title": "Computer parts"
+        },
+        {
+          "id": "mouse",
+          "title": "Pointing"
+        },
+        {
+          "id": "hardware-software",
+          "title": "Hardware and software"
+        },
+        {
+          "id": "save",
+          "title": "Saving work"
+        },
+        {
+          "id": "icons",
+          "title": "Icons"
+        },
+        {
+          "id": "internet-intro",
+          "title": "Internet intro"
+        },
+        {
+          "id": "password",
+          "title": "Passwords"
+        },
+        {
+          "id": "screen-time",
+          "title": "Healthy device use"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "computers-upper",
+      "title": "Computer basics: Upper elementary",
+      "subject": "computers",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 55,
+      "next": "computers-middle",
+      "prev": "computers-early",
+      "mix": [
+        "computers-early",
+        "computers-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "files-folders",
+          "title": "Files and folders"
+        },
+        {
+          "id": "search",
+          "title": "Searching"
+        },
+        {
+          "id": "browser",
+          "title": "Web browsers"
+        },
+        {
+          "id": "email",
+          "title": "Email basics"
+        },
+        {
+          "id": "digital-citizenship",
+          "title": "Digital citizenship"
+        },
+        {
+          "id": "input-output",
+          "title": "Input and output"
+        },
+        {
+          "id": "url",
+          "title": "Web addresses"
+        },
+        {
+          "id": "copyright",
+          "title": "Respecting creators"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "computers-middle",
+      "title": "Computer basics: Middle school",
+      "subject": "computers",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 56,
+      "next": "computers-early-high",
+      "prev": "computers-upper",
+      "mix": [
+        "computers-upper",
+        "computers-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "binary-intro",
+          "title": "Binary intro"
+        },
+        {
+          "id": "algorithm",
+          "title": "Algorithms"
+        },
+        {
+          "id": "spreadsheet",
+          "title": "Spreadsheets"
+        },
+        {
+          "id": "presentation",
+          "title": "Presentations"
+        },
+        {
+          "id": "cyberbullying",
+          "title": "Cyberbullying"
+        },
+        {
+          "id": "malware",
+          "title": "Malware awareness"
+        },
+        {
+          "id": "networks",
+          "title": "Networks"
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud storage"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "computers-early-high",
+      "title": "Computer basics: Early high school",
+      "subject": "computers",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 57,
+      "next": "computers-late-high",
+      "prev": "computers-middle",
+      "mix": [
+        "computers-middle",
+        "computers-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "programming-intro",
+          "title": "Programming intro"
+        },
+        {
+          "id": "variable",
+          "title": "Variables"
+        },
+        {
+          "id": "loop",
+          "title": "Loops"
+        },
+        {
+          "id": "conditional",
+          "title": "Conditionals"
+        },
+        {
+          "id": "html-intro",
+          "title": "HTML intro"
+        },
+        {
+          "id": "data-privacy",
+          "title": "Data privacy"
+        },
+        {
+          "id": "debug",
+          "title": "Debugging"
+        },
+        {
+          "id": "ai-aware",
+          "title": "AI awareness"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "computers-late-high",
+      "title": "Computer basics: Late high school",
+      "subject": "computers",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 58,
+      "next": null,
+      "prev": "computers-early-high",
+      "mix": [
+        "computers-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "complexity",
+          "title": "Algorithm efficiency intro"
+        },
+        {
+          "id": "data-structures",
+          "title": "Lists and arrays"
+        },
+        {
+          "id": "oop-intro",
+          "title": "Objects intro"
+        },
+        {
+          "id": "databases",
+          "title": "Databases"
+        },
+        {
+          "id": "encryption",
+          "title": "Encryption intro"
+        },
+        {
+          "id": "phishing",
+          "title": "Phishing"
+        },
+        {
+          "id": "open-source",
+          "title": "Open source"
+        },
+        {
+          "id": "ethics-cs",
+          "title": "Computing ethics"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "arts-early",
+      "title": "Arts: Early grades",
+      "subject": "arts",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 59,
+      "next": "arts-upper",
+      "prev": null,
+      "mix": [
+        "arts-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "colors-primary",
+          "title": "Primary colors"
+        },
+        {
+          "id": "lines",
+          "title": "Types of lines"
+        },
+        {
+          "id": "shapes-art",
+          "title": "Shapes in art"
+        },
+        {
+          "id": "tools",
+          "title": "Art tools"
+        },
+        {
+          "id": "self-portrait",
+          "title": "Portraits"
+        },
+        {
+          "id": "pattern",
+          "title": "Patterns"
+        },
+        {
+          "id": "sculpture",
+          "title": "Sculpture"
+        },
+        {
+          "id": "museum",
+          "title": "Art viewing"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "arts-upper",
+      "title": "Arts: Upper elementary",
+      "subject": "arts",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 60,
+      "next": "arts-middle",
+      "prev": "arts-early",
+      "mix": [
+        "arts-early",
+        "arts-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "secondary-colors",
+          "title": "Secondary colors"
+        },
+        {
+          "id": "warm-cool",
+          "title": "Warm and cool colors"
+        },
+        {
+          "id": "landscape",
+          "title": "Landscapes"
+        },
+        {
+          "id": "still-life",
+          "title": "Still life"
+        },
+        {
+          "id": "texture",
+          "title": "Texture"
+        },
+        {
+          "id": "symmetry",
+          "title": "Symmetry"
+        },
+        {
+          "id": "collage",
+          "title": "Collage"
+        },
+        {
+          "id": "artist-role",
+          "title": "What artists do"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "arts-middle",
+      "title": "Arts: Middle school",
+      "subject": "arts",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 61,
+      "next": "arts-early-high",
+      "prev": "arts-upper",
+      "mix": [
+        "arts-upper",
+        "arts-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "value",
+          "title": "Value in art"
+        },
+        {
+          "id": "perspective",
+          "title": "Perspective intro"
+        },
+        {
+          "id": "proportion",
+          "title": "Proportion"
+        },
+        {
+          "id": "media",
+          "title": "Art media"
+        },
+        {
+          "id": "art-criticism",
+          "title": "Looking at art"
+        },
+        {
+          "id": "printmaking",
+          "title": "Printmaking"
+        },
+        {
+          "id": "architecture",
+          "title": "Architecture"
+        },
+        {
+          "id": "culture-art",
+          "title": "Art and culture"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "arts-early-high",
+      "title": "Arts: Early high school",
+      "subject": "arts",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 62,
+      "next": "arts-late-high",
+      "prev": "arts-middle",
+      "mix": [
+        "arts-middle",
+        "arts-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "elements",
+          "title": "Elements of art"
+        },
+        {
+          "id": "principles",
+          "title": "Principles of design"
+        },
+        {
+          "id": "renaissance-art",
+          "title": "Renaissance art intro"
+        },
+        {
+          "id": "impressionism",
+          "title": "Impressionism intro"
+        },
+        {
+          "id": "photography",
+          "title": "Photography basics"
+        },
+        {
+          "id": "graphic-design",
+          "title": "Graphic design"
+        },
+        {
+          "id": "curate",
+          "title": "Curation"
+        },
+        {
+          "id": "copyright-art",
+          "title": "Art copyright"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "arts-late-high",
+      "title": "Arts: Late high school",
+      "subject": "arts",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 63,
+      "next": null,
+      "prev": "arts-early-high",
+      "mix": [
+        "arts-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "modern-art",
+          "title": "Modern art"
+        },
+        {
+          "id": "contemporary",
+          "title": "Contemporary art"
+        },
+        {
+          "id": "installation",
+          "title": "Installation art"
+        },
+        {
+          "id": "portfolio",
+          "title": "Art portfolio"
+        },
+        {
+          "id": "critique",
+          "title": "Formal critique"
+        },
+        {
+          "id": "public-art",
+          "title": "Public art"
+        },
+        {
+          "id": "design-thinking",
+          "title": "Design process"
+        },
+        {
+          "id": "art-history-method",
+          "title": "Art history methods"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "music-early",
+      "title": "Music: Early grades",
+      "subject": "music",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 64,
+      "next": "music-upper",
+      "prev": null,
+      "mix": [
+        "music-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "beat",
+          "title": "Beat"
+        },
+        {
+          "id": "loud-soft",
+          "title": "Loud and soft"
+        },
+        {
+          "id": "fast-slow",
+          "title": "Fast and slow"
+        },
+        {
+          "id": "high-low",
+          "title": "High and low pitch"
+        },
+        {
+          "id": "sing",
+          "title": "Singing"
+        },
+        {
+          "id": "instruments-family",
+          "title": "Instrument families intro"
+        },
+        {
+          "id": "listen",
+          "title": "Listening"
+        },
+        {
+          "id": "rhythm-pattern",
+          "title": "Rhythm patterns"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "music-upper",
+      "title": "Music: Upper elementary",
+      "subject": "music",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 65,
+      "next": "music-middle",
+      "prev": "music-early",
+      "mix": [
+        "music-early",
+        "music-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "notes",
+          "title": "Note names"
+        },
+        {
+          "id": "staff",
+          "title": "Staff"
+        },
+        {
+          "id": "treble",
+          "title": "Treble clef"
+        },
+        {
+          "id": "rest",
+          "title": "Rests"
+        },
+        {
+          "id": "melody",
+          "title": "Melody"
+        },
+        {
+          "id": "harmony",
+          "title": "Harmony intro"
+        },
+        {
+          "id": "orchestra",
+          "title": "Orchestra"
+        },
+        {
+          "id": "composer",
+          "title": "Composer"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "music-middle",
+      "title": "Music: Middle school",
+      "subject": "music",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 66,
+      "next": "music-early-high",
+      "prev": "music-upper",
+      "mix": [
+        "music-upper",
+        "music-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "scales",
+          "title": "Major scale intro"
+        },
+        {
+          "id": "intervals",
+          "title": "Intervals"
+        },
+        {
+          "id": "keys",
+          "title": "Key signatures intro"
+        },
+        {
+          "id": "form",
+          "title": "Musical form"
+        },
+        {
+          "id": "dynamics",
+          "title": "Dynamics"
+        },
+        {
+          "id": "conductor",
+          "title": "Conductor"
+        },
+        {
+          "id": "world-music",
+          "title": "World music"
+        },
+        {
+          "id": "notation-rhythm",
+          "title": "Rhythm notation"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "music-early-high",
+      "title": "Music: Early high school",
+      "subject": "music",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 67,
+      "next": "music-late-high",
+      "prev": "music-middle",
+      "mix": [
+        "music-middle",
+        "music-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "chords",
+          "title": "Chords"
+        },
+        {
+          "id": "harmony-prog",
+          "title": "Chord progressions"
+        },
+        {
+          "id": "timbre",
+          "title": "Timbre"
+        },
+        {
+          "id": "meter",
+          "title": "Meter"
+        },
+        {
+          "id": "genre",
+          "title": "Musical genres"
+        },
+        {
+          "id": "improvisation",
+          "title": "Improvisation"
+        },
+        {
+          "id": "acoustics",
+          "title": "Sound waves intro"
+        },
+        {
+          "id": "music-history",
+          "title": "Music history periods"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "music-late-high",
+      "title": "Music: Late high school",
+      "subject": "music",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 68,
+      "next": null,
+      "prev": "music-early-high",
+      "mix": [
+        "music-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "voice-leading",
+          "title": "Voice leading intro"
+        },
+        {
+          "id": "modulation",
+          "title": "Modulation intro"
+        },
+        {
+          "id": "counterpoint",
+          "title": "Counterpoint intro"
+        },
+        {
+          "id": "score-read",
+          "title": "Reading a score"
+        },
+        {
+          "id": "music-tech",
+          "title": "Music technology"
+        },
+        {
+          "id": "ethnomusicology",
+          "title": "Music and culture"
+        },
+        {
+          "id": "copyright-music",
+          "title": "Music copyright"
+        },
+        {
+          "id": "aesthetics",
+          "title": "Musical aesthetics"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pe-early",
+      "title": "PE and safety: Early grades",
+      "subject": "pe",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 69,
+      "next": "pe-upper",
+      "prev": null,
+      "mix": [
+        "pe-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "run-jump",
+          "title": "Locomotor skills"
+        },
+        {
+          "id": "throw-catch",
+          "title": "Throw and catch"
+        },
+        {
+          "id": "stretch",
+          "title": "Warm-up stretch"
+        },
+        {
+          "id": "rules",
+          "title": "Game rules"
+        },
+        {
+          "id": "team",
+          "title": "Teamwork"
+        },
+        {
+          "id": "playground",
+          "title": "Playground safety"
+        },
+        {
+          "id": "water-break",
+          "title": "Water during activity"
+        },
+        {
+          "id": "helmet",
+          "title": "Helmet safety"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pe-upper",
+      "title": "PE and safety: Upper elementary",
+      "subject": "pe",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 70,
+      "next": "pe-middle",
+      "prev": "pe-early",
+      "mix": [
+        "pe-early",
+        "pe-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "fitness",
+          "title": "Fitness components intro"
+        },
+        {
+          "id": "sportsmanship",
+          "title": "Sportsmanship"
+        },
+        {
+          "id": "offense-defense",
+          "title": "Offense and defense"
+        },
+        {
+          "id": "target-games",
+          "title": "Target games"
+        },
+        {
+          "id": "net-games",
+          "title": "Net games"
+        },
+        {
+          "id": "flexibility",
+          "title": "Flexibility"
+        },
+        {
+          "id": "heart-rate",
+          "title": "Heart rate"
+        },
+        {
+          "id": "sun-pe",
+          "title": "Outdoor safety"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pe-middle",
+      "title": "PE and safety: Middle school",
+      "subject": "pe",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 71,
+      "next": "pe-early-high",
+      "prev": "pe-upper",
+      "mix": [
+        "pe-upper",
+        "pe-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "fitt",
+          "title": "FITT principle"
+        },
+        {
+          "id": "invasion",
+          "title": "Invasion games"
+        },
+        {
+          "id": "striking",
+          "title": "Striking games"
+        },
+        {
+          "id": "training-zones",
+          "title": "Training effort"
+        },
+        {
+          "id": "injury-rice",
+          "title": "RICE intro"
+        },
+        {
+          "id": "concussion",
+          "title": "Concussion awareness"
+        },
+        {
+          "id": "fair-play",
+          "title": "Fair play"
+        },
+        {
+          "id": "lifelong",
+          "title": "Lifelong activity"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pe-early-high",
+      "title": "PE and safety: Early high school",
+      "subject": "pe",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 72,
+      "next": "pe-late-high",
+      "prev": "pe-middle",
+      "mix": [
+        "pe-middle",
+        "pe-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "overload",
+          "title": "Progressive overload"
+        },
+        {
+          "id": "anaerobic",
+          "title": "Aerobic vs anaerobic"
+        },
+        {
+          "id": "tactics",
+          "title": "Game tactics"
+        },
+        {
+          "id": "officiating",
+          "title": "Rules and officials"
+        },
+        {
+          "id": "nutrition-sport",
+          "title": "Fuel for activity"
+        },
+        {
+          "id": "recovery",
+          "title": "Recovery"
+        },
+        {
+          "id": "inclusion",
+          "title": "Inclusive play"
+        },
+        {
+          "id": "emergency-pe",
+          "title": "Field emergencies"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pe-late-high",
+      "title": "PE and safety: Late high school",
+      "subject": "pe",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 73,
+      "next": null,
+      "prev": "pe-early-high",
+      "mix": [
+        "pe-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "periodization",
+          "title": "Training cycles"
+        },
+        {
+          "id": "vo2",
+          "title": "Cardiorespiratory fitness"
+        },
+        {
+          "id": "biomechanics",
+          "title": "Movement basics"
+        },
+        {
+          "id": "ethics-sport",
+          "title": "Sport ethics"
+        },
+        {
+          "id": "leadership",
+          "title": "Team leadership"
+        },
+        {
+          "id": "risk-assess",
+          "title": "Risk assessment"
+        },
+        {
+          "id": "career-pe",
+          "title": "Fitness careers"
+        },
+        {
+          "id": "community-health",
+          "title": "Community activity"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "language-early",
+      "title": "World languages: Early grades",
+      "subject": "language",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 74,
+      "next": "language-upper",
+      "prev": null,
+      "mix": [
+        "language-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "hello",
+          "title": "Greetings"
+        },
+        {
+          "id": "numbers-10",
+          "title": "Numbers 1\u201310"
+        },
+        {
+          "id": "colors",
+          "title": "Colors"
+        },
+        {
+          "id": "family",
+          "title": "Family words"
+        },
+        {
+          "id": "please-thanks",
+          "title": "Please and thank you"
+        },
+        {
+          "id": "animals",
+          "title": "Animal names"
+        },
+        {
+          "id": "days",
+          "title": "Days of the week"
+        },
+        {
+          "id": "classroom",
+          "title": "Classroom objects"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "language-upper",
+      "title": "World languages: Upper elementary",
+      "subject": "language",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 75,
+      "next": "language-middle",
+      "prev": "language-early",
+      "mix": [
+        "language-early",
+        "language-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "alphabet",
+          "title": "Alphabet and sounds"
+        },
+        {
+          "id": "present-ser",
+          "title": "Ser vs estar intro"
+        },
+        {
+          "id": "articles",
+          "title": "Gendered articles"
+        },
+        {
+          "id": "questions",
+          "title": "Question words"
+        },
+        {
+          "id": "food",
+          "title": "Food words"
+        },
+        {
+          "id": "weather",
+          "title": "Weather phrases"
+        },
+        {
+          "id": "time-lang",
+          "title": "Telling time"
+        },
+        {
+          "id": "polite",
+          "title": "Polite requests"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "language-middle",
+      "title": "World languages: Middle school",
+      "subject": "language",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 76,
+      "next": "language-early-high",
+      "prev": "language-upper",
+      "mix": [
+        "language-upper",
+        "language-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "present-regular",
+          "title": "Regular present tense"
+        },
+        {
+          "id": "irregular-tener",
+          "title": "Tener"
+        },
+        {
+          "id": "near-future",
+          "title": "Ir a + infinitive"
+        },
+        {
+          "id": "preterite-intro",
+          "title": "Past tense intro"
+        },
+        {
+          "id": "adjectives-agree",
+          "title": "Adjective agreement"
+        },
+        {
+          "id": "comparatives",
+          "title": "Comparatives"
+        },
+        {
+          "id": "culture-geo",
+          "title": "Spanish-speaking places"
+        },
+        {
+          "id": "reading-cognates",
+          "title": "Cognates"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "language-early-high",
+      "title": "World languages: Early high school",
+      "subject": "language",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 77,
+      "next": "language-late-high",
+      "prev": "language-middle",
+      "mix": [
+        "language-middle",
+        "language-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "imperfect",
+          "title": "Imperfect tense"
+        },
+        {
+          "id": "preterite-imperfect",
+          "title": "Preterite vs imperfect"
+        },
+        {
+          "id": "direct-object",
+          "title": "Direct object pronouns"
+        },
+        {
+          "id": "reflexive",
+          "title": "Reflexive verbs"
+        },
+        {
+          "id": "commands",
+          "title": "Informal commands"
+        },
+        {
+          "id": "subjunctive-intro",
+          "title": "Subjunctive intro"
+        },
+        {
+          "id": "reading-short",
+          "title": "Short authentic phrases"
+        },
+        {
+          "id": "culture-fest",
+          "title": "Cultural celebrations"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "language-late-high",
+      "title": "World languages: Late high school",
+      "subject": "language",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 78,
+      "next": null,
+      "prev": "language-early-high",
+      "mix": [
+        "language-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "future",
+          "title": "Future tense"
+        },
+        {
+          "id": "conditional",
+          "title": "Conditional"
+        },
+        {
+          "id": "perfect",
+          "title": "Present perfect"
+        },
+        {
+          "id": "relative",
+          "title": "Relative pronouns"
+        },
+        {
+          "id": "passive-se",
+          "title": "Passive se intro"
+        },
+        {
+          "id": "literary-past",
+          "title": "Narrating in the past"
+        },
+        {
+          "id": "idioms",
+          "title": "Common idioms"
+        },
+        {
+          "id": "ap-themes",
+          "title": "Interpersonal communication"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "civics-early",
+      "title": "Civics and economics: Early grades",
+      "subject": "civics",
+      "band": "early",
+      "ageMin": 5,
+      "ageMax": 8,
+      "difficultyRank": 79,
+      "next": "civics-upper",
+      "prev": null,
+      "mix": [
+        "civics-upper"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "rules",
+          "title": "Classroom and community rules"
+        },
+        {
+          "id": "vote-intro",
+          "title": "Voting intro"
+        },
+        {
+          "id": "symbols",
+          "title": "National symbols"
+        },
+        {
+          "id": "leaders",
+          "title": "Local leaders"
+        },
+        {
+          "id": "tax-intro",
+          "title": "Taxes intro"
+        },
+        {
+          "id": "volunteer",
+          "title": "Helping the community"
+        },
+        {
+          "id": "fairness",
+          "title": "Fairness"
+        },
+        {
+          "id": "jobs-money",
+          "title": "Earning and spending"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "civics-upper",
+      "title": "Civics and economics: Upper elementary",
+      "subject": "civics",
+      "band": "upper",
+      "ageMin": 8,
+      "ageMax": 10,
+      "difficultyRank": 80,
+      "next": "civics-middle",
+      "prev": "civics-early",
+      "mix": [
+        "civics-early",
+        "civics-middle"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "constitution-intro",
+          "title": "Constitution intro"
+        },
+        {
+          "id": "bill-rights",
+          "title": "Bill of Rights"
+        },
+        {
+          "id": "three-branches",
+          "title": "Three branches"
+        },
+        {
+          "id": "checks",
+          "title": "Checks and balances"
+        },
+        {
+          "id": "elections",
+          "title": "Elections"
+        },
+        {
+          "id": "goods-services",
+          "title": "Producers and consumers"
+        },
+        {
+          "id": "scarcity",
+          "title": "Scarcity"
+        },
+        {
+          "id": "save-spend",
+          "title": "Saving and spending"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "civics-middle",
+      "title": "Civics and economics: Middle school",
+      "subject": "civics",
+      "band": "middle",
+      "ageMin": 10,
+      "ageMax": 13,
+      "difficultyRank": 81,
+      "next": "civics-early-high",
+      "prev": "civics-upper",
+      "mix": [
+        "civics-upper",
+        "civics-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "federalism",
+          "title": "Federalism"
+        },
+        {
+          "id": "amendment",
+          "title": "Amending the Constitution"
+        },
+        {
+          "id": "courts",
+          "title": "Court system intro"
+        },
+        {
+          "id": "civil-criminal",
+          "title": "Civil vs criminal law"
+        },
+        {
+          "id": "market",
+          "title": "Supply and demand"
+        },
+        {
+          "id": "opportunity-cost",
+          "title": "Opportunity cost"
+        },
+        {
+          "id": "media-civic",
+          "title": "News and sources"
+        },
+        {
+          "id": "rights-resp",
+          "title": "Rights and responsibilities"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "civics-early-high",
+      "title": "Civics and economics: Early high school",
+      "subject": "civics",
+      "band": "early-high",
+      "ageMin": 13,
+      "ageMax": 15,
+      "difficultyRank": 82,
+      "next": "civics-late-high",
+      "prev": "civics-middle",
+      "mix": [
+        "civics-middle",
+        "civics-late-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "declaration",
+          "title": "Declaration of Independence"
+        },
+        {
+          "id": "articles-preamble",
+          "title": "Preamble"
+        },
+        {
+          "id": "electoral",
+          "title": "Electoral college intro"
+        },
+        {
+          "id": "interest-groups",
+          "title": "Interest groups"
+        },
+        {
+          "id": "fiscal-monetary",
+          "title": "Fiscal vs monetary"
+        },
+        {
+          "id": "gdp",
+          "title": "GDP"
+        },
+        {
+          "id": "trade",
+          "title": "Trade and specialization"
+        },
+        {
+          "id": "civil-liberties",
+          "title": "Civil liberties"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "civics-late-high",
+      "title": "Civics and economics: Late high school",
+      "subject": "civics",
+      "band": "late-high",
+      "ageMin": 15,
+      "ageMax": 18,
+      "difficultyRank": 83,
+      "next": null,
+      "prev": "civics-early-high",
+      "mix": [
+        "civics-early-high"
+      ],
+      "formats": [
+        "choice",
+        "true_false"
+      ],
+      "bundled": false,
+      "coverageRequired": true,
+      "topics": [
+        {
+          "id": "judicial-review",
+          "title": "Judicial review"
+        },
+        {
+          "id": "federal-budget",
+          "title": "Federal budget"
+        },
+        {
+          "id": "comparative-gov",
+          "title": "Democracy vs authoritarian"
+        },
+        {
+          "id": "foreign-policy",
+          "title": "Foreign policy"
+        },
+        {
+          "id": "civil-rights-law",
+          "title": "Civil rights law"
+        },
+        {
+          "id": "macro-indicators",
+          "title": "Inflation and unemployment"
+        },
+        {
+          "id": "public-goods",
+          "title": "Public goods"
+        },
+        {
+          "id": "civic-participation",
+          "title": "Civic participation"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    }
+  ]
+}

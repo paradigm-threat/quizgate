@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "music-upper",
+  "pack_version": 1,
+  "pack_title": "Music: Upper elementary",
+  "content_sha256": "a29cc19bc04ec25325eb89fac0b7f3996e552bb823c683209a9e186740f8b22a",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"2518c51221e680db","question_id":"music-upper.notes","level":0,"format":"choice","spoken":"In the musical alphabet, which note name comes after G?","display_symbolic":"","correct_choice":"A","shown_token":"A","choices":["B","F","A","C"]},
+    {"config_id":"15bd63b722414a26","question_id":"music-upper.staff","level":0,"format":"choice","spoken":"How many lines are on a standard music staff?","display_symbolic":"","correct_choice":"5","shown_token":"5","choices":["4","5","6","7"]},
+    {"config_id":"2388040e9da8d8b5","question_id":"music-upper.treble","level":1,"format":"choice","spoken":"Which note is on the second line from the bottom in treble clef?","display_symbolic":"","correct_choice":"G","shown_token":"G","choices":["E","B","D","G"]},
+    {"config_id":"933e1fd0f936c43a","question_id":"music-upper.rest","level":1,"format":"choice","spoken":"Which symbol tells a musician to be silent for a set amount of time?","display_symbolic":"","correct_choice":"a rest","shown_token":"a rest","choices":["a rest","a clef","a bar line","a sharp"]},
+    {"config_id":"ec8ba27a781f886f","question_id":"music-upper.melody","level":2,"format":"choice","spoken":"When you hum the main tune of a song, what are you humming?","display_symbolic":"","correct_choice":"the melody","shown_token":"the melody","choices":["the beat","the tempo","the melody","the harmony"]},
+    {"config_id":"9e577264cff6c305","question_id":"music-upper.harmony","level":2,"format":"choice","spoken":"Two singers sing different notes at the same time. What are they making?","display_symbolic":"","correct_choice":"harmony","shown_token":"harmony","choices":["a solo","a rest","an echo","harmony"]},
+    {"config_id":"5a91cb982b1e2371","question_id":"music-upper.orchestra","level":3,"format":"choice","spoken":"Which group usually has string, woodwind, brass, and percussion sections?","display_symbolic":"","correct_choice":"an orchestra","shown_token":"an orchestra","choices":["a choir","an orchestra","a string quartet","a drumline"]},
+    {"config_id":"d4c2a7fb24e8f947","question_id":"music-upper.composer","level":3,"format":"choice","spoken":"Who writes the music an orchestra plays?","display_symbolic":"","correct_choice":"the composer","shown_token":"the composer","choices":["the composer","the conductor","the audience","the stage crew"]}
+  ]
+}

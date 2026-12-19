@@ -1,0 +1,17 @@
+{
+  "id": "social-early-high",
+  "title": "Social studies and geography: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 47,
+  "next": "social-late-high",
+  "prev": "social-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. Social studies and geography: Early high school.",
+  "contentSha256": "3ec0da6d13ca82a612a27eb3308d46c447af210280915bfebed081124ad57aed",
+  "sizeBytes": 9180
+}

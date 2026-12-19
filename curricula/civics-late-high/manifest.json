@@ -1,0 +1,17 @@
+{
+  "id": "civics-late-high",
+  "title": "Civics and economics: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 83,
+  "next": null,
+  "prev": "civics-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Civics and economics: Late high school.",
+  "contentSha256": "d5452180d1043a1a7858836a89f6c1c1e65b5527ff9b35b6a82576c93beb80c6",
+  "sizeBytes": 5728
+}

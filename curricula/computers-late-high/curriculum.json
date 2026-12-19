@@ -1,0 +1,205 @@
+{
+  "id": "computers-late-high",
+  "title": "Computer basics: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Computer basics: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "computers-late-high.complexity",
+      "tier": "T",
+      "skills": [
+        "complexity"
+      ],
+      "type": "world",
+      "spoken": "A search checks every item once. How does the number of checks grow as the list gets longer?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It stays the same",
+        "It grows in proportion to the list size",
+        "It grows with the square of the list size",
+        "It grows by one per doubling of the list size"
+      ],
+      "correct": "It grows in proportion to the list size",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-late-high.data-structures",
+      "tier": "T",
+      "skills": [
+        "data-structures"
+      ],
+      "type": "world",
+      "spoken": "What is the position of an element in an array called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A value",
+        "A length",
+        "An index",
+        "A type"
+      ],
+      "correct": "An index",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-late-high.oop-intro",
+      "tier": "T",
+      "skills": [
+        "oop-intro"
+      ],
+      "type": "world",
+      "spoken": "In class-based programming, what defines the fields and methods of an object?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A class",
+        "A loop",
+        "A variable name",
+        "A conditional expression"
+      ],
+      "correct": "A class",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-late-high.databases",
+      "tier": "T",
+      "skills": [
+        "databases"
+      ],
+      "type": "world",
+      "spoken": "In a database table, what uniquely identifies each row?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A column label",
+        "A sort order",
+        "A table name",
+        "A primary key"
+      ],
+      "correct": "A primary key",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-late-high.encryption",
+      "tier": "T",
+      "skills": [
+        "encryption"
+      ],
+      "type": "world",
+      "spoken": "What is readable data called before it is encrypted?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Ciphertext",
+        "Plaintext",
+        "A key",
+        "A checksum"
+      ],
+      "correct": "Plaintext",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-late-high.phishing",
+      "tier": "T",
+      "skills": [
+        "phishing"
+      ],
+      "type": "world",
+      "spoken": "An unexpected email asks you to sign in through a link. What is the safest way to check your account?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Use the link if it has a padlock",
+        "Reply to ask if the email is real",
+        "Open the service through its known address",
+        "Use the link if the logo looks right"
+      ],
+      "correct": "Open the service through its known address",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-late-high.open-source",
+      "tier": "T",
+      "skills": [
+        "open-source"
+      ],
+      "type": "world",
+      "spoken": "What does an open-source license let users do with the source code?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Study, modify, and share it under the license terms",
+        "Read it only",
+        "Share only the compiled program",
+        "Modify it only with separate approval from its author"
+      ],
+      "correct": "Study, modify, and share it under the license terms",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-late-high.ethics-cs",
+      "tier": "T",
+      "skills": [
+        "ethics-cs"
+      ],
+      "type": "world",
+      "spoken": "A school app only needs a display name. Which choice follows data minimization?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Collect display names and home addresses",
+        "Collect birthdays and delete them each week",
+        "Collect phone numbers and encrypt them",
+        "Collect display names only"
+      ],
+      "correct": "Collect display names only",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

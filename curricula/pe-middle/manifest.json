@@ -1,0 +1,17 @@
+{
+  "id": "pe-middle",
+  "title": "PE and safety: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 71,
+  "next": "pe-early-high",
+  "prev": "pe-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. PE and safety: Middle school.",
+  "contentSha256": "eb71a20a11165d4a8c4b09862d70de5d403232c13a6b89dce00e49d9535c8f2c",
+  "sizeBytes": 4662
+}

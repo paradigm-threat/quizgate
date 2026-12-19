@@ -1,0 +1,204 @@
+{
+  "id": "science-middle",
+  "title": "Science: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Science: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "science-middle.cells",
+      "tier": "T",
+      "skills": [
+        "cells"
+      ],
+      "type": "world",
+      "spoken": "Which structure do plant cells have that animal cells lack?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cell membrane",
+        "cell wall",
+        "nucleus",
+        "mitochondrion"
+      ],
+      "correct": "cell wall",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-middle.photosynthesis",
+      "tier": "T",
+      "skills": [
+        "photosynthesis"
+      ],
+      "type": "world",
+      "spoken": "Which gas do plants take in to make sugars during photosynthesis?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "oxygen",
+        "nitrogen",
+        "carbon dioxide",
+        "helium"
+      ],
+      "correct": "carbon dioxide",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-middle.atoms",
+      "tier": "T",
+      "skills": [
+        "atoms"
+      ],
+      "type": "world",
+      "spoken": "What determines which element an atom belongs to?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "its number of protons",
+        "its number of neutrons",
+        "its temperature",
+        "its electric charge"
+      ],
+      "correct": "its number of protons",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-middle.newton",
+      "tier": "T",
+      "skills": [
+        "newton"
+      ],
+      "type": "world",
+      "spoken": "What can make a resting object start moving?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "balanced forces",
+        "more time at rest",
+        "zero net force",
+        "an unbalanced force"
+      ],
+      "correct": "an unbalanced force",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-middle.energy-forms",
+      "tier": "T",
+      "skills": [
+        "energy-forms"
+      ],
+      "type": "world",
+      "spoken": "What kind of energy does a skateboard have because it is moving?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "chemical energy",
+        "kinetic energy",
+        "thermal energy",
+        "electrical energy"
+      ],
+      "correct": "kinetic energy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-middle.plate-tectonics",
+      "tier": "T",
+      "skills": [
+        "plate-tectonics"
+      ],
+      "type": "world",
+      "spoken": "What do tectonic plates do at a divergent boundary?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "slide past each other",
+        "collide head-on",
+        "move away from each other"
+      ],
+      "correct": "move away from each other",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-middle.weather-climate",
+      "tier": "T",
+      "skills": [
+        "weather-climate"
+      ],
+      "type": "world",
+      "spoken": "Which statement describes climate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It rained here yesterday.",
+        "It will be windy tomorrow.",
+        "A storm is passing through now.",
+        "Summers here have been usually dry for decades."
+      ],
+      "correct": "Summers here have been usually dry for decades.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-middle.heredity-intro",
+      "tier": "T",
+      "skills": [
+        "heredity-intro"
+      ],
+      "type": "world",
+      "spoken": "Which trait is passed from parents to children through genes?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "natural eye color",
+        "preferred music",
+        "skill at spelling",
+        "handwriting style"
+      ],
+      "correct": "natural eye color",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

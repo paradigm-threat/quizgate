@@ -1,0 +1,286 @@
+{
+  "id": "health-middle",
+  "title": "Health: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Health: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "health-middle.mental-health",
+      "tier": "T",
+      "skills": [
+        "mental-health"
+      ],
+      "type": "world",
+      "spoken": "Who at school is trained to help students talk through worries?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A school counselor",
+        "A classmate",
+        "A team captain"
+      ],
+      "correct": "A school counselor",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-middle.mental-health.stress-support",
+      "tier": "T",
+      "skills": [
+        "mental-health"
+      ],
+      "type": "world",
+      "spoken": "What is a good first step if stress keeps making school hard?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Keep it to yourself",
+        "Talk to a trusted adult",
+        "Drop every activity you enjoy"
+      ],
+      "correct": "Talk to a trusted adult",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-middle.refusal",
+      "tier": "T",
+      "skills": [
+        "refusal"
+      ],
+      "type": "world",
+      "spoken": "Which reply clearly refuses an unsafe dare?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Maybe later.",
+        "Let me think about it.",
+        "No, I\u2019m not doing that."
+      ],
+      "correct": "No, I\u2019m not doing that.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-middle.cpr-aware",
+      "tier": "T",
+      "skills": [
+        "cpr-aware"
+      ],
+      "type": "world",
+      "spoken": "What number do you call for emergency help in the United States?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "311",
+        "911",
+        "411"
+      ],
+      "correct": "911",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-middle.cpr-aware.location",
+      "tier": "T",
+      "skills": [
+        "cpr-aware"
+      ],
+      "type": "world",
+      "spoken": "What detail helps a 911 dispatcher send responders to the right place?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Your school grade",
+        "How long you\u2019ve had your phone",
+        "The address of the emergency"
+      ],
+      "correct": "The address of the emergency",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-middle.nutrition-sugar",
+      "tier": "T",
+      "skills": [
+        "nutrition-sugar"
+      ],
+      "type": "world",
+      "spoken": "Which line on a drink\u2019s Nutrition Facts label shows sugar added per serving?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Added Sugars",
+        "Total Carbohydrate",
+        "Total Sugars"
+      ],
+      "correct": "Added Sugars",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-middle.fitness-fitt",
+      "tier": "T",
+      "skills": [
+        "fitness-fitt"
+      ],
+      "type": "world",
+      "spoken": "In a fitness plan, what does frequency tell you?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How hard you exercise",
+        "How often you exercise",
+        "How long you exercise",
+        "What activity you do"
+      ],
+      "correct": "How often you exercise",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-middle.substances-intro",
+      "tier": "T",
+      "skills": [
+        "substances-intro"
+      ],
+      "type": "world",
+      "spoken": "Which drug in tobacco products can cause addiction?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Caffeine",
+        "Alcohol",
+        "Nicotine"
+      ],
+      "correct": "Nicotine",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-middle.substances-intro.alcohol-reaction",
+      "tier": "T",
+      "skills": [
+        "substances-intro"
+      ],
+      "type": "world",
+      "spoken": "How can drinking alcohol affect how quickly you react?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It can slow your reactions.",
+        "It makes reactions faster.",
+        "It leaves reaction speed unchanged."
+      ],
+      "correct": "It can slow your reactions.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-middle.consent-respect",
+      "tier": "T",
+      "skills": [
+        "consent-respect"
+      ],
+      "type": "world",
+      "spoken": "A friend agreed to a hug, then says to stop. What respects their boundary?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Ask them to wait",
+        "Stop the hug",
+        "Keep hugging"
+      ],
+      "correct": "Stop the hug",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-middle.consent-respect.ask-permission",
+      "tier": "T",
+      "skills": [
+        "consent-respect"
+      ],
+      "type": "world",
+      "spoken": "What should you do before posting a photo of a friend?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Post it if they smiled",
+        "Post it and ask afterward",
+        "Ask if they\u2019re okay with it"
+      ],
+      "correct": "Ask if they\u2019re okay with it",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-middle.sleep-teens",
+      "tier": "T",
+      "skills": [
+        "sleep-teens"
+      ],
+      "type": "world",
+      "spoken": "How much sleep is recommended each day for teens ages 13 to 18?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "8 to 10 hours",
+        "5 to 7 hours",
+        "11 to 13 hours"
+      ],
+      "correct": "8 to 10 hours",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

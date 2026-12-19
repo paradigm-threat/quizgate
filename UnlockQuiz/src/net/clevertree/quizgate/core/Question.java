@@ -30,7 +30,8 @@ public final class Question {
      */
     public final List<String> requires;
     /**
-     * Optional prompt media ref ({@code drawable:name} or bare drawable name).
+     * Optional prompt media ref ({@code drawable:name}, bare drawable name,
+     * or {@code media:filename.webp} from the pack {@code media/} folder).
      * Empty when unused.
      */
     public final String promptMedia;

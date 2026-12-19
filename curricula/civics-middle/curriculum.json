@@ -1,0 +1,202 @@
+{
+  "id": "civics-middle",
+  "title": "Civics and economics: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Civics and economics: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "civics-middle.federalism",
+      "tier": "T",
+      "skills": [
+        "federalism"
+      ],
+      "type": "world",
+      "spoken": "What is the division of power between the U.S. national and state governments called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Federalism",
+        "Separation of powers",
+        "Judicial review",
+        "Popular sovereignty"
+      ],
+      "correct": "Federalism",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-middle.amendment",
+      "tier": "T",
+      "skills": [
+        "amendment"
+      ],
+      "type": "world",
+      "spoken": "What fraction of U.S. states must ratify a proposed constitutional amendment for it to take effect?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "One-half",
+        "Two-thirds",
+        "Three-fourths",
+        "All states"
+      ],
+      "correct": "Three-fourths",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-middle.courts",
+      "tier": "T",
+      "skills": [
+        "courts"
+      ],
+      "type": "world",
+      "spoken": "What does an appeals court typically review?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Whether to bring criminal charges",
+        "Whether a lower court made a legal error",
+        "Whether to pass a new law",
+        "Whether to pardon a defendant"
+      ],
+      "correct": "Whether a lower court made a legal error",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-middle.civil-criminal",
+      "tier": "T",
+      "skills": [
+        "civil-criminal"
+      ],
+      "type": "world",
+      "spoken": "A store sues a supplier for breaking a contract. What type of case is this?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Criminal case",
+        "Civil case",
+        "Military court case"
+      ],
+      "correct": "Civil case",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-middle.market",
+      "tier": "T",
+      "skills": [
+        "market"
+      ],
+      "type": "world",
+      "spoken": "If demand for a product rises and supply stays the same, what usually happens to its price?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It falls",
+        "It stays the same",
+        "It rises"
+      ],
+      "correct": "It rises",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-middle.opportunity-cost",
+      "tier": "T",
+      "skills": [
+        "opportunity-cost"
+      ],
+      "type": "world",
+      "spoken": "You choose soccer practice over your next-best option, a movie. What is your opportunity cost?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The price of soccer shoes",
+        "The time spent at soccer practice",
+        "The movie you gave up"
+      ],
+      "correct": "The movie you gave up",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-middle.media-civic",
+      "tier": "T",
+      "skills": [
+        "media-civic"
+      ],
+      "type": "world",
+      "spoken": "A post claims the city council passed a new rule. Which source best verifies the vote?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A screenshot of the headline",
+        "The council's official meeting minutes",
+        "A comment agreeing with the rule",
+        "The number of shares on the post"
+      ],
+      "correct": "The council's official meeting minutes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-middle.rights-resp",
+      "tier": "T",
+      "skills": [
+        "rights-resp"
+      ],
+      "type": "world",
+      "spoken": "Which is a civic duty for eligible U.S. citizens who have been summoned?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Voting in a local election",
+        "Petitioning the government",
+        "Running for public office",
+        "Reporting for jury duty"
+      ],
+      "correct": "Reporting for jury duty",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    }
+  ]
+}

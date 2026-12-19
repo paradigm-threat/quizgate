@@ -1,0 +1,365 @@
+{
+  "id": "science-upper",
+  "title": "Science: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Science: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "science-upper.life-cycle",
+      "tier": "T",
+      "skills": [
+        "life-cycle"
+      ],
+      "type": "world",
+      "spoken": "What hatches from a butterfly egg?",
+      "symbolic": "",
+      "choices": [
+        "A pupa",
+        "A caterpillar",
+        "An adult butterfly"
+      ],
+      "correct": "A caterpillar",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "promptMedia": "media:topic.webp"
+    },
+    {
+      "id": "science-upper.ecosystem",
+      "tier": "T",
+      "skills": [
+        "ecosystem"
+      ],
+      "type": "world",
+      "spoken": "What is the place where a wild animal normally lives called?",
+      "symbolic": "",
+      "choices": [
+        "A population",
+        "A climate",
+        "A habitat"
+      ],
+      "correct": "A habitat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-upper.states-matter",
+      "tier": "T",
+      "skills": [
+        "states-matter"
+      ],
+      "type": "world",
+      "spoken": "Ice is water in which state?",
+      "symbolic": "",
+      "choices": [
+        "Gas",
+        "Liquid",
+        "Solid"
+      ],
+      "correct": "Solid",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-upper.magnet",
+      "tier": "T",
+      "skills": [
+        "magnet"
+      ],
+      "type": "world",
+      "spoken": "Which object does a classroom magnet attract?",
+      "symbolic": "",
+      "choices": [
+        "A wooden block",
+        "An iron nail",
+        "A plastic ruler",
+        "A rubber eraser"
+      ],
+      "correct": "An iron nail",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-upper.life-cycle.frog",
+      "tier": "T",
+      "skills": [
+        "life-cycle"
+      ],
+      "type": "world",
+      "spoken": "Which stage comes between a frog egg and an adult frog?",
+      "symbolic": "",
+      "choices": [
+        "Tadpole",
+        "Seedling",
+        "Pupa"
+      ],
+      "correct": "Tadpole",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-upper.states-matter.evaporation",
+      "tier": "T",
+      "skills": [
+        "states-matter"
+      ],
+      "type": "world",
+      "spoken": "What is it called when liquid water changes to water vapor?",
+      "symbolic": "",
+      "choices": [
+        "Freezing",
+        "Condensation",
+        "Evaporation",
+        "Melting"
+      ],
+      "correct": "Evaporation",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-upper.food-chain",
+      "tier": "T",
+      "skills": [
+        "food-chain"
+      ],
+      "type": "world",
+      "spoken": "What role does grass play in a food chain?",
+      "symbolic": "",
+      "choices": [
+        "Producer",
+        "Consumer",
+        "Decomposer"
+      ],
+      "correct": "Producer",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-upper.human-body-systems.lungs",
+      "tier": "T",
+      "skills": [
+        "human-body-systems"
+      ],
+      "type": "world",
+      "spoken": "Which organs take in oxygen from the air you breathe?",
+      "symbolic": "",
+      "choices": [
+        "The kidneys",
+        "The lungs",
+        "The stomach",
+        "The heart"
+      ],
+      "correct": "The lungs",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-upper.ecosystem.nonliving",
+      "tier": "T",
+      "skills": [
+        "ecosystem"
+      ],
+      "type": "world",
+      "spoken": "Which is a nonliving part of a pond ecosystem?",
+      "symbolic": "",
+      "choices": [
+        "Algae",
+        "Water",
+        "A frog",
+        "A snail"
+      ],
+      "correct": "Water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-upper.food-chain.consumer",
+      "tier": "T",
+      "skills": [
+        "food-chain"
+      ],
+      "type": "world",
+      "spoken": "A rabbit eats grass and a fox eats the rabbit. Which animal eats a producer?",
+      "symbolic": "",
+      "choices": [
+        "The fox",
+        "The rabbit",
+        "Both animals"
+      ],
+      "correct": "The rabbit",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-upper.magnet.poles",
+      "tier": "T",
+      "skills": [
+        "magnet"
+      ],
+      "type": "world",
+      "spoken": "What do two north magnetic poles do when brought close together?",
+      "symbolic": "",
+      "choices": [
+        "Attract",
+        "Repel",
+        "Neither attract nor repel"
+      ],
+      "correct": "Repel",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-upper.earth-sun-moon",
+      "tier": "T",
+      "skills": [
+        "earth-sun-moon"
+      ],
+      "type": "world",
+      "spoken": "What is the main reason we see the Moon shine?",
+      "symbolic": "",
+      "choices": [
+        "It gives off its own light",
+        "It reflects light from Earth",
+        "It reflects light from the Sun"
+      ],
+      "correct": "It reflects light from the Sun",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-upper.earth-sun-moon.rotation",
+      "tier": "T",
+      "skills": [
+        "earth-sun-moon"
+      ],
+      "type": "world",
+      "spoken": "What causes the regular cycle of day and night on Earth?",
+      "symbolic": "",
+      "choices": [
+        "Earth orbits the Sun",
+        "Earth spins on its axis",
+        "The Moon orbits Earth"
+      ],
+      "correct": "Earth spins on its axis",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-upper.simple-machine",
+      "tier": "T",
+      "skills": [
+        "simple-machine"
+      ],
+      "type": "world",
+      "spoken": "A ramp is which simple machine?",
+      "symbolic": "",
+      "choices": [
+        "A lever",
+        "A pulley",
+        "An inclined plane",
+        "A wedge"
+      ],
+      "correct": "An inclined plane",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-upper.simple-machine.pulley",
+      "tier": "T",
+      "skills": [
+        "simple-machine"
+      ],
+      "type": "world",
+      "spoken": "Which simple machine uses a rope over a wheel to raise a flag?",
+      "symbolic": "",
+      "choices": [
+        "A pulley",
+        "A lever",
+        "A screw",
+        "A wedge"
+      ],
+      "correct": "A pulley",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-upper.human-body-systems",
+      "tier": "T",
+      "skills": [
+        "human-body-systems"
+      ],
+      "type": "world",
+      "spoken": "Which body system carries blood around the body?",
+      "symbolic": "",
+      "choices": [
+        "The digestive system",
+        "The respiratory system",
+        "The circulatory system",
+        "The nervous system"
+      ],
+      "correct": "The circulatory system",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

@@ -66,6 +66,12 @@ public class CurriculumSyncTest {
         // No installed copy yet (localVersion 0) → still pull even if APK has it
         Assert.isTrue(CurriculumPackSelect.needsInstall(
                 7, "sha", 0, "", "https://quizgate.app/p.qgpack"), "first install");
+        Assert.isTrue(CurriculumPackSelect.needsInstall(
+                7, "sha", 7, "sha", "https://quizgate.app/p.qgpack", "media2", "media1"),
+                "media sha change");
+        Assert.isTrue(!CurriculumPackSelect.needsInstall(
+                7, "sha", 7, "sha", "https://quizgate.app/p.qgpack", "media1", "media1"),
+                "same media sha");
     }
 
     private static CurriculumPack pack(int version, String sha) {

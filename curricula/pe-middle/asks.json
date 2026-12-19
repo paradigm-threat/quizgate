@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "pe-middle",
+  "pack_version": 1,
+  "pack_title": "PE and safety: Middle school",
+  "content_sha256": "eb71a20a11165d4a8c4b09862d70de5d403232c13a6b89dce00e49d9535c8f2c",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"6d04c429b657a77c","question_id":"pe-middle.fitt","level":0,"format":"choice","spoken":"In the FITT principle, which part tells you how often you exercise?","display_symbolic":"","correct_choice":"Frequency","shown_token":"Frequency","choices":["Intensity","Frequency","Time","Type"]},
+    {"config_id":"d8f5883f056c5c43","question_id":"pe-middle.invasion","level":1,"format":"choice","spoken":"What do teams try to do in invasion games such as soccer?","display_symbolic":"","correct_choice":"Move into the other team's area to score","shown_token":"Move into the other team's area to score","choices":["Hit a ball over a net","Hit a stationary target","Move into the other team's area to score","Strike a ball and run the bases"]},
+    {"config_id":"5811d59793cc7694","question_id":"pe-middle.striking","level":0,"format":"choice","spoken":"Which is a striking and fielding game?","display_symbolic":"","correct_choice":"Softball","shown_token":"Softball","choices":["Basketball","Volleyball","Bowling","Softball"]},
+    {"config_id":"66f7ea2a97b6d8ff","question_id":"pe-middle.training-zones","level":2,"format":"choice","spoken":"Which talk-test result usually matches moderate effort?","display_symbolic":"","correct_choice":"Talking is possible, and singing is difficult","shown_token":"Talking is possible, and singing is difficult","choices":["Talking is possible, and singing is difficult","Speaking more than a few words requires a breath","Talking and singing both feel easy"]},
+    {"config_id":"3be538e3eeaef24a","question_id":"pe-middle.injury-rice","level":2,"format":"choice","spoken":"What does the C in the first-aid acronym RICE stand for?","display_symbolic":"","correct_choice":"Compression","shown_token":"Compression","choices":["Circulation","Compression","Coordination","Concentration"]},
+    {"config_id":"630bc822d57e0b45","question_id":"pe-middle.concussion","level":1,"format":"choice","spoken":"Which organ is injured in a concussion?","display_symbolic":"","correct_choice":"Brain","shown_token":"Brain","choices":["Heart","Lung","Brain","Stomach"]},
+    {"config_id":"f194fc5639a54746","question_id":"pe-middle.fair-play","level":3,"format":"choice","spoken":"You touched the ball last before it went out. What shows fair play when the referee asks?","display_symbolic":"","correct_choice":"Say you touched it last","shown_token":"Say you touched it last","choices":["Say it came off the other team","Wait for a teammate to answer for you","Ask the referee to restart play","Say you touched it last"]},
+    {"config_id":"ce8346d6fec0120a","question_id":"pe-middle.lifelong","level":3,"format":"choice","spoken":"Which activity can you do regularly for fitness without a team or sports equipment?","display_symbolic":"","correct_choice":"Brisk walking","shown_token":"Brisk walking","choices":["Brisk walking","Playing doubles tennis","Joining a softball league","Playing in a volleyball match"]}
+  ]
+}

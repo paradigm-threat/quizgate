@@ -1,0 +1,205 @@
+{
+  "id": "ela-late-high",
+  "title": "Reading and language: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Reading and language: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "ela-late-high.satire",
+      "tier": "T",
+      "skills": [
+        "satire"
+      ],
+      "type": "world",
+      "spoken": "Which technique uses ridicule to expose flaws in a person, institution, or society?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Satire",
+        "Allegory",
+        "Foreshadowing",
+        "Suspense"
+      ],
+      "correct": "Satire",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-late-high.allusion",
+      "tier": "T",
+      "skills": [
+        "allusion"
+      ],
+      "type": "world",
+      "spoken": "A writer calls a risky decision 'opening Pandora\u2019s box.' What device is this reference to a myth?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Imagery",
+        "Allusion",
+        "Alliteration",
+        "Personification"
+      ],
+      "correct": "Allusion",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-late-high.synthesis",
+      "tier": "T",
+      "skills": [
+        "synthesis"
+      ],
+      "type": "world",
+      "spoken": "Two studies agree on a trend but suggest different causes. Which action best synthesizes them?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Summarize the first study by itself",
+        "List both studies in a bibliography",
+        "Explain where the findings agree and how the explanations differ",
+        "Quote each study\u2019s conclusion without commentary"
+      ],
+      "correct": "Explain where the findings agree and how the explanations differ",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-late-high.rhetorical-analysis",
+      "tier": "T",
+      "skills": [
+        "rhetorical-analysis"
+      ],
+      "type": "world",
+      "spoken": "Which question would guide a rhetorical analysis of a speech?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "What happened the day after the speech?",
+        "Which events does the speech describe?",
+        "What is the speaker\u2019s main claim?",
+        "How does repetition emphasize the speaker\u2019s claim?"
+      ],
+      "correct": "How does repetition emphasize the speaker\u2019s claim?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-late-high.research-question",
+      "tier": "T",
+      "skills": [
+        "research-question"
+      ],
+      "type": "world",
+      "spoken": "Which question is focused enough for a short research paper?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How did staggered start times affect attendance at local high schools?",
+        "How has education changed throughout history?",
+        "What are all the causes of student absences?",
+        "How can schools solve every scheduling problem?"
+      ],
+      "correct": "How did staggered start times affect attendance at local high schools?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-late-high.voice",
+      "tier": "T",
+      "skills": [
+        "voice"
+      ],
+      "type": "world",
+      "spoken": "Which pair of features most directly shapes an author\u2019s voice?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Setting and timeline",
+        "Word choice and sentence rhythm",
+        "Plot and pacing",
+        "Point of view and chronology"
+      ],
+      "correct": "Word choice and sentence rhythm",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-late-high.logical-fallacy",
+      "tier": "T",
+      "skills": [
+        "logical-fallacy"
+      ],
+      "type": "world",
+      "spoken": "A speaker dismisses a proposal by insulting its author. Which fallacy is this?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "False dilemma",
+        "Hasty generalization",
+        "Ad hominem",
+        "Slippery slope"
+      ],
+      "correct": "Ad hominem",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-late-high.revision",
+      "tier": "T",
+      "skills": [
+        "revision"
+      ],
+      "type": "world",
+      "spoken": "Which change revises the argument of a draft?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Fixing a comma splice",
+        "Correcting a misspelled name",
+        "Making verb tenses consistent",
+        "Reordering paragraphs so the evidence supports the claim"
+      ],
+      "correct": "Reordering paragraphs so the evidence supports the claim",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

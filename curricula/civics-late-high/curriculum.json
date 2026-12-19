@@ -1,0 +1,228 @@
+{
+  "id": "civics-late-high",
+  "title": "Civics and economics: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Civics and economics: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "civics-late-high.judicial-review",
+      "tier": "T",
+      "skills": [
+        "judicial-review"
+      ],
+      "type": "world",
+      "spoken": "What lets U.S. courts decide whether a law violates the Constitution?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "judicial review",
+        "executive privilege",
+        "legislative oversight",
+        "jury deliberation"
+      ],
+      "correct": "judicial review",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-late-high.federal-budget",
+      "tier": "T",
+      "skills": [
+        "federal-budget"
+      ],
+      "type": "world",
+      "spoken": "What occurs when U.S. federal spending exceeds revenue in a fiscal year?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a budget deficit",
+        "a budget surplus",
+        "a balanced budget",
+        "a trade deficit"
+      ],
+      "correct": "a budget deficit",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-late-high.comparative-gov",
+      "tier": "T",
+      "skills": [
+        "comparative-gov"
+      ],
+      "type": "world",
+      "spoken": "Which feature helps distinguish a democracy from an authoritarian system?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Voters can replace leaders in competitive elections.",
+        "Leaders routinely issue executive orders.",
+        "A national legislature debates the budget.",
+        "The government maintains a civil service."
+      ],
+      "correct": "Voters can replace leaders in competitive elections.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-late-high.foreign-policy",
+      "tier": "T",
+      "skills": [
+        "foreign-policy"
+      ],
+      "type": "world",
+      "spoken": "What is it called when governments negotiate to resolve an international dispute?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "diplomacy",
+        "protectionism",
+        "isolationism",
+        "deterrence"
+      ],
+      "correct": "diplomacy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-late-high.civil-rights-law",
+      "tier": "T",
+      "skills": [
+        "civil-rights-law"
+      ],
+      "type": "world",
+      "spoken": "Which law made it illegal for covered U.S. employers to discriminate based on race?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Civil Rights Act of 1964",
+        "Voting Rights Act of 1965",
+        "Fair Housing Act of 1968",
+        "National Labor Relations Act"
+      ],
+      "correct": "Civil Rights Act of 1964",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-late-high.macro-indicators",
+      "tier": "T",
+      "skills": [
+        "macro-indicators"
+      ],
+      "type": "world",
+      "spoken": "Which term means a sustained rise in the overall price level?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "inflation",
+        "deflation",
+        "recession",
+        "economic growth"
+      ],
+      "correct": "inflation",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-late-high.macro-indicators-unemployment",
+      "tier": "T",
+      "skills": [
+        "macro-indicators"
+      ],
+      "type": "world",
+      "spoken": "Which group is counted as unemployed in the standard unemployment rate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "people without jobs who are looking for work",
+        "everyone without a job",
+        "everyone who is out of school",
+        "people who work part-time"
+      ],
+      "correct": "people without jobs who are looking for work",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-late-high.public-goods",
+      "tier": "T",
+      "skills": [
+        "public-goods"
+      ],
+      "type": "world",
+      "spoken": "Which is a standard example of a public good in economics?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "national defense",
+        "a subscription streaming service",
+        "a fishery open to all",
+        "a seat on a bus"
+      ],
+      "correct": "national defense",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-late-high.civic-participation",
+      "tier": "T",
+      "skills": [
+        "civic-participation"
+      ],
+      "type": "world",
+      "spoken": "How can residents speak to their city council about a proposed ordinance?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Speak during public comment.",
+        "Request a copy of the meeting minutes.",
+        "Read the council agenda.",
+        "Renew a city parking permit."
+      ],
+      "correct": "Speak during public comment.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

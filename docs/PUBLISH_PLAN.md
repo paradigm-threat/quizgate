@@ -26,6 +26,12 @@ Do these before any Play upload. Everything else can follow.
    - Onboarding → grants one at a time → Arm → scheduled lock → unlock → no stacked second lock → screen-off pending → wake quiz.
    - Never Force stop (clears Accessibility on some Samsung One UI versions).
 
+4. **Age-18 topic catalog (content gate)**
+   - Play upload waits until the preliminary ages 1–18 ladder is in the repo: [`curricula/catalog.json`](../curricula/catalog.json) plus packs that cover every listed obvious school topic with at least one short ask.
+   - Packs stay recall checks for public-school competitiveness and standardized-test readiness. They are **testing · preliminary AI-generated templates**, not a finished curriculum.
+   - Required before upload: catalog complete for the wide subject set, every listed topic has an ask, packs validate, AI-template labels live, pack media sync works, public browse updated, docs state the school/test-readiness goal without claiming a finished curriculum.
+   - Keep keystore / AAB / targetSdk work listed, but **do not upload to Play until this content gate is checked**. Internal sideload QA can continue.
+
 Sideload from GitHub Actions can continue during this work. That is how we QA today.
 
 ---
@@ -106,7 +112,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 - [ ] Full description mentions optional Parent Admin / MCP **without** implying device remote control.
 - [ ] Accessibility declaration from [`PLAY_STORE.md`](PLAY_STORE.md) §7 pasted into Console.
 - [ ] Sensitive-permission notes for exact alarm, overlay, FSI, usage access, optional photos.
-- [ ] Target audience includes children (5–8) → **Families policy**.
+- [ ] Target audience includes children (about 1–18; Families policy). Listing copy must not claim a finished curriculum.
 - [ ] IARC questionnaire completed.
 - [ ] Ads: **No**. IAP: **None**.
 - [ ] Graphics: icon 512, feature 1024×500, ≥2 screenshots. Recapture tablet frames if UI changed. Add **phone portraits** before phone-primary production.
@@ -118,6 +124,17 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 - [ ] Privacy last-updated date matches sharing/MCP behavior.
 - [ ] https://admin.quizgate.app — current UI is acceptable for closed test; redesign is not a gate.
 - [ ] https://api.quizgate.app — OTP SMTP configured on pub1; MCP health public.
+
+### F. Curriculum content gate (blocks Play upload)
+
+- [ ] Topic catalog complete for obvious school subjects through age 18 ([`curricula/catalog.json`](../curricula/catalog.json)).
+- [ ] Every listed topic has at least one short ask.
+- [ ] Packs validate (`validate_packs.py`, `validate_catalog.py`, ask clarity/golden).
+- [ ] AI-template / testing labels live on manifests, browse, pedagogy, listing copy, and Parent Admin.
+- [ ] Pack media sync works (`.qgpack` includes `media/`; device loads pack WebP; browse shows prompt images).
+- [ ] Public browse updated for the full ladder.
+- [ ] Docs state the school/test-readiness goal without claiming a finished curriculum.
+- [ ] Do **not** upload to Play until this section is checked. Sideload QA may continue.
 
 ---
 

@@ -1,0 +1,205 @@
+{
+  "id": "civics-early-high",
+  "title": "Civics and economics: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Civics and economics: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "civics-early-high.declaration",
+      "tier": "T",
+      "skills": [
+        "declaration"
+      ],
+      "type": "world",
+      "spoken": "What did the Declaration of Independence announce?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The colonies were leaving British rule",
+        "The states were adopting the Constitution",
+        "The colonies were joining Canada",
+        "The states were ratifying the Bill of Rights"
+      ],
+      "correct": "The colonies were leaving British rule",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-early-high.articles-preamble",
+      "tier": "T",
+      "skills": [
+        "articles-preamble"
+      ],
+      "type": "world",
+      "spoken": "Which phrase opens the Preamble to the U.S. Constitution?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A more perfect Union",
+        "We the People",
+        "All men are created equal",
+        "In Congress assembled"
+      ],
+      "correct": "We the People",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-early-high.electoral",
+      "tier": "T",
+      "skills": [
+        "electoral"
+      ],
+      "type": "world",
+      "spoken": "Who casts the formal votes that normally elect the U.S. president?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Members of the Senate",
+        "State governors",
+        "Members of the Electoral College",
+        "Supreme Court justices"
+      ],
+      "correct": "Members of the Electoral College",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-early-high.interest-groups",
+      "tier": "T",
+      "skills": [
+        "interest-groups"
+      ],
+      "type": "world",
+      "spoken": "What is a main goal of an interest group?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "To count election ballots",
+        "To nominate a party's candidates",
+        "To rule on court cases",
+        "To influence public policy"
+      ],
+      "correct": "To influence public policy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-early-high.fiscal-monetary",
+      "tier": "T",
+      "skills": [
+        "fiscal-monetary"
+      ],
+      "type": "world",
+      "spoken": "Which action is an example of fiscal policy?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Congress changes federal tax rates",
+        "The Federal Reserve raises its policy interest rate",
+        "The Federal Reserve buys government bonds",
+        "A bank raises its savings account rate"
+      ],
+      "correct": "Congress changes federal tax rates",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-early-high.gdp",
+      "tier": "T",
+      "skills": [
+        "gdp"
+      ],
+      "type": "world",
+      "spoken": "Which production does a country's gross domestic product count?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Everything its citizens produce abroad",
+        "Final goods and services produced within its borders",
+        "Final goods and services it imports",
+        "Only goods and services it exports"
+      ],
+      "correct": "Final goods and services produced within its borders",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-early-high.trade",
+      "tier": "T",
+      "skills": [
+        "trade"
+      ],
+      "type": "world",
+      "spoken": "What gives a country a comparative advantage in producing a good?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It sells the good at a higher price",
+        "It has a larger population",
+        "It gives up less other output to make the good",
+        "It imports more of the good"
+      ],
+      "correct": "It gives up less other output to make the good",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-early-high.civil-liberties",
+      "tier": "T",
+      "skills": [
+        "civil-liberties"
+      ],
+      "type": "world",
+      "spoken": "Which protection generally requires the government to follow fair procedures before taking someone's property?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Freedom of speech",
+        "Freedom of religion",
+        "The right to petition",
+        "Due process"
+      ],
+      "correct": "Due process",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

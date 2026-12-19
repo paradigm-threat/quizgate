@@ -1,0 +1,205 @@
+{
+  "id": "health-upper",
+  "title": "Health: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Health: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "health-upper.nutrition-label",
+      "tier": "T",
+      "skills": [
+        "nutrition-label"
+      ],
+      "type": "world",
+      "spoken": "Which part of a Nutrition Facts label tells you how much food counts as one serving?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Total sugars",
+        "Serving size",
+        "Calories",
+        "Sodium"
+      ],
+      "correct": "Serving size",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-upper.puberty-intro",
+      "tier": "T",
+      "skills": [
+        "puberty-intro"
+      ],
+      "type": "world",
+      "spoken": "What is a growth spurt during puberty?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A time when you feel hungrier",
+        "A time when you sleep longer",
+        "A time when you grow taller quickly",
+        "A time when you get faster at running"
+      ],
+      "correct": "A time when you grow taller quickly",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-upper.first-aid",
+      "tier": "T",
+      "skills": [
+        "first-aid"
+      ],
+      "type": "world",
+      "spoken": "What can cover a small cut after it has been cleaned?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A clean bandage",
+        "A thermometer",
+        "A pair of tweezers",
+        "An ice pack"
+      ],
+      "correct": "A clean bandage",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-upper.medicine-safety",
+      "tier": "T",
+      "skills": [
+        "medicine-safety"
+      ],
+      "type": "world",
+      "spoken": "You find a pill that looks like candy. What should you do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Put it with your snacks",
+        "Offer it to a friend",
+        "Taste it to see what it is",
+        "Leave it alone and tell a trusted adult"
+      ],
+      "correct": "Leave it alone and tell a trusted adult",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-upper.internet-safety",
+      "tier": "T",
+      "skills": [
+        "internet-safety"
+      ],
+      "type": "world",
+      "spoken": "Which information should you keep private in a public game chat?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Your favorite color",
+        "Your home address",
+        "Your favorite animal",
+        "Your game score"
+      ],
+      "correct": "Your home address",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-upper.bullying",
+      "tier": "T",
+      "skills": [
+        "bullying"
+      ],
+      "type": "world",
+      "spoken": "You see someone being bullied at recess. Who can you tell to get help?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The child doing the bullying",
+        "A stranger in an online game",
+        "A teacher you trust",
+        "Nobody until it happens to you"
+      ],
+      "correct": "A teacher you trust",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-upper.sun-safety",
+      "tier": "T",
+      "skills": [
+        "sun-safety"
+      ],
+      "type": "world",
+      "spoken": "What kind of rays from the sun does sunscreen help block?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Radio waves",
+        "Ultraviolet rays",
+        "X-rays",
+        "Microwaves"
+      ],
+      "correct": "Ultraviolet rays",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-upper.water",
+      "tier": "T",
+      "skills": [
+        "water"
+      ],
+      "type": "world",
+      "spoken": "Which drink rehydrates you after active play without added sugar or caffeine?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Regular cola",
+        "Sweetened iced tea",
+        "Fruit punch with added sugar",
+        "Plain water"
+      ],
+      "correct": "Plain water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    }
+  ]
+}

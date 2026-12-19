@@ -1,0 +1,17 @@
+{
+  "id": "music-early",
+  "title": "Music: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 64,
+  "next": "music-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short music questions for ages 5\u20138 about keeping a beat, singing, listening, and more.",
+  "contentSha256": "ceb298c262846ea5e04884c2c1bd908c70c21ce0c4de29674f05b150adf1cf33",
+  "sizeBytes": 4251
+}

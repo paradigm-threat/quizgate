@@ -1,7 +1,7 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "basic-math",
-  "pack_version": 10,
+  "pack_version": 11,
   "pack_title": "Basic Math",
   "content_sha256": "74f6dc3f53c9d7e64c4bb7b5666e7443c27bf505da56e76ea0310a35557d3edb",
   "ask_count": 796,

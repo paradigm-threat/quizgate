@@ -1,0 +1,19 @@
+{
+  "id": "social-early",
+  "title": "Social studies and geography: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 44,
+  "next": "social-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Recall maps, directions, community life, and more.",
+  "contentSha256": "b5554ee710b25198f5c30d5ec43ecc151f96e1160528f2a3251c98240868d7e0",
+  "sizeBytes": 4761,
+  "mediaSha256": "a4fcd3a852421aabea3015cfe889c8f96c351ebcce5218365cc60e99d14162ee",
+  "mediaSizeBytes": 1182
+}

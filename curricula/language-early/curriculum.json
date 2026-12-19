@@ -1,0 +1,849 @@
+{
+  "id": "language-early",
+  "title": "World languages: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "World languages: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "language-early.hello",
+      "tier": "T",
+      "skills": [
+        "hello"
+      ],
+      "type": "world",
+      "spoken": "How do you say hello in Spanish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hola",
+        "adi\u00f3s",
+        "gracias",
+        "por favor"
+      ],
+      "correct": "hola",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.hello-good-morning",
+      "tier": "T",
+      "skills": [
+        "hello"
+      ],
+      "type": "world",
+      "spoken": "What does 'buenos d\u00edas' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "good morning",
+        "good night",
+        "goodbye",
+        "thank you"
+      ],
+      "correct": "good morning",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10-one",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'uno' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'dos' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "10"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10-three",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'tres' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10-four",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'cuatro' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10-five",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'cinco' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "3",
+        "4",
+        "6"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early.numbers-10-six",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'seis' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct": "6",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.numbers-10-seven",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'siete' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "correct": "7",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.numbers-10-eight",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'ocho' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "8",
+        "6",
+        "7",
+        "9"
+      ],
+      "correct": "8",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.numbers-10-nine",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'nueve' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "9",
+        "7",
+        "8",
+        "10"
+      ],
+      "correct": "9",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.numbers-10-ten",
+      "tier": "T",
+      "skills": [
+        "numbers-10"
+      ],
+      "type": "world",
+      "spoken": "What does 'diez' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "10",
+        "7",
+        "8",
+        "9"
+      ],
+      "correct": "10",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.colors",
+      "tier": "T",
+      "skills": [
+        "colors"
+      ],
+      "type": "world",
+      "spoken": "What does 'rojo' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "correct": "red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.colors-blue",
+      "tier": "T",
+      "skills": [
+        "colors"
+      ],
+      "type": "world",
+      "spoken": "What does 'azul' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "blue",
+        "red",
+        "green",
+        "yellow"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.colors-green",
+      "tier": "T",
+      "skills": [
+        "colors"
+      ],
+      "type": "world",
+      "spoken": "What does 'verde' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "green",
+        "red",
+        "blue",
+        "yellow"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.family",
+      "tier": "T",
+      "skills": [
+        "family"
+      ],
+      "type": "world",
+      "spoken": "What does 'madre' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "mother",
+        "father",
+        "sister",
+        "brother"
+      ],
+      "correct": "mother",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.family-father",
+      "tier": "T",
+      "skills": [
+        "family"
+      ],
+      "type": "world",
+      "spoken": "What does 'padre' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "father",
+        "mother",
+        "sister",
+        "brother"
+      ],
+      "correct": "father",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early.colors-yellow",
+      "tier": "T",
+      "skills": [
+        "colors"
+      ],
+      "type": "world",
+      "spoken": "What does 'amarillo' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "yellow",
+        "red",
+        "blue",
+        "green"
+      ],
+      "correct": "yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.family-sister",
+      "tier": "T",
+      "skills": [
+        "family"
+      ],
+      "type": "world",
+      "spoken": "What does 'hermana' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "sister",
+        "mother",
+        "father",
+        "brother"
+      ],
+      "correct": "sister",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.family-brother",
+      "tier": "T",
+      "skills": [
+        "family"
+      ],
+      "type": "world",
+      "spoken": "What does 'hermano' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "brother",
+        "mother",
+        "father",
+        "sister"
+      ],
+      "correct": "brother",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.please-thanks",
+      "tier": "T",
+      "skills": [
+        "please-thanks"
+      ],
+      "type": "world",
+      "spoken": "What does 'gracias' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "thank you",
+        "please",
+        "hello",
+        "goodbye"
+      ],
+      "correct": "thank you",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.please-thanks-please",
+      "tier": "T",
+      "skills": [
+        "please-thanks"
+      ],
+      "type": "world",
+      "spoken": "What does 'por favor' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "please",
+        "thank you",
+        "hello",
+        "goodbye"
+      ],
+      "correct": "please",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.animals",
+      "tier": "T",
+      "skills": [
+        "animals"
+      ],
+      "type": "world",
+      "spoken": "What does 'gato' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cat",
+        "dog",
+        "bird",
+        "fish"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.animals-dog",
+      "tier": "T",
+      "skills": [
+        "animals"
+      ],
+      "type": "world",
+      "spoken": "What does 'perro' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "cat",
+        "bird",
+        "fish"
+      ],
+      "correct": "dog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.animals-fish",
+      "tier": "T",
+      "skills": [
+        "animals"
+      ],
+      "type": "world",
+      "spoken": "What does 'pez' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "fish",
+        "dog",
+        "cat",
+        "bird"
+      ],
+      "correct": "fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.animals-bird",
+      "tier": "T",
+      "skills": [
+        "animals"
+      ],
+      "type": "world",
+      "spoken": "What does 'p\u00e1jaro' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "bird",
+        "dog",
+        "cat",
+        "fish"
+      ],
+      "correct": "bird",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early.days",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'lunes' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Monday",
+        "Sunday",
+        "Friday",
+        "Saturday"
+      ],
+      "correct": "Monday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-tuesday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'martes' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tuesday",
+        "Monday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "correct": "Tuesday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-wednesday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'mi\u00e9rcoles' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Wednesday",
+        "Monday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "correct": "Wednesday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-thursday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'jueves' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Thursday",
+        "Tuesday",
+        "Wednesday",
+        "Friday"
+      ],
+      "correct": "Thursday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-friday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'viernes' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Friday",
+        "Thursday",
+        "Saturday",
+        "Sunday"
+      ],
+      "correct": "Friday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-saturday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 's\u00e1bado' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Saturday",
+        "Friday",
+        "Sunday",
+        "Monday"
+      ],
+      "correct": "Saturday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.days-sunday",
+      "tier": "T",
+      "skills": [
+        "days"
+      ],
+      "type": "world",
+      "spoken": "What does 'domingo' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Sunday",
+        "Monday",
+        "Friday",
+        "Saturday"
+      ],
+      "correct": "Sunday",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.classroom",
+      "tier": "T",
+      "skills": [
+        "classroom"
+      ],
+      "type": "world",
+      "spoken": "What does 'libro' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "book",
+        "pencil",
+        "desk",
+        "door"
+      ],
+      "correct": "book",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.classroom-pencil",
+      "tier": "T",
+      "skills": [
+        "classroom"
+      ],
+      "type": "world",
+      "spoken": "What does 'l\u00e1piz' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "pencil",
+        "book",
+        "desk",
+        "door"
+      ],
+      "correct": "pencil",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early.classroom-door",
+      "tier": "T",
+      "skills": [
+        "classroom"
+      ],
+      "type": "world",
+      "spoken": "What does 'puerta' mean in English?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "door",
+        "book",
+        "pencil",
+        "desk"
+      ],
+      "correct": "door",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

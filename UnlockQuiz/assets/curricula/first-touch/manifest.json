@@ -4,10 +4,14 @@
   "ageMin": 1,
   "ageMax": 3,
   "difficultyRank": 1,
+  "next": "early-ready",
+  "prev": null,
   "locale": "en",
-  "version": 2,
+  "version": 3,
   "minAppVersion": 1,
-  "description": "Ages 1\u20133 picture taps: match-same, colors, shapes, animals, count 1\u20133, big/little. No reading gate; no letter/number pad. Requires picture-choice UI.",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 1\u20133 picture taps: match-same, colors, shapes, animals, count 1\u20133, big/little. No reading gate; no letter/number pad. Requires picture-choice UI.",
   "contentSha256": "ce935d0a55975f38791d5a2bbb3d8d3118fe86fb29c22d1db8b868e88cbad0e9",
-  "sizeBytes": 13219
+  "sizeBytes": 13219,
+  "status": "testing",
+  "bundled": true
 }

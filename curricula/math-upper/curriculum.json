@@ -1,0 +1,302 @@
+{
+  "id": "math-upper",
+  "title": "Math: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Math: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "math-upper.place-value-1000",
+      "tier": "T",
+      "skills": [
+        "place-value-1000"
+      ],
+      "type": "world",
+      "spoken": "Which digit is in the hundreds place in 647?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "6",
+        "7",
+        "0"
+      ],
+      "correct": "6",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-upper.mult-facts",
+      "tier": "T",
+      "skills": [
+        "mult-facts"
+      ],
+      "type": "math",
+      "spoken": "What is 4 times 6?",
+      "symbolic": "4 \u00d7 6 = _",
+      "promptMedia": null,
+      "choices": [
+        "20",
+        "10",
+        "24",
+        "28"
+      ],
+      "correct": "24",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-upper.fractions-intro",
+      "tier": "T",
+      "skills": [
+        "fractions-intro"
+      ],
+      "type": "world",
+      "spoken": "What fraction is one of eight equal parts?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1/4",
+        "1/6",
+        "8/1",
+        "1/8"
+      ],
+      "correct": "1/8",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-upper.multi-digit-add",
+      "tier": "T",
+      "skills": [
+        "multi-digit-add"
+      ],
+      "type": "math",
+      "spoken": "What is 268 plus 145?",
+      "symbolic": "268 + 145 = _",
+      "promptMedia": null,
+      "choices": [
+        "403",
+        "413",
+        "423",
+        "313"
+      ],
+      "correct": "413",
+      "formats": [
+        "choice",
+        "equation"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-upper.div-facts",
+      "tier": "T",
+      "skills": [
+        "div-facts"
+      ],
+      "type": "math",
+      "spoken": "What is 54 divided by 6?",
+      "symbolic": "54 \u00f7 6 = _",
+      "promptMedia": null,
+      "choices": [
+        "9",
+        "7",
+        "8",
+        "6"
+      ],
+      "correct": "9",
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-upper.fractions-intro-shaded",
+      "tier": "T",
+      "skills": [
+        "fractions-intro"
+      ],
+      "type": "world",
+      "spoken": "A shape has seven equal parts, and three are shaded. What fraction is shaded?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4/7",
+        "3/4",
+        "3/7",
+        "7/3"
+      ],
+      "correct": "3/7",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-upper.multi-digit-subtract",
+      "tier": "T",
+      "skills": [
+        "multi-digit-add"
+      ],
+      "type": "math",
+      "spoken": "What is 504 minus 278?",
+      "symbolic": "504 \u2212 278 = _",
+      "promptMedia": null,
+      "choices": [
+        "236",
+        "326",
+        "274",
+        "226"
+      ],
+      "correct": "226",
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-upper.perimeter",
+      "tier": "T",
+      "skills": [
+        "perimeter"
+      ],
+      "type": "world",
+      "spoken": "A rectangle is 7 cm long and 4 cm wide. What is its perimeter?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "11 cm",
+        "22 cm",
+        "28 cm",
+        "18 cm"
+      ],
+      "correct": "22 cm",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-upper.area-rect",
+      "tier": "T",
+      "skills": [
+        "area-rect"
+      ],
+      "type": "world",
+      "spoken": "A rectangle is 8 cm long and 5 cm wide. What is its area?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "13 cm\u00b2",
+        "26 cm\u00b2",
+        "40 cm\u00b2",
+        "35 cm\u00b2"
+      ],
+      "correct": "40 cm\u00b2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-upper.perimeter-missing-width",
+      "tier": "T",
+      "skills": [
+        "perimeter"
+      ],
+      "type": "world",
+      "spoken": "A rectangle has a perimeter of 24 meters and a length of 8 meters. How wide is it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4 meters",
+        "8 meters",
+        "12 meters",
+        "16 meters"
+      ],
+      "correct": "4 meters",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-upper.area-rect-missing-side",
+      "tier": "T",
+      "skills": [
+        "area-rect"
+      ],
+      "type": "world",
+      "spoken": "A rectangle has an area of 36 square meters and a width of 4 meters. How long is it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "6 meters",
+        "8 meters",
+        "12 meters",
+        "9 meters"
+      ],
+      "correct": "9 meters",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-upper.elapsed-time",
+      "tier": "T",
+      "skills": [
+        "elapsed-time"
+      ],
+      "type": "world",
+      "spoken": "A lesson starts at 9:45 and ends at 10:20 the same morning. How many minutes does it last?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "25 minutes",
+        "35 minutes",
+        "45 minutes",
+        "75 minutes"
+      ],
+      "correct": "35 minutes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "health-early",
+  "title": "Health: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 49,
+  "next": "health-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138. Health: Early grades.",
+  "contentSha256": "ae5bc82764bcd6f6d32a0fa570e885ba24bac56db7a48e5ddd6ece13d59b25c2",
+  "sizeBytes": 4331
+}

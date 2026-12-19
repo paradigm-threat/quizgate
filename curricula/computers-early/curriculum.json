@@ -1,0 +1,373 @@
+{
+  "id": "computers-early",
+  "title": "Computer basics: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Computer basics: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "computers-early.parts",
+      "tier": "T",
+      "skills": [
+        "parts"
+      ],
+      "type": "world",
+      "spoken": "Which computer part has keys for typing?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Screen",
+        "Keyboard",
+        "Speaker"
+      ],
+      "correct": "Keyboard",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early.parts.screen",
+      "tier": "T",
+      "skills": [
+        "parts"
+      ],
+      "type": "world",
+      "spoken": "Which computer part shows pictures and words?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Screen",
+        "Mouse",
+        "Keyboard"
+      ],
+      "correct": "Screen",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early.mouse",
+      "tier": "T",
+      "skills": [
+        "mouse"
+      ],
+      "type": "world",
+      "spoken": "What moves on the screen when you move the mouse?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The pointer",
+        "The keyboard",
+        "The mouse buttons"
+      ],
+      "correct": "The pointer",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early.mouse.click",
+      "tier": "T",
+      "skills": [
+        "mouse"
+      ],
+      "type": "world",
+      "spoken": "How do you click with a mouse?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Move the mouse across the desk",
+        "Press a key on the keyboard",
+        "Press a mouse button"
+      ],
+      "correct": "Press a mouse button",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early.hardware-software",
+      "tier": "T",
+      "skills": [
+        "hardware-software"
+      ],
+      "type": "world",
+      "spoken": "A drawing app is an example of what?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Hardware",
+        "Software",
+        "A computer cable"
+      ],
+      "correct": "Software",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early.hardware-software.hardware",
+      "tier": "T",
+      "skills": [
+        "hardware-software"
+      ],
+      "type": "world",
+      "spoken": "Which one is hardware you can touch?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A drawing app",
+        "A keyboard",
+        "A video game app"
+      ],
+      "correct": "A keyboard",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early.save",
+      "tier": "T",
+      "skills": [
+        "save"
+      ],
+      "type": "world",
+      "spoken": "Which command keeps your drawing so you can open it later?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Print",
+        "Save",
+        "Undo"
+      ],
+      "correct": "Save",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early.save.changes",
+      "tier": "T",
+      "skills": [
+        "save"
+      ],
+      "type": "world",
+      "spoken": "You add a tree to your drawing. What should you do to keep the change?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Undo the change",
+        "Start a new drawing",
+        "Save the drawing again"
+      ],
+      "correct": "Save the drawing again",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early.icons",
+      "tier": "T",
+      "skills": [
+        "icons"
+      ],
+      "type": "world",
+      "spoken": "What do we call the small picture you tap to open an app?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A password",
+        "An icon",
+        "A pointer"
+      ],
+      "correct": "An icon",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early.icons.open",
+      "tier": "T",
+      "skills": [
+        "icons"
+      ],
+      "type": "world",
+      "spoken": "Which icon would you tap to open the camera app?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A picture of a speaker",
+        "A picture of a clock",
+        "A picture of a camera"
+      ],
+      "correct": "A picture of a camera",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early.internet-intro",
+      "tier": "T",
+      "skills": [
+        "internet-intro"
+      ],
+      "type": "world",
+      "spoken": "What does the internet connect?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Keys on a keyboard",
+        "Computers and other devices",
+        "Pages in a paper book"
+      ],
+      "correct": "Computers and other devices",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early.internet-intro.online",
+      "tier": "T",
+      "skills": [
+        "internet-intro"
+      ],
+      "type": "world",
+      "spoken": "Which activity uses the internet?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Typing on an unplugged keyboard",
+        "Drawing on paper",
+        "Watching a live video online"
+      ],
+      "correct": "Watching a live video online",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early.password",
+      "tier": "T",
+      "skills": [
+        "password"
+      ],
+      "type": "world",
+      "spoken": "Which should you keep private when you sign in?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The name of the app",
+        "Your password",
+        "The color of the screen"
+      ],
+      "correct": "Your password",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-early.password.purpose",
+      "tier": "T",
+      "skills": [
+        "password"
+      ],
+      "type": "world",
+      "spoken": "What is a password for?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Making the screen brighter",
+        "Turning up the sound",
+        "Helping keep your account safe"
+      ],
+      "correct": "Helping keep your account safe",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-early.screen-time",
+      "tier": "T",
+      "skills": [
+        "screen-time"
+      ],
+      "type": "world",
+      "spoken": "What's a good way to take a break from a screen?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Open a new app",
+        "Look away and stretch",
+        "Move closer to the screen"
+      ],
+      "correct": "Look away and stretch",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-early.screen-time.activity",
+      "tier": "T",
+      "skills": [
+        "screen-time"
+      ],
+      "type": "world",
+      "spoken": "Which activity gives you a break from screens?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Watching a video",
+        "Playing a tablet game",
+        "Taking a walk"
+      ],
+      "correct": "Taking a walk",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

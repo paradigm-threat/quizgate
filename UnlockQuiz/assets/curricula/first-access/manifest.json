@@ -4,10 +4,14 @@
   "ageMin": 5,
   "ageMax": 8,
   "difficultyRank": 10,
+  "next": "basic-math",
+  "prev": "early-ready",
   "locale": "en",
-  "version": 7,
+  "version": 8,
   "minAppVersion": 1,
-  "description": "Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only, plus type-this-number/letter echo asks from L0; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness.",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only, plus type-this-number/letter echo asks from L0; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness.",
   "contentSha256": "710ec82c2f6f25824dcbf8550037a954281872b3d41340e2ce26c77d5b001ab6",
-  "sizeBytes": 27277
+  "sizeBytes": 27277,
+  "status": "testing",
+  "bundled": true
 }

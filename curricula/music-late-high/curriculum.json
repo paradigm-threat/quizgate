@@ -1,0 +1,205 @@
+{
+  "id": "music-late-high",
+  "title": "Music: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Music: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "music-late-high.voice-leading",
+      "tier": "T",
+      "skills": [
+        "voice-leading"
+      ],
+      "type": "world",
+      "spoken": "What does voice leading describe as chords change?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How individual parts move from note to note",
+        "How the pulse shifts between measures",
+        "How instruments are grouped by family",
+        "How the overall tempo changes"
+      ],
+      "correct": "How individual parts move from note to note",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-late-high.modulation",
+      "tier": "T",
+      "skills": [
+        "modulation"
+      ],
+      "type": "world",
+      "spoken": "A piece starts in C major and settles into G major. What is this change called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Transposition",
+        "Modulation",
+        "Syncopation",
+        "Inversion"
+      ],
+      "correct": "Modulation",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-late-high.counterpoint",
+      "tier": "T",
+      "skills": [
+        "counterpoint"
+      ],
+      "type": "world",
+      "spoken": "Which texture is an example of counterpoint?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A melody played by two instruments in unison",
+        "A melody doubled an octave higher",
+        "Two independent melodies sounding together",
+        "One melody over a sustained pitch"
+      ],
+      "correct": "Two independent melodies sounding together",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-late-high.score-read",
+      "tier": "T",
+      "skills": [
+        "score-read"
+      ],
+      "type": "world",
+      "spoken": "Two notes line up vertically on different staves in a score. What does this usually indicate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "They start in the following measure",
+        "They start at the same time",
+        "They are played at the same pitch",
+        "They last for the same duration"
+      ],
+      "correct": "They start at the same time",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-late-high.music-tech",
+      "tier": "T",
+      "skills": [
+        "music-tech"
+      ],
+      "type": "world",
+      "spoken": "What does a MIDI Note On message tell a virtual instrument?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Which note to start and its velocity",
+        "Which recorded audio sample to export",
+        "How many beats are in the measure",
+        "Which audio effects to apply to the track"
+      ],
+      "correct": "Which note to start and its velocity",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-late-high.ethnomusicology",
+      "tier": "T",
+      "skills": [
+        "ethnomusicology"
+      ],
+      "type": "world",
+      "spoken": "Which question focuses on the cultural role of music?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How many beats are in each measure?",
+        "What is the range of the lead singer?",
+        "Which instruments share the melody?",
+        "Why do community members sing this song at weddings?"
+      ],
+      "correct": "Why do community members sing this song at weddings?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-late-high.copyright-music",
+      "tier": "T",
+      "skills": [
+        "copyright-music"
+      ],
+      "type": "world",
+      "spoken": "In music copyright, what does a sound recording refer to?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The written melody and lyrics",
+        "The notation used to print the score",
+        "A particular recorded performance",
+        "The title under which the song is released"
+      ],
+      "correct": "A particular recorded performance",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "music-late-high.aesthetics",
+      "tier": "T",
+      "skills": [
+        "aesthetics"
+      ],
+      "type": "world",
+      "spoken": "Which question is about musical aesthetics?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Which key is the passage in?",
+        "How does the performer make the passage sound mournful?",
+        "How many measures are in the passage?",
+        "Which instruments play in the passage?"
+      ],
+      "correct": "How does the performer make the passage sound mournful?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

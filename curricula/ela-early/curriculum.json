@@ -1,0 +1,294 @@
+{
+  "id": "ela-early",
+  "title": "Reading and language: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Reading and language: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "ela-early.phonics",
+      "tier": "T",
+      "skills": [
+        "phonics"
+      ],
+      "type": "world",
+      "spoken": "Which word starts with the same sound as sun?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "sock",
+        "map",
+        "fish"
+      ],
+      "correct": "sock",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early.phonics.short-a",
+      "tier": "T",
+      "skills": [
+        "phonics"
+      ],
+      "type": "world",
+      "spoken": "Which word has the same middle sound as cat?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "bed",
+        "cup",
+        "hat",
+        "sit"
+      ],
+      "correct": "hat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early.sight-words",
+      "tier": "T",
+      "skills": [
+        "sight-words"
+      ],
+      "type": "world",
+      "spoken": "Which word fits in the blank?",
+      "symbolic": "Look at _ moon.",
+      "promptMedia": null,
+      "choices": [
+        "is",
+        "the",
+        "she",
+        "of"
+      ],
+      "correct": "the",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early.sight-words.said",
+      "tier": "T",
+      "skills": [
+        "sight-words"
+      ],
+      "type": "world",
+      "spoken": "Which word fits in the blank?",
+      "symbolic": "She _ hello.",
+      "promptMedia": null,
+      "choices": [
+        "said",
+        "with",
+        "from",
+        "was"
+      ],
+      "correct": "said",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early.punctuation",
+      "tier": "T",
+      "skills": [
+        "punctuation"
+      ],
+      "type": "world",
+      "spoken": "Which mark belongs at the end of this question?",
+      "symbolic": "Where is my hat_",
+      "promptMedia": null,
+      "choices": [
+        ".",
+        "?",
+        "!",
+        ","
+      ],
+      "correct": "?",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early.punctuation.period",
+      "tier": "T",
+      "skills": [
+        "punctuation"
+      ],
+      "type": "world",
+      "spoken": "Which mark usually ends a sentence that tells a fact?",
+      "symbolic": "A frog can jump_",
+      "promptMedia": null,
+      "choices": [
+        ",",
+        "?",
+        ".",
+        "'"
+      ],
+      "correct": ".",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early.synonyms",
+      "tier": "T",
+      "skills": [
+        "synonyms"
+      ],
+      "type": "world",
+      "spoken": "Which word means almost the same as little?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "tall",
+        "fast",
+        "small",
+        "round"
+      ],
+      "correct": "small",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early.nouns-verbs",
+      "tier": "T",
+      "skills": [
+        "nouns-verbs"
+      ],
+      "type": "world",
+      "spoken": "Which word is a noun in this sentence?",
+      "symbolic": "A bird sings softly.",
+      "promptMedia": null,
+      "choices": [
+        "sings",
+        "softly",
+        "bird"
+      ],
+      "correct": "bird",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early.nouns-verbs.verb",
+      "tier": "T",
+      "skills": [
+        "nouns-verbs"
+      ],
+      "type": "world",
+      "spoken": "Which word tells what the dog does?",
+      "symbolic": "The dog runs fast.",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "runs",
+        "fast"
+      ],
+      "correct": "runs",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early.main-idea",
+      "tier": "T",
+      "skills": [
+        "main-idea"
+      ],
+      "type": "world",
+      "spoken": "Bees visit flowers to collect food and carry it home. What is this mostly about?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "what flowers look like",
+        "how bees find food",
+        "where bees sleep",
+        "how flowers grow"
+      ],
+      "correct": "how bees find food",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-early.context-clues",
+      "tier": "T",
+      "skills": [
+        "context-clues"
+      ],
+      "type": "world",
+      "spoken": "The towel was damp and left a wet spot on the chair. What does damp mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "soft",
+        "warm",
+        "a little wet",
+        "very clean"
+      ],
+      "correct": "a little wet",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-early.sequence",
+      "tier": "T",
+      "skills": [
+        "sequence"
+      ],
+      "type": "world",
+      "spoken": "Sam put on his socks before he put on his shoes. What did Sam do first?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Put on his shoes",
+        "Tied his shoes",
+        "Put on his socks"
+      ],
+      "correct": "Put on his socks",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

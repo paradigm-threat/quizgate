@@ -97,7 +97,7 @@ Also set:
 | Privacy policy | `https://quizgate.app/privacy` |
 | Ads | **No** |
 | Data safety | See draft in `LISTING_COPY.txt` — **update before Console submit**. Live privacy already describes optional **Share anonymous progress** (UUID, day rollups, parent-email hash). Compile kill-switch stays off; runtime opt-in can upload. Local diagnostics: [`TELEMETRY.md`](TELEMETRY.md) · [`DATA_PLANE.md`](DATA_PLANE.md). |
-| Target audience | Include children (e.g. 5–8); Families policy applies |
+| Target audience | Include children (about 1–18); Families policy applies. Listing copy must say packs are preliminary AI templates in testing, not a finished curriculum. |
 | Content rating | Complete IARC questionnaire (all “no” violence/sex/language/etc. for this app) |
 | News / COVID / Financial / Health | Not applicable |
 | Government apps | No |

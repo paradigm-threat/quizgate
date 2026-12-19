@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "health-early",
+  "pack_version": 1,
+  "pack_title": "Health: Early grades",
+  "content_sha256": "ae5bc82764bcd6f6d32a0fa570e885ba24bac56db7a48e5ddd6ece13d59b25c2",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"dc1b8eed8292ed48","question_id":"health-early.hygiene","level":0,"format":"choice","spoken":"What should you use to wash your hands?","display_symbolic":"","correct_choice":"Soap and water","shown_token":"Soap and water","choices":["Soap and water","Water and a dry towel","A dry towel and a comb"]},
+    {"config_id":"7223f74fdc185c50","question_id":"health-early.food-groups","level":0,"format":"choice","spoken":"Which food belongs in the grains group?","display_symbolic":"","correct_choice":"Oatmeal","shown_token":"Oatmeal","choices":["Carrots","Yogurt","Oatmeal","Grapes"]},
+    {"config_id":"e3552dd18e5518eb","question_id":"health-early.exercise","level":1,"format":"choice","spoken":"Which activity gets your whole body moving?","display_symbolic":"","correct_choice":"Dancing to a song","shown_token":"Dancing to a song","choices":["Putting together a puzzle","Dancing to a song","Reading a book","Coloring a picture"]},
+    {"config_id":"c2b08f6585719708","question_id":"health-early.sleep","level":1,"format":"choice","spoken":"Which habit helps you get enough sleep on school nights?","display_symbolic":"","correct_choice":"Going to bed at the same time each night","shown_token":"Going to bed at the same time each night","choices":["Staying up to play","Starting a movie at bedtime","Going to bed at the same time each night"]},
+    {"config_id":"db563259c602a554","question_id":"health-early.germs","level":2,"format":"choice","spoken":"What can spread germs when you have a cold?","display_symbolic":"","correct_choice":"Sharing a cup","shown_token":"Sharing a cup","choices":["Sharing a cup","Waving across the room","Reading your own book"]},
+    {"config_id":"9ca89e5b628e12db","question_id":"health-early.safety-stranger","level":2,"format":"choice","spoken":"Who is a trusted adult you can ask for help in class?","display_symbolic":"","correct_choice":"Your teacher","shown_token":"Your teacher","choices":["A classmate","Your teacher","A younger student"]},
+    {"config_id":"cd60151590ccbdf7","question_id":"health-early.teeth","level":3,"format":"choice","spoken":"Which habit helps prevent cavities?","display_symbolic":"","correct_choice":"Brushing twice a day","shown_token":"Brushing twice a day","choices":["Brushing only when a tooth hurts","Brushing only on weekends","Brushing twice a day"]},
+    {"config_id":"279fce5c4754bd98","question_id":"health-early.feelings","level":3,"format":"choice","spoken":"Which word means you feel good about something you worked hard to do?","display_symbolic":"","correct_choice":"Proud","shown_token":"Proud","choices":["Worried","Lonely","Proud","Bored"]}
+  ]
+}

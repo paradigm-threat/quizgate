@@ -1,0 +1,17 @@
+{
+  "id": "pe-early-high",
+  "title": "PE and safety: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 72,
+  "next": "pe-late-high",
+  "prev": "pe-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. PE and safety: Early high school.",
+  "contentSha256": "2ac512426f9af042c5a4c1d865607d598553aba4287522f90e24caa515c09f4d",
+  "sizeBytes": 5000
+}

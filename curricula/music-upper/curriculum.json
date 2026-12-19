@@ -1,0 +1,205 @@
+{
+  "id": "music-upper",
+  "title": "Music: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Music: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "music-upper.notes",
+      "tier": "T",
+      "skills": [
+        "notes"
+      ],
+      "type": "world",
+      "spoken": "In the musical alphabet, which note name comes after G?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "B",
+        "F",
+        "A",
+        "C"
+      ],
+      "correct": "A",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-upper.staff",
+      "tier": "T",
+      "skills": [
+        "staff"
+      ],
+      "type": "world",
+      "spoken": "How many lines are on a standard music staff?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-upper.treble",
+      "tier": "T",
+      "skills": [
+        "treble"
+      ],
+      "type": "world",
+      "spoken": "Which note is on the second line from the bottom in treble clef?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "E",
+        "B",
+        "D",
+        "G"
+      ],
+      "correct": "G",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-upper.rest",
+      "tier": "T",
+      "skills": [
+        "rest"
+      ],
+      "type": "world",
+      "spoken": "Which symbol tells a musician to be silent for a set amount of time?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a rest",
+        "a clef",
+        "a bar line",
+        "a sharp"
+      ],
+      "correct": "a rest",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-upper.melody",
+      "tier": "T",
+      "skills": [
+        "melody"
+      ],
+      "type": "world",
+      "spoken": "When you hum the main tune of a song, what are you humming?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the beat",
+        "the tempo",
+        "the melody",
+        "the harmony"
+      ],
+      "correct": "the melody",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-upper.harmony",
+      "tier": "T",
+      "skills": [
+        "harmony"
+      ],
+      "type": "world",
+      "spoken": "Two singers sing different notes at the same time. What are they making?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a solo",
+        "a rest",
+        "an echo",
+        "harmony"
+      ],
+      "correct": "harmony",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-upper.orchestra",
+      "tier": "T",
+      "skills": [
+        "orchestra"
+      ],
+      "type": "world",
+      "spoken": "Which group usually has string, woodwind, brass, and percussion sections?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a choir",
+        "an orchestra",
+        "a string quartet",
+        "a drumline"
+      ],
+      "correct": "an orchestra",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "music-upper.composer",
+      "tier": "T",
+      "skills": [
+        "composer"
+      ],
+      "type": "world",
+      "spoken": "Who writes the music an orchestra plays?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the composer",
+        "the conductor",
+        "the audience",
+        "the stage crew"
+      ],
+      "correct": "the composer",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "language-early-high",
+  "title": "World languages: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "World languages: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "language-early-high.imperfect",
+      "tier": "T",
+      "skills": [
+        "imperfect"
+      ],
+      "type": "world",
+      "spoken": "Which form of \u00abhablar\u00bb is the imperfect for \u00abyo\u00bb?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "habl\u00e9",
+        "hablar\u00e9",
+        "hablaba",
+        "hablar\u00eda"
+      ],
+      "correct": "hablaba",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early-high.preterite-imperfect",
+      "tier": "T",
+      "skills": [
+        "preterite-imperfect"
+      ],
+      "type": "world",
+      "spoken": "In \u00abLe\u00eda cuando son\u00f3 el tel\u00e9fono\u00bb, which verb is in the preterite?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "son\u00f3",
+        "le\u00eda",
+        "Both verbs",
+        "Neither verb"
+      ],
+      "correct": "son\u00f3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early-high.direct-object",
+      "tier": "T",
+      "skills": [
+        "direct-object"
+      ],
+      "type": "world",
+      "spoken": "Which direct object pronoun can replace \u00ablas llaves\u00bb in \u00abBusco las llaves\u00bb?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "la",
+        "lo",
+        "los",
+        "las"
+      ],
+      "correct": "las",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early-high.reflexive",
+      "tier": "T",
+      "skills": [
+        "reflexive"
+      ],
+      "type": "world",
+      "spoken": "Which pronoun completes \u00abElla ___ lava las manos\u00bb?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "me",
+        "se",
+        "nos",
+        "te"
+      ],
+      "correct": "se",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-early-high.commands",
+      "tier": "T",
+      "skills": [
+        "commands"
+      ],
+      "type": "world",
+      "spoken": "Which is the affirmative \u00abt\u00fa\u00bb command for \u00abhablar\u00bb?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hablas",
+        "hablar",
+        "habla",
+        "hablen"
+      ],
+      "correct": "habla",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-early-high.subjunctive-intro",
+      "tier": "T",
+      "skills": [
+        "subjunctive-intro"
+      ],
+      "type": "world",
+      "spoken": "Which form completes \u00abEspero que t\u00fa ___ pronto\u00bb in the present subjunctive?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "llegues",
+        "llegas",
+        "llegaste",
+        "llegar\u00e1s"
+      ],
+      "correct": "llegues",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-early-high.reading-short",
+      "tier": "T",
+      "skills": [
+        "reading-short"
+      ],
+      "type": "world",
+      "spoken": "What does the sign \u00abSolo para empleados\u00bb mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Employees only",
+        "No deliveries",
+        "Use the other door",
+        "Open to the public"
+      ],
+      "correct": "Employees only",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-early-high.culture-fest",
+      "tier": "T",
+      "skills": [
+        "culture-fest"
+      ],
+      "type": "world",
+      "spoken": "Which Mexican celebration honors deceased loved ones with ofrendas?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Cinco de Mayo",
+        "D\u00eda de Muertos",
+        "Las Posadas",
+        "D\u00eda de la Independencia"
+      ],
+      "correct": "D\u00eda de Muertos",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    }
+  ]
+}

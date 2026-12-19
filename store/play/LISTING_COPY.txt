@@ -11,12 +11,12 @@ QuizGate
 
 SHORT DESCRIPTION (max 80 characters)
 --------------------------------------------------------------------------------
-Earn screen time with math. Forever free. Nonprofit intent if MVP succeeds.
+Earn screen time with short quizzes. Forever free. No ads.
 
 
 FULL DESCRIPTION (max 4000 characters)
 --------------------------------------------------------------------------------
-QuizGate helps kids earn tablet time by answering short math quizzes.
+QuizGate helps kids earn tablet time by answering short quizzes.
 
 Correct answers bank minutes. Scheduled Hard quizzes ask for a quick round on your schedule (default about every 40 minutes ±10 minutes) plus a morning check-in. One correct answer unlocks; quizzes do not stack. Parents stay in control — forever free, with no ads and no in-app purchases.
 
@@ -25,7 +25,9 @@ How it works
 • Minutes jar: finish a round to bank time; skip early and nothing is earned
 • Local stats: see today’s asked / right / wrong / skipped on the home screen
 • Photos: use your family’s gallery pictures as backdrops, or kid-friendly defaults
-• Optional curriculum sync: download signed packs over Wi‑Fi, or stay offline with the bundled basic-math pack
+• Curriculum: ages about 1–18. Bundled first-touch, early-ready, first-access, and basic-math; optional signed pack sync for subject packs through late high school
+• Topic coverage aims at obvious school subjects so practice can support public-school competitiveness and standardized-test readiness. Packs are short recall checks, not textbooks
+• Current packs are testing · preliminary AI-generated templates and will be revised
 
 Built for families
 • No child accounts required
@@ -96,9 +98,10 @@ Data shared with third parties?
 
 TARGET AUDIENCE & CONTENT
 --------------------------------------------------------------------------------
-Target age groups: Ages 5–8 (and optionally 9–12 if you want broader listing)
+Target age groups: Ages about 1–18 (early on-ramp plus school-topic packs through late high school)
 Appeal to children: Yes (Families policy applies)
 Store presence: Designed for families / children
+Curriculum note: preliminary AI-generated templates in testing; not a finished school curriculum
 
 
 CONTENT RATING (IARC questionnaire — typical answers)

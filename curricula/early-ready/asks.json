@@ -1,7 +1,7 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "early-ready",
-  "pack_version": 2,
+  "pack_version": 3,
   "pack_title": "Early Ready",
   "content_sha256": "7fde163806cc280e0bd19d06887b58a2882c77692dd4b6bd40a86bf8178815be",
   "ask_count": 46,

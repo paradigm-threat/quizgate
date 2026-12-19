@@ -1,0 +1,358 @@
+{
+  "id": "arts-upper",
+  "title": "Arts: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Arts: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "arts-upper.secondary-colors",
+      "tier": "T",
+      "skills": [
+        "secondary-colors"
+      ],
+      "type": "world",
+      "spoken": "What color do you get by mixing red and yellow paint?",
+      "symbolic": "",
+      "choices": [
+        "Purple",
+        "Orange",
+        "Green"
+      ],
+      "correct": "Orange",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-upper.secondary-colors.green",
+      "tier": "T",
+      "skills": [
+        "secondary-colors"
+      ],
+      "type": "world",
+      "spoken": "Which two paint colors mix to make green?",
+      "symbolic": "",
+      "choices": [
+        "Blue and red",
+        "Red and yellow",
+        "Blue and yellow"
+      ],
+      "correct": "Blue and yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-upper.warm-cool",
+      "tier": "T",
+      "skills": [
+        "warm-cool"
+      ],
+      "type": "world",
+      "spoken": "Which of these is a warm color?",
+      "symbolic": "",
+      "choices": [
+        "Red",
+        "Blue",
+        "Green"
+      ],
+      "correct": "Red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-upper.warm-cool.cool-pair",
+      "tier": "T",
+      "skills": [
+        "warm-cool"
+      ],
+      "type": "world",
+      "spoken": "Which pair contains two cool colors?",
+      "symbolic": "",
+      "choices": [
+        "Orange and yellow",
+        "Blue and green",
+        "Red and orange"
+      ],
+      "correct": "Blue and green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-upper.landscape",
+      "tier": "T",
+      "skills": [
+        "landscape"
+      ],
+      "type": "world",
+      "spoken": "What do you call a painting that mainly shows outdoor scenery?",
+      "symbolic": "",
+      "choices": [
+        "Still life",
+        "Portrait",
+        "Landscape"
+      ],
+      "correct": "Landscape",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-upper.landscape.subject",
+      "tier": "T",
+      "skills": [
+        "landscape"
+      ],
+      "type": "world",
+      "spoken": "Which scene would most likely be the subject of a landscape?",
+      "symbolic": "",
+      "choices": [
+        "A river winding through hills",
+        "A bowl of peaches on a table",
+        "A close-up of a person\u2019s face"
+      ],
+      "correct": "A river winding through hills",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-upper.still-life",
+      "tier": "T",
+      "skills": [
+        "still-life"
+      ],
+      "type": "world",
+      "spoken": "A painting shows a vase and apples arranged on a table. What kind of painting is it?",
+      "symbolic": "",
+      "choices": [
+        "Landscape",
+        "Still life",
+        "Portrait"
+      ],
+      "correct": "Still life",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-upper.still-life.subject",
+      "tier": "T",
+      "skills": [
+        "still-life"
+      ],
+      "type": "world",
+      "spoken": "Which subject would an artist typically arrange for a still life?",
+      "symbolic": "",
+      "choices": [
+        "A soccer game in progress",
+        "A mountain range at sunset",
+        "A pitcher and pears on a table"
+      ],
+      "correct": "A pitcher and pears on a table",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-upper.texture",
+      "tier": "T",
+      "skills": [
+        "texture"
+      ],
+      "type": "world",
+      "spoken": "Which pair of words describes texture?",
+      "symbolic": "",
+      "choices": [
+        "Rough and smooth",
+        "Round and square",
+        "Light and dark"
+      ],
+      "correct": "Rough and smooth",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-upper.texture.drawn-bark",
+      "tier": "T",
+      "skills": [
+        "texture"
+      ],
+      "type": "world",
+      "spoken": "An artist draws bark that looks rough on smooth paper. What do the marks suggest?",
+      "symbolic": "",
+      "choices": [
+        "The tree\u2019s size",
+        "The bark\u2019s texture",
+        "The paper\u2019s shape"
+      ],
+      "correct": "The bark\u2019s texture",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-upper.symmetry",
+      "tier": "T",
+      "skills": [
+        "symmetry"
+      ],
+      "type": "world",
+      "spoken": "Each half of a butterfly\u2019s shape mirrors the other. What does its shape show?",
+      "symbolic": "",
+      "choices": [
+        "Texture",
+        "Contrast",
+        "Symmetry"
+      ],
+      "correct": "Symmetry",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-upper.symmetry.fold",
+      "tier": "T",
+      "skills": [
+        "symmetry"
+      ],
+      "type": "world",
+      "spoken": "Which line divides the heart into matching halves?",
+      "symbolic": "",
+      "choices": [
+        "A diagonal line",
+        "A line from top to bottom",
+        "A line from side to side"
+      ],
+      "correct": "A line from top to bottom",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2,
+      "promptMedia": "media:topic.webp"
+    },
+    {
+      "id": "arts-upper.collage",
+      "tier": "T",
+      "skills": [
+        "collage"
+      ],
+      "type": "world",
+      "spoken": "Which action makes a collage?",
+      "symbolic": "",
+      "choices": [
+        "Carving a shape in clay",
+        "Brushing paint onto canvas",
+        "Gluing torn paper onto a page"
+      ],
+      "correct": "Gluing torn paper onto a page",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-upper.collage.mixed-materials",
+      "tier": "T",
+      "skills": [
+        "collage"
+      ],
+      "type": "world",
+      "spoken": "An artist glues fabric scraps and magazine cutouts onto cardboard. What is the result called?",
+      "symbolic": "",
+      "choices": [
+        "A print",
+        "A collage",
+        "A sketch"
+      ],
+      "correct": "A collage",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-upper.artist-role",
+      "tier": "T",
+      "skills": [
+        "artist-role"
+      ],
+      "type": "world",
+      "spoken": "Why might an artist make several quick sketches before starting a painting?",
+      "symbolic": "",
+      "choices": [
+        "To try out different ideas",
+        "To clean the brushes",
+        "To help the paint dry"
+      ],
+      "correct": "To try out different ideas",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-upper.artist-role.communicate",
+      "tier": "T",
+      "skills": [
+        "artist-role"
+      ],
+      "type": "world",
+      "spoken": "An artist wants a picture to feel peaceful. Which choice can help express that mood?",
+      "symbolic": "",
+      "choices": [
+        "Counting the brushes",
+        "Measuring the frame",
+        "Choosing calm colors"
+      ],
+      "correct": "Choosing calm colors",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

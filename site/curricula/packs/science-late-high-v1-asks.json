@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "science-late-high",
+  "pack_version": 1,
+  "pack_title": "Science: Late high school",
+  "content_sha256": "3ef92ea641e59fbb684ccc8fcaf519f36317c41f5c3bfd7ca97d0b4e935e25c7",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"b32b9710459b71d6","question_id":"science-late-high.astronomy","level":0,"format":"choice","spoken":"Between which two planets is the main asteroid belt?","display_symbolic":"","correct_choice":"Mars and Jupiter","shown_token":"Mars and Jupiter","choices":["Earth and Mars","Jupiter and Saturn","Venus and Earth","Mars and Jupiter"]},
+    {"config_id":"c70eda794319715f","question_id":"science-late-high.lab-safety","level":0,"format":"choice","spoken":"Which piece of lab equipment is designed to protect eyes from chemical splashes?","display_symbolic":"","correct_choice":"Splash goggles","shown_token":"Splash goggles","choices":["Face mask","Lab apron","Splash goggles","Heat-resistant gloves"]},
+    {"config_id":"1347756dfe981010","question_id":"science-late-high.homeostasis","level":1,"format":"choice","spoken":"Which response helps restore body temperature when it rises?","display_symbolic":"","correct_choice":"Sweating","shown_token":"Sweating","choices":["Shivering","Sweating","Digesting food","Producing saliva"]},
+    {"config_id":"214c28cf1ac280e5","question_id":"science-late-high.electricity","level":1,"format":"choice","spoken":"Two bulbs share a single path in a series circuit. What happens if one bulb is removed?","display_symbolic":"","correct_choice":"The other bulb goes out","shown_token":"The other bulb goes out","choices":["The other bulb goes out","The other bulb gets brighter","The other bulb stays as bright","The other bulb starts blinking"]},
+    {"config_id":"c08758e56da2f4a1","question_id":"science-late-high.stoich-intro","level":2,"format":"choice","spoken":"What coefficient goes before O₂ to balance this equation?","display_symbolic":"2 H₂ + _ O₂ → 2 H₂O","correct_choice":"1","shown_token":"1","choices":["1","2","3","4"]},
+    {"config_id":"05b2ca9bb14a32f3","question_id":"science-late-high.evolution","level":2,"format":"choice","spoken":"Which change in a population is an example of natural selection?","display_symbolic":"","correct_choice":"Inherited camouflage helps beetles leave more offspring","shown_token":"Inherited camouflage helps beetles leave more offspring","choices":["A storm randomly kills some beetles","Beetles move into a new area","Inherited camouflage helps beetles leave more offspring","Beetles grow larger as they age"]},
+    {"config_id":"ee5c1ab4e304b5cf","question_id":"science-late-high.genetics-punnett","level":3,"format":"choice","spoken":"In a Punnett square for Aa crossed with Aa, what fraction of the boxes contain aa?","display_symbolic":"","correct_choice":"1/4","shown_token":"1/4","choices":["1/2","3/4","1/4","1/8"]},
+    {"config_id":"9b0c704467229739","question_id":"science-late-high.scientific-notation","level":3,"format":"choice","spoken":"How is 0.00056 written in scientific notation?","display_symbolic":"","correct_choice":"5.6 × 10⁻⁴","shown_token":"5.6 × 10⁻⁴","choices":["5.6 × 10⁻³","5.6 × 10⁻⁴","5.6 × 10⁴","5.6 × 10⁻⁵"]}
+  ]
+}

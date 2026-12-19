@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "arts-early-high",
+  "pack_version": 1,
+  "pack_title": "Arts: Early high school",
+  "content_sha256": "5fca9ab8240b0053c332b9a57832094aab24e8f4288e3dc99045b159a4e7c03d",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"85e9f8c2226ccd6a","question_id":"arts-early-high.elements","level":0,"format":"choice","spoken":"Which element of art describes how a surface feels or looks like it feels?","display_symbolic":"","correct_choice":"Texture","shown_token":"Texture","choices":["Color","Texture","Shape","Line"]},
+    {"config_id":"a6ed73bed8bf2dde","question_id":"arts-early-high.principles","level":0,"format":"choice","spoken":"Which design principle describes how visual weight is distributed?","display_symbolic":"","correct_choice":"Balance","shown_token":"Balance","choices":["Balance","Contrast","Rhythm","Emphasis"]},
+    {"config_id":"5560ea95fac6f881","question_id":"arts-early-high.renaissance-art","level":1,"format":"choice","spoken":"Which artist painted the Mona Lisa during the Renaissance?","display_symbolic":"","correct_choice":"Leonardo da Vinci","shown_token":"Leonardo da Vinci","choices":["Claude Monet","Pablo Picasso","Vincent van Gogh","Leonardo da Vinci"]},
+    {"config_id":"d9d2241e4ee58545","question_id":"arts-early-high.impressionism","level":1,"format":"choice","spoken":"Which movement is known for loose brushwork that captures changing light?","display_symbolic":"","correct_choice":"Impressionism","shown_token":"Impressionism","choices":["Cubism","Surrealism","Impressionism","Pop Art"]},
+    {"config_id":"82d70357ed40bb2b","question_id":"arts-early-high.photography","level":2,"format":"choice","spoken":"Which camera setting changes how long light reaches the sensor?","display_symbolic":"","correct_choice":"Shutter speed","shown_token":"Shutter speed","choices":["White balance","Shutter speed","Aperture","Focus distance"]},
+    {"config_id":"c43328c28054c51a","question_id":"arts-early-high.graphic-design","level":2,"format":"choice","spoken":"What is the term for choosing and arranging type so text is readable?","display_symbolic":"","correct_choice":"Typography","shown_token":"Typography","choices":["Typography","Cropping","Color grading","Perspective"]},
+    {"config_id":"82f4be9f5ae0db27","question_id":"arts-early-high.curate","level":3,"format":"choice","spoken":"What best shows that an art exhibit was curated around a theme?","display_symbolic":"","correct_choice":"The selected works explore a shared idea","shown_token":"The selected works explore a shared idea","choices":["Every frame is the same size","The works hang in order of height","The walls are all the same color","The selected works explore a shared idea"]},
+    {"config_id":"a40b5b0ca6eae93f","question_id":"arts-early-high.copyright-art","level":3,"format":"choice","spoken":"Which term names the protection that lets an artist control who makes copies of a work?","display_symbolic":"","correct_choice":"Copyright","shown_token":"Copyright","choices":["Trademark","Attribution","Copyright","Public domain"]}
+  ]
+}

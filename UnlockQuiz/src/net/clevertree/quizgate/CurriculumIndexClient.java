@@ -40,6 +40,7 @@ public final class CurriculumIndexClient {
         public final String packUrl;
         public final String contentSha256;
         public final boolean bundled;
+        public final String mediaSha256;
 
         public IndexEntry(CurriculumIndexParse.Entry e) {
             this.id = e.id;
@@ -51,6 +52,7 @@ public final class CurriculumIndexClient {
             this.packUrl = e.packUrl;
             this.contentSha256 = e.contentSha256;
             this.bundled = e.bundled;
+            this.mediaSha256 = e.mediaSha256;
         }
     }
 
@@ -106,7 +108,7 @@ public final class CurriculumIndexClient {
                 e.version, e.contentSha256,
                 CurriculumStore.installedVersion(ctx, e.id),
                 CurriculumStore.installedContentSha(ctx, e.id),
-                e.packUrl);
+                e.packUrl, e.mediaSha256, CurriculumStore.installedMediaSha(ctx, e.id));
     }
 
     /** Setup / Sync now: ignore throttle. */

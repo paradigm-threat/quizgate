@@ -1,0 +1,17 @@
+{
+  "id": "civics-early",
+  "title": "Civics and economics: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 79,
+  "next": "civics-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138. Practice classroom rules, voting, national symbols, local leaders, taxes, volunteering, fairness, and earning and spending money.",
+  "contentSha256": "7876745280a5bf8aca3702957fabf94ba0c1f623aa198a8c538e8d2eabedfe03",
+  "sizeBytes": 4860
+}

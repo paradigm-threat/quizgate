@@ -1,0 +1,22 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "health-middle",
+  "pack_version": 1,
+  "pack_title": "Health: Middle school",
+  "content_sha256": "b8c1858e325aa1a34be35287e74b14831c312beee9e7769f971856ff86d53512",
+  "ask_count": 12,
+  "asks": [
+    {"config_id":"3e03d917763e9a7d","question_id":"health-middle.mental-health","level":0,"format":"choice","spoken":"Who at school is trained to help students talk through worries?","display_symbolic":"","correct_choice":"A school counselor","shown_token":"A school counselor","choices":["A school counselor","A classmate","A team captain"]},
+    {"config_id":"39700fa118fc33a9","question_id":"health-middle.mental-health.stress-support","level":0,"format":"choice","spoken":"What is a good first step if stress keeps making school hard?","display_symbolic":"","correct_choice":"Talk to a trusted adult","shown_token":"Talk to a trusted adult","choices":["Keep it to yourself","Talk to a trusted adult","Drop every activity you enjoy"]},
+    {"config_id":"720714ddd5baf7b0","question_id":"health-middle.refusal","level":0,"format":"choice","spoken":"Which reply clearly refuses an unsafe dare?","display_symbolic":"","correct_choice":"No, I’m not doing that.","shown_token":"No, I’m not doing that.","choices":["Maybe later.","Let me think about it.","No, I’m not doing that."]},
+    {"config_id":"920f1e39a5002631","question_id":"health-middle.cpr-aware","level":1,"format":"choice","spoken":"What number do you call for emergency help in the United States?","display_symbolic":"","correct_choice":"911","shown_token":"911","choices":["311","911","411"]},
+    {"config_id":"d07d5bd621351d6b","question_id":"health-middle.cpr-aware.location","level":1,"format":"choice","spoken":"What detail helps a 911 dispatcher send responders to the right place?","display_symbolic":"","correct_choice":"The address of the emergency","shown_token":"The address of the emergency","choices":["Your school grade","How long you’ve had your phone","The address of the emergency"]},
+    {"config_id":"e13d3699521a9a9d","question_id":"health-middle.nutrition-sugar","level":1,"format":"choice","spoken":"Which line on a drink’s Nutrition Facts label shows sugar added per serving?","display_symbolic":"","correct_choice":"Added Sugars","shown_token":"Added Sugars","choices":["Added Sugars","Total Carbohydrate","Total Sugars"]},
+    {"config_id":"d806fb957fae2f72","question_id":"health-middle.fitness-fitt","level":2,"format":"choice","spoken":"In a fitness plan, what does frequency tell you?","display_symbolic":"","correct_choice":"How often you exercise","shown_token":"How often you exercise","choices":["How hard you exercise","How often you exercise","How long you exercise","What activity you do"]},
+    {"config_id":"3be1b8dd0b7204bd","question_id":"health-middle.substances-intro","level":2,"format":"choice","spoken":"Which drug in tobacco products can cause addiction?","display_symbolic":"","correct_choice":"Nicotine","shown_token":"Nicotine","choices":["Caffeine","Alcohol","Nicotine"]},
+    {"config_id":"9990979e18dd9601","question_id":"health-middle.substances-intro.alcohol-reaction","level":2,"format":"choice","spoken":"How can drinking alcohol affect how quickly you react?","display_symbolic":"","correct_choice":"It can slow your reactions.","shown_token":"It can slow your reactions.","choices":["It can slow your reactions.","It makes reactions faster.","It leaves reaction speed unchanged."]},
+    {"config_id":"14fcfadc912e7c75","question_id":"health-middle.consent-respect","level":3,"format":"choice","spoken":"A friend agreed to a hug, then says to stop. What respects their boundary?","display_symbolic":"","correct_choice":"Stop the hug","shown_token":"Stop the hug","choices":["Ask them to wait","Stop the hug","Keep hugging"]},
+    {"config_id":"4573fcd1699bc5c2","question_id":"health-middle.consent-respect.ask-permission","level":3,"format":"choice","spoken":"What should you do before posting a photo of a friend?","display_symbolic":"","correct_choice":"Ask if they’re okay with it","shown_token":"Ask if they’re okay with it","choices":["Post it if they smiled","Post it and ask afterward","Ask if they’re okay with it"]},
+    {"config_id":"cb9d3b6df0aaf96a","question_id":"health-middle.sleep-teens","level":3,"format":"choice","spoken":"How much sleep is recommended each day for teens ages 13 to 18?","display_symbolic":"","correct_choice":"8 to 10 hours","shown_token":"8 to 10 hours","choices":["8 to 10 hours","5 to 7 hours","11 to 13 hours"]}
+  ]
+}

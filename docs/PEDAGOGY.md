@@ -6,12 +6,18 @@
 QuizGate replaces stretches of idle tablet time with short, age-fit practice. Learning is the gate to more screen time — not an afterthought bolted onto a surveillance suite. Parents keep every final decision: schedule, curriculum pack, sync on/off, and Hard lock permissions.
 
 ## Learners and age bands
-| Pack (current) | Age band | Rank | Focus |
+QuizGate’s curriculum goal is serious topic coverage of **obvious, generally taught** modern school subjects through **age 18**, so regular practice can help a learner stay competitive with public school and work toward standardized-test readiness. Packs stay short recall checks. They do **not** contain every lesson, worksheet, or fact. If a topic’s school status is unclear, it is left out.
+
+Every current pack, including the original four, is a **testing · preliminary AI-generated template**. Parents should treat them as revisable practice, not a finished curriculum.
+
+| Pack (on-ramp) | Age band | Rank | Focus |
 |----------------|----------|-----:|--------|
-| **first-touch** v1 | about **1–3** | 1 | Picture taps: match-same, colors, shapes, animals, count 1–3, big/little — no reading gate |
-| **early-ready** v1 | about **3–5** | 3 | Text-safe readiness: count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local name/place reads |
-| **first-access** v4 | about **5–8** | 10 | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences; pad rush-blockers; L0–L3 progression |
-| **basic-math** v9 | about **5–8** | 20 | Progression **levels**: L0 easiest add (sums ≤5) MC grid → L3 light multiply + ×0/×1 |
+| **first-touch** | about **1–3** | 1 | Picture taps: match-same, colors, shapes, animals, count 1–3, big/little — no reading gate |
+| **early-ready** | about **3–5** | 3 | Text-safe readiness: count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local name/place reads |
+| **first-access** | about **5–8** | 10 | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences; pad rush-blockers; L0–L3 progression |
+| **basic-math** | about **5–8** | 20 | Progression **levels**: L0 easiest add (sums ≤5) MC grid → L3 light multiply + ×0/×1 |
+
+After the on-ramp, subject packs cover math, reading/language, science, social studies/geography, health, computer basics, arts, music, PE/safety, world-language intros, and civics/economics for ages 5–8 starters and bands **8–10, 10–13, 13–15, 15–18**. See [quizgate.app/curricula](https://quizgate.app/curricula) and [`curricula/catalog.json`](../curricula/catalog.json).
 
 **Start younger kids on first-touch or early-ready**; move to **first-access** (then mix basic-math) once they can sit with choice + pad without mashing. Do not silently flip existing device active packs. **Levels** gate depth (default **0**); age tiers remain optional. Sequence asks always show a blank (“what comes next?”)—never an opaque filled list + “Is this correct?”. Agents must keep revalidating this on **random** presentation paths and on the public catalog ([quizgate.app/curricula](https://quizgate.app/curricula)); see **Ask clarity** in [`AGENTS.md`](../AGENTS.md) and the checklist in [`CURRICULUM.md`](CURRICULUM.md).
 
@@ -48,7 +54,7 @@ By working through scheduled Hard quizzes and optional practice, a child practic
 5. **Light multiplication within 10 (level 3)** — early facts plus **×0 / ×1** identity.
 6. **Multiple representations** — from level 1 up, the same fact can appear as equation blank, true/false, or multiple choice.
 
-Division and broader grade bands are deferred to later packs. Colors / shapes / match live in **first-touch** (picture tiles), not inside basic-math.
+Colors / shapes / match live in **first-touch** (picture tiles), not inside basic-math. Broader grade-band math continues in the `math-*` subject packs.
 
 ## How a session teaches
 - **Hard lock (scheduled):** one correct answer unlocks (round size 1). The goal is a short, successful practice burst — not a multi-question jail.
@@ -71,7 +77,7 @@ Minutes in the jar **add free time on top of** the normal schedule window (defau
 Details: [`docs/TIME_EARN.md`](TIME_EARN.md).
 
 ## Curriculum quality and guardrails
-Packs are **signed / versioned** content, not an open generative feed on the child’s device. SI (batch tooling) may suggest curation; **parents decide** what runs. Expansion toward many languages and subjects is intentional and slow: real research, educators, education-oriented licenses, and ongoing human guardrails so material stays age-fit and education-worthy — not controversial topics out of context.
+Packs are **signed / versioned** content, not an open generative feed on the child’s device. SI (batch tooling) may suggest curation; **parents decide** what runs. The ladder aims at obvious school topics and standardized-test domains; it is still preliminary AI-generated and in testing. Expansion toward many languages and subjects stays under human guardrails so material remains age-fit — not controversial topics out of context. Other products can teach a topic in depth; the lock only checks recall.
 
 Mission and nonprofit intent: [https://quizgate.app/mission](https://quizgate.app/mission).
 

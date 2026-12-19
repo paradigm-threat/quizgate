@@ -1,0 +1,17 @@
+{
+  "id": "arts-early-high",
+  "title": "Arts: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 62,
+  "next": "arts-late-high",
+  "prev": "arts-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Covers art, design, photography, curation, and copyright for ages 13\u201315.",
+  "contentSha256": "5fca9ab8240b0053c332b9a57832094aab24e8f4288e3dc99045b159a4e7c03d",
+  "sizeBytes": 4613
+}

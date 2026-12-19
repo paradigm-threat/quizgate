@@ -1,0 +1,17 @@
+{
+  "id": "health-late-high",
+  "title": "Health: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 53,
+  "next": null,
+  "prev": "health-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Health: Late high school.",
+  "contentSha256": "0e79d2e754adf3f5f4d67328e7bc5897b6e886841e69ed5769762d5fcf45477f",
+  "sizeBytes": 4887
+}

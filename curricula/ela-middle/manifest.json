@@ -1,0 +1,17 @@
+{
+  "id": "ela-middle",
+  "title": "Reading and language: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 36,
+  "next": "ela-early-high",
+  "prev": "ela-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short reading and language recall for ages 10\u201313.",
+  "contentSha256": "0791c2401b34158ec865d8a150ce9626e1c41e35bf9d934445a62391218a5917",
+  "sizeBytes": 6886
+}

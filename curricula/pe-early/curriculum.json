@@ -1,0 +1,197 @@
+{
+  "id": "pe-early",
+  "title": "PE and safety: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "PE and safety: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pe-early.run-jump",
+      "tier": "T",
+      "skills": [
+        "run-jump"
+      ],
+      "type": "world",
+      "spoken": "You push off both feet and land on both feet. What did you do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Walk",
+        "Jump",
+        "Crawl"
+      ],
+      "correct": "Jump",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-early.throw-catch",
+      "tier": "T",
+      "skills": [
+        "throw-catch"
+      ],
+      "type": "world",
+      "spoken": "A friend tosses you a ball. What do you use to catch it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Your hands",
+        "Your elbows",
+        "Your knees"
+      ],
+      "correct": "Your hands",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-early.stretch",
+      "tier": "T",
+      "skills": [
+        "stretch"
+      ],
+      "type": "world",
+      "spoken": "Which move is a gentle stretch for your arms?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Clap twice",
+        "Tap your knees",
+        "Reach up slowly"
+      ],
+      "correct": "Reach up slowly",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-early.rules",
+      "tier": "T",
+      "skills": [
+        "rules"
+      ],
+      "type": "world",
+      "spoken": "In tag, the rule is to stay inside the lines. Where can you run?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Past the lines",
+        "Inside the lines",
+        "Anywhere you want"
+      ],
+      "correct": "Inside the lines",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-early.team",
+      "tier": "T",
+      "skills": [
+        "team"
+      ],
+      "type": "world",
+      "spoken": "Your teammate is ready for the ball. How can you work together?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Pass them the ball",
+        "Hide the ball",
+        "Keep the ball to yourself"
+      ],
+      "correct": "Pass them the ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-early.playground",
+      "tier": "T",
+      "skills": [
+        "playground"
+      ],
+      "type": "world",
+      "spoken": "When is it your turn to go down the slide?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "While someone is sliding",
+        "While someone is at the bottom",
+        "When the slide is clear"
+      ],
+      "correct": "When the slide is clear",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-early.water-break",
+      "tier": "T",
+      "skills": [
+        "water-break"
+      ],
+      "type": "world",
+      "spoken": "What should you drink at a water break in PE?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Soda",
+        "Water",
+        "An energy drink"
+      ],
+      "correct": "Water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-early.helmet",
+      "tier": "T",
+      "skills": [
+        "helmet"
+      ],
+      "type": "world",
+      "spoken": "What does a bike helmet protect if you fall?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Your knees",
+        "Your elbows",
+        "Your head"
+      ],
+      "correct": "Your head",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

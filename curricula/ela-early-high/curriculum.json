@@ -1,0 +1,338 @@
+{
+  "id": "ela-early-high",
+  "title": "Reading and language: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Reading and language: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "ela-early-high.rhetoric",
+      "tier": "T",
+      "skills": [
+        "rhetoric"
+      ],
+      "type": "world",
+      "spoken": "Which rhetorical appeal relies on logic and evidence?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "logos",
+        "ethos",
+        "pathos"
+      ],
+      "correct": "logos",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early-high.rhetoric.ethos",
+      "tier": "T",
+      "skills": [
+        "rhetoric"
+      ],
+      "type": "world",
+      "spoken": "Which rhetorical appeal relies on a speaker's credibility?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "pathos",
+        "ethos",
+        "logos"
+      ],
+      "correct": "ethos",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early-high.thesis",
+      "tier": "T",
+      "skills": [
+        "thesis"
+      ],
+      "type": "world",
+      "spoken": "Which part of an argumentative essay states its main claim?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "topic sentence",
+        "supporting example",
+        "thesis statement",
+        "source citation"
+      ],
+      "correct": "thesis statement",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early-high.sonnet",
+      "tier": "T",
+      "skills": [
+        "sonnet"
+      ],
+      "type": "world",
+      "spoken": "How many lines does a traditional sonnet have?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "correct": "14",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-early-high.rhetoric.pathos",
+      "tier": "T",
+      "skills": [
+        "rhetoric"
+      ],
+      "type": "world",
+      "spoken": "A speech tells a moving story to stir sympathy. Which appeal does it use?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "ethos",
+        "logos",
+        "pathos"
+      ],
+      "correct": "pathos",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early-high.irony",
+      "tier": "T",
+      "skills": [
+        "irony"
+      ],
+      "type": "world",
+      "spoken": "A fire station burns down. Which kind of irony does the unexpected outcome illustrate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "situational irony",
+        "verbal irony",
+        "dramatic irony"
+      ],
+      "correct": "situational irony",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early-high.counterclaim",
+      "tier": "T",
+      "skills": [
+        "counterclaim"
+      ],
+      "type": "world",
+      "spoken": "An essay argues for longer lunch periods. Which statement is a counterclaim?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Students would have more time to eat.",
+        "A longer lunch would cut into class time.",
+        "Lunch breaks help students recharge.",
+        "Extra lunch time could shorten lines."
+      ],
+      "correct": "A longer lunch would cut into class time.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-early-high.tragedy",
+      "tier": "T",
+      "skills": [
+        "tragedy"
+      ],
+      "type": "world",
+      "spoken": "Which dramatic genre typically ends with the main character's downfall?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "comedy",
+        "farce",
+        "tragedy",
+        "satire"
+      ],
+      "correct": "tragedy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early-high.tragedy.comedy",
+      "tier": "T",
+      "skills": [
+        "tragedy"
+      ],
+      "type": "world",
+      "spoken": "A play ends with reconciliations and a wedding. Which traditional dramatic genre fits best?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "tragedy",
+        "comedy",
+        "historical chronicle"
+      ],
+      "correct": "comedy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early-high.citations",
+      "tier": "T",
+      "skills": [
+        "citations"
+      ],
+      "type": "world",
+      "spoken": "You paraphrase a study in an essay. What gives the study credit?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a heading for the paragraph",
+        "a new title for the study",
+        "a citation to the study",
+        "a transition to the next paragraph"
+      ],
+      "correct": "a citation to the study",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early-high.diction",
+      "tier": "T",
+      "skills": [
+        "diction"
+      ],
+      "type": "world",
+      "spoken": "What is the literary term for a writer's choice of words?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "syntax",
+        "diction",
+        "meter",
+        "point of view"
+      ],
+      "correct": "diction",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-early-high.irony.dramatic",
+      "tier": "T",
+      "skills": [
+        "irony"
+      ],
+      "type": "world",
+      "spoken": "The audience knows the letter is forged, but the hero trusts it. What device is this?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "verbal irony",
+        "dramatic irony",
+        "situational irony",
+        "flashback"
+      ],
+      "correct": "dramatic irony",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-early-high.citations.trace-source",
+      "tier": "T",
+      "skills": [
+        "citations"
+      ],
+      "type": "world",
+      "spoken": "Why does an essay include a works cited list?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "to define unfamiliar words",
+        "to restate the thesis",
+        "to list points in order of importance",
+        "to help readers locate the sources"
+      ],
+      "correct": "to help readers locate the sources",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-early-high.diction.connotation",
+      "tier": "T",
+      "skills": [
+        "diction"
+      ],
+      "type": "world",
+      "spoken": "Which verb suggests the strongest anger?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "said",
+        "asked",
+        "replied",
+        "snarled"
+      ],
+      "correct": "snarled",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

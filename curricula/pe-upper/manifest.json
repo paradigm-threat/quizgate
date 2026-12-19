@@ -1,0 +1,17 @@
+{
+  "id": "pe-upper",
+  "title": "PE and safety: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 70,
+  "next": "pe-middle",
+  "prev": "pe-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. PE and safety: Upper elementary.",
+  "contentSha256": "4f01d812ed95c85df059c4825cc5e57ff4f7c25496995b661912892b291bcf5a",
+  "sizeBytes": 7014
+}

@@ -1,0 +1,205 @@
+{
+  "id": "math-late-high",
+  "title": "Math: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Math: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "math-late-high.quadratics",
+      "tier": "T",
+      "skills": [
+        "quadratics"
+      ],
+      "type": "world",
+      "spoken": "Which pair gives both solutions of x squared minus five x plus six equals zero?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u22122 and \u22123",
+        "2 and 3",
+        "1 and 6",
+        "\u22121 and \u22126"
+      ],
+      "correct": "2 and 3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.trig-ratios",
+      "tier": "T",
+      "skills": [
+        "trig-ratios"
+      ],
+      "type": "world",
+      "spoken": "In a right triangle, which ratio gives the tangent of an acute angle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "opposite \u00f7 hypotenuse",
+        "adjacent \u00f7 hypotenuse",
+        "opposite \u00f7 adjacent",
+        "adjacent \u00f7 opposite"
+      ],
+      "correct": "opposite \u00f7 adjacent",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-late-high.probability",
+      "tier": "T",
+      "skills": [
+        "probability"
+      ],
+      "type": "world",
+      "spoken": "What is the probability of rolling greater than four on a fair six-sided die?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1/6",
+        "1/2",
+        "2/3",
+        "1/3"
+      ],
+      "correct": "1/3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-late-high.exp-growth",
+      "tier": "T",
+      "skills": [
+        "exp-growth"
+      ],
+      "type": "world",
+      "spoken": "A population grows by twenty percent each year. What is the yearly multiplier?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1.2",
+        "0.2",
+        "0.8",
+        "2"
+      ],
+      "correct": "1.2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.sequences",
+      "tier": "T",
+      "skills": [
+        "sequences"
+      ],
+      "type": "world",
+      "spoken": "What is the common difference in the arithmetic sequence twelve, eight, four, zero?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "\u22124",
+        "\u22128",
+        "0"
+      ],
+      "correct": "\u22124",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-late-high.log-intro",
+      "tier": "T",
+      "skills": [
+        "log-intro"
+      ],
+      "type": "world",
+      "spoken": "What is the base-two logarithm of thirty-two?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "8",
+        "5",
+        "16"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-late-high.circles",
+      "tier": "T",
+      "skills": [
+        "circles"
+      ],
+      "type": "world",
+      "spoken": "A circle has radius three. What is its area in square units?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3\u03c0",
+        "6\u03c0",
+        "12\u03c0",
+        "9\u03c0"
+      ],
+      "correct": "9\u03c0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-late-high.stats-spread",
+      "tier": "T",
+      "skills": [
+        "stats-spread"
+      ],
+      "type": "world",
+      "spoken": "Which data set has the smallest standard deviation?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4, 5, 6",
+        "5, 5, 5",
+        "1, 5, 9",
+        "3, 5, 7"
+      ],
+      "correct": "5, 5, 5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

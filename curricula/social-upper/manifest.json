@@ -1,0 +1,19 @@
+{
+  "id": "social-upper",
+  "title": "Social studies and geography: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 45,
+  "next": "social-middle",
+  "prev": "social-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. U.S. regions, maps, history, government, economics, and natural resources for ages 8\u201310.",
+  "contentSha256": "11843d1d93aece3fd83538d8b38510cd5bf7f1b479fb9ea0b77c4731cf9c73dd",
+  "sizeBytes": 8431,
+  "mediaSha256": "d2ca276c4fc3a2e1284ef05df9f9c3557ee2073db019288044e6ed33017147ba",
+  "mediaSizeBytes": 1182
+}

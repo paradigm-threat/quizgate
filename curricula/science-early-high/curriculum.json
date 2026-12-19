@@ -1,0 +1,205 @@
+{
+  "id": "science-early-high",
+  "title": "Science: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Science: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "science-early-high.scientific-method",
+      "tier": "T",
+      "skills": [
+        "scientific-method"
+      ],
+      "type": "world",
+      "spoken": "What is a testable explanation for an observation called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Hypothesis",
+        "Conclusion",
+        "Procedure",
+        "Measurement"
+      ],
+      "correct": "Hypothesis",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early-high.periodic-table",
+      "tier": "T",
+      "skills": [
+        "periodic-table"
+      ],
+      "type": "world",
+      "spoken": "What does an element\u2019s atomic number tell you?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Number of protons",
+        "Number of neutrons",
+        "Number of electron shells",
+        "Number of stable isotopes"
+      ],
+      "correct": "Number of protons",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-early-high.chemical-physical",
+      "tier": "T",
+      "skills": [
+        "chemical-physical"
+      ],
+      "type": "world",
+      "spoken": "Which example is a chemical change?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Iron rusting",
+        "Ice melting",
+        "Glass breaking",
+        "Paper folding"
+      ],
+      "correct": "Iron rusting",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early-high.cell-division",
+      "tier": "T",
+      "skills": [
+        "cell-division"
+      ],
+      "type": "world",
+      "spoken": "How does the chromosome number in each nucleus after mitosis compare with the original nucleus?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It stays the same",
+        "It doubles",
+        "It is cut in half",
+        "It drops to zero"
+      ],
+      "correct": "It stays the same",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-early-high.dna-intro",
+      "tier": "T",
+      "skills": [
+        "dna-intro"
+      ],
+      "type": "world",
+      "spoken": "What does the order of bases in DNA encode?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Genetic information",
+        "A cell\u2019s temperature",
+        "A cell\u2019s shape",
+        "The amount of water in a cell"
+      ],
+      "correct": "Genetic information",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early-high.waves",
+      "tier": "T",
+      "skills": [
+        "waves"
+      ],
+      "type": "world",
+      "spoken": "What do we call the number of wave cycles that pass a point each second?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Frequency",
+        "Wavelength",
+        "Amplitude",
+        "Wave speed"
+      ],
+      "correct": "Frequency",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-early-high.ecology-energy",
+      "tier": "T",
+      "skills": [
+        "ecology-energy"
+      ],
+      "type": "world",
+      "spoken": "Why does only a fraction of the energy in prey pass to predators?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Prey use much of it for life processes",
+        "Prey store most of it in their bodies",
+        "Producers absorb most of it back from prey",
+        "Predators can only use energy from sunlight"
+      ],
+      "correct": "Prey use much of it for life processes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-early-high.climate-human",
+      "tier": "T",
+      "skills": [
+        "climate-human"
+      ],
+      "type": "world",
+      "spoken": "How does carbon dioxide released by burning fossil fuels contribute to warming?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It absorbs some infrared radiation emitted by Earth",
+        "It makes the Sun emit more energy",
+        "It makes Earth\u2019s surface reflect more sunlight",
+        "It blocks sunlight before it reaches the atmosphere"
+      ],
+      "correct": "It absorbs some infrared radiation emitted by Earth",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

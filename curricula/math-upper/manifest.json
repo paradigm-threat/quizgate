@@ -1,0 +1,17 @@
+{
+  "id": "math-upper",
+  "title": "Math: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 30,
+  "next": "math-middle",
+  "prev": "basic-math",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Place value, multi-digit arithmetic, multiplication and division facts, fractions, rectangle perimeter and area, and elapsed time.",
+  "contentSha256": "5a177f05aec8e13c428a5857ad0e3e4a117089d72b76f470fde6a1e6137bd41c",
+  "sizeBytes": 6172
+}

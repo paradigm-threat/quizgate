@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "pe-early",
+  "pack_version": 1,
+  "pack_title": "PE and safety: Early grades",
+  "content_sha256": "94500e838b1a2b845fe4215bc154f1f3a386fe7996575573e82388dea96fba17",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"4328d2be4a8c75d6","question_id":"pe-early.run-jump","level":0,"format":"choice","spoken":"You push off both feet and land on both feet. What did you do?","display_symbolic":"","correct_choice":"Jump","shown_token":"Jump","choices":["Walk","Jump","Crawl"]},
+    {"config_id":"4fa7f81add99f107","question_id":"pe-early.throw-catch","level":0,"format":"choice","spoken":"A friend tosses you a ball. What do you use to catch it?","display_symbolic":"","correct_choice":"Your hands","shown_token":"Your hands","choices":["Your hands","Your elbows","Your knees"]},
+    {"config_id":"d82f89b38b962bde","question_id":"pe-early.stretch","level":1,"format":"choice","spoken":"Which move is a gentle stretch for your arms?","display_symbolic":"","correct_choice":"Reach up slowly","shown_token":"Reach up slowly","choices":["Clap twice","Tap your knees","Reach up slowly"]},
+    {"config_id":"2317afbc1e2951fd","question_id":"pe-early.rules","level":1,"format":"choice","spoken":"In tag, the rule is to stay inside the lines. Where can you run?","display_symbolic":"","correct_choice":"Inside the lines","shown_token":"Inside the lines","choices":["Past the lines","Inside the lines","Anywhere you want"]},
+    {"config_id":"26c6f87606509655","question_id":"pe-early.team","level":2,"format":"choice","spoken":"Your teammate is ready for the ball. How can you work together?","display_symbolic":"","correct_choice":"Pass them the ball","shown_token":"Pass them the ball","choices":["Pass them the ball","Hide the ball","Keep the ball to yourself"]},
+    {"config_id":"cef586a8ea6cd8da","question_id":"pe-early.playground","level":2,"format":"choice","spoken":"When is it your turn to go down the slide?","display_symbolic":"","correct_choice":"When the slide is clear","shown_token":"When the slide is clear","choices":["While someone is sliding","While someone is at the bottom","When the slide is clear"]},
+    {"config_id":"a9b2f3d47aa7af2d","question_id":"pe-early.water-break","level":3,"format":"choice","spoken":"What should you drink at a water break in PE?","display_symbolic":"","correct_choice":"Water","shown_token":"Water","choices":["Soda","Water","An energy drink"]},
+    {"config_id":"2ed3e31bf14ee3ac","question_id":"pe-early.helmet","level":3,"format":"choice","spoken":"What does a bike helmet protect if you fall?","display_symbolic":"","correct_choice":"Your head","shown_token":"Your head","choices":["Your knees","Your elbows","Your head"]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "ela-early",
+  "pack_version": 1,
+  "pack_title": "Reading and language: Early grades",
+  "content_sha256": "cca1816722ce722e2269209c977a51767b0d75905977ff5bb05d2c2f9e89ca0d",
+  "ask_count": 12,
+  "asks": [
+    {"config_id":"7b432d2fa4b4b628","question_id":"ela-early.phonics","level":0,"format":"choice","spoken":"Which word starts with the same sound as sun?","display_symbolic":"","correct_choice":"sock","shown_token":"sock","choices":["dog","sock","map","fish"]},
+    {"config_id":"d6e2819624107e5f","question_id":"ela-early.phonics.short-a","level":0,"format":"choice","spoken":"Which word has the same middle sound as cat?","display_symbolic":"","correct_choice":"hat","shown_token":"hat","choices":["bed","cup","hat","sit"]},
+    {"config_id":"dd9187754c97a7cd","question_id":"ela-early.sight-words","level":0,"format":"choice","spoken":"Which word fits in the blank?","display_symbolic":"Look at _ moon.","correct_choice":"the","shown_token":"the","choices":["is","the","she","of"]},
+    {"config_id":"9a730f453517f000","question_id":"ela-early.sight-words.said","level":1,"format":"choice","spoken":"Which word fits in the blank?","display_symbolic":"She _ hello.","correct_choice":"said","shown_token":"said","choices":["said","with","from","was"]},
+    {"config_id":"54bf2e29f4dac668","question_id":"ela-early.punctuation","level":1,"format":"choice","spoken":"Which mark belongs at the end of this question?","display_symbolic":"Where is my hat_","correct_choice":"?","shown_token":"?","choices":[".","?","!",","]},
+    {"config_id":"0c56bb74ac2dda5d","question_id":"ela-early.punctuation.period","level":1,"format":"choice","spoken":"Which mark usually ends a sentence that tells a fact?","display_symbolic":"A frog can jump_","correct_choice":".","shown_token":".","choices":[",","?",".","'"]},
+    {"config_id":"4a4567932bf7937e","question_id":"ela-early.synonyms","level":2,"format":"choice","spoken":"Which word means almost the same as little?","display_symbolic":"","correct_choice":"small","shown_token":"small","choices":["tall","fast","small","round"]},
+    {"config_id":"32c603d805de78eb","question_id":"ela-early.nouns-verbs","level":2,"format":"choice","spoken":"Which word is a noun in this sentence?","display_symbolic":"A bird sings softly.","correct_choice":"bird","shown_token":"bird","choices":["sings","softly","bird"]},
+    {"config_id":"37aeb7cd51aa8546","question_id":"ela-early.nouns-verbs.verb","level":2,"format":"choice","spoken":"Which word tells what the dog does?","display_symbolic":"The dog runs fast.","correct_choice":"runs","shown_token":"runs","choices":["dog","runs","fast"]},
+    {"config_id":"4185745dccf13bef","question_id":"ela-early.main-idea","level":3,"format":"choice","spoken":"Bees visit flowers to collect food and carry it home. What is this mostly about?","display_symbolic":"","correct_choice":"how bees find food","shown_token":"how bees find food","choices":["what flowers look like","how bees find food","where bees sleep","how flowers grow"]},
+    {"config_id":"c3588ac1618d11cb","question_id":"ela-early.context-clues","level":3,"format":"choice","spoken":"The towel was damp and left a wet spot on the chair. What does damp mean?","display_symbolic":"","correct_choice":"a little wet","shown_token":"a little wet","choices":["soft","warm","a little wet","very clean"]},
+    {"config_id":"08fe3d084ef821b5","question_id":"ela-early.sequence","level":3,"format":"choice","spoken":"Sam put on his socks before he put on his shoes. What did Sam do first?","display_symbolic":"","correct_choice":"Put on his socks","shown_token":"Put on his socks","choices":["Put on his shoes","Tied his shoes","Put on his socks"]}
+  ]
+}

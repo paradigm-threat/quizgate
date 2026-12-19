@@ -1,0 +1,17 @@
+{
+  "id": "computers-upper",
+  "title": "Computer basics: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 55,
+  "next": "computers-middle",
+  "prev": "computers-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Computer basics: Upper elementary.",
+  "contentSha256": "eddbe6ce539d0f50a409ca41daca17ba14d4078fb466486d92435b3453dc7caa",
+  "sizeBytes": 4737
+}

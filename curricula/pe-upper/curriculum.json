@@ -1,0 +1,296 @@
+{
+  "id": "pe-upper",
+  "title": "PE and safety: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "PE and safety: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pe-upper.fitness",
+      "tier": "T",
+      "skills": [
+        "fitness"
+      ],
+      "type": "world",
+      "spoken": "Which activity helps build endurance?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Jogging for several minutes",
+        "Practicing a single jump",
+        "Holding a stretch",
+        "Standing on one foot"
+      ],
+      "correct": "Jogging for several minutes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-upper.fitness.strength",
+      "tier": "T",
+      "skills": [
+        "fitness"
+      ],
+      "type": "world",
+      "spoken": "Which fitness component helps you lift a heavy object?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Flexibility",
+        "Muscle strength",
+        "Balance",
+        "Reaction speed"
+      ],
+      "correct": "Muscle strength",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-upper.sportsmanship",
+      "tier": "T",
+      "skills": [
+        "sportsmanship"
+      ],
+      "type": "world",
+      "spoken": "What shows good sportsmanship after your team loses?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Blaming a teammate",
+        "Making fun of the winners",
+        "Congratulating the other team",
+        "Changing the score"
+      ],
+      "correct": "Congratulating the other team",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-upper.offense-defense",
+      "tier": "T",
+      "skills": [
+        "offense-defense"
+      ],
+      "type": "world",
+      "spoken": "In basketball, what is the main job of the team on offense?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Guard its own basket",
+        "Keep track of fouls",
+        "Call the game",
+        "Try to score"
+      ],
+      "correct": "Try to score",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-upper.offense-defense.defense",
+      "tier": "T",
+      "skills": [
+        "offense-defense"
+      ],
+      "type": "world",
+      "spoken": "In soccer, which action is part of playing defense?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Blocking the other team's shot",
+        "Shooting at the other team's goal",
+        "Dribbling toward the other team's goal",
+        "Passing to a teammate so they can shoot"
+      ],
+      "correct": "Blocking the other team's shot",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-upper.target-games",
+      "tier": "T",
+      "skills": [
+        "target-games"
+      ],
+      "type": "world",
+      "spoken": "In bowling, what are you aiming the ball at?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The foul line",
+        "The pins",
+        "The gutter",
+        "The ball return"
+      ],
+      "correct": "The pins",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-upper.target-games.accuracy",
+      "tier": "T",
+      "skills": [
+        "target-games"
+      ],
+      "type": "world",
+      "spoken": "In a beanbag toss, only bags that land in the hoop score. What skill helps most?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Throwing as far as you can",
+        "Running quickly",
+        "Aiming accurately",
+        "Jumping high"
+      ],
+      "correct": "Aiming accurately",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-upper.net-games",
+      "tier": "T",
+      "skills": [
+        "net-games"
+      ],
+      "type": "world",
+      "spoken": "In badminton, where do you hit the shuttlecock to keep a rally going?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Under the net into the other court",
+        "Onto the floor of your own court",
+        "Past the sideline",
+        "Over the net into the other court"
+      ],
+      "correct": "Over the net into the other court",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-upper.flexibility",
+      "tier": "T",
+      "skills": [
+        "flexibility"
+      ],
+      "type": "world",
+      "spoken": "What does flexibility help your joints do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Move through a wider range",
+        "React faster to a signal",
+        "Push heavier objects",
+        "Keep moving for longer"
+      ],
+      "correct": "Move through a wider range",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-upper.heart-rate",
+      "tier": "T",
+      "skills": [
+        "heart-rate"
+      ],
+      "type": "world",
+      "spoken": "What does your heart rate tell you?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How many breaths you take in a minute",
+        "How many times your heart beats in a minute",
+        "How many steps you take in a minute",
+        "How far you can run in a minute"
+      ],
+      "correct": "How many times your heart beats in a minute",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-upper.heart-rate.exercise",
+      "tier": "T",
+      "skills": [
+        "heart-rate"
+      ],
+      "type": "world",
+      "spoken": "When you start running after sitting still, what usually happens to your heart rate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It goes down",
+        "It goes up",
+        "It stays the same"
+      ],
+      "correct": "It goes up",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-upper.sun-pe",
+      "tier": "T",
+      "skills": [
+        "sun-pe"
+      ],
+      "type": "world",
+      "spoken": "Where can you take a break from direct sunlight during outdoor PE?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "In the middle of a sunny field",
+        "On an uncovered court",
+        "On a bench in full sun",
+        "Under a shade canopy"
+      ],
+      "correct": "Under a shade canopy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

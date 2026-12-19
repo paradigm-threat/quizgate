@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "music-early",
+  "pack_version": 1,
+  "pack_title": "Music: Early grades",
+  "content_sha256": "ceb298c262846ea5e04884c2c1bd908c70c21ce0c4de29674f05b150adf1cf33",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"5b984f9fc77f90dc","question_id":"music-early.beat","level":0,"format":"choice","spoken":"What do you tap your foot to when you keep time with a song?","display_symbolic":"","correct_choice":"the beat","shown_token":"the beat","choices":["the beat","the words","the title"]},
+    {"config_id":"50a76ea66ab2c502","question_id":"music-early.loud-soft","level":0,"format":"choice","spoken":"Your drum is too loud. How should you play it?","display_symbolic":"","correct_choice":"more softly","shown_token":"more softly","choices":["faster","more softly","more slowly"]},
+    {"config_id":"6cabf099ce87f3ef","question_id":"music-early.fast-slow","level":1,"format":"choice","spoken":"What does the tempo tell you about a song?","display_symbolic":"","correct_choice":"how fast it goes","shown_token":"how fast it goes","choices":["how loud it is","how high it starts","how fast it goes"]},
+    {"config_id":"d7452d82f1605385","question_id":"music-early.high-low","level":1,"format":"choice","spoken":"A mouse squeaks and a lion gives a deep roar. Which sound has the higher pitch?","display_symbolic":"","correct_choice":"the squeak","shown_token":"the squeak","choices":["the roar","the squeak","they have the same pitch"]},
+    {"config_id":"ba3f1d0059343d05","question_id":"music-early.sing","level":2,"format":"choice","spoken":"What are you doing when you use your voice to carry a tune with words?","display_symbolic":"","correct_choice":"singing","shown_token":"singing","choices":["whistling","speaking","singing"]},
+    {"config_id":"77cd9abf9b30268a","question_id":"music-early.instruments-family","level":2,"format":"choice","spoken":"Which instrument family does a drum belong to?","display_symbolic":"","correct_choice":"percussion","shown_token":"percussion","choices":["strings","percussion","brass","woodwinds"]},
+    {"config_id":"ed695abeb0d7ed17","question_id":"music-early.listen","level":3,"format":"choice","spoken":"Your teacher plays a new tune for you to sing back. What should you do while it plays?","display_symbolic":"","correct_choice":"listen closely","shown_token":"listen closely","choices":["sing a different tune","listen closely","clap as loudly as you can"]},
+    {"config_id":"a63c97a00078247f","question_id":"music-early.rhythm-pattern","level":3,"format":"choice","spoken":"The repeating rhythm is clap, clap, pause. What comes after the pause?","display_symbolic":"","correct_choice":"two claps","shown_token":"two claps","choices":["two claps","two pauses","one clap and a pause"]}
+  ]
+}

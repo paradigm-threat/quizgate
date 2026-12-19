@@ -105,6 +105,18 @@
       }[c]));
     }
 
+    function promptImg(a) {
+      const ref = String(a.prompt_media || '');
+      if (!ref) return '';
+      let file = ref.startsWith('media:') ? ref.slice(6) : '';
+      if (!file && ref.startsWith('drawable:')) return '';
+      if (!file) return '';
+      const webp = file.toLowerCase().endsWith('.svg') ? file.slice(0, -4) + '.webp' : file;
+      const src = `/curricula/media/${encodeURIComponent(packId)}/${encodeURIComponent(webp)}`;
+      const svg = `/curricula/media/${encodeURIComponent(packId)}/${encodeURIComponent(file)}`;
+      return `<img class="ask-prompt" src="${src}" alt="" onerror="this.onerror=null;this.src='${svg}'"> `;
+    }
+
     function fmtStats(block) {
       if (!block) return '—';
       const shown = block.shown || 0;
@@ -203,7 +215,7 @@
         return `<tr data-config="${escapeHtml(a.config_id)}" tabindex="0">
           <td>${a.level}</td>
           <td><code>${escapeHtml(a.format)}</code></td>
-          <td>${escapeHtml(a.spoken)}</td>
+          <td>${promptImg(a)}${escapeHtml(a.spoken)}</td>
           <td><code class="sym">${escapeHtml(a.display_symbolic)}</code></td>
           <td><strong>${escapeHtml(a.correct_choice)}</strong></td>
           <td class="stats">${escapeHtml(statsCell)}</td>

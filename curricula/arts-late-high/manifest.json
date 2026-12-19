@@ -1,0 +1,17 @@
+{
+  "id": "arts-late-high",
+  "title": "Arts: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 63,
+  "next": null,
+  "prev": "arts-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Arts: Late high school.",
+  "contentSha256": "78f5b9d88e7623a583ccfc34afbe7a457f78929d4c1288913259781c99440e9a",
+  "sizeBytes": 5213
+}

@@ -1,0 +1,17 @@
+{
+  "id": "music-upper",
+  "title": "Music: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 65,
+  "next": "music-middle",
+  "prev": "music-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Music: Upper elementary.",
+  "contentSha256": "a29cc19bc04ec25325eb89fac0b7f3996e552bb823c683209a9e186740f8b22a",
+  "sizeBytes": 4145
+}

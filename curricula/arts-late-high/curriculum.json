@@ -1,0 +1,205 @@
+{
+  "id": "arts-late-high",
+  "title": "Arts: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Arts: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "arts-late-high.modern-art",
+      "tier": "T",
+      "skills": [
+        "modern-art"
+      ],
+      "type": "world",
+      "spoken": "Which approach was common among modern art movements?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Preserving academic rules",
+        "Experimenting with form",
+        "Copying classical models",
+        "Following a single official style"
+      ],
+      "correct": "Experimenting with form",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-late-high.contemporary",
+      "tier": "T",
+      "skills": [
+        "contemporary"
+      ],
+      "type": "world",
+      "spoken": "Which work is an example of contemporary art?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A Roman floor mosaic",
+        "A medieval altarpiece",
+        "A painting made this year",
+        "A Renaissance portrait"
+      ],
+      "correct": "A painting made this year",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-late-high.installation",
+      "tier": "T",
+      "skills": [
+        "installation"
+      ],
+      "type": "world",
+      "spoken": "Which artwork is an example of an installation?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A room arranged with suspended fabric and lights",
+        "A charcoal portrait on paper",
+        "A printed photograph of a street",
+        "A watercolor sketch of a room"
+      ],
+      "correct": "A room arranged with suspended fabric and lights",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-late-high.portfolio",
+      "tier": "T",
+      "skills": [
+        "portfolio"
+      ],
+      "type": "world",
+      "spoken": "What belongs in an artist's portfolio?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A list of gallery opening hours",
+        "A catalog of art supplies",
+        "A record of museum admission fees",
+        "A selection of the artist's work"
+      ],
+      "correct": "A selection of the artist's work",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-late-high.critique",
+      "tier": "T",
+      "skills": [
+        "critique"
+      ],
+      "type": "world",
+      "spoken": "Which observation analyzes a painting's composition?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The artist painted it in 1920.",
+        "Diagonal lines lead the eye toward the figure.",
+        "The museum bought it last year.",
+        "The painter worked in oil."
+      ],
+      "correct": "Diagonal lines lead the eye toward the figure.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-late-high.public-art",
+      "tier": "T",
+      "skills": [
+        "public-art"
+      ],
+      "type": "world",
+      "spoken": "Which work is an example of public art?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A painting kept in an artist's studio",
+        "A sketch stored in a private notebook",
+        "A sculpture in an open city plaza",
+        "A mural inside a private home"
+      ],
+      "correct": "A sculpture in an open city plaza",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-late-high.design-thinking",
+      "tier": "T",
+      "skills": [
+        "design-thinking"
+      ],
+      "type": "world",
+      "spoken": "Why do designers test a prototype with users?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "To learn what works and what needs revision",
+        "To set the final sale price",
+        "To document the finished design",
+        "To choose where to advertise it"
+      ],
+      "correct": "To learn what works and what needs revision",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-late-high.art-history-method",
+      "tier": "T",
+      "skills": [
+        "art-history-method"
+      ],
+      "type": "world",
+      "spoken": "Which source best explains why a patron commissioned a painting?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A list of pigments in the painting",
+        "A photograph of the current gallery",
+        "A record of the painting's dimensions",
+        "A letter from the patron about the commission"
+      ],
+      "correct": "A letter from the patron about the commission",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "civics-upper",
+  "title": "Civics and economics: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Civics and economics: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "civics-upper.constitution-intro",
+      "tier": "T",
+      "skills": [
+        "constitution-intro"
+      ],
+      "type": "world",
+      "spoken": "Which document sets up the U.S. federal government?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Declaration of Independence",
+        "U.S. Constitution",
+        "Mayflower Compact"
+      ],
+      "correct": "U.S. Constitution",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-upper.bill-rights",
+      "tier": "T",
+      "skills": [
+        "bill-rights"
+      ],
+      "type": "world",
+      "spoken": "What are the first ten amendments to the U.S. Constitution called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Preamble",
+        "Articles of Confederation",
+        "Bill of Rights"
+      ],
+      "correct": "Bill of Rights",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-upper.three-branches",
+      "tier": "T",
+      "skills": [
+        "three-branches"
+      ],
+      "type": "world",
+      "spoken": "Which branch of the U.S. government does the president lead?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "legislative",
+        "executive",
+        "judicial"
+      ],
+      "correct": "executive",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-upper.checks",
+      "tier": "T",
+      "skills": [
+        "checks"
+      ],
+      "type": "world",
+      "spoken": "Which action lets the U.S. president check the power of Congress?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "veto a bill",
+        "sign a bill into law",
+        "give a speech"
+      ],
+      "correct": "veto a bill",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-upper.elections",
+      "tier": "T",
+      "skills": [
+        "elections"
+      ],
+      "type": "world",
+      "spoken": "How do voters choose a mayor in a city election?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "sign a petition",
+        "watch a debate",
+        "cast a ballot"
+      ],
+      "correct": "cast a ballot",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-upper.goods-services",
+      "tier": "T",
+      "skills": [
+        "goods-services"
+      ],
+      "type": "world",
+      "spoken": "One person bakes bread to sell, and another buys it. Who is the consumer?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the bread buyer",
+        "the bread baker",
+        "both people"
+      ],
+      "correct": "the bread buyer",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-upper.scarcity",
+      "tier": "T",
+      "skills": [
+        "scarcity"
+      ],
+      "type": "world",
+      "spoken": "A town has limited land for homes, farms, and parks. What does this show?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "scarcity",
+        "a surplus",
+        "equal supply and demand"
+      ],
+      "correct": "scarcity",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-upper.save-spend",
+      "tier": "T",
+      "skills": [
+        "save-spend"
+      ],
+      "type": "world",
+      "spoken": "You put part of your allowance aside to buy a game later. What is this called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "borrowing",
+        "spending",
+        "saving"
+      ],
+      "correct": "saving",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

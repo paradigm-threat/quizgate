@@ -1,0 +1,198 @@
+{
+  "id": "music-early",
+  "title": "Music: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Music: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "music-early.beat",
+      "tier": "T",
+      "skills": [
+        "beat"
+      ],
+      "type": "world",
+      "spoken": "What do you tap your foot to when you keep time with a song?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the beat",
+        "the words",
+        "the title"
+      ],
+      "correct": "the beat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-early.loud-soft",
+      "tier": "T",
+      "skills": [
+        "loud-soft"
+      ],
+      "type": "world",
+      "spoken": "Your drum is too loud. How should you play it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "faster",
+        "more softly",
+        "more slowly"
+      ],
+      "correct": "more softly",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-early.fast-slow",
+      "tier": "T",
+      "skills": [
+        "fast-slow"
+      ],
+      "type": "world",
+      "spoken": "What does the tempo tell you about a song?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "how loud it is",
+        "how high it starts",
+        "how fast it goes"
+      ],
+      "correct": "how fast it goes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-early.high-low",
+      "tier": "T",
+      "skills": [
+        "high-low"
+      ],
+      "type": "world",
+      "spoken": "A mouse squeaks and a lion gives a deep roar. Which sound has the higher pitch?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the roar",
+        "the squeak",
+        "they have the same pitch"
+      ],
+      "correct": "the squeak",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-early.sing",
+      "tier": "T",
+      "skills": [
+        "sing"
+      ],
+      "type": "world",
+      "spoken": "What are you doing when you use your voice to carry a tune with words?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "whistling",
+        "speaking",
+        "singing"
+      ],
+      "correct": "singing",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-early.instruments-family",
+      "tier": "T",
+      "skills": [
+        "instruments-family"
+      ],
+      "type": "world",
+      "spoken": "Which instrument family does a drum belong to?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "strings",
+        "percussion",
+        "brass",
+        "woodwinds"
+      ],
+      "correct": "percussion",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-early.listen",
+      "tier": "T",
+      "skills": [
+        "listen"
+      ],
+      "type": "world",
+      "spoken": "Your teacher plays a new tune for you to sing back. What should you do while it plays?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "sing a different tune",
+        "listen closely",
+        "clap as loudly as you can"
+      ],
+      "correct": "listen closely",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "music-early.rhythm-pattern",
+      "tier": "T",
+      "skills": [
+        "rhythm-pattern"
+      ],
+      "type": "world",
+      "spoken": "The repeating rhythm is clap, clap, pause. What comes after the pause?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "two claps",
+        "two pauses",
+        "one clap and a pause"
+      ],
+      "correct": "two claps",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

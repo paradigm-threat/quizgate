@@ -4,10 +4,14 @@
   "ageMin": 5,
   "ageMax": 8,
   "difficultyRank": 20,
+  "next": "math-upper",
+  "prev": "first-access",
   "locale": "en",
-  "version": 10,
+  "version": 11,
   "minAppVersion": 1,
-  "description": "Ages 5\u20138. Level 0: easiest addition (sums \u22645, no zeros), 4-option MC grid only. L1: add within 10 + harder under-8 adds + easy subtract. L2: zero-identity + doubles/near-doubles + more subtract. L3: light multiply + \u00d70/\u00d71 identity. Idle answer hints until first correct of the day.",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138. Level 0: easiest addition (sums \u22645, no zeros), 4-option MC grid only. L1: add within 10 + harder under-8 adds + easy subtract. L2: zero-identity + doubles/near-doubles + more subtract. L3: light multiply + \u00d70/\u00d71 identity. Idle answer hints until first correct of the day.",
   "contentSha256": "74f6dc3f53c9d7e64c4bb7b5666e7443c27bf505da56e76ea0310a35557d3edb",
-  "sizeBytes": 46377
+  "sizeBytes": 46377,
+  "status": "testing",
+  "bundled": true
 }

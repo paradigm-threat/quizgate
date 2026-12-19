@@ -1,0 +1,227 @@
+{
+  "id": "social-early",
+  "title": "Social studies and geography: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Social studies and geography: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "social-early.maps-globe",
+      "tier": "T",
+      "skills": [
+        "maps-globe"
+      ],
+      "type": "world",
+      "spoken": "What does a globe show?",
+      "symbolic": "",
+      "promptMedia": "media:topic.webp",
+      "choices": [
+        "Earth",
+        "the sun",
+        "the moon",
+        "Mars"
+      ],
+      "correct": "Earth",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early.maps-globe.street-map",
+      "tier": "T",
+      "skills": [
+        "maps-globe"
+      ],
+      "type": "world",
+      "spoken": "What can show which streets are near your school?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a calendar",
+        "a street map",
+        "a clock",
+        "a family photo"
+      ],
+      "correct": "a street map",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early.continents",
+      "tier": "T",
+      "skills": [
+        "continents"
+      ],
+      "type": "world",
+      "spoken": "Which of these is a continent?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Brazil",
+        "the Pacific Ocean",
+        "Africa",
+        "New York City"
+      ],
+      "correct": "Africa",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early.community-helpers",
+      "tier": "T",
+      "skills": [
+        "community-helpers"
+      ],
+      "type": "world",
+      "spoken": "Who helps you find a book at the library?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a baker",
+        "a bus driver",
+        "a firefighter",
+        "a librarian"
+      ],
+      "correct": "a librarian",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early.cardinal",
+      "tier": "T",
+      "skills": [
+        "cardinal"
+      ],
+      "type": "world",
+      "spoken": "Which direction is opposite north?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "east",
+        "south",
+        "west"
+      ],
+      "correct": "south",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early.family-history",
+      "tier": "T",
+      "skills": [
+        "family-history"
+      ],
+      "type": "world",
+      "spoken": "What can show how your family dressed long ago?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a weather report",
+        "a new toy",
+        "an old family photo",
+        "a grocery list"
+      ],
+      "correct": "an old family photo",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-early.rules-laws",
+      "tier": "T",
+      "skills": [
+        "rules-laws"
+      ],
+      "type": "world",
+      "spoken": "Which rule is a traffic law?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Raise your hand in class.",
+        "Take your shoes off at home.",
+        "Put library books back.",
+        "Stop at a red light."
+      ],
+      "correct": "Stop at a red light.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-early.needs-wants",
+      "tier": "T",
+      "skills": [
+        "needs-wants"
+      ],
+      "type": "world",
+      "spoken": "Which of these do people need to stay alive?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a toy",
+        "a video game",
+        "clean water",
+        "a sticker"
+      ],
+      "correct": "clean water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-early.holidays-civic",
+      "tier": "T",
+      "skills": [
+        "holidays-civic"
+      ],
+      "type": "world",
+      "spoken": "In which month is U.S. Independence Day?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "January",
+        "July",
+        "March",
+        "October"
+      ],
+      "correct": "July",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

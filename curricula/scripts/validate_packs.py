@@ -21,6 +21,9 @@ def validate_pack(pack_dir: Path) -> None:
             f"{pack_dir.name}: contentSha256 mismatch {expected} != {sha} "
             f"(size={len(raw)}). Fix: python3 curricula/scripts/sync_pack_hashes.py"
         )
+    pack_id = manifest.get("id") or pack_dir.name
+    if "next" not in manifest or "prev" not in manifest:
+        raise SystemExit(f"{pack_id}: manifest missing next/prev curriculum connections")
     items = curriculum.get("items") or []
     if not items:
         raise SystemExit(f"{pack_dir.name}: empty items")
@@ -50,15 +53,74 @@ def validate_pack(pack_dir: Path) -> None:
                 raise SystemExit(f"{pack_dir.name}: {iid} choiceMedia length mismatch")
             if any(not m for m in media):
                 raise SystemExit(f"{pack_dir.name}: {iid} empty choiceMedia entry")
+            for ref in media:
+                _check_media_ref(pack_dir, iid, ref)
+        prompt = item.get("promptMedia")
+        if prompt:
+            _check_media_ref(pack_dir, iid, prompt)
+    expected_media = manifest.get("mediaSha256") or ""
+    if expected_media:
+        actual_media = _media_sha(pack_dir)
+        if actual_media != expected_media:
+            raise SystemExit(
+                f"{pack_dir.name}: mediaSha256 mismatch {expected_media} != {actual_media}. "
+                f"Fix: python3 curricula/scripts/sync_pack_hashes.py"
+            )
     print(f"OK {pack_dir.name} items={len(items)} sha={sha[:12]}")
+
+
+def _check_media_ref(pack_dir: Path, iid: str, ref: str) -> None:
+    if not isinstance(ref, str) or not ref.strip():
+        raise SystemExit(f"{pack_dir.name}: {iid} empty media ref")
+    s = ref.strip()
+    if s.startswith("media:"):
+        name = s[6:].strip()
+        if not name or ".." in name or "/" in name or "\\" in name:
+            raise SystemExit(f"{pack_dir.name}: {iid} bad media ref {ref}")
+        path = pack_dir / "media" / name
+        raster = path
+        if name.lower().endswith(".svg"):
+            raster = pack_dir / "media" / (name[:-4] + ".webp")
+        if not path.is_file() and not raster.is_file():
+            raise SystemExit(f"{pack_dir.name}: {iid} missing media file {name}")
+
+
+def _media_sha(pack_dir: Path) -> str:
+    media = pack_dir / "media"
+    if not media.is_dir():
+        return ""
+    files = sorted(p for p in media.rglob("*") if p.is_file())
+    if not files:
+        return ""
+    h = hashlib.sha256()
+    for path in files:
+        rel = path.relative_to(pack_dir).as_posix().encode()
+        raw = path.read_bytes()
+        h.update(rel)
+        h.update(b"\0")
+        h.update(raw)
+    return h.hexdigest()
 
 
 def main() -> None:
     packs = [p for p in ROOT.iterdir() if p.is_dir() and (p / "curriculum.json").is_file()]
     if not packs:
         raise SystemExit("no packs under curricula/")
+    ids = set()
+    graph = {}
     for p in sorted(packs):
         validate_pack(p)
+        man = json.loads((p / "manifest.json").read_text())
+        pid = man.get("id") or p.name
+        ids.add(pid)
+        graph[pid] = (man.get("next"), man.get("prev"))
+    for pid, (nxt, prev) in graph.items():
+        if nxt is not None and nxt not in ids:
+            raise SystemExit(f"{pid}: next {nxt} is not a repo pack")
+        if prev is not None and prev not in ids:
+            raise SystemExit(f"{pid}: prev {prev} is not a repo pack")
+        if nxt and graph.get(nxt, (None, None))[1] != pid:
+            raise SystemExit(f"{pid}: next {nxt} does not point prev back")
     print("ALL PACKS VALID")
 
 

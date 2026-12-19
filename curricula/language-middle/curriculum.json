@@ -1,0 +1,205 @@
+{
+  "id": "language-middle",
+  "title": "World languages: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "World languages: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "language-middle.present-regular",
+      "tier": "T",
+      "skills": [
+        "present-regular"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish verb completes “Yo ___ español” to mean “I speak Spanish”?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hablas",
+        "hablamos",
+        "hablo",
+        "hablan"
+      ],
+      "correct": "hablo",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-middle.irregular-tener",
+      "tier": "T",
+      "skills": [
+        "irregular-tener"
+      ],
+      "type": "world",
+      "spoken": "What does “tengo” mean in Spanish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "I want",
+        "I have",
+        "I need",
+        "I know"
+      ],
+      "correct": "I have",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-middle.near-future",
+      "tier": "T",
+      "skills": [
+        "near-future"
+      ],
+      "type": "world",
+      "spoken": "What does “Voy a estudiar” mean?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "I studied",
+        "I am studying",
+        "I need to study",
+        "I am going to study"
+      ],
+      "correct": "I am going to study",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-middle.preterite-intro",
+      "tier": "T",
+      "skills": [
+        "preterite-intro"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish sentence means “Yesterday I studied”?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Ayer estudié.",
+        "Hoy estudio.",
+        "Mañana voy a estudiar.",
+        "Ayer descansé."
+      ],
+      "correct": "Ayer estudié.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-middle.adjectives-agree",
+      "tier": "T",
+      "skills": [
+        "adjectives-agree"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish phrase means “the red houses”?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "las casas rojo",
+        "las casas rojas",
+        "las casas roja",
+        "las casas rojos"
+      ],
+      "correct": "las casas rojas",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-middle.comparatives",
+      "tier": "T",
+      "skills": [
+        "comparatives"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish phrase means “bigger than”?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "menos grande que",
+        "tan grande como",
+        "más grande que",
+        "el más grande"
+      ],
+      "correct": "más grande que",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-middle.culture-geo",
+      "tier": "T",
+      "skills": [
+        "culture-geo"
+      ],
+      "type": "world",
+      "spoken": "In which of these North American countries is Spanish the most widely spoken language?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Canada",
+        "Mexico",
+        "Jamaica",
+        "Haiti"
+      ],
+      "correct": "Mexico",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-middle.reading-cognates",
+      "tier": "T",
+      "skills": [
+        "reading-cognates"
+      ],
+      "type": "world",
+      "spoken": "Which English word is a cognate of the Spanish word “familia”?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "famous",
+        "furniture",
+        "fabric",
+        "family"
+      ],
+      "correct": "family",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    }
+  ]
+}

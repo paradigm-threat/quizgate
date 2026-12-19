@@ -1,0 +1,17 @@
+{
+  "id": "ela-late-high",
+  "title": "Reading and language: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 38,
+  "next": null,
+  "prev": "ela-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Reading and language: Late high school.",
+  "contentSha256": "1c92319248ef6f9101b5c6369a18d73ceadf4a7b2b98e920d082ee0b264ba7cf",
+  "sizeBytes": 5356
+}

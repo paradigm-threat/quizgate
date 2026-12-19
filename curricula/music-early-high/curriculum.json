@@ -1,0 +1,205 @@
+{
+  "id": "music-early-high",
+  "title": "Music: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Music: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "music-early-high.chords",
+      "tier": "T",
+      "skills": [
+        "chords"
+      ],
+      "type": "world",
+      "spoken": "How many notes are in a triad?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "correct": "Three",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-early-high.harmony-prog",
+      "tier": "T",
+      "skills": [
+        "harmony-prog"
+      ],
+      "type": "world",
+      "spoken": "What is an ordered series of chords called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A rhythmic pattern",
+        "A chord inversion",
+        "A chord progression",
+        "A key signature"
+      ],
+      "correct": "A chord progression",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-early-high.timbre",
+      "tier": "T",
+      "skills": [
+        "timbre"
+      ],
+      "type": "world",
+      "spoken": "A flute and a violin play the same pitch at the same loudness. What distinguishes their tone quality?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tempo",
+        "Meter",
+        "Duration",
+        "Timbre"
+      ],
+      "correct": "Timbre",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-early-high.meter",
+      "tier": "T",
+      "skills": [
+        "meter"
+      ],
+      "type": "world",
+      "spoken": "In three-four time, how many quarter-note beats are in a full measure?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Three",
+        "Two",
+        "Four",
+        "Six"
+      ],
+      "correct": "Three",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-early-high.genre",
+      "tier": "T",
+      "skills": [
+        "genre"
+      ],
+      "type": "world",
+      "spoken": "Blues, jazz, and rock are examples of what?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Time signatures",
+        "Music genres",
+        "Vocal ranges",
+        "Instrument families"
+      ],
+      "correct": "Music genres",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-early-high.improvisation",
+      "tier": "T",
+      "skills": [
+        "improvisation"
+      ],
+      "type": "world",
+      "spoken": "A musician invents a solo while performing it. What is this called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Transcribing",
+        "Arranging",
+        "Sight-reading",
+        "Improvising"
+      ],
+      "correct": "Improvising",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-early-high.acoustics",
+      "tier": "T",
+      "skills": [
+        "acoustics"
+      ],
+      "type": "world",
+      "spoken": "Which property of a sound wave determines the pitch of a pure tone?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Amplitude",
+        "Duration",
+        "Frequency",
+        "Speed through air"
+      ],
+      "correct": "Frequency",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "music-early-high.music-history",
+      "tier": "T",
+      "skills": [
+        "music-history"
+      ],
+      "type": "world",
+      "spoken": "Which musical period is Johann Sebastian Bach associated with?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Baroque",
+        "Classical",
+        "Romantic",
+        "Renaissance"
+      ],
+      "correct": "Baroque",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

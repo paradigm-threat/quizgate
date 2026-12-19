@@ -1,0 +1,391 @@
+{
+  "id": "math-early-high",
+  "title": "Math: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Math: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "math-early-high.linear-eq",
+      "tier": "T",
+      "skills": [
+        "linear-eq"
+      ],
+      "type": "math",
+      "spoken": "What number times two, plus three, equals eleven?",
+      "symbolic": "2 \u00d7 _ + 3 = 11",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-early-high.slope",
+      "tier": "T",
+      "skills": [
+        "slope"
+      ],
+      "type": "world",
+      "spoken": "What is the slope of y = \u22122x + 5?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u22122",
+        "2",
+        "5",
+        "\u22125"
+      ],
+      "correct": "\u22122",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-early-high.angle-pairs.complement",
+      "tier": "T",
+      "skills": [
+        "angle-pairs"
+      ],
+      "type": "world",
+      "spoken": "What angle is complementary to 35 degrees?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "55\u00b0",
+        "65\u00b0",
+        "145\u00b0",
+        "155\u00b0"
+      ],
+      "correct": "55\u00b0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-early-high.exponents",
+      "tier": "T",
+      "skills": [
+        "exponents"
+      ],
+      "type": "world",
+      "spoken": "What is 2 cubed times 2 squared?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2\u2075",
+        "2\u2076",
+        "2\u2079",
+        "4\u2075"
+      ],
+      "correct": "2\u2075",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-early-high.inequalities",
+      "tier": "T",
+      "skills": [
+        "inequalities"
+      ],
+      "type": "world",
+      "spoken": "Which value satisfies 2x + 1 < 9?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-early-high.functions-intro",
+      "tier": "T",
+      "skills": [
+        "functions-intro"
+      ],
+      "type": "world",
+      "spoken": "If f of x equals 3x minus 2, what is f of 4?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "10",
+        "6",
+        "12",
+        "14"
+      ],
+      "correct": "10",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-early-high.angle-pairs",
+      "tier": "T",
+      "skills": [
+        "angle-pairs"
+      ],
+      "type": "world",
+      "spoken": "What angle is supplementary to 125 degrees?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "55\u00b0",
+        "65\u00b0",
+        "125\u00b0",
+        "235\u00b0"
+      ],
+      "correct": "55\u00b0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-early-high.slope.rise-run",
+      "tier": "T",
+      "skills": [
+        "slope"
+      ],
+      "type": "world",
+      "spoken": "A line falls 6 units as it moves 3 units right. What is its slope?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u22122",
+        "2",
+        "\u2212\u00bd",
+        "\u00bd"
+      ],
+      "correct": "\u22122",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-early-high.pythagorean",
+      "tier": "T",
+      "skills": [
+        "pythagorean"
+      ],
+      "type": "world",
+      "spoken": "A right triangle has legs of length 5 and 12. How long is its hypotenuse?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "13",
+        "7",
+        "17",
+        "25"
+      ],
+      "correct": "13",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-early-high.linear-eq.both-sides",
+      "tier": "T",
+      "skills": [
+        "linear-eq"
+      ],
+      "type": "world",
+      "spoken": "What is x if 5x \u2212 2 = 3x + 8?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "3",
+        "4",
+        "10"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-early-high.exponents.power-of-power",
+      "tier": "T",
+      "skills": [
+        "exponents"
+      ],
+      "type": "world",
+      "spoken": "A squared is raised to the fourth power. Which power of A is equivalent?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A\u2078",
+        "A\u2076",
+        "A\u2074",
+        "A\u00b9\u2076"
+      ],
+      "correct": "A\u2078",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-early-high.systems-intro",
+      "tier": "T",
+      "skills": [
+        "systems-intro"
+      ],
+      "type": "world",
+      "spoken": "If x + y = 9 and x = 4, what is y?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "4",
+        "9",
+        "13"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-early-high.inequalities.negative-coefficient",
+      "tier": "T",
+      "skills": [
+        "inequalities"
+      ],
+      "type": "world",
+      "spoken": "Which inequality is equivalent to \u22122x > 6?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "x < \u22123",
+        "x > \u22123",
+        "x < 3",
+        "x > 3"
+      ],
+      "correct": "x < \u22123",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-early-high.pythagorean.missing-leg",
+      "tier": "T",
+      "skills": [
+        "pythagorean"
+      ],
+      "type": "world",
+      "spoken": "A right triangle has hypotenuse 10 and one leg 6. How long is the other leg?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "8",
+        "4",
+        "12",
+        "16"
+      ],
+      "correct": "8",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-early-high.functions-intro.negative-input",
+      "tier": "T",
+      "skills": [
+        "functions-intro"
+      ],
+      "type": "world",
+      "spoken": "If f of x equals x squared minus 1, what is f of negative 3?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "8",
+        "\u221210",
+        "\u22124",
+        "10"
+      ],
+      "correct": "8",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-early-high.systems-intro.elimination",
+      "tier": "T",
+      "skills": [
+        "systems-intro"
+      ],
+      "type": "world",
+      "spoken": "If x + y = 8 and x \u2212 y = 2, what is x?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "3",
+        "6",
+        "10"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

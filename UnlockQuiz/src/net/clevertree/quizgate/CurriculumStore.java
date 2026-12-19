@@ -96,6 +96,25 @@ public final class CurriculumStore {
         return p == null ? "" : (p.contentSha256 == null ? "" : p.contentSha256);
     }
 
+    public static String installedMediaSha(Context ctx, String id) {
+        if (id == null || id.isEmpty()) return "";
+        File man = new File(new File(installedDir(ctx), id), "manifest.json");
+        if (!man.isFile()) return "";
+        try {
+            String json = readFile(man);
+            String needle = "\"mediaSha256\"";
+            int k = json.indexOf(needle);
+            if (k < 0) return "";
+            int q1 = json.indexOf('"', json.indexOf(':', k) + 1);
+            if (q1 < 0) return "";
+            int q2 = json.indexOf('"', q1 + 1);
+            if (q2 < 0) return "";
+            return json.substring(q1 + 1, q2);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     private static CurriculumPack loadInstalledOnly(Context ctx, String id) {
         if (id == null || id.isEmpty()) id = "basic-math";
         File installedDir = new File(installedDir(ctx), id);
@@ -156,6 +175,13 @@ public final class CurriculumStore {
         }
         out.sort((a, b) -> Integer.compare(a.difficultyRank, b.difficultyRank));
         return out;
+    }
+
+    /** Installed pack media file, or {@code null} if missing. */
+    public static File installedMediaFile(Context ctx, String packId, String fileName) {
+        if (ctx == null || packId == null || fileName == null || fileName.isEmpty()) return null;
+        File f = new File(new File(installedDir(ctx), packId), "media/" + fileName);
+        return f.isFile() ? f : null;
     }
 
     private static String readAsset(Context ctx, String path) throws Exception {

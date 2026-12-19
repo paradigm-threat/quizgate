@@ -19,6 +19,10 @@ curricula/review.json
 !site/**/*.jpg
 !site/**/*.jpeg
 !site/**/*.webp
+!curricula/**/media/*.webp
+!curricula/**/media/*.png
+!UnlockQuiz/assets/curricula/**/*.webp
+!UnlockQuiz/assets/curricula/**/*.png
 !site/**/*.ico
 !store/play/upload/**/*.png
 !store/play/upload/**/*.jpg

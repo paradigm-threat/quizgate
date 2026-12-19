@@ -1,0 +1,17 @@
+{
+  "id": "music-late-high",
+  "title": "Music: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 68,
+  "next": null,
+  "prev": "music-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall questions on music theory, score reading, technology, culture, copyright, and aesthetics. Ages 15\u201318.",
+  "contentSha256": "655072d6b95db80175b1e7ce19980fed281575d57eacf3dfa4a12f66492079f1",
+  "sizeBytes": 5392
+}

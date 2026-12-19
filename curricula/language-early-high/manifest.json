@@ -1,0 +1,17 @@
+{
+  "id": "language-early-high",
+  "title": "World languages: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 77,
+  "next": "language-late-high",
+  "prev": "language-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. Spanish grammar, short phrases, and cultural celebrations.",
+  "contentSha256": "8c0ad99ed84299ecf2943240d27094d5a681d043ee562f50479f65df6b23722d",
+  "sizeBytes": 4575
+}

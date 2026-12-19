@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "health-late-high",
+  "pack_version": 1,
+  "pack_title": "Health: Late high school",
+  "content_sha256": "0e79d2e754adf3f5f4d67328e7bc5897b6e886841e69ed5769762d5fcf45477f",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"1374abb83ac8b0b0","question_id":"health-late-high.calories-balance","level":0,"format":"choice","spoken":"When is energy intake in balance with energy use?","display_symbolic":"","correct_choice":"When intake equals use","shown_token":"When intake equals use","choices":["When intake exceeds use","When intake equals use","When intake falls below use"]},
+    {"config_id":"e1e0744b5aac7a2d","question_id":"health-late-high.chronic-disease","level":0,"format":"choice","spoken":"Which is an example of a chronic disease?","display_symbolic":"","correct_choice":"Type 2 diabetes","shown_token":"Type 2 diabetes","choices":["Seasonal flu","Strep throat","Type 2 diabetes","A common cold"]},
+    {"config_id":"ee3d19d5a52afb76","question_id":"health-late-high.healthcare-system","level":1,"format":"choice","spoken":"Which healthcare service provides routine checkups and ongoing general care?","display_symbolic":"","correct_choice":"Primary care","shown_token":"Primary care","choices":["Primary care","Emergency care","Urgent care"]},
+    {"config_id":"4026f9767684319f","question_id":"health-late-high.addiction","level":1,"format":"choice","spoken":"Which pattern is a hallmark of drug addiction?","display_symbolic":"","correct_choice":"Using a drug compulsively despite harm","shown_token":"Using a drug compulsively despite harm","choices":["Taking a medicine as prescribed","Trying a substance once","Using a drug compulsively despite harm"]},
+    {"config_id":"24a3dd19ec0c6f78","question_id":"health-late-high.first-aid-advanced","level":2,"format":"choice","spoken":"Which device checks heart rhythm and can deliver a shock during cardiac arrest?","display_symbolic":"","correct_choice":"Automated external defibrillator","shown_token":"Automated external defibrillator","choices":["Blood pressure cuff","Automated external defibrillator","Pulse oximeter","Blood glucose meter"]},
+    {"config_id":"28ca9c1fa76a284e","question_id":"health-late-high.public-health","level":2,"format":"choice","spoken":"Which is an example of a public health measure?","display_symbolic":"","correct_choice":"Monitoring a city's drinking water","shown_token":"Monitoring a city's drinking water","choices":["Fitting one patient for glasses","Taking an X-ray of a broken wrist","Monitoring a city's drinking water"]},
+    {"config_id":"a38eb3f1081ad1ed","question_id":"health-late-high.decision-making","level":3,"format":"choice","spoken":"A post claims a supplement improves concentration. What best helps you judge the claim?","display_symbolic":"","correct_choice":"Check evidence from an independent health source","shown_token":"Check evidence from an independent health source","choices":["Check evidence from an independent health source","Count the likes on the post","Read reviews chosen by the seller"]},
+    {"config_id":"f09f1e5bd602f20d","question_id":"health-late-high.wellness-plan","level":3,"format":"choice","spoken":"Which wellness goal is specific and measurable?","display_symbolic":"","correct_choice":"Walk for 20 minutes after school three days a week","shown_token":"Walk for 20 minutes after school three days a week","choices":["Be more active","Walk for 20 minutes after school three days a week","Try to spend more time outdoors"]}
+  ]
+}

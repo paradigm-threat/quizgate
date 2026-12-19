@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "computers-late-high",
+  "pack_version": 1,
+  "pack_title": "Computer basics: Late high school",
+  "content_sha256": "a42b8598181ef4125dcd552b05625c078cd39693f1264be0c9ae5cae2fe9f361",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"cb61c9edc23d2a80","question_id":"computers-late-high.complexity","level":3,"format":"choice","spoken":"A search checks every item once. How does the number of checks grow as the list gets longer?","display_symbolic":"","correct_choice":"It grows in proportion to the list size","shown_token":"It grows in proportion to the list size","choices":["It stays the same","It grows in proportion to the list size","It grows with the square of the list size","It grows by one per doubling of the list size"]},
+    {"config_id":"d9ed7a2847cee5a3","question_id":"computers-late-high.data-structures","level":0,"format":"choice","spoken":"What is the position of an element in an array called?","display_symbolic":"","correct_choice":"An index","shown_token":"An index","choices":["A value","A length","An index","A type"]},
+    {"config_id":"eb5f06f8be6f61d9","question_id":"computers-late-high.oop-intro","level":1,"format":"choice","spoken":"In class-based programming, what defines the fields and methods of an object?","display_symbolic":"","correct_choice":"A class","shown_token":"A class","choices":["A class","A loop","A variable name","A conditional expression"]},
+    {"config_id":"d414077375c80016","question_id":"computers-late-high.databases","level":2,"format":"choice","spoken":"In a database table, what uniquely identifies each row?","display_symbolic":"","correct_choice":"A primary key","shown_token":"A primary key","choices":["A column label","A sort order","A table name","A primary key"]},
+    {"config_id":"fe896f4878ffec7c","question_id":"computers-late-high.encryption","level":0,"format":"choice","spoken":"What is readable data called before it is encrypted?","display_symbolic":"","correct_choice":"Plaintext","shown_token":"Plaintext","choices":["Ciphertext","Plaintext","A key","A checksum"]},
+    {"config_id":"293435f0dd033cb0","question_id":"computers-late-high.phishing","level":1,"format":"choice","spoken":"An unexpected email asks you to sign in through a link. What is the safest way to check your account?","display_symbolic":"","correct_choice":"Open the service through its known address","shown_token":"Open the service through its known address","choices":["Use the link if it has a padlock","Reply to ask if the email is real","Open the service through its known address","Use the link if the logo looks right"]},
+    {"config_id":"488fc74b662946ea","question_id":"computers-late-high.open-source","level":2,"format":"choice","spoken":"What does an open-source license let users do with the source code?","display_symbolic":"","correct_choice":"Study, modify, and share it under the license terms","shown_token":"Study, modify, and share it under the license terms","choices":["Study, modify, and share it under the license terms","Read it only","Share only the compiled program","Modify it only with separate approval from its author"]},
+    {"config_id":"a5af01f4ff6c869b","question_id":"computers-late-high.ethics-cs","level":3,"format":"choice","spoken":"A school app only needs a display name. Which choice follows data minimization?","display_symbolic":"","correct_choice":"Collect display names only","shown_token":"Collect display names only","choices":["Collect display names and home addresses","Collect birthdays and delete them each week","Collect phone numbers and encrypt them","Collect display names only"]}
+  ]
+}

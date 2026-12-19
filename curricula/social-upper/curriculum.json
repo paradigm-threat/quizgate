@@ -1,0 +1,370 @@
+{
+  "id": "social-upper",
+  "title": "Social studies and geography: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Social studies and geography: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "social-upper.us-regions.pacific-coast",
+      "tier": "T",
+      "skills": [
+        "us-regions"
+      ],
+      "type": "world",
+      "spoken": "Which ocean borders the west coast of the mainland United States?",
+      "symbolic": "",
+      "choices": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Southern Ocean"
+      ],
+      "correct": "Pacific Ocean",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "promptMedia": "media:topic.webp"
+    },
+    {
+      "id": "social-upper.economy-goods",
+      "tier": "T",
+      "skills": [
+        "economy-goods"
+      ],
+      "type": "world",
+      "spoken": "Is a haircut a good or a service?",
+      "symbolic": "",
+      "choices": [
+        "A good",
+        "A service",
+        "Both a good and a service"
+      ],
+      "correct": "A service",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-upper.natural-resources",
+      "tier": "T",
+      "skills": [
+        "natural-resources"
+      ],
+      "type": "world",
+      "spoken": "Which material comes directly from nature?",
+      "symbolic": "",
+      "choices": [
+        "Concrete",
+        "Plastic",
+        "Wood from a tree",
+        "Glass"
+      ],
+      "correct": "Wood from a tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-upper.citizenship.responsibility",
+      "tier": "T",
+      "skills": [
+        "citizenship"
+      ],
+      "type": "world",
+      "spoken": "Which action is a responsibility people have in their community?",
+      "symbolic": "",
+      "choices": [
+        "Owning a car",
+        "Joining a sports team",
+        "Buying a house",
+        "Following the law"
+      ],
+      "correct": "Following the law",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-upper.latitude",
+      "tier": "T",
+      "skills": [
+        "latitude"
+      ],
+      "type": "world",
+      "spoken": "What is the latitude of the equator?",
+      "symbolic": "",
+      "choices": [
+        "90 degrees",
+        "45 degrees",
+        "0 degrees",
+        "180 degrees"
+      ],
+      "correct": "0 degrees",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-upper.native-history",
+      "tier": "T",
+      "skills": [
+        "native-history"
+      ],
+      "type": "world",
+      "spoken": "Who had lived in North America for thousands of years before English colonists arrived?",
+      "symbolic": "",
+      "choices": [
+        "English settlers",
+        "Indigenous peoples",
+        "Spanish explorers",
+        "French fur traders"
+      ],
+      "correct": "Indigenous peoples",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-upper.colonies",
+      "tier": "T",
+      "skills": [
+        "colonies"
+      ],
+      "type": "world",
+      "spoken": "What did the thirteen colonies become after gaining independence from Britain?",
+      "symbolic": "",
+      "choices": [
+        "Canadian provinces",
+        "New British colonies",
+        "Separate countries",
+        "The first U.S. states"
+      ],
+      "correct": "The first U.S. states",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-upper.economy-goods.example",
+      "tier": "T",
+      "skills": [
+        "economy-goods"
+      ],
+      "type": "world",
+      "spoken": "Which purchase is an example of buying a good?",
+      "symbolic": "",
+      "choices": [
+        "Buying a backpack",
+        "Paying for a haircut",
+        "Paying for a piano lesson",
+        "Paying to have a bike repaired"
+      ],
+      "correct": "Buying a backpack",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-upper.branches-intro",
+      "tier": "T",
+      "skills": [
+        "branches-intro"
+      ],
+      "type": "world",
+      "spoken": "Which branch of the U.S. government makes federal laws?",
+      "symbolic": "",
+      "choices": [
+        "Executive branch",
+        "Judicial branch",
+        "Legislative branch"
+      ],
+      "correct": "Legislative branch",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-upper.native-history.bison",
+      "tier": "T",
+      "skills": [
+        "native-history"
+      ],
+      "type": "world",
+      "spoken": "Which animal provided food and hides for many Indigenous peoples of the Great Plains?",
+      "symbolic": "",
+      "choices": [
+        "Beaver",
+        "Moose",
+        "Caribou",
+        "Bison"
+      ],
+      "correct": "Bison",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-upper.us-regions.great-plains",
+      "tier": "T",
+      "skills": [
+        "us-regions"
+      ],
+      "type": "world",
+      "spoken": "Where are the Great Plains in the United States?",
+      "symbolic": "",
+      "choices": [
+        "In the central interior",
+        "Along the Pacific Coast",
+        "Along the Atlantic Coast",
+        "On the Hawaiian Islands"
+      ],
+      "correct": "In the central interior",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-upper.citizenship.voting",
+      "tier": "T",
+      "skills": [
+        "citizenship"
+      ],
+      "type": "world",
+      "spoken": "What is one way eligible U.S. citizens can help choose their leaders?",
+      "symbolic": "",
+      "choices": [
+        "Pay taxes",
+        "Vote in an election",
+        "Serve on a jury",
+        "Apply for a passport"
+      ],
+      "correct": "Vote in an election",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-upper.latitude.longitude",
+      "tier": "T",
+      "skills": [
+        "latitude"
+      ],
+      "type": "world",
+      "spoken": "Which measurement tells how far east or west a place is from the prime meridian?",
+      "symbolic": "",
+      "choices": [
+        "Latitude",
+        "Elevation",
+        "Longitude",
+        "Time zone"
+      ],
+      "correct": "Longitude",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-upper.branches-intro.executive",
+      "tier": "T",
+      "skills": [
+        "branches-intro"
+      ],
+      "type": "world",
+      "spoken": "Which branch of the U.S. government carries out federal laws?",
+      "symbolic": "",
+      "choices": [
+        "Executive branch",
+        "Legislative branch",
+        "Judicial branch"
+      ],
+      "correct": "Executive branch",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-upper.branches-intro.judicial",
+      "tier": "T",
+      "skills": [
+        "branches-intro"
+      ],
+      "type": "world",
+      "spoken": "Which branch of the U.S. government includes the Supreme Court?",
+      "symbolic": "",
+      "choices": [
+        "Legislative branch",
+        "Judicial branch",
+        "Executive branch"
+      ],
+      "correct": "Judicial branch",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-upper.natural-resources.nonrenewable",
+      "tier": "T",
+      "skills": [
+        "natural-resources"
+      ],
+      "type": "world",
+      "spoken": "Which energy resource takes millions of years to form?",
+      "symbolic": "",
+      "choices": [
+        "Wind",
+        "Sunlight",
+        "Flowing water",
+        "Coal"
+      ],
+      "correct": "Coal",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

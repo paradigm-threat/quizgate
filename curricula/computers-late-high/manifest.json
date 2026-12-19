@@ -1,0 +1,17 @@
+{
+  "id": "computers-late-high",
+  "title": "Computer basics: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 58,
+  "next": null,
+  "prev": "computers-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Computer basics: Late high school.",
+  "contentSha256": "a42b8598181ef4125dcd552b05625c078cd39693f1264be0c9ae5cae2fe9f361",
+  "sizeBytes": 5090
+}

@@ -1,0 +1,17 @@
+{
+  "id": "science-middle",
+  "title": "Science: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 41,
+  "next": "science-early-high",
+  "prev": "science-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Science: Middle school.",
+  "contentSha256": "803276df507c0c0046b19601168cc540c6ab1ddacd8f82ff8289997ccf1fecaa",
+  "sizeBytes": 4631
+}

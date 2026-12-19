@@ -1,7 +1,7 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "first-access",
-  "pack_version": 7,
+  "pack_version": 8,
   "pack_title": "First Access",
   "content_sha256": "710ec82c2f6f25824dcbf8550037a954281872b3d41340e2ce26c77d5b001ab6",
   "ask_count": 192,
