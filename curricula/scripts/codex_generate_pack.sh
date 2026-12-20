@@ -32,6 +32,9 @@ else
   write_fallback
 fi
 
+# Codex often drops optional pictures; reattach the reusable icon set for visual packs.
+python3 curricula/scripts/pack_media.py "$PACK"
+
 python3 curricula/scripts/sync_pack_hashes.py
 python3 curricula/scripts/validate_packs.py
 python3 curricula/scripts/validate_catalog.py

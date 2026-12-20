@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "arts-early",
+  "pack_version": 2,
+  "pack_title": "Arts: Early grades",
+  "content_sha256": "d0bc915aeb8d569a2bbf0dcc997f9d20c8064c1d5bc35f81ba2a2ee543416ad6",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"02709185c7eb530e","question_id":"arts-early.colors-primary","level":0,"format":"choice","spoken":"Which is a primary paint color?","display_symbolic":"","correct_choice":"Yellow","shown_token":"Yellow","choices":["Green","Yellow","Purple"],"choice_media":["media:swatch-green.webp","media:swatch-yellow.webp","media:swatch-purple.webp"]},
+    {"config_id":"61f545e8a6cfded8","question_id":"arts-early.lines","level":0,"format":"choice","spoken":"What do we call a line that bends smoothly?","display_symbolic":"","correct_choice":"Curved line","shown_token":"Curved line","choices":["Zigzag line","Straight line","Curved line"],"choice_media":["media:line-zigzag.webp","media:line-straight.webp","media:line-curved.webp"]},
+    {"config_id":"dad59e10deb3f857","question_id":"arts-early.shapes-art","level":1,"format":"choice","spoken":"Which shape has three straight sides?","display_symbolic":"","correct_choice":"Triangle","shown_token":"Triangle","choices":["Rectangle","Circle","Square","Triangle"]},
+    {"config_id":"6e9f7a039bcbf46b","question_id":"arts-early.tools","level":1,"format":"choice","spoken":"Which tool has bristles for spreading paint?","display_symbolic":"","correct_choice":"Paintbrush","shown_token":"Paintbrush","choices":["Paintbrush","Crayon","Eraser","Pencil"]},
+    {"config_id":"95e54352af24b649","question_id":"arts-early.self-portrait","level":2,"format":"choice","spoken":"You draw a picture of yourself. What is it called?","display_symbolic":"","correct_choice":"Self-portrait","shown_token":"Self-portrait","choices":["Landscape","Self-portrait","Still life"]},
+    {"config_id":"02fae4b79da8308f","question_id":"arts-early.pattern","level":2,"format":"choice","spoken":"Red, blue, red, blue. Which color comes next?","display_symbolic":"","correct_choice":"Red","shown_token":"Red","choices":["Blue","Yellow","Red"]},
+    {"config_id":"8cdeb2da5c9a0e21","question_id":"arts-early.sculpture","level":3,"format":"choice","spoken":"Which artwork can you walk around and see from all sides?","display_symbolic":"","correct_choice":"A statue on a stand","shown_token":"A statue on a stand","choices":["A photo on a wall","A drawing on paper","A painting on a wall","A statue on a stand"]},
+    {"config_id":"92efc96322ab3d30","question_id":"arts-early.museum","level":3,"format":"choice","spoken":"How can you look at a painting safely at an art museum?","display_symbolic":"","correct_choice":"Step back to see it","shown_token":"Step back to see it","choices":["Step back to see it","Touch the paint","Take it off the wall"]}
+  ]
+}

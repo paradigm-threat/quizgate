@@ -7,17 +7,15 @@
   "next": "arts-middle",
   "prev": "arts-early",
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "bundled": false,
   "status": "testing",
   "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Arts: Upper elementary.",
-  "contentSha256": "13eac60e0608939d526db66915cd6e1f6c6d687ce5b5909b87c36df349033361",
-  "sizeBytes": 8039,
+  "contentSha256": "7fd78179f23b98256bc67f6486411bb9caf35ed92b7fca6aa4568ad843f6c3d2",
+  "sizeBytes": 8025,
   "formats": [
     "choice",
     "true_false"
-  ],
-  "mediaSha256": "74e9c1d76debcbb37f89ed5ff60fd5580fc6ecc17ac2a37fde4bbf85cd005395",
-  "mediaSizeBytes": 1180
+  ]
 }

@@ -1,0 +1,561 @@
+{
+  "id": "odd-one-out",
+  "title": "Odd One Out",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Odd One Out",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "odd-one-out.odd.01",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "apple",
+        "dog",
+        "cat",
+        "bird"
+      ],
+      "choiceMedia": [
+        "media:apple.webp",
+        "media:dog.webp",
+        "media:cat.webp",
+        "media:bird.webp"
+      ],
+      "correct": "apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.02",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "apple",
+        "dog",
+        "banana",
+        "orange"
+      ],
+      "choiceMedia": [
+        "media:apple.webp",
+        "media:dog.webp",
+        "media:banana.webp",
+        "media:orange.webp"
+      ],
+      "correct": "dog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.03",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "car",
+        "bus",
+        "cat",
+        "boat"
+      ],
+      "choiceMedia": [
+        "media:toy-car.webp",
+        "media:bus.webp",
+        "media:cat.webp",
+        "media:boat.webp"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.04",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "shoe",
+        "hat",
+        "shirt",
+        "apple"
+      ],
+      "choiceMedia": [
+        "media:shoe.webp",
+        "media:hat.webp",
+        "media:shirt.webp",
+        "media:apple.webp"
+      ],
+      "correct": "apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.05",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "shoe",
+        "dog",
+        "fish",
+        "bird"
+      ],
+      "choiceMedia": [
+        "media:shoe.webp",
+        "media:dog.webp",
+        "media:fish.webp",
+        "media:bird.webp"
+      ],
+      "correct": "shoe",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.06",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "banana",
+        "car",
+        "orange",
+        "apple"
+      ],
+      "choiceMedia": [
+        "media:banana.webp",
+        "media:toy-car.webp",
+        "media:orange.webp",
+        "media:apple.webp"
+      ],
+      "correct": "car",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.07",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "bus",
+        "boat",
+        "banana",
+        "car"
+      ],
+      "choiceMedia": [
+        "media:bus.webp",
+        "media:boat.webp",
+        "media:banana.webp",
+        "media:toy-car.webp"
+      ],
+      "correct": "banana",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.08",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hat",
+        "shirt",
+        "shoe",
+        "fish"
+      ],
+      "choiceMedia": [
+        "media:hat.webp",
+        "media:shirt.webp",
+        "media:shoe.webp",
+        "media:fish.webp"
+      ],
+      "correct": "fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.09",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "boat",
+        "cat",
+        "dog",
+        "fish"
+      ],
+      "choiceMedia": [
+        "media:boat.webp",
+        "media:cat.webp",
+        "media:dog.webp",
+        "media:fish.webp"
+      ],
+      "correct": "boat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.10",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "orange",
+        "hat",
+        "apple",
+        "banana"
+      ],
+      "choiceMedia": [
+        "media:orange.webp",
+        "media:hat.webp",
+        "media:apple.webp",
+        "media:banana.webp"
+      ],
+      "correct": "hat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.11",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "bird",
+        "cat",
+        "bus",
+        "dog"
+      ],
+      "choiceMedia": [
+        "media:bird.webp",
+        "media:cat.webp",
+        "media:bus.webp",
+        "media:dog.webp"
+      ],
+      "correct": "bus",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.12",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "shirt",
+        "shoe",
+        "hat",
+        "orange"
+      ],
+      "choiceMedia": [
+        "media:shirt.webp",
+        "media:shoe.webp",
+        "media:hat.webp",
+        "media:orange.webp"
+      ],
+      "correct": "orange",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.13",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hat",
+        "fish",
+        "dog",
+        "cat"
+      ],
+      "choiceMedia": [
+        "media:hat.webp",
+        "media:fish.webp",
+        "media:dog.webp",
+        "media:cat.webp"
+      ],
+      "correct": "hat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.14",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "boat",
+        "orange",
+        "bus",
+        "car"
+      ],
+      "choiceMedia": [
+        "media:boat.webp",
+        "media:orange.webp",
+        "media:bus.webp",
+        "media:toy-car.webp"
+      ],
+      "correct": "orange",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.15",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "shoe",
+        "shirt",
+        "bird",
+        "hat"
+      ],
+      "choiceMedia": [
+        "media:shoe.webp",
+        "media:shirt.webp",
+        "media:bird.webp",
+        "media:hat.webp"
+      ],
+      "correct": "bird",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.16",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "banana",
+        "apple",
+        "orange",
+        "bus"
+      ],
+      "choiceMedia": [
+        "media:banana.webp",
+        "media:apple.webp",
+        "media:orange.webp",
+        "media:bus.webp"
+      ],
+      "correct": "bus",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.17",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "banana",
+        "bird",
+        "fish",
+        "dog"
+      ],
+      "choiceMedia": [
+        "media:banana.webp",
+        "media:bird.webp",
+        "media:fish.webp",
+        "media:dog.webp"
+      ],
+      "correct": "banana",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    },
+    {
+      "id": "odd-one-out.odd.18",
+      "tier": "T",
+      "skills": [
+        "odd-one-out"
+      ],
+      "type": "picture",
+      "spoken": "Which one does not belong?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cat",
+        "shoe",
+        "bird",
+        "fish"
+      ],
+      "choiceMedia": [
+        "media:cat.webp",
+        "media:shoe.webp",
+        "media:bird.webp",
+        "media:fish.webp"
+      ],
+      "correct": "shoe",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "odd_one_out"
+    }
+  ]
+}

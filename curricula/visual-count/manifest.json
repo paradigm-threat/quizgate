@@ -1,0 +1,19 @@
+{
+  "id": "visual-count",
+  "title": "Count the Pictures",
+  "ageMin": 3,
+  "ageMax": 5,
+  "difficultyRank": 4,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Count the Pictures: short picture checks, offered as a mix pack.",
+  "contentSha256": "abd035624ff2b2858b576db442e6808916b917ca7221525c02a3b8a715bb80fe",
+  "sizeBytes": 11274,
+  "mediaSha256": "c059447a7fdf7997154bf7196adb22186dc40bdf9a4384ad552acd938577035f",
+  "mediaSizeBytes": 65467
+}

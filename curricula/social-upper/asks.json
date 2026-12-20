@@ -1,12 +1,12 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "social-upper",
-  "pack_version": 1,
+  "pack_version": 2,
   "pack_title": "Social studies and geography: Upper elementary",
-  "content_sha256": "11843d1d93aece3fd83538d8b38510cd5bf7f1b479fb9ea0b77c4731cf9c73dd",
+  "content_sha256": "b875b7fef362ae7f2a148b4eaf80cd28bf5117fe5d71690eb8c50ad93cf8cafd",
   "ask_count": 16,
   "asks": [
-    {"config_id":"087dd03ea0d7a869","question_id":"social-upper.us-regions.pacific-coast","level":0,"format":"choice","spoken":"Which ocean borders the west coast of the mainland United States?","display_symbolic":"","correct_choice":"Pacific Ocean","shown_token":"Pacific Ocean","choices":["Pacific Ocean","Atlantic Ocean","Indian Ocean","Southern Ocean"],"prompt_media":"media:topic.webp"},
+    {"config_id":"087dd03ea0d7a869","question_id":"social-upper.us-regions.pacific-coast","level":0,"format":"choice","spoken":"Which ocean borders the west coast of the mainland United States?","display_symbolic":"","correct_choice":"Pacific Ocean","shown_token":"Pacific Ocean","choices":["Pacific Ocean","Atlantic Ocean","Indian Ocean","Southern Ocean"]},
     {"config_id":"a47dd0612688d48e","question_id":"social-upper.economy-goods","level":0,"format":"choice","spoken":"Is a haircut a good or a service?","display_symbolic":"","correct_choice":"A service","shown_token":"A service","choices":["A good","A service","Both a good and a service"]},
     {"config_id":"2a8012a99f5ba7b7","question_id":"social-upper.natural-resources","level":0,"format":"choice","spoken":"Which material comes directly from nature?","display_symbolic":"","correct_choice":"Wood from a tree","shown_token":"Wood from a tree","choices":["Concrete","Plastic","Wood from a tree","Glass"]},
     {"config_id":"cb44060b95b5128e","question_id":"social-upper.citizenship.responsibility","level":0,"format":"choice","spoken":"Which action is a responsibility people have in their community?","display_symbolic":"","correct_choice":"Following the law","shown_token":"Following the law","choices":["Owning a car","Joining a sports team","Buying a house","Following the law"]},

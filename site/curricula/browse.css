@@ -34,6 +34,9 @@
 .asks-table .sym{white-space:nowrap}
 .asks-table .stats{color:var(--muted);font-size:12px;font-weight:750;max-width:220px}
 .ask-prompt{display:block;width:72px;height:72px;object-fit:contain;margin:0 0 6px;border-radius:10px;background:var(--surface-2)}
+.ask-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask-choice{width:56px;height:56px;object-fit:contain;border-radius:10px;border:2px solid transparent;background:var(--surface-2)}
+.ask-choice.correct{border-color:var(--accent,#2e8b57)}
 .ask-detail{margin-top:22px;padding:18px 20px;background:var(--surface-2);border-radius:16px;border:1px solid var(--outline)}
 .ask-detail h2{margin:0 0 10px;font-size:18px}
 .ask-detail pre{margin:0 0 14px;white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:320px;overflow:auto}

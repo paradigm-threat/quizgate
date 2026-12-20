@@ -5,13 +5,13 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "admin.quizgate.app" }],
-      "destination": "/admin/",
+      "destination": "/admin",
       "permanent": false
     },
     {
       "source": "/index",
       "has": [{ "type": "host", "value": "admin.quizgate.app" }],
-      "destination": "/admin/",
+      "destination": "/admin",
       "permanent": false
     }
   ],
@@ -23,6 +23,15 @@
     {
       "source": "/curricula/:packId((?!packs|stats|pack|media|index\\.json|browse\\.css|catalog\\.json).*)",
       "destination": "/curricula/pack"
+    },
+    {
+      "source": "/:page(status|progress|decisions|curate|settings|profile|device|agent|privacy|account)",
+      "has": [{ "type": "host", "value": "admin.quizgate.app" }],
+      "destination": "/admin"
+    },
+    {
+      "source": "/admin/:page(status|progress|decisions|curate|settings|profile|device|agent|privacy|account)",
+      "destination": "/admin"
     }
   ],
   "headers": [

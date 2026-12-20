@@ -1,0 +1,554 @@
+{
+  "id": "sound-rhyme",
+  "title": "Sounds and Rhymes",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Sounds and Rhymes",
+      "ageMin": 4,
+      "ageMax": 6
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "sound-rhyme.start.b",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the B sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "cat",
+        "ball"
+      ],
+      "choiceMedia": [
+        "media:dog.webp",
+        "media:cat.webp",
+        "media:ball.webp"
+      ],
+      "correct": "ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.d",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the D sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "fish",
+        "dog",
+        "apple"
+      ],
+      "choiceMedia": [
+        "media:fish.webp",
+        "media:dog.webp",
+        "media:apple.webp"
+      ],
+      "correct": "dog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.c",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the C sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "cat",
+        "ball",
+        "star"
+      ],
+      "choiceMedia": [
+        "media:cat.webp",
+        "media:ball.webp",
+        "media:star.webp"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.f",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the F sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hat",
+        "dog",
+        "fish"
+      ],
+      "choiceMedia": [
+        "media:hat.webp",
+        "media:dog.webp",
+        "media:fish.webp"
+      ],
+      "correct": "fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.a",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the A sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "tree",
+        "apple",
+        "dog"
+      ],
+      "choiceMedia": [
+        "media:tree.webp",
+        "media:apple.webp",
+        "media:dog.webp"
+      ],
+      "correct": "apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.h",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the H sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hat",
+        "cat",
+        "orange"
+      ],
+      "choiceMedia": [
+        "media:hat.webp",
+        "media:cat.webp",
+        "media:orange.webp"
+      ],
+      "correct": "hat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.o",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the O sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "fish",
+        "ball",
+        "orange"
+      ],
+      "choiceMedia": [
+        "media:fish.webp",
+        "media:ball.webp",
+        "media:orange.webp"
+      ],
+      "correct": "orange",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.s",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the S sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "hat",
+        "star",
+        "apple"
+      ],
+      "choiceMedia": [
+        "media:hat.webp",
+        "media:star.webp",
+        "media:apple.webp"
+      ],
+      "correct": "star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.t",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the T sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "tree",
+        "cat",
+        "ball"
+      ],
+      "choiceMedia": [
+        "media:tree.webp",
+        "media:cat.webp",
+        "media:ball.webp"
+      ],
+      "correct": "tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.start.m",
+      "tier": "T",
+      "skills": [
+        "initial-sound"
+      ],
+      "type": "picture",
+      "spoken": "Which picture starts with the M sound?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "apple",
+        "moon"
+      ],
+      "choiceMedia": [
+        "media:dog.webp",
+        "media:apple.webp",
+        "media:moon.webp"
+      ],
+      "correct": "moon",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_sound"
+    },
+    {
+      "id": "sound-rhyme.rhyme.cat",
+      "tier": "T",
+      "skills": [
+        "rhyme"
+      ],
+      "type": "read",
+      "spoken": "Which word rhymes with cat?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "cup",
+        "hat"
+      ],
+      "correct": "hat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "rhyme"
+    },
+    {
+      "id": "sound-rhyme.rhyme.dog",
+      "tier": "T",
+      "skills": [
+        "rhyme"
+      ],
+      "type": "read",
+      "spoken": "Which word rhymes with dog?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "sun",
+        "frog",
+        "cat"
+      ],
+      "correct": "frog",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "rhyme"
+    },
+    {
+      "id": "sound-rhyme.rhyme.sun",
+      "tier": "T",
+      "skills": [
+        "rhyme"
+      ],
+      "type": "read",
+      "spoken": "Which word rhymes with sun?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "run",
+        "fish",
+        "map"
+      ],
+      "correct": "run",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "rhyme"
+    },
+    {
+      "id": "sound-rhyme.rhyme.bee",
+      "tier": "T",
+      "skills": [
+        "rhyme"
+      ],
+      "type": "read",
+      "spoken": "Which word rhymes with bee?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "dog",
+        "ball",
+        "tree"
+      ],
+      "correct": "tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "rhyme"
+    },
+    {
+      "id": "sound-rhyme.rhyme.cake",
+      "tier": "T",
+      "skills": [
+        "rhyme"
+      ],
+      "type": "read",
+      "spoken": "Which word rhymes with cake?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "sun",
+        "lake",
+        "hat"
+      ],
+      "correct": "lake",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "rhyme"
+    },
+    {
+      "id": "sound-rhyme.case.a",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with A?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "e",
+        "o",
+        "a"
+      ],
+      "correct": "a",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    },
+    {
+      "id": "sound-rhyme.case.b",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with B?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "p",
+        "b",
+        "d"
+      ],
+      "correct": "b",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    },
+    {
+      "id": "sound-rhyme.case.m",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with M?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "m",
+        "n",
+        "w"
+      ],
+      "correct": "m",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    },
+    {
+      "id": "sound-rhyme.case.s",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with S?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "z",
+        "c",
+        "s"
+      ],
+      "correct": "s",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    },
+    {
+      "id": "sound-rhyme.case.g",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with G?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "y",
+        "g",
+        "q"
+      ],
+      "correct": "g",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    },
+    {
+      "id": "sound-rhyme.case.t",
+      "tier": "T",
+      "skills": [
+        "letter-case"
+      ],
+      "type": "read",
+      "spoken": "Which small letter goes with T?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "t",
+        "f",
+        "l"
+      ],
+      "correct": "t",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "letter_case"
+    }
+  ]
+}

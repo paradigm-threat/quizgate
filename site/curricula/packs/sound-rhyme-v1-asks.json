@@ -1,0 +1,31 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "sound-rhyme",
+  "pack_version": 1,
+  "pack_title": "Sounds and Rhymes",
+  "content_sha256": "6361d3baef066e15bfb9b5f4e4a0b1fbb9fdafc3d0d98f672b734fec1d496a1b",
+  "ask_count": 21,
+  "asks": [
+    {"config_id":"cdc4b6c1f711883a","question_id":"sound-rhyme.start.b","level":0,"format":"choice","spoken":"Which picture starts with the B sound?","display_symbolic":"","correct_choice":"ball","shown_token":"ball","choices":["dog","cat","ball"],"choice_media":["media:dog.webp","media:cat.webp","media:ball.webp"]},
+    {"config_id":"4b66c81f9dc8e4a5","question_id":"sound-rhyme.start.d","level":0,"format":"choice","spoken":"Which picture starts with the D sound?","display_symbolic":"","correct_choice":"dog","shown_token":"dog","choices":["fish","dog","apple"],"choice_media":["media:fish.webp","media:dog.webp","media:apple.webp"]},
+    {"config_id":"8ab0dfd1cea73b5c","question_id":"sound-rhyme.start.c","level":0,"format":"choice","spoken":"Which picture starts with the C sound?","display_symbolic":"","correct_choice":"cat","shown_token":"cat","choices":["cat","ball","star"],"choice_media":["media:cat.webp","media:ball.webp","media:star.webp"]},
+    {"config_id":"5f1e081007b66f77","question_id":"sound-rhyme.start.f","level":0,"format":"choice","spoken":"Which picture starts with the F sound?","display_symbolic":"","correct_choice":"fish","shown_token":"fish","choices":["hat","dog","fish"],"choice_media":["media:hat.webp","media:dog.webp","media:fish.webp"]},
+    {"config_id":"7c690e265d476560","question_id":"sound-rhyme.start.a","level":0,"format":"choice","spoken":"Which picture starts with the A sound?","display_symbolic":"","correct_choice":"apple","shown_token":"apple","choices":["tree","apple","dog"],"choice_media":["media:tree.webp","media:apple.webp","media:dog.webp"]},
+    {"config_id":"f85b356dd76bf2b5","question_id":"sound-rhyme.start.h","level":0,"format":"choice","spoken":"Which picture starts with the H sound?","display_symbolic":"","correct_choice":"hat","shown_token":"hat","choices":["hat","cat","orange"],"choice_media":["media:hat.webp","media:cat.webp","media:orange.webp"]},
+    {"config_id":"b3848e5f85fe8dab","question_id":"sound-rhyme.start.o","level":1,"format":"choice","spoken":"Which picture starts with the O sound?","display_symbolic":"","correct_choice":"orange","shown_token":"orange","choices":["fish","ball","orange"],"choice_media":["media:fish.webp","media:ball.webp","media:orange.webp"]},
+    {"config_id":"6c69473aa4a08e26","question_id":"sound-rhyme.start.s","level":1,"format":"choice","spoken":"Which picture starts with the S sound?","display_symbolic":"","correct_choice":"star","shown_token":"star","choices":["hat","star","apple"],"choice_media":["media:hat.webp","media:star.webp","media:apple.webp"]},
+    {"config_id":"840732606c5e5ffc","question_id":"sound-rhyme.start.t","level":1,"format":"choice","spoken":"Which picture starts with the T sound?","display_symbolic":"","correct_choice":"tree","shown_token":"tree","choices":["tree","cat","ball"],"choice_media":["media:tree.webp","media:cat.webp","media:ball.webp"]},
+    {"config_id":"05ead408c0417470","question_id":"sound-rhyme.start.m","level":1,"format":"choice","spoken":"Which picture starts with the M sound?","display_symbolic":"","correct_choice":"moon","shown_token":"moon","choices":["dog","apple","moon"],"choice_media":["media:dog.webp","media:apple.webp","media:moon.webp"]},
+    {"config_id":"e0d791cb6c6ac8b9","question_id":"sound-rhyme.rhyme.cat","level":1,"format":"choice","spoken":"Which word rhymes with cat?","display_symbolic":"","correct_choice":"hat","shown_token":"hat","choices":["dog","cup","hat"]},
+    {"config_id":"51f3ca5912a64a81","question_id":"sound-rhyme.rhyme.dog","level":1,"format":"choice","spoken":"Which word rhymes with dog?","display_symbolic":"","correct_choice":"frog","shown_token":"frog","choices":["sun","frog","cat"]},
+    {"config_id":"b839fb8187de65c1","question_id":"sound-rhyme.rhyme.sun","level":1,"format":"choice","spoken":"Which word rhymes with sun?","display_symbolic":"","correct_choice":"run","shown_token":"run","choices":["run","fish","map"]},
+    {"config_id":"6d44c239dd0bba44","question_id":"sound-rhyme.rhyme.bee","level":1,"format":"choice","spoken":"Which word rhymes with bee?","display_symbolic":"","correct_choice":"tree","shown_token":"tree","choices":["dog","ball","tree"]},
+    {"config_id":"b3a4be79cbf70a8a","question_id":"sound-rhyme.rhyme.cake","level":1,"format":"choice","spoken":"Which word rhymes with cake?","display_symbolic":"","correct_choice":"lake","shown_token":"lake","choices":["sun","lake","hat"]},
+    {"config_id":"88a0528f89bc7ba7","question_id":"sound-rhyme.case.a","level":1,"format":"choice","spoken":"Which small letter goes with A?","display_symbolic":"","correct_choice":"a","shown_token":"a","choices":["e","o","a"]},
+    {"config_id":"ea5fd5ab2a238e72","question_id":"sound-rhyme.case.b","level":1,"format":"choice","spoken":"Which small letter goes with B?","display_symbolic":"","correct_choice":"b","shown_token":"b","choices":["p","b","d"]},
+    {"config_id":"92c66f550d5a2864","question_id":"sound-rhyme.case.m","level":1,"format":"choice","spoken":"Which small letter goes with M?","display_symbolic":"","correct_choice":"m","shown_token":"m","choices":["m","n","w"]},
+    {"config_id":"89d59a50d1ab4c36","question_id":"sound-rhyme.case.s","level":1,"format":"choice","spoken":"Which small letter goes with S?","display_symbolic":"","correct_choice":"s","shown_token":"s","choices":["z","c","s"]},
+    {"config_id":"efbc417ffd8078aa","question_id":"sound-rhyme.case.g","level":1,"format":"choice","spoken":"Which small letter goes with G?","display_symbolic":"","correct_choice":"g","shown_token":"g","choices":["y","g","q"]},
+    {"config_id":"22acd442747bab6e","question_id":"sound-rhyme.case.t","level":1,"format":"choice","spoken":"Which small letter goes with T?","display_symbolic":"","correct_choice":"t","shown_token":"t","choices":["t","f","l"]}
+  ]
+}

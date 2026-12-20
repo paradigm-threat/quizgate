@@ -1,0 +1,19 @@
+{
+  "id": "odd-one-out",
+  "title": "Odd One Out",
+  "ageMin": 3,
+  "ageMax": 5,
+  "difficultyRank": 6,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Odd One Out: short picture checks, offered as a mix pack.",
+  "contentSha256": "3311d5de1b21823e6236c46d607fea9270cddae88adcc7082b2f7b0e0c01e967",
+  "sizeBytes": 11260,
+  "mediaSha256": "8a6576cca730c71d4dda07e5c534c8e1fe3a143ced758b07a6c0cf5efc8bf335",
+  "mediaSizeBytes": 37995
+}

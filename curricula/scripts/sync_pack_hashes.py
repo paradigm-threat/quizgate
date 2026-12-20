@@ -79,6 +79,8 @@ def patch_index(
         obj["prev"] = prev_id
         if media_sha256:
             obj["mediaSha256"] = media_sha256
+        else:
+            obj.pop("mediaSha256", None)
         if status:
             obj["status"] = status
         if asks_url:
@@ -90,7 +92,8 @@ def patch_index(
     def walk(obj):
         if isinstance(obj, dict):
             oid = obj.get("id") or obj.get("packId") or ""
-            if oid == pack_id or (isinstance(oid, str) and oid.startswith(pack_id)):
+            # Exact id only: "science-early" must not rewrite "science-early-high".
+            if oid == pack_id:
                 apply_fields(obj)
             for v in obj.values():
                 walk(v)
@@ -260,22 +263,7 @@ def sync_pack(pack_dir: Path) -> None:
     # /curricula/:id → pack.html, which fetches index.json + asksUrl. Do not copy
     # per-pack HTML — it goes stale the moment pack.html changes.
 
-    stats_dir = SITE / "stats"
-    stats_dir.mkdir(parents=True, exist_ok=True)
-    stats_path = stats_dir / f"{pack_id}.json"
-    if not stats_path.is_file():
-        seed = {
-            "schema": "quizgate.public_curriculum_stats.v1",
-            "pack_id": pack_id,
-            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "days_included": [],
-            "batch_files": 0,
-            "by_question": {},
-            "by_format": {},
-            "by_config": {},
-        }
-        stats_path.write_text(json.dumps(seed, indent=2) + "\n")
-        print(f"seeded empty stats {stats_path.relative_to(ROOT)}")
+    # User stats never live under curricula/ or site/ (they go to the Relay quizgate-users tip).
 
     for index in (CURRICULA / "index.json", SITE / "index.json"):
         if index.is_file():

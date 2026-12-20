@@ -177,6 +177,192 @@
       "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
     },
     {
+      "id": "visual-count",
+      "title": "Count the Pictures",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 4,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "count-picture",
+          "title": "How many pictures"
+        },
+        {
+          "id": "more-fewer",
+          "title": "More and fewer groups"
+        },
+        {
+          "id": "count-yes-no",
+          "title": "Yes or no: how many"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "shape-color",
+      "title": "Shapes and Colors",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 5,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "shape-find",
+          "title": "Find the shape"
+        },
+        {
+          "id": "color-find",
+          "title": "Find the color"
+        },
+        {
+          "id": "shape-and-color",
+          "title": "Shape and color together"
+        },
+        {
+          "id": "shape-yes-no",
+          "title": "Yes or no: is this a shape"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "odd-one-out",
+      "title": "Odd One Out",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 6,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "odd-one-out",
+          "title": "Which one does not belong"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "size-space",
+      "title": "Size and Space",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 7,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "bigger-smaller",
+          "title": "Bigger and smaller"
+        },
+        {
+          "id": "taller-shorter",
+          "title": "Taller and shorter"
+        },
+        {
+          "id": "position",
+          "title": "Inside, outside, on, under"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "sound-rhyme",
+      "title": "Sounds and Rhymes",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 4,
+      "ageMax": 6,
+      "difficultyRank": 8,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "initial-sound",
+          "title": "First sounds"
+        },
+        {
+          "id": "rhyme",
+          "title": "Rhyming words"
+        },
+        {
+          "id": "letter-case",
+          "title": "Big and small letters"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
+      "id": "pattern-visual",
+      "title": "Picture Patterns",
+      "subject": "readiness",
+      "band": "preschool",
+      "ageMin": 3,
+      "ageMax": 5,
+      "difficultyRank": 9,
+      "next": null,
+      "prev": null,
+      "mix": [],
+      "formats": [
+        "choice"
+      ],
+      "bundled": false,
+      "coverageRequired": false,
+      "topics": [
+        {
+          "id": "visual-pattern",
+          "title": "What comes next in a picture pattern"
+        }
+      ],
+      "status": "testing",
+      "disclaimer": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum."
+    },
+    {
       "id": "math-upper",
       "title": "Math: Upper elementary",
       "subject": "math",

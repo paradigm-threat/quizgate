@@ -7,13 +7,13 @@
   "next": "social-upper",
   "prev": null,
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "bundled": false,
   "status": "testing",
   "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Recall maps, directions, community life, and more.",
-  "contentSha256": "b5554ee710b25198f5c30d5ec43ecc151f96e1160528f2a3251c98240868d7e0",
-  "sizeBytes": 4761,
-  "mediaSha256": "a4fcd3a852421aabea3015cfe889c8f96c351ebcce5218365cc60e99d14162ee",
-  "mediaSizeBytes": 1182
+  "contentSha256": "db0dd1b251d0d1fc8b1bf315a1cad454ec03fd94d864403ea0d6fd054b0071a2",
+  "sizeBytes": 4777,
+  "mediaSha256": "ba8b301c4ec390d1adbdf1363242f59a22348aa620faa5261d12940f6d928104",
+  "mediaSizeBytes": 8555
 }

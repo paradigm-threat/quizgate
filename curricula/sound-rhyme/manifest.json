@@ -1,0 +1,19 @@
+{
+  "id": "sound-rhyme",
+  "title": "Sounds and Rhymes",
+  "ageMin": 4,
+  "ageMax": 6,
+  "difficultyRank": 8,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 4\u20136. Sounds and Rhymes: short picture checks, offered as a mix pack.",
+  "contentSha256": "6361d3baef066e15bfb9b5f4e4a0b1fbb9fdafc3d0d98f672b734fec1d496a1b",
+  "sizeBytes": 10945,
+  "mediaSha256": "39038ec833cb842bd20e87eee695b57b0ec6fa1ed358e21daf3773c3c7f194c6",
+  "mediaSizeBytes": 29410
+}

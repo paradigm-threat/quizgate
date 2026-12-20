@@ -1,12 +1,12 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "science-upper",
-  "pack_version": 1,
+  "pack_version": 2,
   "pack_title": "Science: Upper elementary",
-  "content_sha256": "2b04257d0417374d82415218dd0d2c8f5e1cda23a8aba37c1803bc19fce6382c",
+  "content_sha256": "c0375b3b9741b5a02c1cefdc3680dee64e9b9692ec21d1d56756d9e789b02af9",
   "ask_count": 16,
   "asks": [
-    {"config_id":"ef6ff02288feb1b9","question_id":"science-upper.life-cycle","level":0,"format":"choice","spoken":"What hatches from a butterfly egg?","display_symbolic":"","correct_choice":"A caterpillar","shown_token":"A caterpillar","choices":["A pupa","A caterpillar","An adult butterfly"],"prompt_media":"media:topic.webp"},
+    {"config_id":"ef6ff02288feb1b9","question_id":"science-upper.life-cycle","level":0,"format":"choice","spoken":"What hatches from a butterfly egg?","display_symbolic":"","correct_choice":"A caterpillar","shown_token":"A caterpillar","choices":["A pupa","A caterpillar","An adult butterfly"]},
     {"config_id":"1b5909fb73c58863","question_id":"science-upper.ecosystem","level":0,"format":"choice","spoken":"What is the place where a wild animal normally lives called?","display_symbolic":"","correct_choice":"A habitat","shown_token":"A habitat","choices":["A population","A climate","A habitat"]},
     {"config_id":"eb940fb4b8dc032e","question_id":"science-upper.states-matter","level":0,"format":"choice","spoken":"Ice is water in which state?","display_symbolic":"","correct_choice":"Solid","shown_token":"Solid","choices":["Gas","Liquid","Solid"]},
     {"config_id":"c5d8f3d9a944b8b2","question_id":"science-upper.magnet","level":0,"format":"choice","spoken":"Which object does a classroom magnet attract?","display_symbolic":"","correct_choice":"An iron nail","shown_token":"An iron nail","choices":["A wooden block","An iron nail","A plastic ruler","A rubber eraser"]},

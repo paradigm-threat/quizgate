@@ -37,7 +37,12 @@
       ],
       "weight": 1,
       "level": 0,
-      "promptMedia": "media:topic.webp"
+      "promptMedia": null,
+      "choiceMedia": [
+        "media:tree.webp",
+        "media:rock.webp",
+        "media:toy-car.webp"
+      ]
     },
     {
       "id": "science-early.weather",
@@ -51,14 +56,20 @@
       "choices": [
         "rain",
         "snow",
-        "fog"
+        "sunshine"
       ],
       "correct": "snow",
       "formats": [
         "choice"
       ],
       "weight": 1,
-      "level": 0
+      "level": 0,
+      "choiceMedia": [
+        "media:rain.webp",
+        "media:snow.webp",
+        "media:sun.webp"
+      ],
+      "promptMedia": null
     },
     {
       "id": "science-early.senses",
@@ -113,15 +124,19 @@
       "symbolic": "",
       "choices": [
         "the Moon",
-        "the Sun",
-        "a streetlight"
+        "the Sun"
       ],
       "correct": "the Sun",
       "formats": [
         "choice"
       ],
       "weight": 1,
-      "level": 0
+      "level": 0,
+      "choiceMedia": [
+        "media:moon.webp",
+        "media:sun.webp"
+      ],
+      "promptMedia": null
     },
     {
       "id": "science-early.plants-need",
@@ -436,7 +451,8 @@
         "choice"
       ],
       "weight": 1,
-      "level": 3
+      "level": 3,
+      "promptMedia": "media:recycle.webp"
     },
     {
       "id": "science-early.recycle-reduce",

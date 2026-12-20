@@ -1,0 +1,19 @@
+{
+  "id": "size-space",
+  "title": "Size and Space",
+  "ageMin": 3,
+  "ageMax": 5,
+  "difficultyRank": 7,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Size and Space: short picture checks, offered as a mix pack.",
+  "contentSha256": "41333132675f942afbbde73272b5dd334c555586311dbe0214fd76a6b49ee4b2",
+  "sizeBytes": 9656,
+  "mediaSha256": "bdf76437597c64963b04e9d3fa5979c1fcd4d246bf9959b89bd7325b7d293741",
+  "mediaSizeBytes": 40140
+}

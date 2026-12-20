@@ -7,7 +7,12 @@ in testing: short recall checks for obvious school topics, not textbooks.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pack_media  # noqa: E402
+import variety_packs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DISCLAIMER = (
@@ -770,7 +775,6 @@ def ladder_packs():
                     "bundled": False,
                     "coverageRequired": True,
                     "topics": [{"id": t[0], "title": t[1], "ask": t[2]} for t in topics_raw],
-                    "visual": subject in ("science", "social", "arts") and band in ("early", "upper"),
                 }
             )
             rank += 1
@@ -778,11 +782,11 @@ def ladder_packs():
 
 
 def catalog_doc():
-    packs = existing_packs() + ladder_packs()
+    packs = existing_packs() + variety_packs.catalog_rows() + ladder_packs()
     # drop ask payloads from catalog
     slim = []
     for p in packs:
-        row = {k: v for k, v in p.items() if k != "visual"}
+        row = dict(p)
         row["topics"] = [{"id": t["id"], "title": t["title"]} for t in p["topics"]]
         row["status"] = "testing"
         row["disclaimer"] = DISCLAIMER
@@ -812,10 +816,14 @@ def write_pack(pack: dict) -> None:
         return
     d = ROOT / pack["id"]
     d.mkdir(parents=True, exist_ok=True)
+    existing_version = 1
+    old_manifest = d / "manifest.json"
+    if old_manifest.is_file():
+        try:
+            existing_version = int(json.loads(old_manifest.read_text()).get("version") or 1)
+        except (ValueError, TypeError):
+            existing_version = 1
     items = []
-    visual_name = None
-    if pack.get("visual"):
-        visual_name = write_visual(d, pack["id"])
     for i, topic in enumerate(pack["topics"]):
         ask = topic["ask"]
         level = min(3, i // 2)
@@ -826,7 +834,7 @@ def write_pack(pack: dict) -> None:
             "type": "math" if pack["subject"] == "math" and ask.get("symbolic") else "world",
             "spoken": ask["spoken"],
             "symbolic": ask.get("symbolic") or "",
-            "promptMedia": f"media:{visual_name}" if visual_name and i == 0 else None,
+            "promptMedia": None,
             "choices": ask["choices"],
             "correct": ask["correct"],
             "formats": ["choice"],
@@ -858,7 +866,7 @@ def write_pack(pack: dict) -> None:
         "next": pack["next"],
         "prev": pack["prev"],
         "locale": "en",
-        "version": 1,
+        "version": existing_version,
         "minAppVersion": 1,
         "bundled": False,
         "status": "testing",
@@ -869,33 +877,8 @@ def write_pack(pack: dict) -> None:
     (d / "curriculum.json").write_text(json.dumps(curriculum, indent=2) + "\n")
     (d / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (d / "SIGNATURE").write_text("UNSIGNED-BUNDLED\n")
-
-
-def write_visual(pack_dir: Path, pack_id: str) -> str:
-    media = pack_dir / "media"
-    media.mkdir(parents=True, exist_ok=True)
-    svg_name = "topic.svg"
-    webp_name = "topic.webp"
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'
-        '<rect width="256" height="256" rx="24" fill="#F4F1E8"/>'
-        '<circle cx="128" cy="118" r="54" fill="#3D7EA6"/>'
-        '<text x="128" y="210" text-anchor="middle" font-size="20" fill="#1F2A33">'
-        + pack_id
-        + "</text></svg>\n"
-    )
-    (media / svg_name).write_text(svg)
-    try:
-        from PIL import Image, ImageDraw
-
-        im = Image.new("RGB", (256, 256), "#F4F1E8")
-        dr = ImageDraw.Draw(im)
-        dr.ellipse((74, 64, 182, 172), fill="#3D7EA6")
-        im.save(media / webp_name, "WEBP", quality=60, method=6)
-    except Exception:
-        # Tablet loader prefers webp/png; keep svg for web even if Pillow is missing.
-        pass
-    return webp_name if (media / webp_name).is_file() else svg_name
+    # Optional pictures for a few visual packs (see pack_media.py).
+    pack_media.apply(pack["id"])
 
 
 def main() -> None:

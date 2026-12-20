@@ -1,0 +1,613 @@
+{
+  "id": "shape-color",
+  "title": "Shapes and Colors",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Shapes and Colors",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "shape-color.shape.circle.blue",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the circle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "square",
+        "triangle",
+        "circle"
+      ],
+      "choiceMedia": [
+        "media:shape-square-blue.webp",
+        "media:shape-triangle-blue.webp",
+        "media:shape-circle-blue.webp"
+      ],
+      "correct": "circle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.square.red",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the square?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "triangle",
+        "square",
+        "circle"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-red.webp",
+        "media:shape-square-red.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.triangle.green",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the triangle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "triangle",
+        "circle",
+        "square"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-green.webp",
+        "media:shape-circle-green.webp",
+        "media:shape-square-green.webp"
+      ],
+      "correct": "triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.star.yellow",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the star?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "circle",
+        "square",
+        "star"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-yellow.webp",
+        "media:shape-square-yellow.webp",
+        "media:shape-star-yellow.webp"
+      ],
+      "correct": "star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.circle.green",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the circle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "triangle",
+        "circle",
+        "square"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-green.webp",
+        "media:shape-circle-green.webp",
+        "media:shape-square-green.webp"
+      ],
+      "correct": "circle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.triangle.blue",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the triangle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "triangle",
+        "circle",
+        "square"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-blue.webp",
+        "media:shape-circle-blue.webp",
+        "media:shape-square-blue.webp"
+      ],
+      "correct": "triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.square.yellow",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the square?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "circle",
+        "triangle",
+        "square"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-yellow.webp",
+        "media:shape-triangle-yellow.webp",
+        "media:shape-square-yellow.webp"
+      ],
+      "correct": "square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.shape.star.red",
+      "tier": "T",
+      "skills": [
+        "shape-find"
+      ],
+      "type": "picture",
+      "spoken": "Which one is the star?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "square",
+        "star",
+        "circle"
+      ],
+      "choiceMedia": [
+        "media:shape-square-red.webp",
+        "media:shape-star-red.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "shape_match"
+    },
+    {
+      "id": "shape-color.color.circle.red",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which circle is red?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "blue",
+        "yellow",
+        "red"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-blue.webp",
+        "media:shape-circle-yellow.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.color.square.blue",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which square is blue?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "green",
+        "blue",
+        "yellow"
+      ],
+      "choiceMedia": [
+        "media:shape-square-green.webp",
+        "media:shape-square-blue.webp",
+        "media:shape-square-yellow.webp"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.color.triangle.yellow",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which triangle is yellow?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-yellow.webp",
+        "media:shape-triangle-green.webp",
+        "media:shape-triangle-red.webp"
+      ],
+      "correct": "yellow",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.color.star.green",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which star is green?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "choiceMedia": [
+        "media:shape-star-red.webp",
+        "media:shape-star-blue.webp",
+        "media:shape-star-green.webp"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.color.circle.green",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which circle is green?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "yellow",
+        "green",
+        "blue"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-yellow.webp",
+        "media:shape-circle-green.webp",
+        "media:shape-circle-blue.webp"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.color.triangle.red",
+      "tier": "T",
+      "skills": [
+        "color-find"
+      ],
+      "type": "picture",
+      "spoken": "Which triangle is red?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-red.webp",
+        "media:shape-triangle-green.webp",
+        "media:shape-triangle-blue.webp"
+      ],
+      "correct": "red",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "color_find"
+    },
+    {
+      "id": "shape-color.both.triangle.blue",
+      "tier": "T",
+      "skills": [
+        "shape-and-color"
+      ],
+      "type": "picture",
+      "spoken": "Find the blue triangle.",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "blue triangle",
+        "red triangle",
+        "blue square"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-blue.webp",
+        "media:shape-triangle-red.webp",
+        "media:shape-square-blue.webp"
+      ],
+      "correct": "blue triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "shape_color"
+    },
+    {
+      "id": "shape-color.both.circle.yellow",
+      "tier": "T",
+      "skills": [
+        "shape-and-color"
+      ],
+      "type": "picture",
+      "spoken": "Find the yellow circle.",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "green circle",
+        "yellow star",
+        "yellow circle"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-green.webp",
+        "media:shape-star-yellow.webp",
+        "media:shape-circle-yellow.webp"
+      ],
+      "correct": "yellow circle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "shape_color"
+    },
+    {
+      "id": "shape-color.both.square.green",
+      "tier": "T",
+      "skills": [
+        "shape-and-color"
+      ],
+      "type": "picture",
+      "spoken": "Find the green square.",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "green triangle",
+        "green square",
+        "blue square"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-green.webp",
+        "media:shape-square-green.webp",
+        "media:shape-square-blue.webp"
+      ],
+      "correct": "green square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "shape_color"
+    },
+    {
+      "id": "shape-color.both.star.red",
+      "tier": "T",
+      "skills": [
+        "shape-and-color"
+      ],
+      "type": "picture",
+      "spoken": "Find the red star.",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "red star",
+        "yellow star",
+        "red circle"
+      ],
+      "choiceMedia": [
+        "media:shape-star-red.webp",
+        "media:shape-star-yellow.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "red star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "shape_color"
+    },
+    {
+      "id": "shape-color.yn.circle.circle",
+      "tier": "T",
+      "skills": [
+        "shape-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Is this a circle?",
+      "symbolic": "",
+      "promptMedia": "media:shape-circle-red.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "shape-color.yn.square.triangle",
+      "tier": "T",
+      "skills": [
+        "shape-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Is this a triangle?",
+      "symbolic": "",
+      "promptMedia": "media:shape-square-blue.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "shape-color.yn.triangle.triangle",
+      "tier": "T",
+      "skills": [
+        "shape-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Is this a triangle?",
+      "symbolic": "",
+      "promptMedia": "media:shape-triangle-green.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "shape-color.yn.star.circle",
+      "tier": "T",
+      "skills": [
+        "shape-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Is this a circle?",
+      "symbolic": "",
+      "promptMedia": "media:shape-star-yellow.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    }
+  ]
+}

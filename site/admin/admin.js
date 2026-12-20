@@ -18,6 +18,20 @@ import {
   removePasskey,
   passkeysSupported,
 } from "/admin/trustedStore.js";
+import { needsYouLabel } from "/admin/chatLogic.js";
+import {
+  DEFAULT_PACK_GRAPH,
+  analyzeBasicCuration,
+  formatBasicReport,
+  graphFromIndex,
+} from "/admin/basicCuration.js";
+import {
+  mountChat,
+  unmountChat,
+  clearChatHistory,
+  onAdminSnapshot,
+  startChatReview,
+} from "/admin/chat.js";
 
 const API = "https://api.quizgate.app";
 const TOKEN_KEY = "quizgate_admin_token";
@@ -29,15 +43,519 @@ const FAMILY_KEY = "quizgate_device_families";
 const QUEUE_KEY = "quizgate_admin_pending_overrides";
 const STALE_MS = 36 * 60 * 60 * 1000;
 const RESEND_COOLDOWN_S = 45;
+const PAGE_IDS = [
+  "status",
+  "progress",
+  "decisions",
+  "curate",
+  "settings",
+  "profile",
+  "device",
+  "agent",
+  "privacy",
+  "account",
+];
+const NAV_PRIMARY = [
+  { id: "status", label: "Status" },
+  { id: "progress", label: "Progress" },
+  { id: "decisions", label: "Decisions" },
+  { id: "curate", label: "Manual curation" },
+];
+const NAV_MORE = [
+  { id: "settings", label: "Settings" },
+  { id: "profile", label: "Profile" },
+  { id: "device", label: "Tablet care" },
+  { id: "agent", label: "Agent" },
+  { id: "privacy", label: "Privacy" },
+  { id: "account", label: "Account" },
+];
 
 let activityChart = null;
 let lastStats = null;
 let chartRows = [];
 let pendingOverrides = null;
 let resendUntil = 0;
+let currentPage = "status";
+let pendingCheck = { status: "unknown", jobs: [], total: null, error: "" };
+let mcpStats = null;
+let lastCuration = null;
+let lastBasicReport = null;
+let packGraph = DEFAULT_PACK_GRAPH;
+let lastHealth = null;
+let decisionView = { dismissed: false, deferred: false, keepLevel: false };
+let curateBusy = false;
+let curateArmed = false;
+let chatMounted = false;
+let lastProfileHistoryAt = "";
+let lastSyncText = "";
 
 function $(id) {
   return document.getElementById(id);
+}
+
+function onAdminHost() {
+  return location.hostname === "admin.quizgate.app";
+}
+
+function adminBase() {
+  if (onAdminHost() && !location.pathname.startsWith("/admin")) return "";
+  return "/admin";
+}
+
+function pageHref(page) {
+  const base = adminBase();
+  if (page === "login") return base ? base + "/" : "/";
+  return (base || "") + "/" + page;
+}
+
+function parsePage() {
+  let p = location.pathname.replace(/\/+$/, "") || "/";
+  if (p === "/admin" || p === "/index" || p === "/") return "status";
+  if (p.startsWith("/admin/")) p = p.slice(6);
+  const name = p.replace(/^\//, "");
+  return PAGE_IDS.includes(name) ? name : "status";
+}
+
+function renderNav(targetId, items) {
+  const nav = $(targetId);
+  if (!nav) return;
+  nav.innerHTML = "";
+  for (const item of items) {
+    const a = document.createElement("a");
+    a.href = pageHref(item.id);
+    a.dataset.nav = item.id;
+    a.textContent = item.label;
+    if (item.id === currentPage) a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  }
+}
+
+function showPage(page, { push = false } = {}) {
+  currentPage = PAGE_IDS.includes(page) ? page : "status";
+  for (const id of PAGE_IDS) {
+    const el = $("page-" + id);
+    if (el) el.classList.toggle("hidden", id !== currentPage);
+  }
+  renderNav("navPrimary", NAV_PRIMARY);
+  renderNav("navMore", NAV_MORE);
+  renderNav("navPrimaryMobile", NAV_PRIMARY);
+  renderNav("navMoreMobile", NAV_MORE);
+  const titles = {
+    status: "Learning today",
+    progress: "Progress",
+    decisions: "Needs your decision",
+    curate: "Manual curation",
+    settings: "Learning and lock settings",
+    profile: "Profile",
+    device: "Tablet care",
+    agent: "Agent",
+    privacy: "What is shared",
+    account: "Session and account",
+  };
+  if ($("deviceTitle") && !nickMap()[localStorage.getItem(UUID_KEY) || ""]) {
+    $("deviceTitle").textContent = titles[currentPage] || "Learning today";
+  }
+  const href = pageHref(currentPage);
+  if (push && location.pathname.replace(/\/+$/, "") !== href.replace(/\/+$/, "")) {
+    history.pushState({ page: currentPage }, "", href);
+  }
+  const main = $("main");
+  if (main) main.focus({ preventScroll: true });
+}
+
+function structuredMcp(data) {
+  const result = data?.result || {};
+  if (result.structuredContent && typeof result.structuredContent === "object") {
+    return result.structuredContent;
+  }
+  const text = result.content?.[0]?.text;
+  if (text) {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return { text };
+    }
+  }
+  return result;
+}
+
+async function mcpCall(name, args = {}) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  const res = await fetch(API + "/mcp", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json",
+      authorization: "Bearer " + token,
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: Date.now(),
+      method: "tools/call",
+      params: { name, arguments: args },
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 || data?.error?.message === "unauthorized") {
+    const err = new Error("unauthorized");
+    err.status = 401;
+    err.code = "unauthorized";
+    throw err;
+  }
+  if (!res.ok) {
+    const err = new Error(data?.error?.message || "http_" + res.status);
+    err.status = res.status;
+    throw err;
+  }
+  if (data.error) {
+    throw new Error(data.error.message || "mcp_error");
+  }
+  const payload = structuredMcp(data);
+  if (data.result?.isError || payload?.error) {
+    throw new Error(payload.error || "mcp_tool_error");
+  }
+  return payload;
+}
+
+function liveProposal() {
+  if (decisionView.dismissed || decisionView.keepLevel) return null;
+  const live = mcpStats?.live_readiness || {};
+  const report = lastBasicReport;
+  if (report) {
+    if (!report.proposalPresent) return null;
+    return {
+      ...live,
+      next_level: report.nextLevel ?? null,
+      next_curriculum_id: report.mixAdd ?? null,
+      mix_add: report.mixAdd ?? null,
+      mix_remove: report.mixRemove ?? [],
+      reasons: [report.bump, report.curriculum].filter(Boolean),
+    };
+  }
+  const nextLevel = live.next_level ?? null;
+  const mixAdd = live.mix_add ?? live.next_curriculum_id ?? null;
+  const mixRemove = live.mix_remove ?? [];
+  const eligible = live.level_up?.eligible === true;
+  if (nextLevel == null && !mixAdd && !(mixRemove && mixRemove.length) && !eligible) {
+    return null;
+  }
+  return {
+    ...live,
+    next_level: nextLevel,
+    next_curriculum_id: mixAdd,
+    mix_add: mixAdd,
+    mix_remove: mixRemove,
+    reasons: live.reasons,
+  };
+}
+
+function sharedNeedsYou() {
+  return needsYouLabel({
+    pendingStatus: pendingCheck.status,
+    pendingTotal: pendingCheck.total,
+    proposalPresent: Boolean(liveProposal()),
+  });
+}
+
+function renderNeedsYou() {
+  const pill = $("needsYouPill");
+  const body = $("needsYouBody");
+  const actions = $("needsYouActions");
+  if (!pill || !body) return;
+  if (actions) actions.innerHTML = "";
+  const proposal = liveProposal();
+  const label = sharedNeedsYou();
+  const unknown = pendingCheck.status !== "ok";
+  setPill(pill, label, unknown ? "unknown" : label === "Nothing waiting" ? "on" : "stale");
+  if (unknown) {
+    body.textContent = "We couldn't check for decisions. Refresh to try again.";
+  } else if (proposal) {
+    const bits = [];
+    if (proposal.next_level != null) bits.push("suggested level " + proposal.next_level);
+    if (proposal.mix_add || proposal.next_curriculum_id) {
+      bits.push("suggested mix add " + (proposal.mix_add || proposal.next_curriculum_id));
+    }
+    if (proposal.mix_remove?.length) bits.push("suggested mix remove " + proposal.mix_remove.join(", "));
+    const total = pendingCheck.total ?? 0;
+    body.textContent =
+      "A level or settings proposal is ready for your review" +
+      (bits.length ? " (" + bits.join(", ") + ")" : "") +
+      "." +
+      (total ? " There are also " + total + " curation jobs to review." : "");
+  } else if ((pendingCheck.total ?? 0) > 0) {
+    body.textContent = "There are " + pendingCheck.total + " curation jobs to review.";
+  } else {
+    body.textContent = "No pending jobs or proposals were found in the latest successful check.";
+  }
+  if (actions) {
+    const review = document.createElement("button");
+    review.className = "btn";
+    review.type = "button";
+    review.textContent = "Do today’s review";
+    review.onclick = () => startChatReview();
+    actions.appendChild(review);
+    if (unknown) {
+      const btn = document.createElement("button");
+      btn.className = "btn btn-secondary";
+      btn.type = "button";
+      btn.textContent = "Refresh";
+      btn.onclick = () => refreshStats();
+      actions.appendChild(btn);
+    }
+    const a = document.createElement("a");
+    a.className = "btn btn-secondary";
+    a.href = pageHref("decisions");
+    a.dataset.nav = "decisions";
+    a.textContent = "Review decisions";
+    actions.appendChild(a);
+  }
+}
+
+function renderDecisions() {
+  const proposalBody = $("decisionProposalBody");
+  const jobsTitle = $("decisionJobsTitle");
+  const jobsBody = $("decisionJobsBody");
+  const proposal = liveProposal();
+  if (proposalBody) {
+    if (decisionView.dismissed) {
+      proposalBody.textContent =
+        "Proposal dismissed in this session. It may reappear after reload.";
+    } else if (decisionView.keepLevel) {
+      proposalBody.textContent =
+        "Current level kept. No settings were written.";
+    } else if (decisionView.deferred && proposal) {
+      proposalBody.textContent =
+        "Decide later is saved in this session. The proposal is still waiting.";
+    } else if (proposal) {
+      const bits = [];
+      if (proposal.next_level != null) bits.push("next level " + proposal.next_level);
+      if (proposal.mix_add || proposal.next_curriculum_id) {
+        bits.push("mix add " + (proposal.mix_add || proposal.next_curriculum_id));
+      }
+      if (proposal.mix_remove?.length) {
+        bits.push("mix remove " + proposal.mix_remove.join(", "));
+      }
+      if (Array.isArray(proposal.reasons) && proposal.reasons.length) {
+        bits.push(proposal.reasons.join(", "));
+      }
+      proposalBody.textContent =
+        "Live readiness returned: " + (bits.join(" · ") || "a proposal") +
+        ". Nothing changes until you queue a settings override.";
+    } else if (mcpStats) {
+      proposalBody.textContent =
+        "No live proposal in this session. Prefer live readiness over a stale tip score of 0.";
+    } else {
+      proposalBody.textContent =
+        "No proposal in this session yet. Run Manual curation or Refresh.";
+    }
+  }
+  if (pendingCheck.status !== "ok") {
+    if (jobsTitle) jobsTitle.textContent = "Curation jobs unknown";
+    if (jobsBody) jobsBody.textContent = "Couldn't check pending jobs. Refresh and try again.";
+    return;
+  }
+  const total = pendingCheck.total ?? pendingCheck.jobs.length;
+  if (jobsTitle) jobsTitle.textContent = total ? total + " pending jobs" : "No pending jobs";
+  if (jobsBody) {
+    jobsBody.textContent = total
+      ? pendingCheck.jobs
+          .map((j) => (j.type || "job") + (j.day ? " · " + j.day : ""))
+          .join("; ")
+      : "No pending curation jobs.";
+  }
+}
+
+function renderCurateJobs() {
+  const list = $("curateJobList");
+  if (!list) return;
+  if (pendingCheck.status !== "ok") {
+    list.innerHTML = '<li class="hint">Couldn\'t check pending jobs.</li>';
+    return;
+  }
+  if (!pendingCheck.jobs.length) {
+    list.innerHTML = '<li class="hint">No pending curation jobs.</li>';
+    return;
+  }
+  list.innerHTML = "";
+  for (const job of pendingCheck.jobs) {
+    const li = document.createElement("li");
+    li.textContent =
+      (job.type || "job") +
+      (job.day ? " · " + job.day : "") +
+      (job.asked != null ? " · asked " + job.asked : "");
+    list.appendChild(li);
+  }
+}
+
+function renderReadiness() {
+  const el = $("curateReadyBody");
+  if (!el) return;
+  const live = mcpStats?.live_readiness;
+  if (!live) {
+    el.textContent = "Current readiness is unavailable.";
+    return;
+  }
+  const tipScore = mcpStats?.profile?.readiness?.score;
+  const bits = [];
+  if (live.score != null) bits.push("live score " + Number(live.score).toFixed(2));
+  if (live.level_up?.eligible) bits.push("level-up eligible");
+  if (live.next_level != null) bits.push("next level " + live.next_level);
+  if (live.mix_add || live.next_curriculum_id) {
+    bits.push("mix add " + (live.mix_add || live.next_curriculum_id));
+  }
+  if (live.mix_remove?.length) bits.push("mix remove " + live.mix_remove.join(", "));
+  if (live.keep_curriculum) bits.push("keep current curriculum");
+  if (live.pack_mastery === "unknown") bits.push("pack-level mastery unknown");
+  if (tipScore === 0) bits.push("tip score 0 is not live readiness");
+  el.textContent = bits.join(" · ") || "Live readiness returned.";
+}
+
+async function refreshParentMcp() {
+  pendingCheck = { status: "unknown", jobs: [], total: null, error: "" };
+  try {
+    const pending = await mcpCall("my_pending", { limit: 32 });
+    const jobs = Array.isArray(pending.jobs) ? pending.jobs : [];
+    pendingCheck = {
+      status: "ok",
+      jobs,
+      total: pending.pending_total ?? pending.count ?? jobs.length,
+      error: "",
+    };
+  } catch (e) {
+    if (e.status === 401 || e.code === "unauthorized") throw e;
+    pendingCheck.error = String(e.message || e);
+  }
+  try {
+    mcpStats = await mcpCall("my_stats", { days: 14 });
+  } catch (e) {
+    if (e.status === 401 || e.code === "unauthorized") throw e;
+    mcpStats = null;
+  }
+  await loadPackGraph();
+  if (mcpStats) refreshBasicReport(lastCuration?.drained ?? null);
+  renderNeedsYou();
+  renderDecisions();
+  renderCurateJobs();
+  renderReadiness();
+  onAdminSnapshot();
+}
+
+function chatHooks() {
+  return {
+    getSnapshot() {
+      const days = lastStats?.days || [];
+      const last = days.length ? days[days.length - 1] : null;
+      const t = last?.today || {};
+      const rows = buildChartRows(days, 7).filter((r) => !r.missing);
+      const totals = { right: 0, wrong: 0 };
+      for (const r of rows) {
+        totals.right += Number(r.right) || 0;
+        totals.wrong += Number(r.wrong) || 0;
+      }
+      const acc = accuracyPct(totals.right, totals.wrong);
+      const profile = lastStats?.profile || {};
+      return {
+        pendingStatus: pendingCheck.status,
+        pendingTotal: pendingCheck.total,
+        proposalPresent: Boolean(liveProposal()),
+        lastSync: lastSyncText,
+        stats: mcpStats,
+        lastCuration,
+        lastBasicReport,
+        profileHistoryAt: lastProfileHistoryAt,
+        todayAsked: last ? Number(t.asked) || 0 : null,
+        accuracy: acc == null ? null : acc + "%",
+        level:
+          profile?.settings?.curriculum_level != null
+            ? "L" + profile.settings.curriculum_level
+            : mcpStats?.profile?.settings?.curriculum_level != null
+              ? "L" + mcpStats.profile.settings.curriculum_level
+              : null,
+      };
+    },
+    async refreshAll() {
+      await refreshStats();
+    },
+    async refreshPending() {
+      await refreshParentMcp();
+    },
+    async runCurate(limit) {
+      lastCuration = await mcpCall("curate_mine", { limit });
+      return lastCuration;
+    },
+    setBasicReport(report) {
+      lastBasicReport = report || null;
+      renderNeedsYou();
+      renderDecisions();
+      renderReadiness();
+    },
+  };
+}
+
+async function loadPackGraph() {
+  try {
+    const res = await fetch("/curricula/index.json", { cache: "no-store" });
+    if (res.ok) {
+      const index = await res.json();
+      packGraph = graphFromIndex(index);
+      fillCurriculumPickers(index);
+    }
+  } catch {
+    packGraph = DEFAULT_PACK_GRAPH;
+  }
+}
+
+function fillCurriculumPickers(index) {
+  const packs = Array.isArray(index?.curricula) ? index.curricula.slice() : [];
+  packs.sort((a, b) => (a.difficultyRank ?? 999) - (b.difficultyRank ?? 999)
+    || String(a.id || "").localeCompare(String(b.id || "")));
+  const sel = $("curriculum");
+  if (sel) {
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Inherit (blank)</option>';
+    for (const p of packs) {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      const ages = p.ageMin != null ? ` · ages ${p.ageMin}–${p.ageMax}` : "";
+      opt.textContent = `${p.title || p.id} · ${p.id}${ages}`;
+      sel.appendChild(opt);
+    }
+    if ([...sel.options].some((o) => o.value === current)) sel.value = current;
+  }
+  const list = $("mixPackList");
+  if (list) {
+    list.innerHTML = "";
+    for (const p of packs) {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.label = p.title || p.id;
+      list.appendChild(opt);
+    }
+  }
+}
+
+function refreshBasicReport(pendingDrained) {
+  lastBasicReport = analyzeBasicCuration({
+    stats: mcpStats,
+    graph: packGraph,
+    pendingDrained,
+  });
+  return lastBasicReport;
+}
+
+async function ensureChatMounted(uuid) {
+  if (chatMounted) {
+    onAdminSnapshot();
+    return;
+  }
+  await mountChat(chatHooks(), uuid);
+  chatMounted = true;
+}
+
+function teardownChat({ wipeHistory = true } = {}) {
+  if (wipeHistory) clearChatHistory();
+  else unmountChat();
+  chatMounted = false;
 }
 
 function msg(el, text, ok) {
@@ -212,6 +730,7 @@ async function clearLocalSession({ wipeVault = true } = {}) {
 
 async function forceReauth(reason) {
   const lastUuid = localStorage.getItem(UUID_KEY);
+  teardownChat({ wipeHistory: true });
   await clearLocalSession({ wipeVault: true });
   showLogin();
   if (lastUuid && $("uuid")) $("uuid").value = lastUuid;
@@ -457,6 +976,13 @@ async function refreshProfileHistory(uuid) {
       "/v1/admin/users/" + uuid + "/profile/history?limit=40",
     );
     renderProfileHistory(hist);
+    const commits = hist?.commits || [];
+    let newest = 0;
+    for (const c of commits) {
+      const t = Number(c.committed_at_ms) || 0;
+      if (t > newest) newest = t;
+    }
+    lastProfileHistoryAt = newest ? formatHistTime(newest) : "";
   } catch (e) {
     list.innerHTML =
       '<li class="hint">Could not load profile history: ' +
@@ -466,11 +992,18 @@ async function refreshProfileHistory(uuid) {
 }
 
 function renderKpis(days, profile) {
-  const win = windowDays(days, 7);
+  const rows = buildChartRows(days, 7);
+  const synced = rows.filter((r) => !r.missing);
   const last = days?.length ? days[days.length - 1] : null;
   const t = last?.today || {};
   const askedToday = Number(t.asked) || 0;
-  const totals = sumCounts(win);
+  const totals = { asked: 0, right: 0, wrong: 0, skipped: 0 };
+  for (const r of synced) {
+    totals.asked += Number(r.asked) || 0;
+    totals.right += Number(r.right) || 0;
+    totals.wrong += Number(r.wrong) || 0;
+    totals.skipped += Number(r.skipped) || 0;
+  }
   const acc = accuracyPct(totals.right, totals.wrong);
 
   $("kpiTodayAsked").textContent = last ? String(askedToday) : "—";
@@ -483,8 +1016,10 @@ function renderKpis(days, profile) {
       ? "L" + profile.settings.curriculum_level
       : "—";
   $("kpiLevelHint").textContent = profile?.curriculum_id || "Last reported";
-  $("kpiWindowAsked").textContent = String(totals.asked);
-  $("kpiWindowAskedHint").textContent = `${win.length} synced days in window`;
+  $("kpiWindowAsked").textContent = days?.length ? String(totals.asked) : "—";
+  $("kpiWindowAskedHint").textContent = days?.length
+    ? `Last 7 days · ${synced.length} synced days`
+    : "Last 7 days · synced days";
 }
 
 function renderChart(rows) {
@@ -633,6 +1168,7 @@ function renderStatus(days, profile) {
   const sched = last?.schedule || {};
   const syncMs = latestSyncMs(days, profile);
   const syncLabel = formatSyncTime(syncMs);
+  lastSyncText = syncLabel || "";
   $("lastSyncLabel").textContent = syncLabel
     ? "Last sync: " + syncLabel
     : "Last sync: unknown";
@@ -653,12 +1189,16 @@ function renderStatus(days, profile) {
     setPill($("pillArmed"), "Not armed", "off");
   }
 
+  const fresh = $("freshnessTitle");
   if (!syncMs) {
     setPill($("pillSync"), "Remote sync unknown", "unknown");
+    if (fresh) fresh.textContent = "Waiting for the first update.";
   } else if (Date.now() - syncMs > STALE_MS) {
     setPill($("pillSync"), "Remote sync stale", "stale");
+    if (fresh) fresh.textContent = "Last update is older than 36 hours.";
   } else {
     setPill($("pillSync"), "Remote sync recent", "on");
+    if (fresh) fresh.textContent = "Recently heard from";
   }
 
   if (profile?.admin?.human_enabled) {
@@ -676,6 +1216,10 @@ function profileMatchesPatch(profile, patch) {
   for (const [k, v] of Object.entries(patch)) {
     if (k === "curriculum_id") {
       if (profile.curriculum_id !== v) return false;
+      continue;
+    }
+    if (v && typeof v === "object") {
+      if (JSON.stringify(s[k] || {}) !== JSON.stringify(v)) return false;
       continue;
     }
     if (s[k] !== v) return false;
@@ -715,43 +1259,58 @@ function renderQueueStatus(uuid, profile) {
 
 function fillOverridePlaceholders(profile) {
   const s = profile?.settings || {};
-  $("curriculum").placeholder = profile?.curriculum_id || "No change";
-  if (s.interval_ms != null) {
+  if ($("interval") && s.interval_ms != null) {
     $("interval").placeholder = String(Math.round(s.interval_ms / 60000));
   }
-  if (s.jitter_ms != null) {
+  if ($("jitter") && s.jitter_ms != null) {
     $("jitter").placeholder = String(Math.round(s.jitter_ms / 60000));
   }
-  $("earnCap").placeholder =
-    s.time_earn_cap_minutes != null ? String(s.time_earn_cap_minutes) : "No change";
-  $("dayBarrier").placeholder =
-    s.stats_day_barrier_hour != null ? String(s.stats_day_barrier_hour) : "No change";
-  $("currLevelInput").placeholder =
-    s.curriculum_level != null ? String(s.curriculum_level) : "No change";
-  $("mixIds").placeholder = s.mix_curriculum_ids || "No change";
-  $("mixPct").placeholder =
-    s.mix_ask_pct != null ? String(s.mix_ask_pct) : "No change";
+  if ($("earnCap")) {
+    $("earnCap").placeholder =
+      s.time_earn_cap_minutes != null ? String(s.time_earn_cap_minutes) : "No change";
+  }
+  if ($("dayBarrier")) {
+    $("dayBarrier").placeholder =
+      s.stats_day_barrier_hour != null ? String(s.stats_day_barrier_hour) : "No change";
+  }
+  if ($("currLevelInput")) {
+    $("currLevelInput").placeholder =
+      s.curriculum_level != null ? String(s.curriculum_level) : "No change";
+  }
+  if ($("mixIds")) $("mixIds").placeholder = s.mix_curriculum_ids || "No change";
+  if ($("mixPct")) {
+    $("mixPct").placeholder = s.mix_ask_pct != null ? String(s.mix_ask_pct) : "No change";
+  }
+  if ($("hintDelay")) {
+    $("hintDelay").placeholder =
+      s.hint_delay_ms != null ? String(s.hint_delay_ms) : "No change";
+  }
 }
 
 function showPanel(uuid) {
   $("loginView").classList.add("hidden");
   $("dashView").classList.remove("hidden");
-  $("topActionsLogin").classList.add("hidden");
-  $("topActionsDash").classList.remove("hidden");
   $("uuidShow").textContent = shortUuid(uuid);
   const nick = nickMap()[uuid] || "";
   $("nickname").value = nick;
-  $("deviceTitle").textContent = nick || "Your tablet, at a glance";
+  $("deviceTitle").textContent = nick || "Learning today";
+  const family = familyMap()[uuid];
+  if (family && $("deviceFamily")) $("deviceFamily").value = family;
   syncKeepSignedInButton();
   syncPasskeyButton();
+  const page = parsePage();
+  showPage(page);
+  const desired = pageHref(page);
+  if (location.pathname.replace(/\/+$/, "") !== desired.replace(/\/+$/, "")) {
+    history.replaceState({ page }, "", desired);
+  }
   refreshStats();
 }
 
 function showLogin() {
+  teardownChat({ wipeHistory: false });
   $("loginView").classList.remove("hidden");
   $("dashView").classList.add("hidden");
-  $("topActionsLogin").classList.remove("hidden");
-  $("topActionsDash").classList.add("hidden");
   $("credentialsStep").classList.remove("hidden");
   $("otpStep").classList.add("hidden");
   syncKeepSignedInButton();
@@ -759,6 +1318,10 @@ function showLogin() {
   if (pk) pk.classList.add("hidden");
   const note = $("passkeyNote");
   if (note) note.classList.add("hidden");
+  const loginHref = pageHref("login");
+  if (location.pathname.replace(/\/+$/, "") !== loginHref.replace(/\/+$/, "") && location.pathname !== "/admin" && location.pathname !== "/") {
+    history.replaceState({}, "", loginHref === "/" ? "/" : loginHref);
+  }
 }
 
 async function refreshStats() {
@@ -779,6 +1342,8 @@ async function refreshStats() {
     renderQueueStatus(uuid, profile);
     renderUploadedDays(days);
     refreshProfileHistory(uuid);
+    await refreshParentMcp();
+    await ensureChatMounted(uuid);
     out.textContent = JSON.stringify(redactStats(data), null, 2);
     msg($("dashMsg"), "", true);
     if (isPersistentSession()) {
@@ -863,6 +1428,47 @@ function collectOverrides() {
   if (hintMode) {
     body.hint_mode = hintMode;
     labels.hint_mode = "Hint mode → " + hintMode;
+  }
+  const numFields = [
+    ["levelAcc", "level_up_min_accuracy_pct", "Minimum accuracy %"],
+    ["levelCorrect", "level_up_min_correct", "Minimum correct"],
+    ["levelSkip", "level_up_max_skip_pct", "Maximum skipped %"],
+    ["hintDelay", "hint_delay_ms", "Hint delay ms"],
+    ["hintPulse", "hint_pulse_ms", "Hint pulse ms"],
+    ["hintPeriod", "hint_period_ms", "Hint period ms"],
+    ["hintStrong", "hint_strong_after_ms", "Stronger hints after ms"],
+    ["hintBlocksAfter", "hint_blocks_after_ms", "Block hints after ms"],
+  ];
+  for (const [id, key, label] of numFields) {
+    const raw = $(id)?.value?.trim();
+    if (raw) {
+      body[key] = Number(raw);
+      labels[key] = label + " → " + raw;
+    }
+  }
+  const hintBlocks = $("hintBlocks")?.value;
+  if (hintBlocks === "true" || hintBlocks === "false") {
+    body.hint_blocks_enabled = hintBlocks === "true";
+    labels.hint_blocks_enabled = "Block hints → " + (hintBlocks === "true" ? "on" : "off");
+  }
+  const packMap = [
+    ["packLevelTouch", "first-touch"],
+    ["packLevelEarly", "early-ready"],
+    ["packLevelAccess", "first-access"],
+    ["packLevelMath", "basic-math"],
+  ];
+  const packLevels = {};
+  for (const [id, pack] of packMap) {
+    const raw = $(id)?.value?.trim();
+    if (raw !== "" && raw != null) packLevels[pack] = Number(raw);
+  }
+  if (Object.keys(packLevels).length) {
+    body.pack_levels = packLevels;
+    labels.pack_levels =
+      "Pack levels → " +
+      Object.entries(packLevels)
+        .map(([k, v]) => k + " L" + v)
+        .join(", ");
   }
   return { body, labels };
 }
@@ -1080,7 +1686,139 @@ function wire() {
     }
   };
 
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-nav]");
+    if (!a) return;
+    if (!localStorage.getItem(TOKEN_KEY)) return;
+    e.preventDefault();
+    showPage(a.dataset.nav, { push: true });
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === TOKEN_KEY && !e.newValue) {
+      teardownChat({ wipeHistory: true });
+      showLogin();
+    }
+  });
+  window.addEventListener("popstate", () => {
+    if (!localStorage.getItem(TOKEN_KEY)) {
+      showLogin();
+      return;
+    }
+    showPage(parsePage());
+  });
+
+  $("btnKeepSignedInAccount").onclick = () => $("btnKeepSignedIn").click();
+  $("btnLogoutAccount").onclick = () => $("btnLogout").click();
+
+  $("btnKeepLevel").onclick = () => {
+    decisionView.keepLevel = true;
+    renderNeedsYou();
+    renderDecisions();
+    onAdminSnapshot();
+    msg($("dashMsg"), "Current level kept. No settings were written.", true);
+  };
+  $("btnDismissProposal").onclick = () => {
+    decisionView.dismissed = true;
+    renderNeedsYou();
+    renderDecisions();
+    onAdminSnapshot();
+    msg($("dashMsg"), "Proposal dismissed in this session. No settings were written.", true);
+  };
+  $("btnDecideLater").onclick = () => {
+    decisionView.deferred = true;
+    renderDecisions();
+    msg($("dashMsg"), "Decide later. No settings were written.", true);
+  };
+
+  $("btnCurateHealth").onclick = async () => {
+    const el = $("curateHealthBody");
+    try {
+      const pub = await fetch(API + "/mcp?health=1").then((r) => r.json());
+      lastHealth = await mcpCall("health");
+      el.textContent =
+        "Service is reachable" +
+        (pub?.ok === false ? " with a warning" : "") +
+        ". Account access checked. Pending jobs: " +
+        String(lastHealth.pending_jobs ?? "shown when returned") +
+        ".";
+    } catch (e) {
+      el.textContent = "Couldn't check connection.";
+      msg($("dashMsg"), String(e.message || e), false);
+    }
+  };
+  $("btnCuratePending").onclick = async () => {
+    try {
+      await refreshParentMcp();
+    } catch (e) {
+      if (e.status === 401) await forceReauth("Session ended — sign in again with your email code.");
+      else msg($("dashMsg"), "Couldn't check pending jobs.", false);
+    }
+  };
+  $("btnCurateRun").onclick = async () => {
+    if (curateBusy) return;
+    const btn = $("btnCurateRun");
+    const el = $("curateRunMsg");
+    let limit = Number($("curateLimit").value);
+    if (!Number.isFinite(limit)) limit = 32;
+    limit = Math.min(32, Math.max(1, Math.round(limit)));
+    $("curateLimit").value = String(limit);
+    const pendingNow = pendingCheck.status === "ok" ? pendingCheck.total : null;
+    if (pendingNow === 0) {
+      curateBusy = true;
+      btn.disabled = true;
+      try {
+        await refreshStats();
+        await loadPackGraph();
+        const report = refreshBasicReport(0);
+        $("curateBrief").textContent = formatBasicReport(report);
+        msg(el, "No pending jobs. Basic curation report is ready.", true);
+        renderDecisions();
+        renderReadiness();
+      } catch {
+        msg(el, "Couldn't build the basic curation report. Refresh and try again.", false);
+      } finally {
+        curateBusy = false;
+        btn.disabled = false;
+      }
+      return;
+    }
+    if (!curateArmed) {
+      curateArmed = true;
+      btn.textContent = "Confirm batch of " + limit;
+      msg(el, "Process this batch? Routine jobs close without a tip. No standing settings change.", true);
+      return;
+    }
+    curateArmed = false;
+    btn.textContent = "Curate up to " + limit + " jobs";
+    curateBusy = true;
+    btn.disabled = true;
+    msg(el, "Processing…", true);
+    try {
+      lastCuration = await mcpCall("curate_mine", { limit });
+      await refreshParentMcp();
+      await refreshStats();
+      await loadPackGraph();
+      const drained = lastCuration.drained;
+      const report = refreshBasicReport(drained ?? 0);
+      $("curateBrief").textContent = formatBasicReport(report);
+      msg(el, "Batch finished. Pending jobs were refreshed.", true);
+      renderDecisions();
+      renderReadiness();
+    } catch (e) {
+      try {
+        await refreshParentMcp();
+      } catch {
+        /* keep unknown */
+      }
+      msg(el, "Couldn't confirm result. Refresh pending jobs before trying again.", false);
+    } finally {
+      curateBusy = false;
+      btn.disabled = false;
+    }
+  };
+
   $("btnLogout").onclick = async () => {
+    teardownChat({ wipeHistory: true });
     try {
       await api("/v1/admin/session/logout", { method: "POST", body: "{}" });
     } catch {

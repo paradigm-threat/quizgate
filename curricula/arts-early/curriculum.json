@@ -29,7 +29,6 @@
       "choices": [
         "Green",
         "Yellow",
-        "Orange",
         "Purple"
       ],
       "correct": "Yellow",
@@ -37,7 +36,13 @@
         "choice"
       ],
       "weight": 1,
-      "level": 0
+      "level": 0,
+      "choiceMedia": [
+        "media:swatch-green.webp",
+        "media:swatch-yellow.webp",
+        "media:swatch-purple.webp"
+      ],
+      "promptMedia": null
     },
     {
       "id": "arts-early.lines",
@@ -59,7 +64,12 @@
       ],
       "weight": 1,
       "level": 0,
-      "promptMedia": "media:topic.webp"
+      "promptMedia": null,
+      "choiceMedia": [
+        "media:line-zigzag.webp",
+        "media:line-straight.webp",
+        "media:line-curved.webp"
+      ]
     },
     {
       "id": "arts-early.shapes-art",

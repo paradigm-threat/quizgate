@@ -1,0 +1,549 @@
+{
+  "id": "visual-count",
+  "title": "Count the Pictures",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Count the Pictures",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "visual-count.count.apple1",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many apples are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-apple-1.webp",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.apple2",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many apples are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-apple-2.webp",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.apple3",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many apples are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-apple-3.webp",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.star2",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many stars are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-star-2.webp",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.star3",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many stars are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-star-3.webp",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.star4",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many stars are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-star-4.webp",
+      "choices": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.ball1",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many balls are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-ball-1.webp",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.ball3",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many balls are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-ball-3.webp",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.ball5",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many balls are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-ball-5.webp",
+      "choices": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.fish2",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many fish are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-fish-2.webp",
+      "choices": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correct": "2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.fish4",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many fish are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-fish-4.webp",
+      "choices": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.count.fish5",
+      "tier": "T",
+      "skills": [
+        "count-picture"
+      ],
+      "type": "world",
+      "spoken": "How many fish are there?",
+      "symbolic": "",
+      "promptMedia": "media:count-fish-5.webp",
+      "choices": [
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "visual_count"
+    },
+    {
+      "id": "visual-count.cmp.more.star0",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has more stars?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "2 stars",
+        "5 stars",
+        "3 stars"
+      ],
+      "choiceMedia": [
+        "media:count-star-2.webp",
+        "media:count-star-5.webp",
+        "media:count-star-3.webp"
+      ],
+      "correct": "5 stars",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.cmp.more.apple1",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has more apples?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4 apples",
+        "1 apple",
+        "3 apples"
+      ],
+      "choiceMedia": [
+        "media:count-apple-4.webp",
+        "media:count-apple-1.webp",
+        "media:count-apple-3.webp"
+      ],
+      "correct": "4 apples",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.cmp.more.ball2",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has more balls?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3 balls",
+        "5 balls"
+      ],
+      "choiceMedia": [
+        "media:count-ball-3.webp",
+        "media:count-ball-5.webp"
+      ],
+      "correct": "5 balls",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.cmp.fewer.fish3",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has fewer fish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4 fish",
+        "2 fish",
+        "5 fish"
+      ],
+      "choiceMedia": [
+        "media:count-fish-4.webp",
+        "media:count-fish-2.webp",
+        "media:count-fish-5.webp"
+      ],
+      "correct": "2 fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.cmp.fewer.apple4",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has fewer apples?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3 apples",
+        "1 apple",
+        "2 apples"
+      ],
+      "choiceMedia": [
+        "media:count-apple-3.webp",
+        "media:count-apple-1.webp",
+        "media:count-apple-2.webp"
+      ],
+      "correct": "1 apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.cmp.fewer.star5",
+      "tier": "T",
+      "skills": [
+        "more-fewer"
+      ],
+      "type": "picture",
+      "spoken": "Which group has fewer stars?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5 stars",
+        "4 stars"
+      ],
+      "choiceMedia": [
+        "media:count-star-5.webp",
+        "media:count-star-4.webp"
+      ],
+      "correct": "4 stars",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "more_less"
+    },
+    {
+      "id": "visual-count.yn.apple3",
+      "tier": "T",
+      "skills": [
+        "count-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Are there 3 apples?",
+      "symbolic": "",
+      "promptMedia": "media:count-apple-3.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "visual-count.yn.star5",
+      "tier": "T",
+      "skills": [
+        "count-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Are there 5 stars?",
+      "symbolic": "",
+      "promptMedia": "media:count-star-4.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "visual-count.yn.ball2",
+      "tier": "T",
+      "skills": [
+        "count-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Are there 2 balls?",
+      "symbolic": "",
+      "promptMedia": "media:count-ball-2.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "Yes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    },
+    {
+      "id": "visual-count.yn.fish4",
+      "tier": "T",
+      "skills": [
+        "count-yes-no"
+      ],
+      "type": "picture",
+      "spoken": "Are there 4 fish?",
+      "symbolic": "",
+      "promptMedia": "media:count-fish-5.webp",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "correct": "No",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "yes_no_picture"
+    }
+  ]
+}

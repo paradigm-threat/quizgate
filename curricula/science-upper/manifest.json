@@ -7,13 +7,11 @@
   "next": "science-middle",
   "prev": "science-early",
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "bundled": false,
   "status": "testing",
   "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Science: Upper elementary.",
-  "contentSha256": "2b04257d0417374d82415218dd0d2c8f5e1cda23a8aba37c1803bc19fce6382c",
-  "sizeBytes": 7879,
-  "mediaSha256": "972a1d1d2417714755e7853746551d4aac43df0fe6aa5abb5f664568aee6b348",
-  "mediaSizeBytes": 1183
+  "contentSha256": "c0375b3b9741b5a02c1cefdc3680dee64e9b9692ec21d1d56756d9e789b02af9",
+  "sizeBytes": 7865
 }

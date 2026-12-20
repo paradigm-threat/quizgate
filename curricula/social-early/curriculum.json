@@ -26,7 +26,7 @@
       "type": "world",
       "spoken": "What does a globe show?",
       "symbolic": "",
-      "promptMedia": "media:topic.webp",
+      "promptMedia": "media:globe.webp",
       "choices": [
         "Earth",
         "the sun",
@@ -118,7 +118,7 @@
       "type": "world",
       "spoken": "Which direction is opposite north?",
       "symbolic": "",
-      "promptMedia": null,
+      "promptMedia": "media:compass.webp",
       "choices": [
         "east",
         "south",

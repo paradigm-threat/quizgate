@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Parent dashboard for anonymized QuizGate progress. Requires the device UUID and parent email already registered in the app.">
   <link rel="canonical" href="https://admin.quizgate.app/">
+  <link rel="icon" href="/admin/assets/brand/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Serif+Display:wght@600&display=swap" rel="stylesheet">
@@ -15,84 +16,45 @@
   <script type="module" src="/admin/admin.js"></script>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="https://quizgate.app/">
-        <div class="brand-mark" aria-hidden="true">Q</div>
-        <div>
-          <strong>QuizGate</strong>
-          <span>Parent admin</span>
-        </div>
-      </a>
-      <div class="top-actions" id="topActionsLogin">
-        <a class="btn btn-ghost" href="https://quizgate.app/privacy">Privacy</a>
-        <a class="btn btn-ghost" href="https://quizgate.app/curricula">Curricula</a>
-      </div>
-      <div class="top-actions hidden" id="topActionsDash">
-        <button id="btnKeepSignedIn" class="btn btn-secondary hidden" type="button" title="Remove the 12-hour session timeout on this computer">Keep signed in</button>
-        <button id="btnPasskey" class="btn btn-secondary hidden" type="button" title="Use Face ID / Windows Hello / device unlock for this computer">Add passkey</button>
-        <button id="btnRefresh" class="btn btn-secondary" type="button">Refresh</button>
-        <button id="btnLogout" class="btn btn-ghost" type="button">Sign out</button>
-      </div>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- LOGIN -->
-    <section id="loginView" class="login-grid" aria-label="Sign in">
-      <article class="hero-copy">
-        <p class="eyebrow">Clevertree / for parents</p>
-        <h1 class="brand-hero">QuizGate</h1>
-        <p class="lead">
-          Learning first. Screen time with purpose.
-          Check quiz progress for your child’s tablet. QuizGate is free, and you choose what to share.
-        </p>
-        <p class="eyebrow" style="margin-bottom:10px">How to connect your tablet</p>
-        <ol class="steps">
-          <li>
-            <span class="n">1</span>
-            <div>
-              <strong>Open Parents / Setup</strong>
-              <p>On the tablet, open QuizGate. Go to Remote &amp; privacy.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">2</span>
-            <div>
-              <strong>Enable Share anonymous progress</strong>
-              <p>Save your Parent email in the app.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">3</span>
-            <div>
-              <strong>Copy Device UUID</strong>
-              <p>Enter it here with the same Parent email.</p>
-            </div>
-          </li>
+  <section id="loginView" class="auth" aria-label="Sign in">
+    <div class="brand">
+      <img src="/admin/assets/brand/mark.svg" alt="">
+      <span><strong>QuizGate</strong><small>Parent Admin</small></span>
+    </div>
+    <div class="authgrid">
+      <article class="authaside">
+        <p class="eyebrow">Parent-led learning</p>
+        <h1>Small steps.<br>Steady progress.</h1>
+        <p>Review shared QuizGate learning counts and make decisions for this account. An agent is always optional.</p>
+        <p class="small">Forever free · No Android remote control</p>
+        <ol class="steps" style="padding:0;list-style:none;display:grid;gap:12px">
+          <li class="step"><span class="stepnum">1</span><div><strong>Open Parents / Setup</strong><p class="small">On the tablet, open Remote &amp; privacy.</p></div></li>
+          <li class="step"><span class="stepnum">2</span><div><strong>Share anonymous progress</strong><p class="small">Save your Parent email in the app.</p></div></li>
+          <li class="step"><span class="stepnum">3</span><div><strong>Copy Device UUID</strong><p class="small">Enter it here with the same Parent email.</p></div></li>
         </ol>
       </article>
-
-      <article class="panel auth-card" id="signInCard">
+      <article class="panel authcard" id="signInCard">
         <div id="credentialsStep">
-          <h2>Sign in to your tablet</h2>
-          <p class="sub">Use the details you set in QuizGate on the tablet.</p>
+          <h2>Welcome to Parent Admin.</h2>
+          <p class="sub">Enter the details from your tablet.</p>
           <label for="uuid">Device UUID</label>
-          <input id="uuid" autocomplete="username" spellcheck="false" placeholder="Paste device UUID">
+          <input id="uuid" autocomplete="username" spellcheck="false" placeholder="Paste Device UUID">
+          <p class="help">Find this in Parents → Remote &amp; privacy on the tablet.</p>
           <label for="email">Parent email</label>
-          <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <input id="email" type="email" autocomplete="email" placeholder="parent@example.com">
           <div class="btn-row">
             <button id="btnOtp" class="btn" type="button">Send email code</button>
           </div>
-          <p class="safety-note">
-            No account directory. Remote sharing must be enabled on the tablet first.
-            Wrong UUID or email fails the same way — we will not confirm whether a device exists.
-          </p>
+          <p class="safety-note">No account directory. Sharing must be enabled on the tablet. Wrong UUID or email fails the same way.</p>
         </div>
-
         <div id="otpStep" class="hidden">
-          <h2>Verify your email</h2>
-          <p class="sub">If the details match a tablet with sharing enabled, we sent a one-time code.</p>
-          <label for="code">One-time code</label>
-          <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter code">
+          <h2>Check your email.</h2>
+          <p class="sub">If these details can be used to sign in, an email code will arrive. Check inbox and spam.</p>
+          <label for="code">Email code</label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456">
+          <p class="help">6 digits · Expires in 10 minutes. Look for QuizGate &lt;clevertreellc@gmail.com&gt;.</p>
           <input id="otpId" type="hidden">
           <label class="remember-row" for="rememberDevice">
             <input id="rememberDevice" type="checkbox">
@@ -103,287 +65,461 @@
           </label>
           <div class="btn-row">
             <button id="btnVerify" class="btn" type="button">Verify and continue</button>
-            <button id="btnResend" class="btn btn-ghost" type="button">Resend code</button>
+            <button id="btnResend" class="btn btn-secondary" type="button">Resend code</button>
             <button id="btnChangeCreds" class="btn btn-ghost" type="button">Change UUID or email</button>
           </div>
-          <p class="hint" style="margin-top:12px">No email? Check spam, then confirm the UUID and parent email in QuizGate on the tablet.</p>
         </div>
         <p id="loginMsg" class="msg" role="status"></p>
       </article>
-    </section>
+    </div>
+    <footer class="authfooter">QuizGate · Clevertree · <a href="https://quizgate.app/privacy">Privacy</a></footer>
+  </section>
 
-    <!-- DASHBOARD -->
-    <section id="dashView" class="hidden" aria-label="Device dashboard">
-      <div class="dash-head">
+  <div id="dashView" class="app-shell qg-chat-shell hidden">
+    <aside class="rail">
+      <a class="brand" href="/status" data-nav="status">
+        <img src="/admin/assets/brand/mark.svg" alt="">
+        <span><strong>QuizGate</strong><small>Parent Admin</small></span>
+      </a>
+      <nav class="navlist" aria-label="Primary" id="navPrimary"></nav>
+      <div class="nav-label">More tools</div>
+      <nav class="navlist" aria-label="More pages" id="navMore"></nav>
+      <div class="railfoot">This QuizGate account only.<br>Forever free · Parent-led</div>
+    </aside>
+    <div class="workspace">
+      <div class="navmobile">
+        <a class="brand" href="/status" data-nav="status">
+          <img src="/admin/assets/brand/mark.svg" alt="">
+          <span><strong>QuizGate</strong><small>Parent Admin</small></span>
+        </a>
+        <nav class="navlist" aria-label="Primary" id="navPrimaryMobile"></nav>
+        <details class="more">
+          <summary>More</summary>
+          <nav class="navlist" aria-label="More pages" id="navMoreMobile"></nav>
+        </details>
+      </div>
+      <div class="top">
         <div>
-          <h1 id="deviceTitle">Your tablet, at a glance</h1>
-          <p class="device-meta">
-            Device ID: <span id="uuidShow"></span>
-            / <span id="lastSyncLabel">Last sync: unknown</span>
-          </p>
-          <div class="status-pills" aria-live="polite">
-            <span id="pillA11y" class="pill unknown">Accessibility unknown</span>
-            <span id="pillArmed" class="pill unknown">Armed unknown</span>
-            <span id="pillSync" class="pill unknown">Remote sync unknown</span>
-            <span id="pillHuman" class="pill unknown">Parent link unknown</span>
-          </div>
+          <strong id="deviceTitle">Learning today</strong>
+          <div class="small">Device <span id="uuidShow"></span> · <span id="lastSyncLabel">Last sync: unknown</span></div>
+        </div>
+        <div class="top-actions" id="topActionsDash">
+          <button id="btnKeepSignedIn" class="btn btn-secondary hidden" type="button">Keep signed in</button>
+          <button id="btnPasskey" class="btn btn-secondary hidden" type="button">Add passkey</button>
+          <button id="btnRefresh" class="btn btn-secondary" type="button">Refresh</button>
+          <button id="btnLogout" class="btn btn-ghost" type="button">Sign out</button>
         </div>
       </div>
-      <p id="dashMsg" class="msg" role="status"></p>
-      <p id="passkeyNote" class="hint passkey-note hidden" role="status"></p>
-      <div id="queueStatus" class="queue-status hidden" role="status"></div>
+      <main id="main" class="content" tabindex="-1">
+        <p id="dashMsg" class="msg" role="status"></p>
+        <p id="passkeyNote" class="hint passkey-note hidden" role="status"></p>
+        <div id="queueStatus" class="queue-status hidden" role="status"></div>
 
-      <div class="kpi-grid">
-        <article class="kpi">
-          <div class="label">Today asked</div>
-          <div class="value" id="kpiTodayAsked">—</div>
-          <div class="hint" id="kpiTodayAskedHint">Today</div>
-        </article>
-        <article class="kpi">
-          <div class="label">Accuracy</div>
-          <div class="value" id="kpiAccuracy">—</div>
-          <div class="hint" id="kpiAccuracyHint">Last 7 days</div>
-        </article>
-        <article class="kpi">
-          <div class="label">Curriculum level</div>
-          <div class="value" id="kpiLevel">—</div>
-          <div class="hint" id="kpiLevelHint">Last reported</div>
-        </article>
-        <article class="kpi">
-          <div class="label">Window asked</div>
-          <div class="value" id="kpiWindowAsked">—</div>
-          <div class="hint" id="kpiWindowAskedHint">Last 7 days</div>
-        </article>
-      </div>
-
-      <div class="dash-grid">
-        <article class="panel section" id="activity-chart">
-          <h2>Quiz activity</h2>
-          <p class="section-sub" id="chartSub">Last 7 days / questions asked · <a href="#uploaded-stats">all uploaded days</a></p>
-          <div id="chartEmpty" class="chart-empty hidden">
-            <strong>Waiting for first sync</strong>
-            Open QuizGate on the tablet and allow it to sync.
-          </div>
-          <div id="chartPanel">
-            <div class="chart-wrap">
-              <canvas id="activityChart" aria-label="Stacked bar chart of daily quiz activity"></canvas>
-            </div>
-            <p class="chart-summary" id="chartSummary"></p>
-            <div class="chart-actions">
-              <button id="btnToggleTable" class="btn btn-ghost" type="button" aria-expanded="false">View data table</button>
-            </div>
-            <div id="dataTableWrap" class="data-table-wrap hidden">
-              <table class="data-table" id="dataTable">
-                <thead>
-                  <tr>
-                    <th scope="col">Day</th>
-                    <th scope="col">Right</th>
-                    <th scope="col">Wrong</th>
-                    <th scope="col">Skipped</th>
-                    <th scope="col">Asked</th>
-                  </tr>
-                </thead>
-                <tbody id="dataTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel section">
-          <h2>Device care</h2>
-          <p class="section-sub" id="deviceLabel">Android device</p>
-          <p class="hint" id="deviceBlurb"></p>
-          <p class="hint" id="deviceSource"></p>
-          <div class="nickname-row">
+        <section class="page" id="page-status" data-page="status">
+          <header class="pagehead">
             <div>
-              <label for="nickname">Nickname (this browser)</label>
-              <input id="nickname" maxlength="48" placeholder="Living room tablet">
+              <h1>Learning today</h1>
+              <p>Last reported tablet status. This is not a live lock view.</p>
             </div>
-            <button id="btnSaveNick" class="btn btn-secondary" type="button">Save</button>
+          </header>
+          <article class="card" id="needsYouCard">
+            <div class="row" style="justify-content:space-between">
+              <h2>Needs you</h2>
+              <span class="pill" id="needsYouPill">Checking…</span>
+            </div>
+            <p id="needsYouBody">Checking pending jobs and proposals.</p>
+            <div class="actions" id="needsYouActions"></div>
+          </article>
+          <article class="card">
+            <div class="row" style="justify-content:space-between">
+              <div>
+                <p class="eyebrow">Tablet update</p>
+                <h2 id="freshnessTitle">Recently heard from</h2>
+              </div>
+              <span id="pillSync" class="pill unknown">Remote sync unknown</span>
+            </div>
+            <div class="status-pills">
+              <span id="pillA11y" class="pill unknown">Accessibility unknown</span>
+              <span id="pillArmed" class="pill unknown">Armed unknown</span>
+              <span id="pillHuman" class="pill unknown">Parent link unknown</span>
+            </div>
+            <p class="small">These are recorded reports, not live lock or connection status.</p>
+          </article>
+          <div class="kpi-grid">
+            <article class="kpi"><div class="label">Today asked</div><div class="value" id="kpiTodayAsked">—</div><div class="hint" id="kpiTodayAskedHint">Today</div></article>
+            <article class="kpi"><div class="label">7-day accuracy</div><div class="value" id="kpiAccuracy">—</div><div class="hint" id="kpiAccuracyHint">Excludes skips</div></article>
+            <article class="kpi"><div class="label">Curriculum level</div><div class="value" id="kpiLevel">—</div><div class="hint" id="kpiLevelHint">Last reported</div></article>
+            <article class="kpi"><div class="label">Window asked</div><div class="value" id="kpiWindowAsked">—</div><div class="hint" id="kpiWindowAskedHint">Last 7 days · synced days</div></article>
           </div>
-          <label for="deviceFamily">Device family</label>
-          <select id="deviceFamily">
-            <option value="generic">Generic Android</option>
-            <option value="samsung-tab">Samsung tablet (One UI)</option>
-            <option value="Samsung SM-X210">Samsung Galaxy Tab A9+</option>
-          </select>
-          <ul class="care-list" id="careTips"></ul>
-        </article>
-      </div>
+        </section>
 
-      <article class="panel section profile-card" id="profile-history">
-        <h2>Current profile</h2>
-        <p class="section-sub">What the tip currently holds (overrides only change what you send below).</p>
-        <div class="row">
-          <div>
-            <label>Curriculum</label>
-            <div id="currCurriculum">—</div>
-          </div>
-          <div>
-            <label>Level</label>
-            <div id="currLevel">—</div>
-          </div>
-          <div>
-            <label>Mix</label>
-            <div id="currMix">—</div>
-          </div>
-        </div>
-        <h3 class="subhead">Profile change history</h3>
-        <p class="section-sub">Automatic tip git history for this device’s settings (curriculum, schedule, levels).</p>
-        <ol class="history-list" id="profileHistoryList" aria-live="polite">
-          <li class="hint">Loading…</li>
-        </ol>
-      </article>
+        <section class="page hidden" id="page-progress" data-page="progress">
+          <header class="pagehead"><div><h1>Progress</h1><p>Daily counts only. Missing days are gaps, not zeros.</p></div></header>
+          <article class="panel section" id="activity-chart">
+            <h2>Quiz activity</h2>
+            <p class="section-sub" id="chartSub">Last 7 days / questions asked</p>
+            <div id="chartEmpty" class="chart-empty hidden"><strong>Waiting for first sync</strong><p>Open QuizGate on the tablet and allow it to sync.</p></div>
+            <div id="chartPanel">
+              <div class="chart-wrap"><canvas id="activityChart" aria-label="Stacked bar chart of daily quiz activity"></canvas></div>
+              <p class="chart-summary" id="chartSummary"></p>
+              <button id="btnToggleTable" class="btn btn-ghost" type="button" aria-expanded="false">View data table</button>
+              <div id="dataTableWrap" class="data-table-wrap hidden">
+                <table class="data-table" id="dataTable">
+                  <thead><tr><th>Day</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Asked</th></tr></thead>
+                  <tbody id="dataTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+          <article class="panel section" id="uploaded-stats">
+            <h2>Uploaded statistics</h2>
+            <p class="section-sub">Day rollups the tablet sent. Expand a day for counts and schedule health — not question text.</p>
+            <ul class="upload-list" id="uploadedDaysList"><li class="hint">Waiting for sync…</li></ul>
+          </article>
+        </section>
 
-      <article class="panel section" id="uploaded-stats">
-        <h2>Uploaded statistics</h2>
-        <p class="section-sub">
-          Day rollups the tablet sent to QuizGate. Expand a day to see the exact uploaded file
-          (counts, schedule health — not question text).
-          <a href="#activity-chart">Jump to chart</a>
-        </p>
-        <ul class="upload-list" id="uploadedDaysList" aria-live="polite">
-          <li class="hint">Waiting for sync…</li>
-        </ul>
-      </article>
+        <section class="page hidden" id="page-decisions" data-page="decisions">
+          <header class="pagehead"><div><h1>Needs your decision</h1><p>Latest curation or stats result available to this session. Nothing changes until you confirm a settings override.</p></div></header>
+          <article class="card" id="decisionProposalCard">
+            <h2>Level or settings proposal</h2>
+            <p id="decisionProposalBody">No proposal in this session yet. Run basic curation or Refresh.</p>
+            <div class="actions">
+              <a class="btn" href="/settings" data-nav="settings">Review specific override</a>
+              <button id="btnKeepLevel" class="btn btn-secondary" type="button">Keep current level</button>
+              <button id="btnDismissProposal" class="btn btn-ghost" type="button">Dismiss proposal</button>
+              <button id="btnDecideLater" class="btn btn-ghost" type="button">Decide later</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2 id="decisionJobsTitle">Curation jobs</h2>
+            <p id="decisionJobsBody">Pending jobs appear here after a successful check.</p>
+            <a class="btn btn-secondary" href="/curate" data-nav="curate">Open Manual curation</a>
+          </article>
+        </section>
 
-      <article class="panel section" id="own-agent">
-        <h2>Your own agent (optional)</h2>
-        <p class="section-sub">
-          Point a personal Grok (or other MCP) agent at
-          <code>https://api.quizgate.app/mcp</code>
-          with your Parent Admin Bearer (use <strong>Keep signed in</strong>).
-          It can run a daily curation of <em>this</em> device only — no third-party bot required.
-          Setup and copy-paste prompt live in the QuizGate repo at
-          <code>docs/MCP.md</code>
-          (Parent-owned MCP).
-        </p>
-      </article>
+        <section class="page hidden" id="page-curate" data-page="curate">
+          <header class="pagehead"><div><h1>Manual curation</h1><p>Run the same basic analysis on any browser. No model required. Nothing changes until you confirm a settings override.</p></div></header>
+          <article class="card">
+            <h2>1. Check connection</h2>
+            <p id="curateHealthBody">Service and account access are different. Public health is not sign-in.</p>
+            <button id="btnCurateHealth" class="btn btn-secondary" type="button">Check connection</button>
+          </article>
+          <article class="card">
+            <h2>2. Review pending jobs</h2>
+            <p class="small">Only this QuizGate account.</p>
+            <ul class="job-list" id="curateJobList"><li class="hint">Not checked yet.</li></ul>
+            <button id="btnCuratePending" class="btn btn-secondary" type="button">Refresh pending</button>
+          </article>
+          <article class="card">
+            <h2>3. Process a bounded batch</h2>
+            <p>Routine jobs close without a tip; no silent standing changes. If nothing is pending, this still builds the basic report.</p>
+            <label for="curateLimit">Batch limit (1–32)</label>
+            <input id="curateLimit" type="number" min="1" max="32" value="32">
+            <button id="btnCurateRun" class="btn" type="button">Curate up to 32 jobs</button>
+            <p id="curateRunMsg" class="msg" role="status"></p>
+          </article>
+          <article class="card">
+            <h2>4. Inspect day reports</h2>
+            <p>Review counts, formats and schedule health — not questions.</p>
+            <a class="btn btn-secondary" href="/progress" data-nav="progress">View day reports</a>
+          </article>
+          <article class="card">
+            <h2>5. Review level readiness</h2>
+            <p id="curateReadyBody">Prefer live readiness. A stale tip score of 0 is not live readiness.</p>
+          </article>
+          <article class="card">
+            <h2>6. Your curation summary</h2>
+            <p id="curateBrief">No basic report in this view yet. Run curation to see rates, a level bump, and mix add or remove.</p>
+            <details>
+              <summary>Advanced: MCP names</summary>
+              <div>
+                <p><code>health</code>, <code>my_pending</code>, <code>curate_mine</code>, <code>my_day_batch</code>, <code>my_stats</code></p>
+              </div>
+            </details>
+          </article>
+        </section>
 
-      <article class="panel privacy">
-        <details>
-          <summary>What anonymized data is shared?</summary>
-          <div class="body">
+        <section class="page hidden" id="page-settings" data-page="settings">
+          <header class="pagehead"><div><h1>Learning and lock settings</h1><p>Overrides for this QuizGate account, not Android settings. Leave a field blank to keep the current default.</p></div></header>
+          <article class="panel settings-panel">
+            <div class="settings-body">
+              <div class="row">
+                <div>
+                  <label for="curriculum">Curriculum</label>
+                  <select id="curriculum">
+                    <option value="">Inherit (blank)</option>
+                    <option value="first-touch">First touch · first-touch</option>
+                    <option value="early-ready">Early ready · early-ready</option>
+                    <option value="first-access">First access · first-access</option>
+                    <option value="basic-math">Basic math · basic-math</option>
+                  </select>
+                  <p class="muted small">Packs are testing · preliminary AI-generated templates. Topic coverage aims at public-school competitiveness and standardized-test readiness; they are not finished curricula. Existing devices keep their current pack until a parent changes it.</p>
+                </div>
+                <div>
+                  <label for="currLevelInput">Curriculum level</label>
+                  <input id="currLevelInput" type="number" min="0" max="99" placeholder="No change">
+                </div>
+                <div>
+                  <label for="autoLevel">Auto level-up</label>
+                  <select id="autoLevel">
+                    <option value="">No change</option>
+                    <option value="true">On</option>
+                    <option value="false">Off</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="mixIds">Mix curriculum ids</label>
+                  <input id="mixIds" placeholder="No change" list="mixPackList">
+                  <datalist id="mixPackList"></datalist>
+                </div>
+                <div>
+                  <label for="mixPct">Mix ask %</label>
+                  <input id="mixPct" type="number" min="1" max="99" placeholder="No change">
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="packLevelTouch">first-touch mix level</label>
+                  <input id="packLevelTouch" type="number" min="0" max="99" placeholder="No change">
+                </div>
+                <div>
+                  <label for="packLevelEarly">early-ready mix level</label>
+                  <input id="packLevelEarly" type="number" min="0" max="99" placeholder="No change">
+                </div>
+                <div>
+                  <label for="packLevelAccess">first-access mix level</label>
+                  <input id="packLevelAccess" type="number" min="0" max="99" placeholder="No change">
+                </div>
+                <div>
+                  <label for="packLevelMath">basic-math mix level</label>
+                  <input id="packLevelMath" type="number" min="0" max="99" placeholder="No change">
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="levelAcc">Minimum accuracy %</label>
+                  <input id="levelAcc" type="number" min="1" max="100" placeholder="No change">
+                </div>
+                <div>
+                  <label for="levelCorrect">Minimum correct</label>
+                  <input id="levelCorrect" type="number" min="1" placeholder="No change">
+                </div>
+                <div>
+                  <label for="levelSkip">Maximum skipped % (optional)</label>
+                  <input id="levelSkip" type="number" min="0" max="100" placeholder="No change">
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="hintMode">Idle hint mode</label>
+                  <select id="hintMode">
+                    <option value="">No change</option>
+                    <option value="until_first_correct">Until first correct today</option>
+                    <option value="always">Always</option>
+                    <option value="off">Off</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="hintDelay">Hint delay (ms)</label>
+                  <input id="hintDelay" type="number" min="0" placeholder="No change">
+                </div>
+                <div>
+                  <label for="hintBlocks">Block hints</label>
+                  <select id="hintBlocks">
+                    <option value="">No change</option>
+                    <option value="true">On</option>
+                    <option value="false">Off</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="hintPulse">Hint pulse (ms)</label>
+                  <input id="hintPulse" type="number" min="0" placeholder="No change">
+                </div>
+                <div>
+                  <label for="hintPeriod">Hint period (ms)</label>
+                  <input id="hintPeriod" type="number" min="0" placeholder="No change">
+                </div>
+                <div>
+                  <label for="hintStrong">Stronger hints after (ms)</label>
+                  <input id="hintStrong" type="number" min="0" placeholder="No change">
+                </div>
+                <div>
+                  <label for="hintBlocksAfter">Block hints after (ms)</label>
+                  <input id="hintBlocksAfter" type="number" min="0" placeholder="No change">
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="interval">Interval (minutes)</label>
+                  <input id="interval" type="number" min="15" max="180" placeholder="No change">
+                </div>
+                <div>
+                  <label for="jitter">Jitter ± (minutes)</label>
+                  <input id="jitter" type="number" min="0" max="60" placeholder="No change">
+                </div>
+                <div>
+                  <label for="perf">Performance</label>
+                  <select id="perf">
+                    <option value="">No change</option>
+                    <option value="auto">Auto</option>
+                    <option value="performance">Performance</option>
+                    <option value="slim">Slim</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="earnCap">Time-earn cap (minutes)</label>
+                  <input id="earnCap" type="number" min="1" max="180" placeholder="No change">
+                </div>
+                <div>
+                  <label for="dayBarrier">Stats day barrier (hour 0–23)</label>
+                  <input id="dayBarrier" type="number" min="0" max="23" placeholder="No change">
+                </div>
+              </div>
+              <div class="btn-row">
+                <button id="btnReview" class="btn" type="button">Review changes</button>
+              </div>
+              <p id="saveMsg" class="msg" role="status"></p>
+            </div>
+          </article>
+        </section>
+
+        <section class="page hidden" id="page-profile" data-page="profile">
+          <header class="pagehead"><div><h1>Profile</h1><p>Standing tip settings and automatic changelogs. Email hash is never shown.</p></div></header>
+          <article class="panel section profile-card" id="profile-history">
+            <h2>Current profile</h2>
+            <div class="row">
+              <div><label>Curriculum</label><div id="currCurriculum">—</div></div>
+              <div><label>Level</label><div id="currLevel">—</div></div>
+              <div><label>Mix</label><div id="currMix">—</div></div>
+            </div>
+            <h3>Profile change history</h3>
+            <ol class="history-list" id="profileHistoryList"><li class="hint">Loading…</li></ol>
+          </article>
+        </section>
+
+        <section class="page hidden" id="page-device" data-page="device">
+          <header class="pagehead"><div><h1>Tablet care</h1><p>Coarse model only. Nickname and family stay in this browser.</p></div></header>
+          <article class="panel section">
+            <h2>Device care</h2>
+            <p class="section-sub" id="deviceLabel">Android device</p>
+            <p class="hint" id="deviceBlurb"></p>
+            <p class="hint" id="deviceSource"></p>
+            <div class="nickname-row">
+              <div>
+                <label for="nickname">Nickname (this browser)</label>
+                <input id="nickname" maxlength="48" placeholder="Living room tablet">
+              </div>
+              <button id="btnSaveNick" class="btn btn-secondary" type="button">Save</button>
+            </div>
+            <label for="deviceFamily">Device family</label>
+            <select id="deviceFamily">
+              <option value="generic">Generic Android</option>
+              <option value="samsung-tab">Samsung tablet (One UI)</option>
+              <option value="Samsung SM-X210">Samsung Galaxy Tab A9+</option>
+            </select>
+            <ul class="care-list" id="careTips"></ul>
+            <p class="callout warn">Samsung: never Force stop QuizGate. It can clear Accessibility on some One UI versions.</p>
+          </article>
+        </section>
+
+        <section class="page hidden" id="page-agent" data-page="agent">
+          <header class="pagehead"><div><h1>Agent</h1><p>You can do everything by hand. Chat stays with you across Parent Admin. You keep every final decision.</p></div></header>
+          <article class="card agent-manual">
+            <div>
+              <h2>Manual curation</h2>
+              <p class="small">Basic curation runs on any device with scripts only. Advanced curation needs the optional onboard helper.</p>
+            </div>
+            <a class="btn btn-secondary" href="/curate" data-nav="curate">Open Manual curation</a>
+          </article>
+          <article class="card" id="qg-helper-settings">
+            <h2>Onboard helper</h2>
+            <p id="agentHelperBody">Checking whether this browser can run an optional helper.</p>
+            <div class="btn-row" id="agentHelperActions"></div>
+            <p class="small">Use on a supported desktop with the browser open, computer awake, and signed in. No API key. No unattended onboard review. Chat works without the helper.</p>
+          </article>
+          <article class="card agent-choice">
+            <h2>When to use which</h2>
+            <dl>
+              <div><dt>Basic curation</dt><dd>Any device. Scripts compute rates, a level bump, and mix add/remove. You confirm every change.</dd></div>
+              <div><dt>Advanced / onboard helper</dt><dd>Supported desktop, this browser, computer awake and signed in. Narrates the same basic report. If the helper is missing, only basic analysis is available.</dd></div>
+              <div><dt>Your own cloud agent</dt><dd>Daily schedule, even if you are away and this computer is off.</dd></div>
+            </dl>
+          </article>
+          <details class="agent-disclosure" id="cloud-agent">
+            <summary>Bring your own MCP agent</summary>
+            <div class="agent-stack">
+              <p>For daily scheduled reviews, travel, or when this computer is off, use your own cloud agent (for example Grok, ChatGPT or another compatible agent). QuizGate does not host a daily curator. Manual curation is always available.</p>
+              <p>1. Sign in with Keep me signed in on this secure computer.</p>
+              <p>2. Set the MCP endpoint in your agent:</p>
+              <pre class="code">https://api.quizgate.app/mcp</pre>
+              <p>3. Use your Parent Admin Bearer as authorization, not your Device UUID.</p>
+              <p class="callout warn">Treat the Bearer like a password. Never paste it into a chat that gets published. Onboard help never asks for or receives it.</p>
+              <h3>Daily prompt</h3>
+              <pre class="code" id="agentPrompt">Check health, then my_pending for my account. Curate up to 32 jobs per call; check pending after each result before explicitly requesting another call. On timeout or partial result, refetch pending before retry. Use my_stats, preferring live_readiness, and my_day_batch if needed. Report what closed without a tip, what remains and any level-up or settings proposal. Do not write standing tips or settings without my intentional review in Parent Admin.</pre>
+              <p>To rotate access, Sign out and sign in again, then update your agent with the new Bearer.</p>
+            </div>
+          </details>
+          <details class="agent-disclosure">
+            <summary>MolmoWeb (advanced local software)</summary>
+            <p>MolmoWeb / MolmoWeb 2 is an optional visual web agent for other sites. It needs a local GPU server and unpacked Chrome extension. Its stock allowlist does not include quizgate.app or admin.quizgate.app. Do not let it screenshot, click or type in Parent Admin. QuizGate does not install or use it. Skip this unless you already know the tool.</p>
+          </details>
+        </section>
+
+        <section class="page hidden" id="page-privacy" data-page="privacy">
+          <header class="pagehead"><div><h1>What QuizGate shares</h1><p>Progress sharing does not guarantee absolute anonymity.</p></div></header>
+          <article class="panel privacy">
+            <p>Daily quiz counts and limited QuizGate status and settings. Student name and place stay on the tablet.</p>
             <ul>
               <li>Device UUID (the tablet identifier)</li>
-              <li>Peppered hash of your registered email (a protected verification value)</li>
-              <li>
-                Day rollups of quiz counts —
-                <a href="#uploaded-stats">view uploaded statistics</a>
-              </li>
-              <li>
-                Curriculum settings and tip change history —
-                <a href="#profile-history">view profile history</a>
-              </li>
+              <li>Peppered hash of your registered email</li>
+              <li>Day rollups of quiz counts — <a href="/progress" data-nav="progress">Review uploaded day reports</a></li>
+              <li>Curriculum settings and tip change history — <a href="/profile" data-nav="profile">Review profile history</a></li>
               <li>Coarse tablet model or family only</li>
               <li>Schedule flags (not a detailed activity trail)</li>
             </ul>
-            <p class="hint" style="margin-top:12px">
-              Tip git stores settings history only. Progress day files are separate uploads (Bunny inbox / mirror), listed under
-              <a href="#uploaded-stats">Uploaded statistics</a>.
-              <strong>Never shared:</strong> names, contacts, location, Wi‑Fi network names (SSIDs), or question text.
-              Your browser-local nickname stays here. Turn remote sharing off on the tablet to stop new sharing.
-              See <a href="https://quizgate.app/privacy">quizgate.app/privacy</a>.
-            </p>
-          </div>
-        </details>
-      </article>
+            <p class="hint"><strong>Never shared:</strong> names, contacts, location, SSIDs, question text or Parent email. Parent email is used separately for sign-in and stored as a peppered hash.</p>
+            <p>Sync happens only while a quiz or Parents is open, not in the background. To stop sharing, turn off Share anonymous progress in Parents on the tablet. Turning it off does not by itself confirm that past records were deleted. The web cannot enable sharing.</p>
+            <h2>Chat in this browser</h2>
+            <p>Chat history stays in this browser only. QuizGate does not receive it. Sign out clears it. Known review events and basic curation can appear without an on-device helper. When a helper reply is available, it runs in this browser and only sees the scripted report facts. Your own MCP agent provider has its own terms. Basic curation still works with the helper off.</p>
+            <p class="small">Use a private device you trust. Do not enter private details. Chat history is capped; Clear chat removes the local history. See <a href="https://quizgate.app/privacy">quizgate.app/privacy</a>.</p>
+          </article>
+        </section>
 
-      <article class="panel settings-panel">
-        <details>
-          <summary>Optional settings overrides</summary>
-          <div class="settings-body">
-            <p class="hint">Leave a field blank to keep its current setting. Changes are sent to the tablet when it next syncs.</p>
-            <div class="row">
-              <div>
-                <label for="curriculum">Curriculum id</label>
-                <input id="curriculum" placeholder="No change">
-              </div>
-              <div>
-                <label for="currLevelInput">Curriculum level</label>
-                <input id="currLevelInput" type="number" min="0" max="99" placeholder="No change">
-              </div>
-              <div>
-                <label for="autoLevel">Auto level-up</label>
-                <select id="autoLevel">
-                  <option value="">No change</option>
-                  <option value="true">On</option>
-                  <option value="false">Off</option>
-                </select>
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label for="mixIds">Mix curriculum ids</label>
-                <input id="mixIds" placeholder="No change">
-              </div>
-              <div>
-                <label for="mixPct">Mix ask %</label>
-                <input id="mixPct" type="number" min="1" max="99" placeholder="No change">
-              </div>
-              <div>
-                <label for="hintMode">Idle hint mode</label>
-                <select id="hintMode">
-                  <option value="">No change</option>
-                  <option value="until_first_correct">Until first correct today</option>
-                  <option value="always">Always</option>
-                  <option value="off">Off</option>
-                </select>
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label for="interval">Interval (minutes)</label>
-                <input id="interval" type="number" min="15" max="180" placeholder="No change">
-              </div>
-              <div>
-                <label for="jitter">Jitter ± (minutes)</label>
-                <input id="jitter" type="number" min="0" max="60" placeholder="No change">
-              </div>
-              <div>
-                <label for="perf">Performance</label>
-                <select id="perf">
-                  <option value="">No change</option>
-                  <option value="auto">Auto</option>
-                  <option value="performance">Performance</option>
-                  <option value="slim">Slim</option>
-                </select>
-              </div>
-            </div>
-            <div class="row">
-              <div>
-                <label for="earnCap">Time-earn cap (minutes)</label>
-                <input id="earnCap" type="number" min="1" max="180" placeholder="No change">
-              </div>
-              <div>
-                <label for="dayBarrier">Stats day barrier (hour 0–23)</label>
-                <input id="dayBarrier" type="number" min="0" max="23" placeholder="No change">
-              </div>
-            </div>
+        <section class="page hidden" id="page-account" data-page="account">
+          <header class="pagehead"><div><h1>Session and account</h1><p>This session is for this QuizGate account only.</p></div></header>
+          <article class="card">
+            <h2>Current session</h2>
+            <p>Keep me signed in is optional at verification. You can also upgrade a 12-hour session here. Sign out revokes the server session and clears the token vault.</p>
             <div class="btn-row">
-              <button id="btnReview" class="btn" type="button">Review changes</button>
+              <button id="btnKeepSignedInAccount" class="btn btn-secondary" type="button">Keep signed in</button>
+              <button id="btnLogoutAccount" class="btn btn-ghost" type="button">Sign out</button>
             </div>
-            <p id="saveMsg" class="msg" role="status"></p>
-          </div>
-        </details>
-      </article>
-
-      <article class="panel raw-json">
-        <details>
-          <summary>Raw JSON (advanced)</summary>
-          <div class="body">
-            <p class="hint">Read-only, scoped to this device. Tokens and email hash are masked.</p>
-            <pre id="statsOut">Loading…</pre>
-          </div>
-        </details>
-      </article>
-    </section>
+          </article>
+          <article class="panel raw-json">
+            <details>
+              <summary>Raw JSON (advanced)</summary>
+              <div class="body">
+                <p class="hint">Read-only, scoped to this device. Tokens and email hash are masked.</p>
+                <pre id="statsOut">Loading…</pre>
+              </div>
+            </details>
+          </article>
+        </section>
+      </main>
+    </div>
+    <aside class="qg-chat" id="qgChat" aria-label="Chat panel"></aside>
   </div>
 
   <div id="reviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
     <div class="modal">
       <h3 id="reviewTitle">Review changes</h3>
-      <p class="hint">Only these overrides will be queued. Leave the tablet on remote sharing so it can pull them.</p>
+      <p class="hint">Only these overrides will be queued. Leave the tablet on sharing so it can pull them. Curriculum, level and mix wait if a Hard quiz is held.</p>
       <ul id="reviewList"></ul>
       <div class="btn-row">
         <button id="btnConfirmSave" class="btn" type="button">Queue settings update</button>

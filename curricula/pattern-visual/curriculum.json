@@ -1,0 +1,299 @@
+{
+  "id": "pattern-visual",
+  "title": "Picture Patterns",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Picture Patterns",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pattern-visual.p-rb",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-rb.webp",
+      "choices": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-red.webp",
+        "media:shape-circle-green.webp",
+        "media:shape-circle-blue.webp"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-yg",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-yg.webp",
+      "choices": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-yellow.webp",
+        "media:shape-circle-blue.webp",
+        "media:shape-circle-green.webp"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-cs",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-cs.webp",
+      "choices": [
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-blue.webp",
+        "media:shape-square-blue.webp",
+        "media:shape-triangle-blue.webp"
+      ],
+      "correct": "square",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-tc",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-tc.webp",
+      "choices": [
+        "triangle",
+        "star",
+        "circle"
+      ],
+      "choiceMedia": [
+        "media:shape-triangle-red.webp",
+        "media:shape-star-red.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "circle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-dc",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-dc.webp",
+      "choices": [
+        "dog",
+        "fish",
+        "cat"
+      ],
+      "choiceMedia": [
+        "media:dog.webp",
+        "media:fish.webp",
+        "media:cat.webp"
+      ],
+      "correct": "cat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-ab",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-ab.webp",
+      "choices": [
+        "banana",
+        "apple",
+        "orange"
+      ],
+      "choiceMedia": [
+        "media:banana.webp",
+        "media:apple.webp",
+        "media:orange.webp"
+      ],
+      "correct": "banana",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-rrb",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-rrb.webp",
+      "choices": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-red.webp",
+        "media:shape-circle-blue.webp",
+        "media:shape-circle-green.webp"
+      ],
+      "correct": "blue",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-rbg",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-rbg.webp",
+      "choices": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-blue.webp",
+        "media:shape-circle-green.webp",
+        "media:shape-circle-red.webp"
+      ],
+      "correct": "green",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-csq",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-csq.webp",
+      "choices": [
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "choiceMedia": [
+        "media:shape-circle-blue.webp",
+        "media:shape-square-blue.webp",
+        "media:shape-triangle-blue.webp"
+      ],
+      "correct": "triangle",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "pattern_visual"
+    },
+    {
+      "id": "pattern-visual.p-bs",
+      "tier": "T",
+      "skills": [
+        "visual-pattern"
+      ],
+      "type": "picture",
+      "spoken": "What comes next in the pattern?",
+      "symbolic": "",
+      "promptMedia": "media:pattern-p-bs.webp",
+      "choices": [
+        "small ball",
+        "big ball"
+      ],
+      "choiceMedia": [
+        "media:size-ball-small.webp",
+        "media:size-ball-big.webp"
+      ],
+      "correct": "small ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "pattern_visual"
+    }
+  ]
+}

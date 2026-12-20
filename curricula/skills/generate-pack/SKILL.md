@@ -42,7 +42,8 @@ python3 curricula/scripts/validate_packs.py
 - Topics must be age-expected recall, not a lesson.
 - Mark each item `skills` with the catalog topic id.
 - Images are optional. Use them only when the topic is visual. Prefer reusable category art.
-- Photo/illustration files: WebP, max edge 512px, about 40–80 KB. Icons/diagrams: minified SVG plus a WebP raster for the tablet.
+- Do not draw images by hand or leave placeholder art. Reusable flat icons live in `curricula/scripts/pack_media.py` (one shape list renders both SVG and WebP). A few early packs (`science-early`, `arts-early`, `social-early`) attach them to specific item ids; the script reattaches them after regeneration. To add a picture, add an icon and a `PACKS` entry there, then run `python3 curricula/scripts/pack_media.py <pack-id>`.
+- Picture-tile asks (`choiceMedia`) need one image per choice; a single illustration uses `promptMedia`. Files are WebP/SVG, max edge 512px, a few KB.
 - Media refs use `media:filename.webp` (or `.svg` on the web). Keep first-touch `drawable:` refs unchanged.
 - Do not add matching boards, drag-order, multi-select, essays, or long audio.
 - Do not silently change another pack, including Alena’s `first-access` + `basic-math` mix defaults.

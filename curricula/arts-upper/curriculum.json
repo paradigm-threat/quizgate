@@ -268,7 +268,7 @@
       ],
       "weight": 1,
       "level": 2,
-      "promptMedia": "media:topic.webp"
+      "promptMedia": null
     },
     {
       "id": "arts-upper.collage",

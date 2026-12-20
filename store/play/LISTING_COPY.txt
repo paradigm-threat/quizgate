@@ -28,12 +28,14 @@ How it works
 • Curriculum: ages about 1–18. Bundled first-touch, early-ready, first-access, and basic-math; optional signed pack sync for subject packs through late high school
 • Topic coverage aims at obvious school subjects so practice can support public-school competitiveness and standardized-test readiness. Packs are short recall checks, not textbooks
 • Current packs are testing · preliminary AI-generated templates and will be revised
+• Optional Share anonymous progress: parent opt-in day counts for Parent Admin (not device remote control)
 
 Built for families
 • No child accounts required
 • No ads, no IAP, no subscriptions — Clevertree forever-free policy
-• Gallery photos and learning progress stay on the device
-• Closed-loop SI helps curate curriculum packs; parents decide what runs
+• Gallery photos stay on the device
+• Sharing is off by default. When a parent turns it on, QuizGate may sync a Device UUID, anonymized day rollups, curriculum settings, coarse device model, and schedule flags
+• Parents can review progress themselves or connect an optional AI/SI agent; parents keep every decision
 
 Our direction (not a recognized nonprofit yet)
 QuizGate is an educational technique: short age-fit practice unlocks screen time. Clevertree LLC ships the forever-free MVP today. If it succeeds, we intend a dedicated educational nonprofit (working name QuizGate Educational Foundation, Inc.) — separate from Clevertree LLC — to steward that program. Future gifts would fund curriculum and languages, education-oriented licenses, content guardrails, practical deployment, and modest access infrastructure — not a paywall or ads. Mission: https://quizgate.app/mission
@@ -74,26 +76,34 @@ None
 DATA SAFETY (draft answers — confirm in Console against the live APK)
 --------------------------------------------------------------------------------
 Does your app collect or share any of the required user data types?
-  → Collect: Photos (only if the parent grants gallery access; used as on-device
-    quiz backdrops; not uploaded by the current app)
-  → Collect: App activity / app interactions (local quiz stats on device)
-  → App info and performance: crash logs — No (unless you add a crash SDK later)
-  → Device or other IDs — No intentional collection for advertising
+  → Photos: only if the parent grants gallery access; used as on-device quiz
+    backdrops; not uploaded as a learning record
+  → App activity: local quiz stats always; if Share anonymous progress is on,
+    day rollups (asked/right/wrong/skipped) sync to api.quizgate.app
+  → Device or other IDs: Device UUID only when sharing is on (capability token,
+    not an advertising ID)
+  → Personal info: optional parent email, stored as a peppered hash for Parent
+    Admin sign-in. No child account.
+  → Coarse device model may be included in a shared day-batch
   → Approximate/precise location — No
-  → Personal info (name, email, phone) — No child account; no sign-in
+  → Crash logs / ads SDKs — No
 
 Is data encrypted in transit?
-  → Yes for optional curriculum HTTPS downloads
-  → Gallery photos and stats stay local (not transmitted by the current app)
+  → Yes (HTTPS) for curriculum downloads and optional progress sharing
+  → Gallery photos stay local
 
 Can users request deletion?
-  → Uninstall clears on-device data. No named cloud child profile.
-  → Optional future anonymous sync (api.quizgate.app, UUID capability only)
-    stays OFF in current builds; update Data safety before enabling.
-  → Curriculum sync can be turned off in Setup.
+  → Turn sharing off on the tablet to stop new sharing
+  → Uninstall clears on-device data
+  → Contact support for shared-record questions; turning sharing off is not a
+    promise that previously shared records are already deleted
 
 Data shared with third parties?
-  → No (no ads SDKs, no analytics SDKs in the current build)
+  → No ads or analytics SDKs. Optional parent-owned MCP/agent access uses the
+    parent’s own provider under that provider’s terms.
+
+Sharing is off by default. Compile kill-switch TELEMETRY_UPLOAD_ENABLED stays
+false; runtime opt-in is Share anonymous progress.
 
 
 TARGET AUDIENCE & CONTENT
