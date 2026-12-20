@@ -86,7 +86,7 @@ curl -sS https://api.quizgate.app/health
 UUID=xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
 # stats upload (gateway; write token is per-repo and not the music token)
 curl -sS -X POST "$QUIZGATE_GATEWAY_URL" \
-  -H 'content-type: application/json' -H "authorization: Bearer $QUIZGATE_STATS_WRITE_TOKEN" -H "x-relay-user: $UUID" \
+  -H 'content-type: application/json' -H "authorization: Bearer $QUIZGATE_STATS_WRITE_TOKEN" -H "x-relay-user: $UUID" -H 'x-relay-branch: users' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"batch_stats","arguments":{"days":[{"day":"2026-12-20","today":{"asked":10,"right":9,"wrong":1,"skipped":0,"first_try":9,"missed":1}}]}}}'
 # a second call inside the hour returns HTTP 429 + Retry-After
 curl -sS "https://api.quizgate.app/v1/users/$UUID/profile"

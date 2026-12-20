@@ -2,7 +2,7 @@ name: quizgate-users
 version: "1.0.0"
 description: >-
   QuizGate anonymized per-UUID stats + standing profile. UUID = capability; no listing.
-  The Relay gateway (user_batch MCP tools) is the sole committer; see mcp.yaml.
+  The Relay gateway (user_batch MCP tools in mcp.yaml) is the sole committer.
 canonical: "https://api.quizgate.app/"
 client:
   hooks:
@@ -12,17 +12,15 @@ server:
   hooks:
     get:
       path: hooks/server/get.cs
-    mcp:
-      path: hooks/server/mcp.cs
     pre-commit:
-      path: hooks/server/validation.cs
+      path: hooks/server/pre-commit.cs
     pre-receive:
-      path: hooks/server/validation.cs
+      path: hooks/server/pre-receive.cs
 git:
   autoPush:
     branches: ["users", "main"]
     originList:
-      - "pub1.relaygateway.net"
+      - "iad1.relaygateway.net"
     debounceSeconds: 2
   branchRules:
     default:

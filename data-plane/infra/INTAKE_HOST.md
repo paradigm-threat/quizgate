@@ -14,6 +14,12 @@ Always-on process for **`https://api.quizgate.app`**.
 | Caddy site | `/etc/caddy/Caddyfile.quizgate` → `127.0.0.1:8791` |
 | TLS ask extra | `/etc/caddy/on-demand-extra.txt` (`api.quizgate.app`) |
 
+Stats writes go to the Relay gateway (`/api/mcp/quizgate-users`, header `X-Relay-Branch: users`), not Intake. Env in `/etc/quizgate/smtp.env` (never commit values): `QUIZGATE_GATEWAY_URL`, `QUIZGATE_GATEWAY_ADMIN_TOKEN` (= gateway `RELAY_QUIZGATE_ADMIN_TOKEN`), `QUIZGATE_TIP_REMOTE=git://127.0.0.1:9418/quizgate-users.git` (read-replica refresh). The tablet uses the separate `RELAY_QUIZGATE_WRITE_TOKEN` (build stamp `QUIZGATE_STATS_WRITE_TOKEN`).
+
+Intake imports `../../site/admin/*.js` (ESM). Host Node is 18, so ship `site/admin/basicCuration.js` + `chatLogic.js` to `/opt/quizgate/site/admin/` and keep `/opt/quizgate/site/package.json` = `{"type":"module"}` (host-only file; do **not** add `site/package.json` to the repo — Vercel would treat it as a Node project).
+
+Deploy code: `rsync -a --no-owner --no-group --delete --exclude node_modules --exclude quizgate-users --exclude .data --exclude queue data-plane/ root@pub1.relaygateway.net:/opt/quizgate/data-plane/` then `systemctl restart quizgate-intake`.
+
 Verify:
 
 ```bash

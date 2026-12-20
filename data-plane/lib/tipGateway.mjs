@@ -51,6 +51,7 @@ export async function callTool(name, args, opts = {}) {
   const headers = { "content-type": "application/json", accept: "application/json" };
   const token = opts.token ?? process.env.QUIZGATE_GATEWAY_ADMIN_TOKEN;
   if (token) headers.authorization = `Bearer ${token}`;
+  headers["x-relay-branch"] = process.env.QUIZGATE_GATEWAY_BRANCH || "users";
   if (opts.user) headers["x-relay-user"] = opts.user;
   const res = await (opts.fetchImpl || fetch)(url, {
     method: "POST",

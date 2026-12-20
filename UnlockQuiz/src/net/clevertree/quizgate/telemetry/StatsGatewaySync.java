@@ -90,6 +90,7 @@ public final class StatsGatewaySync {
             conn.setRequestProperty("Accept", "application/json");
             conn.setRequestProperty("Authorization", "Bearer " + stamp("TOKEN"));
             conn.setRequestProperty("X-Relay-User", uuid);
+            conn.setRequestProperty("X-Relay-Branch", "users");
             conn.setFixedLengthStreamingMode(body.length);
             try (OutputStream os = conn.getOutputStream()) {
                 os.write(body);

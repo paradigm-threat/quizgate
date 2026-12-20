@@ -11,7 +11,7 @@ ledger — see [`docs/BATCH_QUEUE.md`](../../docs/BATCH_QUEUE.md).
 
 | Host | Role |
 |------|------|
-| Relay gateway `/api/mcp/quizgate-users` | Sole committer (tools in `mcp.yaml`; hook `hooks/server/validation.cs`) |
+| Relay gateway `/api/mcp/quizgate-users` | Sole committer (tools in `mcp.yaml`; hooks `hooks/server/pre-commit.cs` / `pre-receive.cs` (same path allowlist)) |
 | `https://api.quizgate.app` | Always-on Intake (admin, realtime, parent MCP, profile GET) — reads the tip, never writes stats |
 | `git://pub1.relaygateway.net:9418/quizgate-users.git` | Relay publish (branch `users`) |
 | `quizgate-batch-queue` | Job ledger (separate; not tip) |
