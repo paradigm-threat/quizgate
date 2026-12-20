@@ -6,7 +6,10 @@ package net.clevertree.quizgate.core;
  * these thresholds but may withhold or advance with a documented exception.
  *
  * <ul>
- *   <li>{@link #DEFAULT_MIN_ACCURACY_PCT} — right / (right+wrong)</li>
+ *   <li>{@link #DEFAULT_MIN_ACCURACY_PCT} — accuracy, per question when the day carries
+ *       {@code first_try}/{@code missed} counters:
+ *       {@code firstTry / (firstTry + missed)} (retries on one ask count once, not per tap).
+ *       Legacy days without those counters fall back to {@code right / (right+wrong)} taps.</li>
  *   <li>{@link #DEFAULT_MIN_CORRECT} — absolute floor of correct answers</li>
  *   <li>Skips (default) — {@code skipped <= right + wrong} (more skips than
  *       answered → not ready). Admin may set {@code level_up_max_skip_pct}
@@ -21,6 +24,10 @@ public final class LevelUpPolicy {
      * Non-negative values mean max skipped/asked percent (admin override).
      */
     public static final int DEFAULT_MAX_SKIP_PCT = -1;
+
+    /** Accuracy basis ids (mirrored in {@code levelUpPolicy.mjs}). */
+    public static final String BASIS_QUESTION = "first_try_per_question";
+    public static final String BASIS_TAPS = "right_over_taps";
 
     public static final int MIN_ACCURACY_PCT = 1;
     public static final int MAX_ACCURACY_PCT = 100;
@@ -62,6 +69,18 @@ public final class LevelUpPolicy {
     public static Eligibility evaluate(
             int asked, int right, int wrong, int skipped,
             int minAccuracyPct, int minCorrect, int maxSkipPct) {
+        return evaluate(asked, right, wrong, skipped, 0, 0, minAccuracyPct, minCorrect, maxSkipPct);
+    }
+
+    /**
+     * Per-question basis when {@code firstTry + missed > 0}; otherwise per-tap legacy basis.
+     *
+     * @param firstTry questions solved on the first tap
+     * @param missed   questions that needed at least one wrong tap
+     */
+    public static Eligibility evaluate(
+            int asked, int right, int wrong, int skipped, int firstTry, int missed,
+            int minAccuracyPct, int minCorrect, int maxSkipPct) {
         int minAcc = parseMinAccuracyPct(minAccuracyPct);
         int minR = parseMinCorrect(minCorrect);
         int maxSkip = parseMaxSkipPct(maxSkipPct);
@@ -69,8 +88,14 @@ public final class LevelUpPolicy {
         int r = Math.max(0, right);
         int w = Math.max(0, wrong);
         int s = Math.max(0, skipped);
-        int answered = r + w;
-        int accuracyPct = answered > 0 ? (int) Math.round(100.0 * r / (double) answered) : 0;
+        int ft = Math.max(0, firstTry);
+        int miss = Math.max(0, missed);
+        boolean perQuestion = ft + miss > 0;
+        // Per question: asks that received at least one tap. Legacy: right + wrong taps.
+        int answered = perQuestion ? ft + miss : r + w;
+        int accuracyPct = perQuestion
+                ? (int) Math.round(100.0 * ft / (double) (ft + miss))
+                : (answered > 0 ? (int) Math.round(100.0 * r / (double) answered) : 0);
         int skipPct = a > 0 ? (int) Math.round(100.0 * s / (double) a) : 0;
 
         boolean enoughCorrect = r >= minR;
@@ -78,14 +103,15 @@ public final class LevelUpPolicy {
         boolean skipsOk;
         if (maxSkip < 0) {
             // Default: more skips than answered (right+wrong) → block level-up.
-            skipsOk = (r + w + s) > 0 && s <= (r + w);
+            skipsOk = (answered + s) > 0 && s <= answered;
         } else {
             skipsOk = a > 0 && skipPct <= maxSkip;
         }
         boolean eligible = enoughCorrect && accurateEnough && skipsOk;
 
         return new Eligibility(eligible, enoughCorrect, accurateEnough, skipsOk,
-                a, r, w, s, accuracyPct, skipPct, minAcc, minR, maxSkip);
+                a, r, w, s, accuracyPct, skipPct, minAcc, minR, maxSkip,
+                ft, miss, perQuestion ? BASIS_QUESTION : BASIS_TAPS);
     }
 
     public static final class Eligibility {
@@ -103,11 +129,24 @@ public final class LevelUpPolicy {
         public final int minCorrect;
         /** −1 = default skipped≤right+wrong rule; else max skip % of asked. */
         public final int maxSkipPct;
+        public final int firstTry;
+        public final int missed;
+        /** {@link #BASIS_QUESTION} or {@link #BASIS_TAPS}. */
+        public final String accuracyBasis;
 
         public Eligibility(boolean eligible, boolean enoughCorrect, boolean accurateEnough,
                            boolean skipsOk, int asked, int right, int wrong, int skipped,
                            int accuracyPct, int skipPct, int minAccuracyPct, int minCorrect,
                            int maxSkipPct) {
+            this(eligible, enoughCorrect, accurateEnough, skipsOk, asked, right, wrong, skipped,
+                    accuracyPct, skipPct, minAccuracyPct, minCorrect, maxSkipPct,
+                    0, 0, BASIS_TAPS);
+        }
+
+        public Eligibility(boolean eligible, boolean enoughCorrect, boolean accurateEnough,
+                           boolean skipsOk, int asked, int right, int wrong, int skipped,
+                           int accuracyPct, int skipPct, int minAccuracyPct, int minCorrect,
+                           int maxSkipPct, int firstTry, int missed, String accuracyBasis) {
             this.eligible = eligible;
             this.enoughCorrect = enoughCorrect;
             this.accurateEnough = accurateEnough;
@@ -121,6 +160,9 @@ public final class LevelUpPolicy {
             this.minAccuracyPct = minAccuracyPct;
             this.minCorrect = minCorrect;
             this.maxSkipPct = maxSkipPct;
+            this.firstTry = firstTry;
+            this.missed = missed;
+            this.accuracyBasis = accuracyBasis;
         }
     }
 }

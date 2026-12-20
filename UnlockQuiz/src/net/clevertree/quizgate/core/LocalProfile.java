@@ -95,7 +95,7 @@ public final class LocalProfile {
         }
         // If correct is a bare token, leave it; if someone authored a literal, keep literal.
         return new Question(q.id, q.type, spoken, symbolic, choices, correct, labels,
-                q.weight, q.formats, q.requires, q.promptMedia, q.choiceMedia);
+                q.weight, q.formats, q.requires, q.promptMedia, q.choiceMedia, q.template);
     }
 
     /** Explicit {@code requires} plus any tokens found in spoken/symbolic/choices/correct. */

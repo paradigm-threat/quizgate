@@ -29,16 +29,19 @@ public final class CatalogLoader {
         String tier = prefs.getActiveTier();
         List<Catalog> packs = new ArrayList<>();
         packs.add(active.catalogFiltered(tier, prefs.getPackCurriculumLevel(active.id)));
+        List<String> loadedMixIds = new ArrayList<>();
         for (String mixId : prefs.getMixCurriculumIds()) {
             if (mixId.equals(active.id)) continue;
             CurriculumPack mix = CurriculumStore.loadById(ctx, mixId);
             if (mix == null) continue;
             packs.add(mix.catalogFiltered(tier, prefs.getPackCurriculumLevel(mixId)));
+            loadedMixIds.add(mixId);
         }
         if (packs.size() == 1) {
             cached = packs.get(0);
         } else {
-            cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct());
+            cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct(),
+                    CatalogMix.weightsFor(loadedMixIds, prefs.getMixWeights()));
         }
         // Gate + resolve local-only learner tokens (name / place). Unset → drop ask.
         LocalProfile local = prefs.localProfile();
@@ -83,6 +86,7 @@ public final class CatalogLoader {
                 .append("L").append(prefs.getCurriculumLevel()).append('|')
                 .append("mix=").append(prefs.getMixCurriculumIdsCsv()).append('|')
                 .append("mixPct=").append(prefs.getMixAskPct()).append('|')
+                .append("mixW=").append(prefs.getMixWeightsCsv()).append('|')
                 .append("local=").append(prefs.localProfile().fingerprint());
         for (String mixId : prefs.getMixCurriculumIds()) {
             if (mixId.equals(prefs.getActiveCurriculumId())) continue;

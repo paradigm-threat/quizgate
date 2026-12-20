@@ -1,7 +1,9 @@
 package net.clevertree.quizgate.core;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Merge multiple pack catalogs with controlled per-pack pick weight
@@ -62,6 +64,17 @@ public final class CatalogMix {
      * combined percent for all mix packs (1–99); active gets the rest.
      */
     public static Catalog mergeActiveWithMixPct(List<Catalog> packs, int mixAskPct) {
+        return mergeActiveWithMixPct(packs, mixAskPct, null);
+    }
+
+    /**
+     * Like {@link #mergeActiveWithMixPct(List, int)} with optional relative
+     * {@code mixWeights} (one per mix pack, in pack order after the active pack).
+     * The combined mix share stays {@code mixAskPct}; weights only split it.
+     * {@code null} / wrong length / all non-positive → equal split.
+     */
+    public static Catalog mergeActiveWithMixPct(List<Catalog> packs, int mixAskPct,
+                                                int[] mixWeights) {
         if (packs == null || packs.isEmpty()) {
             throw new IllegalArgumentException("empty pack list");
         }
@@ -69,15 +82,79 @@ public final class CatalogMix {
         int mixPct = clampMixAskPct(mixAskPct);
         int activePct = 100 - mixPct;
         int mixCount = packs.size() - 1;
+        int[] w = new int[mixCount];
+        long wSum = 0L;
+        boolean usable = mixWeights != null && mixWeights.length == mixCount;
+        for (int i = 0; i < mixCount; i++) {
+            w[i] = usable ? Math.max(0, mixWeights[i]) : 1;
+            wSum += w[i];
+        }
+        if (wSum <= 0L) {
+            for (int i = 0; i < mixCount; i++) w[i] = 1;
+            wSum = mixCount;
+        }
+        // Scale so ratios are exact in integer shares: active = activePct * wSum,
+        // mix i = mixPct * w[i].
         int[] shares = new int[packs.size()];
-        shares[0] = activePct;
-        int base = mixPct / mixCount;
-        int rem = mixPct % mixCount;
+        shares[0] = (int) (activePct * wSum);
         for (int i = 1; i < packs.size(); i++) {
-            shares[i] = base + ((i - 1) < rem ? 1 : 0);
-            if (shares[i] < 1) shares[i] = 1;
+            shares[i] = mixPct * w[i - 1];
+            if (w[i - 1] > 0 && shares[i] < 1) shares[i] = 1;
         }
         return mergeWithPackShares(packs, shares);
+    }
+
+    /** Max relative weight accepted for one mix pack. */
+    public static final int MAX_MIX_WEIGHT = 100;
+
+    /**
+     * Parse {@code pack:weight,pack:weight}. Weights clamp to 1–{@value #MAX_MIX_WEIGHT};
+     * malformed entries are dropped. Empty / null → empty map (equal split).
+     */
+    public static Map<String, Integer> parseMixWeights(String csv) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        if (csv == null || csv.trim().isEmpty()) return out;
+        for (String part : csv.split(",")) {
+            int c = part.indexOf(':');
+            if (c <= 0) continue;
+            String id = part.substring(0, c).trim();
+            if (id.isEmpty()) continue;
+            int n;
+            try {
+                n = Integer.parseInt(part.substring(c + 1).trim());
+            } catch (NumberFormatException e) {
+                continue;
+            }
+            if (n < 1) n = 1;
+            if (n > MAX_MIX_WEIGHT) n = MAX_MIX_WEIGHT;
+            out.put(id, n);
+        }
+        return out;
+    }
+
+    /** Canonical CSV (parse order) for prefs / cache keys. */
+    public static String normalizeMixWeights(String csv) {
+        Map<String, Integer> m = parseMixWeights(csv);
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Integer> e : m.entrySet()) {
+            if (sb.length() > 0) sb.append(',');
+            sb.append(e.getKey()).append(':').append(e.getValue());
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Weights in the same order as {@code mixIds}; ids missing from the map get 1.
+     * Returns {@code null} when the map is empty (equal split).
+     */
+    public static int[] weightsFor(List<String> mixIds, Map<String, Integer> weights) {
+        if (mixIds == null || mixIds.isEmpty() || weights == null || weights.isEmpty()) return null;
+        int[] out = new int[mixIds.size()];
+        for (int i = 0; i < out.length; i++) {
+            Integer w = weights.get(mixIds.get(i));
+            out[i] = w == null ? 1 : w;
+        }
+        return out;
     }
 
     public static int clampMixAskPct(int pct) {
@@ -105,6 +182,6 @@ public final class CatalogMix {
 
     static Question withWeight(Question q, int weight) {
         return new Question(q.id, q.type, q.spoken, q.symbolic, q.choices, q.correct,
-                q.labels, weight, q.formats, q.requires, q.promptMedia, q.choiceMedia);
+                q.labels, weight, q.formats, q.requires, q.promptMedia, q.choiceMedia, q.template);
     }
 }

@@ -16,11 +16,21 @@ public final class AutoLevelUp {
     public static int maybeBump(int currentLevel, boolean enabled,
                                 int asked, int right, int wrong, int skipped,
                                 int minAccuracyPct, int minCorrect, int maxSkipPct) {
+        return maybeBump(currentLevel, enabled, asked, right, wrong, skipped, 0, 0,
+                minAccuracyPct, minCorrect, maxSkipPct);
+    }
+
+    /** Per-question variant: {@code firstTry}/{@code missed} from {@link StatsStore.DayStats}. */
+    public static int maybeBump(int currentLevel, boolean enabled,
+                                int asked, int right, int wrong, int skipped,
+                                int firstTry, int missed,
+                                int minAccuracyPct, int minCorrect, int maxSkipPct) {
         if (!enabled) return currentLevel;
         int cur = Math.max(0, currentLevel);
         if (cur >= MAX_LEVEL) return cur;
         LevelUpPolicy.Eligibility e = LevelUpPolicy.evaluate(
-                asked, right, wrong, skipped, minAccuracyPct, minCorrect, maxSkipPct);
+                asked, right, wrong, skipped, firstTry, missed,
+                minAccuracyPct, minCorrect, maxSkipPct);
         if (!e.eligible) return cur;
         return cur + 1;
     }

@@ -60,12 +60,20 @@ public final class TelemetryRedaction {
         String mfr = safeToken(manufacturer == null ? "" : manufacturer);
         String mod = safeToken(model == null ? "" : model);
         if (mfr.isEmpty() && mod.isEmpty()) return "unknown";
-        if (mfr.isEmpty()) return mod;
-        if (mod.isEmpty()) return mfr;
+        if (mfr.isEmpty()) return capFirst(mod);
+        if (mod.isEmpty()) return capFirst(mfr);
         String lower = mod.toLowerCase();
         String mfrLower = mfr.toLowerCase();
-        if (lower.startsWith(mfrLower)) return mod;
-        return mfr + " " + mod;
+        if (lower.startsWith(mfrLower)) return capFirst(mod);
+        return capFirst(mfr) + " " + mod;
+    }
+
+    /** Stable label casing: Android reports {@code samsung}; show {@code Samsung}. */
+    static String capFirst(String s) {
+        if (s == null || s.isEmpty()) return s == null ? "" : s;
+        char c = s.charAt(0);
+        if (c >= 'a' && c <= 'z') return Character.toUpperCase(c) + s.substring(1);
+        return s;
     }
 
     public static boolean looksLikePii(String s) {

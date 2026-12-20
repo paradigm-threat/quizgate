@@ -36,8 +36,8 @@ import net.clevertree.quizgate.core.DiagnosticsStore;
 import net.clevertree.quizgate.core.CurriculumIds;
 import net.clevertree.quizgate.core.CurriculumPack;
 import net.clevertree.quizgate.core.DigitAnswer;
+import net.clevertree.quizgate.core.LockLaunchPolicy;
 import net.clevertree.quizgate.core.MathPresentation;
-import net.clevertree.quizgate.core.PostUnlockPlayOfferPolicy;
 import net.clevertree.quizgate.core.PresentedQuestion;
 import net.clevertree.quizgate.core.Question;
 import net.clevertree.quizgate.core.QuestionPicker;
@@ -55,7 +55,9 @@ import net.clevertree.quizgate.core.WrongChoiceLockPolicy;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.TimeZone;
 import java.util.UUID;
@@ -64,11 +66,6 @@ public class QuizActivity extends Activity {
     public static final String EXTRA_TRIGGER = "trigger";
     /** Bring existing quiz to front without starting a new round (stats Back). */
     public static final String EXTRA_RESUME_ONLY = "resume_only";
-    /**
-     * Adb/e2e: after Hard unlock prep, always show continue/Quit chrome (skips
-     * the once/day 40% lottery). Production launches omit this.
-     */
-    public static final String EXTRA_FORCE_POST_UNLOCK_OFFER = "force_post_unlock_offer";
     /** Kid opened QuizGate from the launcher — practice mode, not a soft lock. */
     public static final String TRIGGER_PLAY = "play";
     /** Bundle keys — hold the current ask across process death / unexpected recreate. */
@@ -125,17 +122,9 @@ public class QuizActivity extends Activity {
     private boolean unlockExitPrepared;
     /**
      * Sticky: this activity tore down a Hard lock (grace + reschedule already ran).
-     * Survives {@link #startRound} when the child continues for jar minutes so Quit
-     * still uses the lock restore/finish path — not play-only finish.
+     * Used by {@link #completeUnlockExit} for return-to-app after the success hold.
      */
     private boolean lockSessionUnlocked;
-    /**
-     * Showing play-choice chrome after Hard unlock (once/day lottery) before the
-     * child has started another play round.
-     */
-    private boolean postUnlockPlayOffer;
-    /** When true, {@link #maybeBeginPostUnlockPlayOffer} always shows (adb/e2e). */
-    private boolean forcePostUnlockPlayOffer;
     /** Wall clock when current question was shown (for latency_ms). */
     private long questionShownAt;
     /** Standalone rapid-fire jar minutes (play mode only). */
@@ -241,6 +230,7 @@ public class QuizActivity extends Activity {
         // Hide foreign overlays + immersive before content draws.
         OverlayGate.apply(this);
         setContentView(R.layout.activity_quiz);
+        UiChrome.routeBack(this, this::handleBack);
         prefs = new AppPrefs(this);
         // Capture previous app if alarm path missed it (e.g. Test quiz / ADB).
         // Always refresh when allowed — detect skips our own package, so a late
@@ -353,8 +343,6 @@ public class QuizActivity extends Activity {
 
         String trigger = getIntent() != null ? getIntent().getStringExtra(EXTRA_TRIGGER) : "interval";
         if (trigger == null) trigger = "interval";
-        forcePostUnlockPlayOffer = getIntent() != null
-                && getIntent().getBooleanExtra(EXTRA_FORCE_POST_UNLOCK_OFFER, false);
         QuizLaunch.cancelNotification(this);
         // Resume-only intents (legacy StatsActivity Back) must not start a new round
         if (getIntent() != null && getIntent().getBooleanExtra(EXTRA_RESUME_ONLY, false)) {
@@ -411,12 +399,19 @@ public class QuizActivity extends Activity {
             picker.preferFormat(RenderFormat.EQUATION);
         }
         // Rotation / process restore: keep the same ask until answered — never startRound.
+        // A lock launch must not restore a leftover practice ask.
         if (savedInstanceState != null && restoreHeldAsk(savedInstanceState)) {
-            return;
+            if (!LockLaunchPolicy.shouldDropHeldPracticeAsk(trigger, playMode)) {
+                return;
+            }
+            dropHeldPracticeAskForLock();
         }
         if (hadHeldAsk && restoreHeldAskFromPrefs()) {
-            // Held ask: do not pull/apply curriculum mid-question.
-            return;
+            if (!LockLaunchPolicy.shouldDropHeldPracticeAsk(trigger, playMode)) {
+                // Held ask: do not pull/apply curriculum mid-question.
+                return;
+            }
+            dropHeldPracticeAskForLock();
         }
         // Background tip pull for next sessions; current pick uses prefs after pending apply.
         net.clevertree.quizgate.telemetry.RemoteSettingsPull.maybePullAsync(this, "quiz_start");
@@ -682,26 +677,32 @@ public class QuizActivity extends Activity {
             return;
         }
         String trigger = intent.getStringExtra(EXTRA_TRIGGER);
-        if (trigger == null) trigger = TRIGGER_PLAY;
+        if (trigger == null || trigger.isEmpty()) trigger = "interval";
         boolean adbForce = trigger.startsWith("adb_");
-        // Mid-ask: never replace the question (rotate/a11y reorder used to restart play).
-        if (session != null && !session.isEnded() && !finishing && !adbForce) {
+        boolean sessionUnended = session != null && !session.isEnded();
+        // Mid-ask: never replace a Hard question (rotate/a11y reorder). Practice
+        // yields to a lock launch so the gate still opens.
+        if (LockLaunchPolicy.shouldHoldUnfinishedAsk(
+                playMode, sessionUnended, finishing, trigger, adbForce)) {
             Log.i(AlarmScheduler.TAG, "onNewIntent ignored — ask held qid="
                     + (session.getCurrent() != null ? session.getCurrent().id() : "?")
                     + " trigger=" + trigger);
             return;
         }
+        if (LockLaunchPolicy.shouldTakeOverForLock(trigger, playMode, finishing)) {
+            takeOverForLock(trigger, intent, adbForce);
+            return;
+        }
+        if (finishing || inTransition) return;
         playMode = TRIGGER_PLAY.equals(trigger);
         if (playMode) {
             HardGate.clearSessionQuiet(this);
             restorePreviousApp = false;
         }
-        if (finishing || inTransition) return;
         if (intent.hasExtra("math_entry")) {
             prefs.setMathEntryMode(intent.getStringExtra("math_entry"));
         }
         if (adbForce) {
-            forcePostUnlockPlayOffer = intent.getBooleanExtra(EXTRA_FORCE_POST_UNLOCK_OFFER, false);
             catalog = CatalogLoader.get(this);
             picker = new QuestionPicker(catalog, random);
             if (intent.hasExtra("force_qid")) {
@@ -712,10 +713,107 @@ public class QuizActivity extends Activity {
             startRound(trigger);
             return;
         }
+        if (LockLaunchPolicy.isLockTrigger(trigger)) {
+            startLockRound(trigger);
+            return;
+        }
         if (TRIGGER_PLAY.equals(trigger) && (session == null || session.isEnded())) {
             resetTimeEarnSession();
             startRound(TRIGGER_PLAY);
         }
+    }
+
+    /**
+     * Drop leftover practice / play-choice chrome and open a Hard lock ask.
+     * Unfinished Hard asks never reach here — they stay held.
+     */
+    private void takeOverForLock(String trigger, Intent intent, boolean adbForce) {
+        Log.i(AlarmScheduler.TAG, "lock takeover from practice trigger=" + trigger);
+        persistPlaySessionForLockTakeover();
+        cancelPlayChromeForLockTakeover();
+        playMode = false;
+        lockSessionUnlocked = false;
+        unlockExitPrepared = false;
+        finishing = false;
+        restorePreviousApp = PerformanceMode.allowReturnToApp(prefs);
+        if (PerformanceMode.allowReturnToApp(prefs)) {
+            ForegroundApp.captureNow(this);
+        }
+        HardGate.startSession(this);
+        if (intent != null && intent.hasExtra("math_entry")) {
+            prefs.setMathEntryMode(intent.getStringExtra("math_entry"));
+        }
+        if (adbForce) {
+            catalog = CatalogLoader.get(this);
+            picker = new QuestionPicker(catalog, random);
+            if (intent.hasExtra("force_qid")) {
+                picker.preferFirst(intent.getStringExtra("force_qid"));
+            }
+            picker.preferFormat(RenderFormat.EQUATION);
+        }
+        startLockRound(trigger);
+    }
+
+    private void startLockRound(String trigger) {
+        playMode = false;
+        HardGate.startSession(this);
+        if (stats == null) stats = Diag.stats(this);
+        if (activePack == null) activePack = CurriculumStore.getActive(this);
+        if (catalog == null) catalog = CatalogLoader.get(this);
+        if (picker == null) picker = new QuestionPicker(catalog, random);
+        startRound(trigger);
+    }
+
+    private void persistPlaySessionForLockTakeover() {
+        if (!playMode || session == null || stats == null) return;
+        try {
+            if (!session.isEnded()) {
+                PresentedQuestion cur = session.getCurrent();
+                if (!currentAnswered && cur != null) {
+                    logPresented("skipped", cur, "", session.getMissStreak());
+                    currentAnswered = true;
+                }
+                session.bypass(clock.nowMillis());
+            }
+            stats.appendSession(session);
+        } catch (Exception e) {
+            Log.e(AlarmScheduler.TAG, "lock takeover persist play", e);
+        }
+    }
+
+    private void cancelPlayChromeForLockTakeover() {
+        hideStatsOverlay();
+        hidePlayChoiceChrome();
+        stopPhotoFlash();
+        stopBalloonPulse();
+        stopFailPulse();
+        if (successEndTick != null) {
+            handler.removeCallbacks(successEndTick);
+            successEndTick = null;
+        }
+        inTransition = false;
+        if (transitionOverlay != null) {
+            transitionOverlay.animate().cancel();
+            transitionOverlay.setVisibility(View.GONE);
+            transitionOverlay.setAlpha(0f);
+        }
+        if (quizPanel != null) {
+            quizPanel.animate().cancel();
+            quizPanel.setVisibility(View.VISIBLE);
+            quizPanel.setAlpha(1f);
+        }
+        resetTimeEarnSession();
+        clearHeldAsk();
+    }
+
+    /** Lock launch found a leftover practice hold — discard it and start Hard. */
+    private void dropHeldPracticeAskForLock() {
+        Log.i(AlarmScheduler.TAG, "lock launch dropped held practice ask");
+        clearHeldAsk();
+        session = null;
+        playMode = false;
+        restorePreviousApp = PerformanceMode.allowReturnToApp(prefs);
+        HardGate.startSession(this);
     }
 
     @Override protected void onResume() {
@@ -800,8 +898,8 @@ public class QuizActivity extends Activity {
         // Navigating to historic stats is not a Home leave
         if (browsingStats) return;
         if (finishing) return;
-        // Post-unlock offer / continued earn: Hard already cleared — Home = Quit.
-        if (lockSessionUnlocked && (postUnlockPlayOffer || playMode)) {
+        // After Hard unlock the activity auto-finishes; leftover playMode is practice.
+        if (lockSessionUnlocked && playMode) {
             quitPlay();
             return;
         }
@@ -822,13 +920,16 @@ public class QuizActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
+        handleBack();
+    }
+
+    private void handleBack() {
         if (statsOverlay != null && statsOverlay.getVisibility() == View.VISIBLE) {
             hideStatsOverlay();
             return;
         }
-        // Post-unlock offer / continued earn after Hard: Back acts as Quit.
-        // Hard confine already cleared in prepareUnlockExit — do not trap the child.
-        if (!finishing && lockSessionUnlocked && (postUnlockPlayOffer || playMode)) {
+        // Hard unlock auto-finishes; leftover playMode after teardown is practice.
+        if (!finishing && lockSessionUnlocked && playMode) {
             quitPlay();
             return;
         }
@@ -841,7 +942,7 @@ public class QuizActivity extends Activity {
             restorePreviousApp = false;
             finishWithBypass();
         } else if (!inTransition) {
-            super.onBackPressed();
+            finish();
         }
     }
 
@@ -2806,7 +2907,6 @@ public class QuizActivity extends Activity {
         transitionTitle.setText(R.string.success_title);
         preparePhotoBackground(true);
         // Start grace / schedule / restore immediately so teardown overlaps the party.
-        // Post-unlock play offer (if any) must NOT delay this — only the auto-finish.
         if (!playMode) prepareUnlockExit();
         fadeInTransition(() -> {
             boolean party = PerformanceMode.allowRichMotion(prefs);
@@ -2828,22 +2928,8 @@ public class QuizActivity extends Activity {
                 handler.postDelayed(successEndTick, holdMs);
                 return;
             }
-            // Hard unlock: occasionally offer the same continue/quit chrome (once/day,
-            // ~40%) so kids can earn jar minutes toward the already-armed next lock.
-            // Unlock timing above is unchanged; only auto-finish is skipped.
-            if (maybeBeginPostUnlockPlayOffer()) {
-                showPlayChoiceChrome(R.string.play_success_prompt, true);
-                if (successEndTick != null) handler.removeCallbacks(successEndTick);
-                successEndTick = () -> {
-                    successEndTick = null;
-                    stopPhotoFlash();
-                    stopBalloonPulse();
-                };
-                handler.postDelayed(successEndTick, holdMs);
-                return;
-            }
+            // Hard lock: success message then auto-finish. Ask another stays practice-only.
             if (successEndTick != null) handler.removeCallbacks(successEndTick);
-            // Keep party running until the activity is gone — only finish() here.
             successEndTick = () -> {
                 successEndTick = null;
                 completeUnlockExit();
@@ -2852,40 +2938,9 @@ public class QuizActivity extends Activity {
         });
     }
 
-    /**
-     * Once-per-day 40% lottery after Hard unlock prep. Marks the day when shown
-     * so later locks the same day never re-offer.
-     */
-    private boolean maybeBeginPostUnlockPlayOffer() {
-        if (playMode || prefs == null || !lockSessionUnlocked) return false;
-        String today = StatsStore.dayKey(clock.nowMillis(), TimeZone.getDefault(),
-                prefs.getStatsDayBarrierHour());
-        double roll = forcePostUnlockPlayOffer ? 0.0d : random.nextDouble();
-        if (!forcePostUnlockPlayOffer
-                && !PostUnlockPlayOfferPolicy.shouldOffer(today,
-                prefs.getPostUnlockPlayOfferDay(), roll)) {
-            return false;
-        }
-        // Forced e2e still marks the day so production lottery stays once/day after.
-        prefs.setPostUnlockPlayOfferDay(today);
-        postUnlockPlayOffer = true;
-        resetTimeEarnSession();
-        Log.i(AlarmScheduler.TAG, "post_unlock_play_offer shown day=" + today
-                + " force=" + forcePostUnlockPlayOffer
-                + " roll=" + String.format(java.util.Locale.US, "%.3f", roll));
-        return true;
-    }
-
-    /** Flip Hard residual into play rounds while keeping lock restore-on-quit. */
-    private void adoptPostUnlockPlayMode() {
-        if (!postUnlockPlayOffer && !lockSessionUnlocked) return;
-        postUnlockPlayOffer = false;
-        playMode = true;
-        // Stay on lock restore path when they Quit after more questions.
-        restorePreviousApp = restorePreviousApp && PerformanceMode.allowReturnToApp(prefs);
-    }
-
     private void showPlayChoiceChrome(int promptRes, boolean successPath) {
+        // Ask another / Quit chrome is practice-only. Hard lock auto-finishes.
+        if (!playMode) return;
         if (transitionGateIcon != null) transitionGateIcon.setVisibility(View.VISIBLE);
         if (transitionPlayPrompt != null) {
             if (successPath && timeEarnActive && lastEarnGrantedMinutes > 0) {
@@ -2947,7 +3002,7 @@ public class QuizActivity extends Activity {
 
     private boolean shouldShowEarnMoreTime() {
         if (prefs == null) return false;
-        if (!playMode && !postUnlockPlayOffer) return false;
+        if (!playMode) return false;
         TimeEarnPolicy policy = ensureTimeEarnPolicy();
         if (policy.isCapExhausted()) return false;
         return TimeEarnPolicy.isFeatureVisibleAt(
@@ -2979,7 +3034,7 @@ public class QuizActivity extends Activity {
 
     /**
      * After Hard unlock already rescheduled, push new jar minutes onto that next
-     * alarm immediately so Earn more time actually delays the upcoming lock.
+     * alarm immediately so practice Earn more time still delays the upcoming lock.
      */
     private void pushJarIfUnlocked() {
         if (!lockSessionUnlocked || prefs == null) return;
@@ -2992,8 +3047,7 @@ public class QuizActivity extends Activity {
 
     private void onEarnMoreTime() {
         if (finishing) return;
-        if (!playMode && !postUnlockPlayOffer) return;
-        if (postUnlockPlayOffer) adoptPostUnlockPlayMode();
+        if (!playMode) return;
         timeEarnActive = true;
         applyTimeEarnForLastCorrect();
         askAnotherQuestion();
@@ -3001,8 +3055,6 @@ public class QuizActivity extends Activity {
 
     private void askAnotherQuestion() {
         if (finishing) return;
-        if (!playMode && !postUnlockPlayOffer) return;
-        if (postUnlockPlayOffer) adoptPostUnlockPlayMode();
         if (!playMode) return;
         stopPhotoFlash();
         stopBalloonPulse();
@@ -3032,9 +3084,7 @@ public class QuizActivity extends Activity {
 
     private void quitPlay() {
         if (finishing) return;
-        // Post-unlock offer / continued earn: same restore+finish as normal Hard exit.
         if (lockSessionUnlocked) {
-            postUnlockPlayOffer = false;
             pushJarIfUnlocked();
             resetTimeEarnSession();
             stopPhotoFlash();
@@ -3043,7 +3093,6 @@ public class QuizActivity extends Activity {
                 handler.removeCallbacks(successEndTick);
                 successEndTick = null;
             }
-            // Keep restorePreviousApp from the lock launch (return-to-app).
             completeUnlockExit();
             return;
         }
@@ -3598,16 +3647,13 @@ public class QuizActivity extends Activity {
      */
     private void completeUnlockExit() {
         if (finishing) return;
-        // If playMode was adopted for post-unlock continue, teardown already ran.
         if (!lockSessionUnlocked && !playMode) prepareUnlockExit();
         finishing = true;
         inTransition = false;
-        postUnlockPlayOffer = false;
         successEndTick = null;
         // Do not cancel celebration callbacks here — finish() tears the window down.
         // Drop only reintercept-style posts by ignoring them via finishing + cleared hard.
 
-        // Use sticky lockSessionUnlocked so Quit after Earn/Ask-another still restores.
         if (lockSessionUnlocked && restorePreviousApp && PerformanceMode.allowReturnToApp(prefs)) {
             try {
                 ForegroundApp.restore(this);
@@ -3663,13 +3709,37 @@ public class QuizActivity extends Activity {
         completeUnlockExit();
     }
 
+    /** Wrong taps so far per ask id in this quiz screen (cleared on correct). */
+    private final Map<String, Integer> wrongTapsByQid = new HashMap<>();
+
     private void logPresented(String type, PresentedQuestion presented, String choice, int streak) {
         String qid = presented == null ? "" : presented.id();
         String format = presented != null && presented.format != null ? presented.format.id : "";
-        logEvent(type, qid, choice, streak, format);
+        String template = presented != null && presented.question != null
+                ? presented.question.effectiveTemplate() : "";
+        // 1-based tap index on this ask: lets stats separate first-try solves from retries.
+        int attempt = 0;
+        if (!qid.isEmpty()) {
+            Integer prior = wrongTapsByQid.get(qid);
+            int wrongSoFar = prior == null ? 0 : prior;
+            if ("wrong".equals(type)) {
+                wrongSoFar++;
+                wrongTapsByQid.put(qid, wrongSoFar);
+                attempt = wrongSoFar;
+            } else if ("correct".equals(type)) {
+                attempt = wrongSoFar + 1;
+                wrongTapsByQid.remove(qid);
+            }
+        }
+        logEvent(type, qid, choice, streak, format, attempt, template);
     }
 
     private void logEvent(String type, String qid, String choice, int streak, String renderFormat) {
+        logEvent(type, qid, choice, streak, renderFormat, 0, "");
+    }
+
+    private void logEvent(String type, String qid, String choice, int streak, String renderFormat,
+                          int attempt, String template) {
         long now = clock.nowMillis();
         long latency = -1L;
         if ("shown".equals(type)) {
@@ -3685,7 +3755,8 @@ public class QuizActivity extends Activity {
         String format = renderFormat == null ? "" : renderFormat;
         try {
             stats.appendEvent(new StatsEvent(now, session.getSessionId(), type, qid, choice, streak,
-                    latency, curriculumId, sessionType, demo, format), TimeZone.getDefault());
+                    latency, curriculumId, sessionType, demo, format, attempt, template),
+                    TimeZone.getDefault());
         } catch (Exception e) {
             Log.e(AlarmScheduler.TAG, "stats event", e);
             Diag.nonFatal(this, "stats_event", e);
@@ -3720,6 +3791,7 @@ public class QuizActivity extends Activity {
             int after = net.clevertree.quizgate.core.AutoLevelUp.maybeBump(
                     before, true,
                     day.questionsAsked, day.answeredRight, day.answeredWrong, day.skipped,
+                    day.firstTry, day.missed,
                     prefs.getLevelUpMinAccuracyPct(), prefs.getLevelUpMinCorrect(),
                     prefs.getLevelUpMaxSkipPct());
             if (after > before) {

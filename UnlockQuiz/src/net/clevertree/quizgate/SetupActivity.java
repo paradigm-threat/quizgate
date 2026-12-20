@@ -88,6 +88,7 @@ public class SetupActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_setup);
+        UiChrome.padSystemBars(this);
         status = findViewById(R.id.setup_status);
         minutesJar = findViewById(R.id.minutes_jar);
         nextQuiz = findViewById(R.id.setup_next_quiz);
@@ -162,6 +163,10 @@ public class SetupActivity extends Activity {
         Button openAdmin = findViewById(R.id.btn_open_admin);
         if (openAdmin != null) {
             openAdmin.setOnClickListener(v -> openParentAdmin());
+        }
+        Button privacy = findViewById(R.id.btn_privacy_policy);
+        if (privacy != null) {
+            privacy.setOnClickListener(v -> openPrivacyPolicy());
         }
         bindSectionRail();
         bindPerfModeSpinner();
@@ -244,6 +249,15 @@ public class SetupActivity extends Activity {
             startActivity(i);
         } catch (Exception e) {
             Toast.makeText(this, BuildFingerprint.ADMIN_URL, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openPrivacyPolicy() {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(BuildFingerprint.PRIVACY_URL));
+        try {
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, BuildFingerprint.PRIVACY_URL, Toast.LENGTH_LONG).show();
         }
     }
 

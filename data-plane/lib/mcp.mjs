@@ -14,8 +14,10 @@ import {
   listDayBatchesForUuid,
   readDayBatch,
   assertDayKey,
+  normalizeDevice,
 } from "./dayBatch.mjs";
-import { loadProfile, emptyProfile, isUuid } from "./userStore.mjs";
+import { mergeCountMap, deriveContentHints } from "../../site/admin/basicCuration.js";
+import { loadProfile, emptyProfile, isUuid, readAnalysis } from "./userStore.mjs";
 import { drainOnce, drainOnceForUuid, scoreReadiness } from "../batch/drain.mjs";
 import { bunnyConfigured, getDayBatchInbox } from "./bunnyInbox.mjs";
 
@@ -61,7 +63,7 @@ const PARENT_TOOLS = [
   {
     name: "my_stats",
     description:
-      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats).",
+      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats). profile.analysis is the gateway analyzer's level-up proposal from the tip; live_readiness adds pack/mix hints. window.by_format / by_curriculum / by_template are summed over the returned days; counts use first_try / missed per question (retries count once), right/wrong stay as solved / wrong taps.",
     inputSchema: {
       type: "object",
       properties: {
@@ -75,7 +77,7 @@ const PARENT_TOOLS = [
   },
   {
     name: "my_day_batch",
-    description: "One day-batch JSON for your UUID (local cache, Bunny if missing).",
+    description: "One day-batch JSON for your UUID (tip day file; legacy mirror / Bunny history if missing).",
     inputSchema: {
       type: "object",
       properties: {
@@ -152,6 +154,23 @@ export function mcpHealthPublic() {
   };
 }
 
+/** Back to the day-batch vocabulary (shown/correct/wrong/skipped/first_try/missed). */
+function shownShape(map) {
+  if (!map) return undefined;
+  const out = {};
+  for (const [id, c] of Object.entries(map)) {
+    out[id] = {
+      shown: c.asked,
+      correct: c.right,
+      wrong: c.wrong,
+      skipped: c.skipped,
+      first_try: c.first_try,
+      missed: c.missed,
+    };
+  }
+  return out;
+}
+
 function leanJob(job) {
   const p = job.payload || {};
   const today = p.today || {};
@@ -176,7 +195,7 @@ function leanDayBatch(rec) {
     day: rec.day,
     curriculum_id: rec.curriculum_id,
     sync_count: rec.sync_count,
-    received_at_ms: rec.received_at_ms,
+    received_at_ms: rec.received_at_ms ?? rec.updated_at_ms,
     today: {
       asked: t.asked,
       right: t.right,
@@ -184,9 +203,19 @@ function leanDayBatch(rec) {
       skipped: t.skipped,
       asked_lock: t.asked_lock,
       asked_play: t.asked_play,
+      // Per-question counters (undefined for days recorded by older clients).
+      solved: t.solved,
+      wrong_taps: t.wrong_taps,
+      first_try: t.first_try,
+      missed: t.missed,
     },
     by_format: rec.by_format || undefined,
-    device: rec.device || undefined,
+    by_curriculum: rec.by_curriculum || undefined,
+    by_template: rec.by_template || undefined,
+    counts_consistent: rec.counts_consistent,
+    shown_total: rec.shown_total,
+    // Re-normalized on read so days stored before the casing fix match ("samsung" → "Samsung").
+    device: rec.device ? normalizeDevice(rec.device) || rec.device : undefined,
   };
 }
 
@@ -232,24 +261,39 @@ async function callParentTool(name, args, uuid) {
       const rawDays = listDayBatchesForUuid(uuid, lim);
       const days = rawDays.map(leanDayBatch);
       // Live readiness from day-batches (tip readiness stays 0 when drain is done_empty).
-      const window = { asked: 0, right: 0, wrong: 0, skipped: 0 };
+      const window = { asked: 0, right: 0, wrong: 0, skipped: 0, first_try: 0, missed: 0 };
       for (const d of rawDays) {
         const t = d?.today || {};
         window.asked += Number(t.asked) || 0;
         window.right += Number(t.right) || 0;
         window.wrong += Number(t.wrong) || 0;
         window.skipped += Number(t.skipped) || 0;
+        window.first_try += Number(t.first_try) || 0;
+        window.missed += Number(t.missed) || 0;
       }
+      // Window rollups by format / pack / template (sum of the per-day maps).
+      const windowMaps = {
+        by_format: mergeCountMap(rawDays, "by_format"),
+        by_curriculum: mergeCountMap(rawDays, "by_curriculum"),
+        by_template: mergeCountMap(rawDays, "by_template"),
+      };
       const live_readiness = scoreReadiness(
         window,
         null,
         profile.settings || {},
+        {
+          curriculum_id: profile.curriculum_id,
+          by_curriculum: windowMaps.by_curriculum,
+        },
       );
+      const live_hints = deriveContentHints(windowMaps);
       return toolResult({
         user_uuid: uuid,
         profile: {
           curriculum_id: profile.curriculum_id,
-          readiness: profile.readiness,
+          // Gateway analyzer output (users/<uuid>/analysis.json): level-up PROPOSAL only,
+          // refreshed on every accepted upload. live_readiness adds pack/mix hints on top.
+          analysis: readAnalysis(uuid),
           settings: profile.settings,
           content_hints: profile.content_hints,
           updated_at_ms: profile.updated_at_ms,
@@ -260,7 +304,14 @@ async function callParentTool(name, args, uuid) {
           },
         },
         live_readiness,
-        window,
+        // Derived from window.by_template / by_format: frustrating:* / strong:* (hints only).
+        live_hints,
+        window: {
+          ...window,
+          by_format: shownShape(windowMaps.by_format),
+          by_curriculum: shownShape(windowMaps.by_curriculum),
+          by_template: shownShape(windowMaps.by_template),
+        },
         days,
       });
     }
@@ -274,6 +325,7 @@ async function callParentTool(name, args, uuid) {
       if (!DAY_RE.test(day)) {
         return toolResult({ error: "invalid_day" }, true);
       }
+      // Tip day first (gateway-written), then legacy mirror, then read-only Bunny history.
       let rec = readDayBatch(uuid, day);
       if (!rec && bunnyConfigured()) {
         rec = await getDayBatchInbox(uuid, day);

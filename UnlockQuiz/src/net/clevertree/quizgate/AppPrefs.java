@@ -160,6 +160,26 @@ public final class AppPrefs {
      * (active pack gets the rest). Default 50 (equal with one mix pack).
      * Clamped to 1–99.
      */
+    /**
+     * Optional relative split of the mix share across mix packs, as
+     * {@code pack:weight,pack:weight} (empty = equal split).
+     */
+    public String getMixWeightsCsv() {
+        return net.clevertree.quizgate.core.CatalogMix.normalizeMixWeights(
+                sp.getString("mix_weights", ""));
+    }
+
+    public java.util.Map<String, Integer> getMixWeights() {
+        return net.clevertree.quizgate.core.CatalogMix.parseMixWeights(
+                sp.getString("mix_weights", ""));
+    }
+
+    public void setMixWeights(String csv) {
+        sp.edit().putString("mix_weights",
+                net.clevertree.quizgate.core.CatalogMix.normalizeMixWeights(csv)).apply();
+        CurriculumStore.clearCache();
+    }
+
     public int getMixAskPct() {
         return net.clevertree.quizgate.core.CatalogMix.clampMixAskPct(
                 sp.getInt("mix_ask_pct", 50));
@@ -814,23 +834,6 @@ public final class AppPrefs {
             sp.edit().remove("today_batch_snapshot_day").apply();
         } else {
             sp.edit().putString("today_batch_snapshot_day", d).apply();
-        }
-    }
-
-    /**
-     * Local day key when the post-unlock play-choice offer was last shown.
-     * Empty until shown; once set to today, further Hard unlocks skip the lottery.
-     */
-    public String getPostUnlockPlayOfferDay() {
-        return sp.getString("post_unlock_play_offer_day", "");
-    }
-
-    public void setPostUnlockPlayOfferDay(String dayKey) {
-        String d = net.clevertree.quizgate.core.StatsStore.canonicalDayKey(dayKey);
-        if (d.isEmpty()) {
-            sp.edit().remove("post_unlock_play_offer_day").apply();
-        } else {
-            sp.edit().putString("post_unlock_play_offer_day", d).apply();
         }
     }
 

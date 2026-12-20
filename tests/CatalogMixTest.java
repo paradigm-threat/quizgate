@@ -69,8 +69,62 @@ public class CatalogMixTest {
         Assert.eq(10, CatalogMix.clampMixAskPct(10), "clamp 10");
         Assert.eq(50, CatalogMix.clampMixAskPct(0), "clamp bad → 50");
 
+        testMixWeights(fa, bm);
         System.out.println("CatalogMixTest OK faShare=" + faShare + " bmShare=" + bmShare
                 + " bmShare10=" + bmShare10);
+    }
+
+    private static void testMixWeights(Catalog fa, Catalog bm) {
+        Catalog vc = new Catalog(Arrays.asList(
+                q("visual-count.1", 1), q("visual-count.2", 1), q("visual-count.3", 1)));
+        // 40% mix split 3:1 between bm and vc → bm 30%, vc 10%, fa 60%.
+        Catalog weighted = CatalogMix.mergeActiveWithMixPct(
+                Arrays.asList(fa, bm, vc), 40, new int[] {3, 1});
+        QuestionPicker picker = new QuestionPicker(weighted, new Random(17L));
+        int n = 8000;
+        int faN = 0;
+        int bmN = 0;
+        int vcN = 0;
+        for (int i = 0; i < n; i++) {
+            String id = picker.first().id();
+            if (id.startsWith("fa.")) faN++;
+            else if (id.startsWith("bm.")) bmN++;
+            else vcN++;
+        }
+        Assert.isTrue(Math.abs(faN / (double) n - 0.60) < 0.05, "fa ~60% got " + faN / (double) n);
+        Assert.isTrue(Math.abs(bmN / (double) n - 0.30) < 0.05, "bm ~30% got " + bmN / (double) n);
+        Assert.isTrue(Math.abs(vcN / (double) n - 0.10) < 0.04, "vc ~10% got " + vcN / (double) n);
+
+        // null / wrong length → equal split of the mix share (20% each of 40%).
+        Catalog equal = CatalogMix.mergeActiveWithMixPct(Arrays.asList(fa, bm, vc), 40, null);
+        QuestionPicker ep = new QuestionPicker(equal, new Random(18L));
+        int eb = 0;
+        int ev = 0;
+        for (int i = 0; i < n; i++) {
+            String id = ep.first().id();
+            if (id.startsWith("bm.")) eb++;
+            else if (id.startsWith("visual-count.")) ev++;
+        }
+        Assert.isTrue(Math.abs(eb - ev) < n * 0.05, "equal split bm=" + eb + " vc=" + ev);
+        Catalog badLen = CatalogMix.mergeActiveWithMixPct(Arrays.asList(fa, bm, vc), 40, new int[] {5});
+        Assert.eq(equal.size(), badLen.size(), "wrong-length weights → equal");
+
+        Map<String, Integer> parsed = CatalogMix.parseMixWeights(
+                "basic-math:8, visual-count:7,bad,:3,x:abc,big:500,zero:0");
+        Assert.eq(8, (int) parsed.get("basic-math"), "w basic-math");
+        Assert.eq(7, (int) parsed.get("visual-count"), "w visual-count");
+        Assert.eq(CatalogMix.MAX_MIX_WEIGHT, (int) parsed.get("big"), "clamp high");
+        Assert.eq(1, (int) parsed.get("zero"), "clamp low");
+        Assert.isTrue(!parsed.containsKey("bad") && !parsed.containsKey("x"), "malformed dropped");
+        Assert.eq("basic-math:8,visual-count:7,big:100,zero:1",
+                CatalogMix.normalizeMixWeights("basic-math:8, visual-count:7,bad,big:500,zero:0"),
+                "normalize");
+        Assert.eq(null, CatalogMix.weightsFor(Arrays.asList("a"), parsed.isEmpty() ? null
+                : new java.util.HashMap<String, Integer>()), "empty map → null");
+        int[] wf = CatalogMix.weightsFor(Arrays.asList("visual-count", "nope", "basic-math"), parsed);
+        Assert.eq(7, wf[0], "wf vc");
+        Assert.eq(1, wf[1], "wf missing → 1");
+        Assert.eq(8, wf[2], "wf bm");
     }
 
     private static Question q(String id, int weight) {

@@ -4,7 +4,7 @@ Privacy-safe on-device logging for Play Console crash/ANR triage and optional Cl
 **Compile kill-switch stays OFF** (`BuildFingerprint.TELEMETRY_UPLOAD_ENABLED = false`). Runtime **Share anonymous progress** (onboarding + Parents / Setup) opts in via `remote_management`.
 Intake is **`https://api.quizgate.app`** only (see [`DATA_PLANE.md`](DATA_PLANE.md)).
 
-**When it uploads:** asynchronously when the app is open (quiz unlock / practice end / Parents). No WorkManager / idle alarms. Scans `days.jsonl` for rollups not yet upserted: **closed days upload once**; **today at most once per local calendar day**. Weeks/months of backlog are fine — accuracy over frequency. Server keeps one file per uuid+day (last-write-wins).
+**When it uploads:** asynchronously when the app is open (quiz unlock / practice end / Parents). No WorkManager / idle alarms. Scans `days.jsonl` for rollups not yet queued: **closed days queue once**; **today at most once per local calendar day**. Queued days go to the Relay gateway as one `batch_stats` call (≥1 h between accepted batches, honors `429 Retry-After`). The tip keeps one file per uuid+day.
 
 **Live-debug goal:** structured, queryable fields (reason codes + numerics) so Play bugs and eventual uploads are easy to triage — not vague free-text. Prefer switch/session breadcrumbs over high-frequency sampling (especially in Slim).
 
@@ -50,7 +50,16 @@ SharedPreferences (including optional resume package) are **excluded** from back
 
 ### Quiz event (`events.jsonl`)
 
-`ts`, `session_id`, `type` (`shown`/`correct`/`wrong`/`skipped`/`bypass`/`consoling`), `question_id`, short `choice` (digits/catalog tokens / `true`|`false` only; free-text scrubbed), `miss_streak`, optional `latency_ms`, `curriculum_id`, `session_type` (`play` = voluntary / practice · `lock` = scheduled Hard quiz — **label only**, does not change ability), optional `render_format` (`equation`|`true_false`|`choice` — ask-time UI, not question text).
+`ts`, `session_id`, `type` (`shown`/`correct`/`wrong`/`skipped`/`bypass`/`consoling`), `question_id`, short `choice` (digits/catalog tokens / `true`|`false` only; free-text scrubbed), `miss_streak`, optional `latency_ms`, `curriculum_id`, `session_type` (`play` = voluntary / practice · `lock` = scheduled Hard quiz — **label only**, does not change ability), optional `render_format` (`equation`|`true_false`|`choice` — ask-time UI, not question text), optional `attempt` (1 = first try at this ask; counts taps on the same ask — `wrong` at `attempt=1` is a first-try miss, `correct` at `attempt=1` is a first-try solve), optional `template` (ask template token — authored `template` field or a coarse default from `type`: `next_in_sequence`, `arithmetic`, `picture_match`, `world_fact`, `reading`).
+
+**Definitions (one vocabulary everywhere):**
+
+- **asked** (= **shown**) — distinct asks presented (`shown` events; a held/rotated ask is one). `today.asked` and the per-format/per-pack `shown` come from the *same* events pass (`StatsStore.daySnapshot`), so `sum(by_format.shown) == asked` (see `counts_consistent`, `shown_total`, `snapshot_at_ms` on the stored batch).
+- **solved** — asks eventually answered correctly (`correct` events).
+- **first_try** — asks solved on the first tap (`correct` with `attempt=1`).
+- **missed** — asks whose *first* tap was wrong (`wrong` with `attempt=1`). Never inflated by anti-mash retries.
+- **wrong_taps** — every wrong tap (retries included). Diagnostic only; **not** an accuracy denominator.
+- **Accuracy (level-up basis `first_try_per_question`)** = `first_try / (first_try + missed)`; older clients fall back to `right_over_taps`.
 
 Day rollups (`days.jsonl`) keep totals plus `asked_lock` / `asked_play` (and right/wrong/skipped splits) so Parents stats and Intake day-batches can tell scheduled vs self-started challenge seeking.
 
@@ -86,10 +95,13 @@ Built by `TelemetryPayload` / `Diag.buildPayload()`. Includes:
   - `last_switch_at` / `last_switch_from` / `last_switch_to`
   - Numerics: `battery_pct`, `charging`, `battery_saver`, `battery_low_broadcast`, `low_ram_device`, `ram_class_mb`, `total_ram_mb`, `cpu_count`, `thermal_severe`
 
-`Diag.syncDayBatchesOnOpen` / `flushAfterInteractiveSession` is the UI entry point. It POSTs lean day batches via `TelemetryUploader.uploadDayBatch`:
+`Diag.syncDayBatchesOnOpen` / `flushAfterInteractiveSession` is the UI entry point. It queues lean day batches via `TelemetryUploader.uploadDayBatch` → `StatsGatewaySync` / `StatsUploadQueue` (JSON-RPC `tools/call batch_stats` with `X-Relay-User: <uuid>`; token from build-time `StatsGatewayStamp`, absent = off):
 
-- `day` + `today` counts (including lock/play)
-- optional `by_question` / `by_format` (`equation`|`true_false`|`choice` → shown/correct/wrong/skipped)
+- `day` + `today` counts (including lock/play) plus `solved`, `wrong_taps`, `first_try`, `missed`
+- optional `by_question` / `by_format` (`equation`|`true_false`|`choice` → shown/correct/wrong/skipped, plus `first_try`/`missed` when known)
+- optional `by_curriculum` (pack id → shown/correct/wrong/skipped from event `curriculum_id`; empty ids omitted)
+- optional `by_template` (ask template token → same counts; max 12 keys, tokens `[a-z0-9_]{1,32}`) — which *kinds* of asks frustrate or bore; server rolls it into `my_stats` window + auto `content_hints`
+- The tablet only uses the snapshot maps when they cover the rollup (`today.asked >= rollup.asked`); otherwise it sends the rollup alone and omits the maps.
 - optional `schedule` health: `a11y`, `armed`, kind counts (`alarm_fired`, `arm_blocked`, `boot_skip`, …), `interactive_ms`, and `fire_status` (`ok`|`a11y_off`|`never_armed`|`no_fire_while_interactive`|`idle_or_off`|`unknown`)
 - optional `latency` bands for correct/wrong only (TimeEarn thresholds): `fast_lt_3s` / `mid_3_10s` / `slow_ge_10s` / `n` — no raw ms (rush signal for SI)
 
@@ -120,9 +132,9 @@ Names, emails, phones, account IDs, precise location, contacts, Wi‑Fi SSIDs, I
 
 ## Enabling upload
 
-1. Intake at `https://api.quizgate.app` uploads day-batches to **Bunny inbox** ([DATA_PLANE.md](DATA_PLANE.md)) — tip stays profile-only and SI-gated.
+1. The Relay gateway commits day files + `analysis.json` to the `quizgate-users` tip ([DATA_PLANE.md](DATA_PLANE.md)); Intake at `https://api.quizgate.app` no longer receives stats (`POST /sync` → 410).
 2. Parent opts in: onboarding **Share anonymous progress**, or Parents checkbox (same pref). Optional parent email registers for admin.quizgate.app.
-3. On-open async sync POSTs each pending day to `/v1/users/{uuid}/sync` (optional `day` for backfill); Intake PUTs Bunny `quizgate/inbox/batch/{uuid}/{day}/day.json` (LWW). Routine drain does **not** tip-commit.
+3. On-open async sync queues each pending day in `StatsUploadQueue` (persisted in `qg_stats_upload` prefs; max 14 days, 8 per call) and flushes one batch when the guards allow. The gateway analyzer proposes level-ups in `analysis.json`; it never changes `curriculum_level`.
 4. **Tip profile pull** (`RemoteSettingsPull`): frequent while opted in — Hard **unlock exit**, Setup/Parents focus, and fresh quiz start (no held ask). Min gap **60s**. Skips unchanged tip bodies via `updated_at_ms`. **Curriculum-affecting** keys (`curriculum_id`, level, mix, pack levels, auto level-up, level-up gates) are **deferred** while an ask is held and applied on `clearHeldAsk` / unlock so the active question cannot swap mid-session. Interval / performance / hints may apply immediately. Day-batch upload is **not** the primary profile trigger (last-resort only).
 5. **Shared pack sync** (`CurriculumIndexClient`): open-path ≤**1×/day**; installs only when index version/`contentSha256` is newer. Manual Sync now still forces.
 6. Keep Play Data safety + privacy policy updated before flipping the compile kill-switch or shipping store builds that advertise remote sync.

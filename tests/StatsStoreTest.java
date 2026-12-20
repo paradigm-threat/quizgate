@@ -87,6 +87,10 @@ public class StatsStoreTest {
                 store.questionStatsForDay(StatsStore.dayKey(now, utc, 0), utc);
         Assert.isTrue(dayQ.containsKey("m02"), "day by_question m02");
         Assert.eq(1, dayQ.get("m02").correct, "day m02 correct");
+        java.util.Map<String, StatsStore.QuestionStats> dayC =
+                store.curriculumStatsForDay(StatsStore.dayKey(now, utc, 0), utc);
+        Assert.isTrue(dayC.containsKey("basic-math"), "day by_curriculum basic-math");
+        Assert.isTrue(dayC.get("basic-math").shown >= 1, "basic-math shown");
 
         // Historic days survive in days.jsonl even after raw event prune
         long older = now - 3L * 24L * 60L * 60L * 1000L;

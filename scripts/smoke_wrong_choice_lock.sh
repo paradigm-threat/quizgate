@@ -121,7 +121,7 @@ tap_text_if_present() {
 
 count_wrongs() {
   "${ADB[@]}" shell run-as "$PKG" cat files/stats/events.jsonl 2>/dev/null \
-    | grep -c '"type":"wrong"' || echo 0
+    | grep -c '"type":"wrong"' || true
 }
 
 echo "Device: $("${ADB[@]}" get-serialno)"

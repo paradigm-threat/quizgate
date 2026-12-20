@@ -24,7 +24,8 @@ Photos are loaded from the device gallery at runtime (MediaStore). No personal p
 
 ```bash
 ./scripts/run_regression.sh   # packs + SI heuristics + unit tests
-./scripts/build_apk.sh
+./scripts/build_apk.sh                 # targetSdk 36, not debuggable
+DEBUGGABLE=1 ./scripts/build_apk.sh   # lab sideload; enables run-as dumps
 ```
 
 **CI/CD**

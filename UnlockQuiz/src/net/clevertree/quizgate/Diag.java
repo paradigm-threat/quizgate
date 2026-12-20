@@ -20,6 +20,7 @@ import net.clevertree.quizgate.core.StatsStore;
 import net.clevertree.quizgate.core.TelemetryPayload;
 import net.clevertree.quizgate.core.TelemetryRedaction;
 import net.clevertree.quizgate.telemetry.RemoteSettingsPull;
+import net.clevertree.quizgate.telemetry.StatsGatewaySync;
 import net.clevertree.quizgate.telemetry.TelemetryUploader;
 
 import java.io.File;
@@ -213,7 +214,14 @@ public final class Diag {
                     localKeys, uploaded, today, todaySnap, DayBatchSyncPolicy.ZERO_DAY_LOOKBACK, zone);
             Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync need=" + need.size()
                     + " today=" + today);
+            if (!StatsGatewaySync.isConfigured()) {
+                Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync gateway not configured");
+                RemoteSettingsPull.applyPendingIfSafe(app);
+                return;
+            }
             if (need.isEmpty()) {
+                // Drain any backlog left by a 429 / failure (the queue enforces 1 send per hour).
+                StatsGatewaySync.flush(app);
                 // Profile pull is unlock/Setup-primary — only apply deferred here.
                 RemoteSettingsPull.applyPendingIfSafe(app);
                 return;
@@ -228,23 +236,28 @@ public final class Diag {
             for (String day : need) {
                 StatsStore.DayStats rollup = byDay.get(day);
                 if (rollup == null) rollup = new StatsStore.DayStats();
+                // One events pass so today / by_* share a single denominator. When the
+                // (compacted) event log no longer covers the durable rollup, send the rollup
+                // alone and let the server keep prior maps instead of mixing sources.
                 java.util.Map<String, StatsStore.QuestionStats> byQ = null;
                 java.util.Map<String, StatsStore.QuestionStats> byFmt = null;
-                try {
-                    byQ = store.questionStatsForDay(day, zone);
-                } catch (Exception ignored) {
-                    byQ = null;
-                }
-                try {
-                    byFmt = store.formatStatsForDay(day, zone);
-                } catch (Exception ignored) {
-                    byFmt = null;
-                }
+                java.util.Map<String, StatsStore.QuestionStats> byCur = null;
+                java.util.Map<String, StatsStore.QuestionStats> byTpl = null;
                 StatsStore.LatencyBands latency = null;
                 try {
-                    latency = store.latencyBandsForDay(day, zone);
+                    StatsStore.DaySnapshot snap = store.daySnapshot(day, zone);
+                    if (snap.hasEvents()) {
+                        latency = snap.latency;
+                        if (snap.today.questionsAsked >= rollup.questionsAsked) {
+                            rollup = snap.today;
+                            byQ = snap.byQuestion;
+                            byFmt = snap.byFormat;
+                            byCur = snap.byCurriculum;
+                            byTpl = snap.byTemplate;
+                        }
+                    }
                 } catch (Exception ignored) {
-                    latency = null;
+                    // keep durable rollup only
                 }
                 long interactiveMs = 0L;
                 try {
@@ -259,7 +272,7 @@ public final class Diag {
                     schedule = null;
                 }
                 boolean uploadedOk = TelemetryUploader.uploadDayBatch(
-                        app, uuid, day, rollup, curriculum, byQ, byFmt, schedule, latency);
+                        app, uuid, day, rollup, curriculum, byQ, byFmt, schedule, latency, byCur, byTpl);
                 if (!uploadedOk) {
                     Log.w(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync_stop day=" + day);
                     break;
@@ -271,6 +284,8 @@ public final class Diag {
                     prefs.setTodayBatchSnapshotDay(today);
                 }
             }
+            // Queue is durable; one batch goes out when the 1 h / 429 guards allow it.
+            StatsGatewaySync.flush(app);
             prefs.setLastRemoteFlushAt(System.currentTimeMillis());
             Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync_done ok=" + ok
                     + "/" + need.size());

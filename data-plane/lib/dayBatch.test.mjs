@@ -13,7 +13,10 @@ import {
   dayBatchPath,
   normalizeToday,
   normalizeByFormat,
+  normalizeByCurriculum,
   normalizeSchedule,
+  normalizeByTemplate,
+  countsConsistency,
   assertDayKey,
 } from "./dayBatch.mjs";
 
@@ -128,6 +131,31 @@ describe("dayBatch", () => {
       assert.equal(rec.by_question.a10.skipped, 1);
       assert.equal(rec.by_question.a04.correct, 1);
       assert.equal(readDayBatch(uuid, "2026-11-21").by_question.a10.shown, 2);
+    } finally {
+      delete process.env.QUIZGATE_BATCH_DIR;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("stores by_curriculum and keeps it when a later upsert omits the field", () => {
+    const root = mkdtempSync(join(tmpdir(), "qg-batches-bc-"));
+    process.env.QUIZGATE_BATCH_DIR = root;
+    const uuid = "851f35c3-2432-4e44-81cd-84050a403e50";
+    try {
+      const rec = writeDayBatch(uuid, {
+        day: "2026-11-23",
+        today: { asked: 20, right: 19, wrong: 1, skipped: 0 },
+        by_curriculum: {
+          "first-access": { shown: 20, correct: 19, wrong: 1, skipped: 0 },
+        },
+      });
+      assert.equal(rec.by_curriculum["first-access"].correct, 19);
+      const kept = writeDayBatch(uuid, {
+        day: "2026-11-23",
+        today: { asked: 21, right: 20, wrong: 1, skipped: 0 },
+      });
+      assert.equal(kept.by_curriculum["first-access"].shown, 20);
+      assert.equal(normalizeByCurriculum({}), null);
     } finally {
       delete process.env.QUIZGATE_BATCH_DIR;
       rmSync(root, { recursive: true, force: true });
@@ -253,6 +281,60 @@ describe("dayBatch", () => {
       else process.env.BUNNY_STORAGE_API_KEY = prevKey;
       if (prevReq == null) delete process.env.QUIZGATE_REQUIRE_BUNNY;
       else process.env.QUIZGATE_REQUIRE_BUNNY = prevReq;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps additive per-question counters and by_template", () => {
+    const today = normalizeToday({
+      asked: 12, right: 12, wrong: 7, skipped: 0,
+      solved: 12, wrong_taps: 7, first_try: 9, missed: 3,
+    });
+    assert.equal(today.first_try, 9);
+    assert.equal(today.missed, 3);
+    assert.equal(today.solved, 12);
+    assert.equal(today.wrong_taps, 7);
+    // Older clients omit them: nothing invented.
+    assert.equal(normalizeToday({ asked: 1, right: 1, wrong: 0, skipped: 0 }).first_try, undefined);
+
+    const tpl = normalizeByTemplate({
+      next_in_sequence: { shown: 5, correct: 4, wrong: 3, skipped: 0, first_try: 2, missed: 2 },
+      "Bad Key!": { shown: 1, correct: 0, wrong: 0, skipped: 0 },
+      odd_one_out: { shown: 2, correct: 2, wrong: 0, skipped: 0 },
+    });
+    assert.deepEqual(Object.keys(tpl).sort(), ["next_in_sequence", "odd_one_out"]);
+    assert.equal(tpl.next_in_sequence.first_try, 2);
+    assert.equal(tpl.odd_one_out.first_try, undefined);
+    const many = Object.fromEntries(
+      Array.from({ length: 20 }, (_, i) => [`t${i}`, { shown: 1, correct: 1, wrong: 0, skipped: 0 }]),
+    );
+    assert.equal(Object.keys(normalizeByTemplate(many)).length, 12);
+  });
+
+  it("flags by_format that does not add up to today.asked", () => {
+    assert.equal(countsConsistency({ asked: 5 }, null), null);
+    assert.deepEqual(
+      countsConsistency({ asked: 5 }, { choice: { shown: 3 }, equation: { shown: 2 } }),
+      { counts_consistent: true, shown_total: 5 },
+    );
+    // Live case: rollup said asked 0 while by_format shown 1.
+    assert.deepEqual(
+      countsConsistency({ asked: 0 }, { choice: { shown: 1 } }),
+      { counts_consistent: false, shown_total: 1 },
+    );
+    const root = mkdtempSync(join(tmpdir(), "qg-batches-"));
+    process.env.QUIZGATE_BATCH_DIR = root;
+    try {
+      const rec = writeDayBatch("851f35c3-2432-4e44-81cd-84050a403e50", {
+        day: "2026-12-19",
+        today: { asked: 0, right: 0, wrong: 0, skipped: 0 },
+        by_format: { choice: { shown: 1, correct: 0, wrong: 0, skipped: 0 } },
+      });
+      assert.equal(rec.counts_consistent, false);
+      assert.equal(rec.shown_total, 1);
+      assert.ok(rec.snapshot_at_ms > 0);
+    } finally {
+      delete process.env.QUIZGATE_BATCH_DIR;
       rmSync(root, { recursive: true, force: true });
     }
   });

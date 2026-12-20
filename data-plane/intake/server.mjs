@@ -20,6 +20,7 @@ import {
   isUuid,
   loadProfile,
   emptyProfile,
+  readAnalysis,
 } from "../lib/userStore.mjs";
 import { listProfileHistory } from "../lib/profileHistory.mjs";
 import { hashEmailForUuid, normalizeEmail } from "../lib/emailHash.mjs";
@@ -39,6 +40,20 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const MEDIA_CACHE = process.env.QUIZGATE_CACHE_DIR || join(ROOT, ".data/media");
 const PORT = Number(process.env.PORT || 8791);
+const DEFAULT_ADMIN_ORIGIN = "https://admin.quizgate.app";
+const ALLOWED_ADMIN_ORIGINS = new Set([
+  process.env.QUIZGATE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN,
+  DEFAULT_ADMIN_ORIGIN,
+  "https://quizgate.app",
+  "https://www.quizgate.app",
+]);
+let requestCorsOrigin = process.env.QUIZGATE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN;
+
+function corsOriginFromReq(req) {
+  const origin = String(req?.headers?.origin || "");
+  if (origin && ALLOWED_ADMIN_ORIGINS.has(origin)) return origin;
+  return process.env.QUIZGATE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN;
+}
 
 mkdirSync(MEDIA_CACHE, { recursive: true });
 setInterval(() => {
@@ -54,7 +69,7 @@ function json(res, status, body, extraHeaders = {}) {
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
-    "access-control-allow-origin": process.env.QUIZGATE_ADMIN_ORIGIN || "https://admin.quizgate.app",
+    "access-control-allow-origin": requestCorsOrigin,
     "access-control-allow-headers": "content-type, authorization",
     "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS",
     ...extraHeaders,
@@ -108,6 +123,7 @@ async function handleRealtime(kind, buf, contentType) {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const path = url.pathname;
+  requestCorsOrigin = corsOriginFromReq(req);
 
   if (req.method === "OPTIONS") {
     return json(res, 204, "");
@@ -132,8 +148,7 @@ const server = createServer(async (req, res) => {
     const out = await handleMcpHttp(req.method, url, req.headers, raw);
     if (out.handled) {
       const cors = {
-        "access-control-allow-origin":
-          process.env.QUIZGATE_ADMIN_ORIGIN || "https://admin.quizgate.app",
+        "access-control-allow-origin": requestCorsOrigin,
         "access-control-allow-headers":
           "content-type, authorization, x-ops-secret",
         "access-control-allow-methods": "GET,POST,DELETE,OPTIONS",
@@ -218,7 +233,8 @@ const server = createServer(async (req, res) => {
         user_uuid: uuid,
         profile: {
           curriculum_id: profile.curriculum_id,
-          readiness: profile.readiness,
+          // Latest gateway analysis (level-up proposal); profile.readiness is retired.
+          analysis: readAnalysis(uuid),
           settings: profile.settings,
           admin: {
             ai_enabled: Boolean(profile.admin?.ai_enabled || profile.remote_ai),
@@ -260,6 +276,7 @@ const server = createServer(async (req, res) => {
           level_up_max_skip_pct: body.level_up_max_skip_pct,
           mix_curriculum_ids: body.mix_curriculum_ids,
           mix_ask_pct: body.mix_ask_pct,
+          mix_weights: body.mix_weights,
           auto_level_up: body.auto_level_up,
           pack_levels: body.pack_levels,
           hint_mode: body.hint_mode,
@@ -289,17 +306,29 @@ const server = createServer(async (req, res) => {
     if (cached) return json(res, 200, cached, { "x-quizgate-cache": "hit" });
 
     if (u.rest === "profile") {
-      const profile = loadProfile(u.uuid) || emptyProfile(u.uuid);
+      const stored = loadProfile(u.uuid) || emptyProfile(u.uuid);
+      // profile.readiness is retired; the gateway analyzer's proposal is users/<uuid>/analysis.json.
+      const { readiness: _retired, ...standing } = stored;
+      const profile = { ...standing, analysis: readAnalysis(u.uuid) };
       cacheSet("get", cacheKey, profile);
       return json(res, 200, profile, { "x-quizgate-cache": "miss" });
     }
-    if (u.rest === "events" || u.rest === "days") {
-      // Tip no longer stores day/event trails — Bunny day-batches are SoT.
+    if (u.rest === "days") {
+      const body = {
+        user_uuid: u.uuid,
+        days: listDayBatchesForUuid(u.uuid, 30),
+        source: "tip",
+      };
+      cacheSet("get", cacheKey, body);
+      return json(res, 200, body);
+    }
+    if (u.rest === "events") {
+      // Event trails are never stored; day rollups live in the tip (users/<uuid>/days).
       const body = {
         user_uuid: u.uuid,
         lines: [],
         deprecated: true,
-        note: "use_bunny_day_batches",
+        note: "use_tip_days",
       };
       cacheSet("get", cacheKey, body);
       return json(res, 200, body);
@@ -350,6 +379,15 @@ const server = createServer(async (req, res) => {
 
   // --- POST sync ---
   if (req.method === "POST" && u.rest === "sync") {
+    // Day stats moved to the Relay gateway (batch_stats, one commit per UUID per hour).
+    // Legacy Bunny/Intake write path only when explicitly re-enabled.
+    if (process.env.QUIZGATE_LEGACY_SYNC !== "1") {
+      return json(res, 410, {
+        error: "moved",
+        detail: "day stats upload to the Relay gateway batch_stats tool",
+        tool: "batch_stats",
+      });
+    }
     const raw = await readBody(req);
     const hash = createHash("sha256").update(raw).digest("hex");
     const dedupe = cacheDedupePost("sync", `${u.uuid}:${hash}`, 30_000);
@@ -388,6 +426,8 @@ const server = createServer(async (req, res) => {
         day,
         by_question: payload.by_question || payload.byQuestion || null,
         by_format: payload.by_format || payload.byFormat || null,
+        by_curriculum: payload.by_curriculum || payload.byCurriculum || null,
+        by_template: payload.by_template || payload.byTemplate || null,
         schedule: payload.schedule || null,
         latency: payload.latency || null,
         device: payload.device || null,
@@ -418,6 +458,7 @@ const server = createServer(async (req, res) => {
         recent_schedule: payload.recentSchedule || payload.recent_schedule || [],
         performance: payload.performance || null,
         curriculum_id: curriculumId,
+        by_curriculum: day_batch.by_curriculum || payload.by_curriculum || payload.byCurriculum || null,
         interval_ms:
           payload.intervalMs ||
           payload.interval_ms ||

@@ -123,7 +123,7 @@ for i in 1 2 3 4 5 6; do
 done
 if [[ "$ok" != "1" ]]; then
   # Samsung often drops a11y binding after force-stop; settings put does not always
-  # rebind event delivery. Soft-warn so the rest of smoke (incl. post-unlock offer)
+  # rebind event delivery. Soft-warn so the rest of smoke
   # still runs while the link is up.
   echo "warn: hard reintercept not confined after Home (a11y bind flaky) — continuing" >&2
 else
@@ -210,63 +210,18 @@ if dump_has 'text="OK"'; then
   sleep 0.5
 fi
 dump_has 'Great job!' || true
+# Hard lock success must auto-finish — no Ask another / Quit chrome.
+sleep 0.8
+dump_ui
+if grep -qF 'text="Quit"' "$UI_HOST" || grep -qF 'Ask me another' "$UI_HOST" \
+    || grep -qF 'Want another question, or quit?' "$UI_HOST"; then
+  echo "lock success showed practice chrome" >&2
+  exit 1
+fi
 sleep 3.2
 SESS=$("${ADB[@]}" shell run-as "$PKG" cat files/stats/sessions.jsonl)
 echo "$SESS" | tail -1 | grep -q '"outcome":"correct"'
 echo "digit correct unlock OK"
-
-echo "== Post-unlock play offer (forced) =="
-# Deterministic: force_post_unlock_offer skips the 40% lottery. Quit must use lock exit.
-"${ADB[@]}" shell am force-stop "$PKG"
-clear_unlock_grace
-"${ADB[@]}" shell run-as "$PKG" \
-  sed -i '/post_unlock_play_offer_day/d' shared_prefs/unlock_quiz.xml >/dev/null 2>&1 || true
-enable_a11y
-wake
-"${ADB[@]}" shell am start -W -n "$PKG/.QuizActivity" \
-  --es trigger adb_post_unlock_offer --es math_entry digit_pad --es force_qid m01 \
-  --ez force_post_unlock_offer true >/dev/null
-sleep 2.5
-# Wait for digit pad (or success chrome if a prior tap raced).
-pad_ready=0
-for i in 1 2 3 4 5 6 7 8 9 10; do
-  dump_ui
-  if grep -qF 'text="Quit"' "$UI_HOST"; then pad_ready=2; break; fi
-  if grep -qF 'text="OK"' "$UI_HOST"; then pad_ready=1; break; fi
-  sleep 0.5
-done
-if [[ "$pad_ready" == "1" ]]; then
-  tap_text "2"
-  sleep 0.8
-  if dump_has 'text="OK"'; then
-    tap_text "OK" || true
-    sleep 0.5
-  fi
-elif [[ "$pad_ready" != "2" ]]; then
-  echo "post-unlock: digit pad never appeared" >&2
-  exit 1
-fi
-# Hold overlaps party; chrome should appear (not auto-finish).
-for i in 1 2 3 4 5 6 7 8 9 10 12; do
-  dump_ui
-  if grep -qF 'text="Quit"' "$UI_HOST"; then break; fi
-  sleep 0.5
-done
-dump_has 'text="Quit"'
-dump_has 'Want another question, or quit?'
-# Quit is the large lock-restore exit — must leave the quiz.
-tap_text "Quit"
-sleep 2.5
-dump_ui
-if grep -qF 'Please answer this question' "$UI_HOST"; then
-  echo "post-unlock Quit failed — quiz still visible" >&2
-  exit 1
-fi
-if grep -qF 'text="Quit"' "$UI_HOST"; then
-  echo "post-unlock Quit failed — chrome still visible" >&2
-  exit 1
-fi
-echo "post-unlock play offer OK"
 
 echo "== Consoling (3 wrongs) =="
 "${ADB[@]}" shell am force-stop "$PKG"

@@ -22,6 +22,7 @@ public final class ProfilePullPolicy {
         s.add("curriculum_level");
         s.add("mix_curriculum_ids");
         s.add("mix_ask_pct");
+        s.add("mix_weights");
         s.add("pack_levels");
         s.add("auto_level_up");
         s.add("level_up_min_accuracy_pct");

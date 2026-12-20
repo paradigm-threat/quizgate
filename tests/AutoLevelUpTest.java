@@ -16,6 +16,11 @@ public class AutoLevelUpTest {
                         LevelUpPolicy.DEFAULT_MIN_CORRECT,
                         LevelUpPolicy.DEFAULT_MAX_SKIP_PCT),
                 "L1→L2");
+        // Per-question basis: 12 solved, 9 first try, 3 retried (7 wrong taps) → bump at 75%.
+        Assert.eq(1, AutoLevelUp.maybeBump(0, true, 12, 12, 7, 0, 9, 3, 75, 5, -1),
+                "retries count once per ask → L1");
+        Assert.eq(0, AutoLevelUp.maybeBump(0, true, 12, 12, 7, 0, 75, 5, -1),
+                "same day on legacy per-tap basis stays L0");
         System.out.println("AutoLevelUpTest OK");
     }
 }

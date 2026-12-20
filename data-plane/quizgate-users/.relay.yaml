@@ -1,8 +1,8 @@
 name: quizgate-users
 version: "1.0.0"
 description: >-
-  QuizGate anonymized per-UUID progress SoT. UUID = capability; no listing.
-  Batch SI is the sole permanent tip writer; Intake only reads/enqueues.
+  QuizGate anonymized per-UUID stats + standing profile. UUID = capability; no listing.
+  The Relay gateway (user_batch MCP tools) is the sole committer; see mcp.yaml.
 canonical: "https://api.quizgate.app/"
 client:
   hooks:
@@ -12,10 +12,12 @@ server:
   hooks:
     get:
       path: hooks/server/get.cs
+    mcp:
+      path: hooks/server/mcp.cs
     pre-commit:
-      path: hooks/server/pre-commit.cs
+      path: hooks/server/validation.cs
     pre-receive:
-      path: hooks/server/pre-receive.cs
+      path: hooks/server/validation.cs
 git:
   autoPush:
     branches: ["users", "main"]

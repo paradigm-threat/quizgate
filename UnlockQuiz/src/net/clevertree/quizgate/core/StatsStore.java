@@ -105,11 +105,19 @@ public final class StatsStore {
     }
 
     public synchronized void appendEvent(StatsEvent e, TimeZone zone) throws IOException {
+        boolean counted = e.ts > 0 && isDayCountedType(e.type) && !e.demo;
+        if (counted) {
+            // Migrate (rebuild from existing events) before appending: otherwise the first
+            // event of a fresh install is counted by the rebuild and again by the upsert.
+            TimeZone z = zone == null ? TimeZone.getDefault() : zone;
+            ensureMigrated(z);
+            ensureQuestionsMigrated();
+        }
         eventsLog.append(e.toJsonLine());
         // Demo/seed traffic (adb_/prime_) stays in events but does not inflate day cards.
-        if (e.ts > 0 && isDayCountedType(e.type) && !e.demo) {
+        if (counted) {
             upsertDayFromEvent(e.ts, zone == null ? TimeZone.getDefault() : zone,
-                    e.type, e.sessionType);
+                    e.type, e.sessionType, e.attempt);
             upsertQuestionFromEvent(e.questionId, e.type);
         }
     }
@@ -225,6 +233,33 @@ public final class StatsStore {
     }
 
     /**
+     * Per-{@code curriculum_id} counts for one stats day ({@code by_curriculum} day-batch).
+     * Events without a pack id are omitted so curation does not invent a pack.
+     */
+    public synchronized Map<String, QuestionStats> curriculumStatsForDay(String dayKey, TimeZone zone)
+            throws IOException {
+        String day = canonicalDayKey(dayKey);
+        Map<String, QuestionStats> out = new HashMap<>();
+        if (day.isEmpty() || !eventsFile.exists()) return out;
+        TimeZone z = zone == null ? TimeZone.getDefault() : zone;
+        try (BufferedReader br = new BufferedReader(new FileReader(eventsFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.contains("\"demo\":true")) continue;
+                String type = JsonUtil.extract(line, "type");
+                if (!isDayCountedType(type)) continue;
+                long ts = JsonUtil.extractLong(line, "ts");
+                if (ts < 0) continue;
+                if (!day.equals(dayKeyFor(ts, z))) continue;
+                String pack = TelemetryRedaction.safeToken(JsonUtil.extract(line, "curriculum_id"));
+                if (pack.isEmpty()) continue;
+                applyQuestionEvent(out.computeIfAbsent(pack, k -> new QuestionStats()), type);
+            }
+        }
+        return out;
+    }
+
+    /**
      * Per-{@code render_format} counts for one stats day ({@code by_format} day-batch).
      * Unknown / empty format → {@code unknown}. Caps at a few known keys.
      */
@@ -254,6 +289,61 @@ public final class StatsStore {
 
     private static boolean isKnownRenderFormat(String fmt) {
         return "equation".equals(fmt) || "true_false".equals(fmt) || "choice".equals(fmt);
+    }
+
+    /**
+     * Build today/by_question/by_format/by_curriculum/by_template/latency for one stats day
+     * from a single pass over {@code events.jsonl} (demo events excluded), using the same
+     * counting rules as {@link #applyEvent}. Use this for day-batch upload so every section
+     * shares one denominator.
+     */
+    public synchronized DaySnapshot daySnapshot(String dayKey, TimeZone zone) throws IOException {
+        DaySnapshot snap = new DaySnapshot();
+        String day = canonicalDayKey(dayKey);
+        if (day.isEmpty() || !eventsFile.exists()) return snap;
+        TimeZone z = zone == null ? TimeZone.getDefault() : zone;
+        try (BufferedReader br = new BufferedReader(new FileReader(eventsFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.contains("\"demo\":true")) continue;
+                String type = JsonUtil.extract(line, "type");
+                if (!isDayCountedType(type)) continue;
+                long ts = JsonUtil.extractLong(line, "ts");
+                if (ts <= 0) continue;
+                if (!day.equals(dayKeyFor(ts, z))) continue;
+                int attempt = attemptOf(line);
+                applyEvent(snap.today, type, JsonUtil.extract(line, "session_type"), attempt);
+                String qid = TelemetryRedaction.safeToken(JsonUtil.extract(line, "question_id"));
+                if (!qid.isEmpty()) {
+                    applyQuestionEvent(snap.byQuestion.computeIfAbsent(qid, k -> new QuestionStats()),
+                            type, attempt);
+                }
+                String fmt = TelemetryRedaction.safeToken(JsonUtil.extract(line, "render_format"));
+                if (fmt.isEmpty() || !isKnownRenderFormat(fmt)) fmt = "unknown";
+                applyQuestionEvent(snap.byFormat.computeIfAbsent(fmt, k -> new QuestionStats()),
+                        type, attempt);
+                String pack = TelemetryRedaction.safeToken(JsonUtil.extract(line, "curriculum_id"));
+                if (!pack.isEmpty()) {
+                    applyQuestionEvent(snap.byCurriculum.computeIfAbsent(pack, k -> new QuestionStats()),
+                            type, attempt);
+                }
+                String template = TelemetryRedaction.safeToken(JsonUtil.extract(line, "template"));
+                if (!template.isEmpty()) {
+                    applyQuestionEvent(snap.byTemplate.computeIfAbsent(template, k -> new QuestionStats()),
+                            type, attempt);
+                }
+                if ("correct".equals(type) || "wrong".equals(type)) {
+                    long latency = JsonUtil.extractLong(line, "latency_ms");
+                    if (latency >= 0) {
+                        snap.latency.n++;
+                        if (latency < TimeEarnPolicy.FAST_THRESHOLD_MS) snap.latency.fastLt3s++;
+                        else if (latency <= TimeEarnPolicy.THINKING_THRESHOLD_MS) snap.latency.mid3To10s++;
+                        else snap.latency.slowGe10s++;
+                    }
+                }
+            }
+        }
+        return snap;
     }
 
     /**
@@ -414,6 +504,14 @@ public final class StatsStore {
         }
     }
 
+    private static void applyQuestionEvent(QuestionStats q, String type, int attempt) {
+        applyQuestionEvent(q, type);
+        if (attempt == 1) {
+            if ("correct".equals(type)) q.firstTry++;
+            else if ("wrong".equals(type)) q.missed++;
+        }
+    }
+
     private static void applyQuestionEvent(QuestionStats q, String type) {
         if ("shown".equals(type)) q.shown++;
         else if ("correct".equals(type)) q.correct++;
@@ -430,8 +528,8 @@ public final class StatsStore {
         return q;
     }
 
-    private void upsertDayFromEvent(long ts, TimeZone zone, String type, String sessionType)
-            throws IOException {
+    private void upsertDayFromEvent(long ts, TimeZone zone, String type, String sessionType,
+                                    int attempt) throws IOException {
         ensureMigrated(zone);
         String key = dayKeyFor(ts, zone);
         Map<String, DayStats> map = loadDayRollups();
@@ -440,7 +538,7 @@ public final class StatsStore {
             d = new DayStats();
             map.put(key, d);
         }
-        applyEvent(d, type, sessionType);
+        applyEvent(d, type, sessionType, attempt);
         writeDayRollups(map);
     }
 
@@ -470,7 +568,7 @@ public final class StatsStore {
                     if (!isDayCountedType(type)) continue;
                     String key = dayKeyFor(ts, zone);
                     DayStats d = map.computeIfAbsent(key, k -> new DayStats());
-                    applyEvent(d, type, JsonUtil.extract(line, "session_type"));
+                    applyEvent(d, type, JsonUtil.extract(line, "session_type"), attemptOf(line));
                 }
             }
         }
@@ -518,6 +616,10 @@ public final class StatsStore {
                         (int) Math.max(0, JsonUtil.extractLong(line, "wrong_play")));
                 d.skippedPlay = Math.max(d.skippedPlay,
                         (int) Math.max(0, JsonUtil.extractLong(line, "skipped_play")));
+                d.firstTry = Math.max(d.firstTry,
+                        (int) Math.max(0, JsonUtil.extractLong(line, "first_try")));
+                d.missed = Math.max(d.missed,
+                        (int) Math.max(0, JsonUtil.extractLong(line, "missed")));
                 map.put(day, d);
             }
         }
@@ -562,6 +664,10 @@ public final class StatsStore {
                 fw.write(Integer.toString(d.wrongPlay));
                 fw.write(",\"skipped_play\":");
                 fw.write(Integer.toString(d.skippedPlay));
+                fw.write(",\"first_try\":");
+                fw.write(Integer.toString(d.firstTry));
+                fw.write(",\"missed\":");
+                fw.write(Integer.toString(d.missed));
                 fw.write("}\n");
             }
         } finally {
@@ -598,11 +704,21 @@ public final class StatsStore {
         d.rightPlay = src.rightPlay;
         d.wrongPlay = src.wrongPlay;
         d.skippedPlay = src.skippedPlay;
+        d.firstTry = src.firstTry;
+        d.missed = src.missed;
         return d;
     }
 
-    private static void applyEvent(DayStats d, String type, String sessionType) {
+    private static int attemptOf(String line) {
+        return (int) Math.max(0, JsonUtil.extractLong(line, "attempt"));
+    }
+
+    private static void applyEvent(DayStats d, String type, String sessionType, int attempt) {
         String ctx = normalizeSessionType(sessionType);
+        if (attempt == 1) {
+            if ("correct".equals(type)) d.firstTry++;
+            else if ("wrong".equals(type)) d.missed++;
+        }
         if ("shown".equals(type)) {
             d.questionsAsked++;
             if (SESSION_LOCK.equals(ctx)) d.askedLock++;
@@ -694,6 +810,29 @@ public final class StatsStore {
         public int correct;
         public int wrong;
         public int skipped;
+        /** Asks solved on the first tap (day maps only; 0 when events lack {@code attempt}). */
+        public int firstTry;
+        /** Asks that took at least one wrong tap (day maps only). */
+        public int missed;
+    }
+
+    /**
+     * One consistent view of a stats day built from a single events pass, so
+     * {@code today}, {@code by_format}, {@code by_curriculum}, {@code by_template},
+     * and {@code by_question} always add up to the same {@code asked}.
+     */
+    public static final class DaySnapshot {
+        public final DayStats today = new DayStats();
+        public final Map<String, QuestionStats> byQuestion = new HashMap<>();
+        public final Map<String, QuestionStats> byFormat = new HashMap<>();
+        public final Map<String, QuestionStats> byCurriculum = new HashMap<>();
+        public final Map<String, QuestionStats> byTemplate = new HashMap<>();
+        public final LatencyBands latency = new LatencyBands();
+
+        public boolean hasEvents() {
+            return today.questionsAsked + today.answeredRight + today.answeredWrong
+                    + today.skipped > 0;
+        }
     }
 
     /** Day-batch latency histogram (correct+wrong only; no raw ms). */
@@ -728,6 +867,13 @@ public final class StatsStore {
         public int rightPlay;
         public int wrongPlay;
         public int skippedPlay;
+        /** Questions solved on the first tap (0 for days recorded before {@code attempt}). */
+        public int firstTry;
+        /** Questions that needed at least one retry / were missed (0 for legacy days). */
+        public int missed;
+
+        /** True when this day carries per-question first-try counters. */
+        public boolean hasQuestionCounters() { return firstTry + missed > 0; }
 
         public int answeredTotal() { return answeredRight + answeredWrong; }
         public double successRate() {

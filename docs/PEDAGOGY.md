@@ -72,7 +72,7 @@ Minutes in the jar **add free time on top of** the normal schedule window (defau
 | Latency bands (fast / thinking / slow) with a **floor** for slow-but-correct | Faster recall can earn more, but a tired correct answer still counts — no punishment spiral |
 | Session cap (default **120 minutes**, admin-tunable) | Prevents grinding endless quizzes for unbounded free time |
 | Earn UI only when remaining schedule time is under the cap | Earning matters before the next lock; no bait when it cannot help |
-| Occasional post-unlock continue/quit offer (~40%, once per local day) | Invites voluntary extra practice after the lock duty is done |
+| Ask another / Earn more time only in user-opened practice | Hard lock stays a short duty: success message, then auto-exit |
 
 Details: [`docs/TIME_EARN.md`](TIME_EARN.md).
 

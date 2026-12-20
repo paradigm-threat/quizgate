@@ -14,6 +14,7 @@ process.env.QUIZGATE_AUTH_DIR = authDir;
 process.env.QUIZGATE_QUEUE_DIR = queueDir;
 process.env.QUIZGATE_USERS_ROOT = usersRoot;
 process.env.QUIZGATE_CACHE_DIR = cacheDir;
+process.env.QUIZGATE_BATCH_DIR = join(root, "batches");
 process.env.QUIZGATE_OPS_SECRET = "test-ops-secret-xyz";
 delete process.env.BUNNY_STORAGE_API_KEY;
 delete process.env.QUIZGATE_BATCH_APPLY_TIP;
@@ -22,6 +23,7 @@ delete process.env.QUIZGATE_PUBLISH_REMOTES;
 mkdirSync(join(authDir, "sessions"), { recursive: true });
 mkdirSync(join(queueDir, "pending"), { recursive: true });
 mkdirSync(join(usersRoot, "users"), { recursive: true });
+mkdirSync(join(root, "batches"), { recursive: true });
 
 const UUID = "2fa33c7a-0c45-436c-8a2a-bf5d48328c12";
 const OTHER = "851f35c3-2432-4e44-81cd-84050a403e50";
@@ -68,6 +70,7 @@ const {
   parentToolCount,
 } = await import("./mcp.mjs");
 const { enqueue } = await import("./queue.mjs");
+const { writeDayBatch } = await import("./dayBatch.mjs");
 
 describe("quizgate parent MCP", () => {
   after(() => {
@@ -217,6 +220,127 @@ describe("quizgate parent MCP", () => {
     const out = await handleMcpHttp("GET", url, {}, Buffer.alloc(0));
     assert.equal(out.handled, true);
     assert.equal(out.body.mcpEnabled, true);
+  });
+
+  it("my_stats exposes by_curriculum without question splits", async () => {
+    writeDayBatch(UUID, {
+      day: "2026-12-18",
+      curriculum_id: "first-access",
+      today: { asked: 20, right: 19, wrong: 1, skipped: 0 },
+      by_question: { m01: { shown: 2, correct: 2, wrong: 0, skipped: 0 } },
+      by_curriculum: {
+        "first-access": { shown: 20, correct: 19, wrong: 1, skipped: 0 },
+      },
+    });
+    const token = seedSession(UUID);
+    const out = await handleMcpRpc(
+      {
+        jsonrpc: "2.0",
+        id: 8,
+        method: "tools/call",
+        params: { name: "my_stats", arguments: { days: 14 } },
+      },
+      { authorization: "Bearer " + token },
+    );
+    const sc = out.body.result.structuredContent;
+    assert.equal(sc.days[0].by_curriculum["first-access"].correct, 19);
+    assert.equal(sc.days[0].by_question, undefined);
+    assert.equal(sc.live_readiness.pack_mastery, "known");
+  });
+
+  it("my_stats: per-question basis, stale tip readiness, no recent_n, null skip cap, window maps", async () => {
+    const batch = {
+      day: "2026-12-19",
+      curriculum_id: "first-access",
+      today: { asked: 18, right: 12, wrong: 9, skipped: 1, first_try: 7, missed: 5 },
+      by_format: {
+        choice: { shown: 8, correct: 7, wrong: 3, skipped: 0, first_try: 5, missed: 2 },
+        equation: { shown: 10, correct: 5, wrong: 6, skipped: 1, first_try: 1, missed: 4 },
+      },
+      by_template: {
+        next_in_sequence: { shown: 10, correct: 9, wrong: 8, skipped: 0, first_try: 3, missed: 5 },
+        picture_match: { shown: 4, correct: 3, wrong: 1, skipped: 1, first_try: 4, missed: 0 },
+      },
+      device: { model: "samsung SM-X210" },
+    };
+    writeDayBatch(UUID, batch);
+    // Simulate a day stored before the casing fix.
+    const { readFileSync, writeFileSync: wf } = await import("node:fs");
+    const fp = join(root, "batches", "2026-12-19", `${UUID}.json`);
+    const stored = JSON.parse(readFileSync(fp, "utf8"));
+    stored.device = { model: "samsung SM-X210" };
+    wf(fp, JSON.stringify(stored));
+
+    const token = seedSession(UUID);
+    const out = await handleMcpRpc(
+      {
+        jsonrpc: "2.0",
+        id: 9,
+        method: "tools/call",
+        params: { name: "my_stats", arguments: { days: 14 } },
+      },
+      { authorization: "Bearer " + token },
+    );
+    const sc = out.body.result.structuredContent;
+    const day = sc.days.find((d) => d.day === "2026-12-19");
+    assert.equal(day.today.first_try, 7);
+    assert.equal(day.device.model, "Samsung SM-X210");
+    assert.equal(day.by_template.next_in_sequence.first_try, 3);
+    assert.equal(day.counts_consistent, true);
+    assert.equal(day.shown_total, 18);
+    // live_readiness: no dead recent_n; shares the level-up basis.
+    assert.equal(sc.live_readiness.recent_n, undefined);
+    assert.equal(sc.live_readiness.accuracy_basis, "first_try_per_question");
+    assert.equal(sc.live_readiness.level_up.thresholds.max_skip_pct, null);
+    assert.ok(sc.live_readiness.score > 0);
+    // profile.readiness is retired; analysis comes from the tip (none written yet).
+    assert.equal(sc.profile.readiness, undefined);
+    assert.equal(sc.profile.analysis, null);
+    // Window rollups by format / template + derived hints.
+    assert.equal(sc.window.by_format.equation.shown, 10);
+    assert.equal(sc.window.by_template.next_in_sequence.missed, 5);
+    assert.ok(sc.live_hints.includes("frustrating:next_in_sequence"));
+    assert.ok(sc.live_hints.includes("frustrating:format:equation"));
+  });
+
+  it("my_stats and my_day_batch read gateway-written tip days + analysis", async () => {
+    const uuid = "6b1b2f9e-4a52-4c06-9a6e-5d5a0f7a1c10";
+    const dir = join(usersRoot, "users", uuid);
+    mkdirSync(join(dir, "days"), { recursive: true });
+    writeFileSync(
+      join(dir, "days", "2026-12-20.json"),
+      JSON.stringify({
+        day: "2026-12-20",
+        sync_count: 2,
+        updated_at_ms: 1_800_000_000_000,
+        today: { asked: 12, right: 10, wrong: 2, skipped: 0, first_try: 9, missed: 1 },
+        by_format: { choice: { shown: 12, correct: 10, wrong: 2, skipped: 0, first_try: 9, missed: 1 } },
+      }),
+    );
+    writeFileSync(
+      join(dir, "analysis.json"),
+      JSON.stringify({
+        schema: "quizgate.analysis.v1",
+        level_up: { eligible: true },
+        proposal: { next_level: 1, applied: false, requires_parent_confirm: true },
+      }),
+    );
+    const token = seedSession(uuid);
+    const stats = await handleMcpRpc(
+      { jsonrpc: "2.0", id: 21, method: "tools/call", params: { name: "my_stats", arguments: {} } },
+      { authorization: "Bearer " + token },
+    );
+    const sc = stats.body.result.structuredContent;
+    assert.equal(sc.days.length, 1);
+    assert.equal(sc.days[0].today.first_try, 9);
+    assert.equal(sc.days[0].received_at_ms, 1_800_000_000_000);
+    assert.equal(sc.profile.analysis.proposal.next_level, 1);
+    assert.equal(sc.profile.analysis.proposal.applied, false);
+    const one = await handleMcpRpc(
+      { jsonrpc: "2.0", id: 22, method: "tools/call", params: { name: "my_day_batch", arguments: { day: "2026-12-20" } } },
+      { authorization: "Bearer " + token },
+    );
+    assert.equal(one.body.result.structuredContent.batch.today.asked, 12);
   });
 
   it("unknown tool returns -32601", async () => {

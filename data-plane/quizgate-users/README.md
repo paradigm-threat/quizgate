@@ -1,34 +1,33 @@
 # quizgate-users
 
-Relay SoT for anonymized QuizGate **standing profile** only. **UUID = access** — **no user listing**.
+Relay SoT for anonymized QuizGate **standing profile, day stats and analysis**.
+**UUID = access** — **no user listing**.
 
-This tip is **not** the batch job index and **not** the day-batch store. Day aggregates
-upload to **Bunny inbox** (MyProblem gather pattern). Durable queued/leased/done
-tracking lives in the per-app ledger — see [`docs/BATCH_QUEUE.md`](../../docs/BATCH_QUEUE.md).
+The **Relay gateway is the only committer** (MCP tools in [`mcp.yaml`](mcp.yaml);
+contract: `relay-gateway/docs/USER_BATCH.md`). Tablets call `batch_stats` (one commit per
+UUID per hour, 429 + `Retry-After`), Intake/drain call `admin_put_profile`, readers call
+`get_user`. Durable queued/leased/done tracking for curation jobs lives in the per-app
+ledger — see [`docs/BATCH_QUEUE.md`](../../docs/BATCH_QUEUE.md).
 
 | Host | Role |
 |------|------|
-| `https://api.quizgate.app` | Always-on Intake (Bunny upload + enqueue) |
-| Bunny inbox | Uncurated day-batches (`media-upload.v1.json`) |
-| Batch SI (Cursor Phase 1 / providers Phase 2) | Tip writer **only** when SI intentionally merges standing fields |
+| Relay gateway `/api/mcp/quizgate-users` | Sole committer (tools in `mcp.yaml`; hook `hooks/server/validation.cs`) |
+| `https://api.quizgate.app` | Always-on Intake (admin, realtime, parent MCP, profile GET) — reads the tip, never writes stats |
 | `git://pub1.relaygateway.net:9418/quizgate-users.git` | Relay publish (branch `users`) |
 | `quizgate-batch-queue` | Job ledger (separate; not tip) |
 
 ## Layout
 
 ```
-users/<uuid>/profile.json
+users/<uuid>/profile.json          standing settings (admin_put_profile)
+users/<uuid>/analysis.json         latest readiness + level-up PROPOSAL (gateway analyzer)
+users/<uuid>/days/<YYYY-MM-DD>.json  day stats (batch_stats; newest 120 kept)
 media-upload.v1.json
 ```
 
-Text only. Tip holds curriculum / readiness / settings.  
-**Do not** commit day rollups or quiz event trails — those are Bunny
-`quizgate/inbox/batch/{uuid}/{day}/day.json` (optional local mirror under cache
-`batches/` for public-stats). Legacy tip `days.jsonl` / `events.jsonl` may exist
-historically; drains never write them.  
-**Do not** use an empty tip commit to prove a batch ran — mark `done_empty` on the
-ledger / drain result instead. Routine `progress_sync` / `intake_gather` default to
-`done_empty` (set `QUIZGATE_BATCH_APPLY_TIP=1` only after intentional SI review).
+Text JSON only; `<uuid>` is a lowercase v4 UUID. **Do not** commit event trails. Legacy Bunny
+`quizgate/inbox/batch/{uuid}/{day}/day.json` objects are read-only history.
+**Do not** use an empty tip commit to prove a batch ran — mark `done_empty` on the ledger.
 
 ## Publish
 

@@ -15,6 +15,8 @@ public class TelemetryRedactionTest {
         Assert.isTrue(TelemetryRedaction.looksLikePii("192.168.1.1"), "ip");
 
         Assert.eq("Samsung SM-X210", TelemetryRedaction.coarseModel("Samsung", "SM-X210"), "model");
+        Assert.eq("Samsung SM-X210", TelemetryRedaction.coarseModel("samsung", "SM-X210"),
+                "lowercase Build.MANUFACTURER is capitalized");
         Assert.eq("red", TelemetryRedaction.safeChoiceForUpload("red"), "color");
         Assert.eq("", TelemetryRedaction.safeChoiceForUpload("my name is Ari"), "free text");
         Assert.eq("{home_place}", TelemetryRedaction.safeChoiceForUpload("{home_place}"),

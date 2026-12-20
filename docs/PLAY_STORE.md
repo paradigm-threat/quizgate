@@ -123,12 +123,12 @@ Help: https://support.google.com/googleplay/android-developer/answer/9845334
 |------|--------|
 | Sideload **APK** (CI artifact) | Ready — **GitHub Actions** builds/uploads `QuizGate.apk` (GitLab CI off for quota) |
 | Play **AAB** + release keystore | **Not ready** — human Gradle/bundletool + Play App Signing; keep keystore out of git |
-| `targetSdk` | Manifest still **34**. New Play apps must target **API 36** (Android 16). See [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md). |
-| Release `debuggable` | Manifest still `true` — store builds must ship `false` |
-| Privacy URL live | Yes |
+| `targetSdk` | **36**. `minSdk` stays **26** (Android 8.0). |
+| Release `debuggable` | Manifest `false`. CI sideload uses `DEBUGGABLE=1` for lab dumps. |
+| Privacy URL live | Yes — also **Privacy policy** in Parents → Remote & privacy |
 | Icon 512 + feature 1024×500 | Yes (`store/play/upload/`) |
 | Screenshots (≥2) | Yes — 7 tablet frames incl. success + stats; add phone portraits before phone-primary launch |
-| In-app privacy link | Confirm Setup / about points at privacy URL before review |
+| In-app privacy link | Parents → Remote & privacy → Privacy policy |
 
 Until AAB exists: finish the **listing + App content** now; use CI APK for sideload QA; build the release bundle as the next engineering task.
 

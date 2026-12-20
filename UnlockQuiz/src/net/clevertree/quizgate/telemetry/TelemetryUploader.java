@@ -41,8 +41,10 @@ public final class TelemetryUploader {
     }
 
     /**
-     * Upsert one day rollup ({@code day} + {@code today} counts). Last-write-wins
-     * on the server for that uuid+day. Used by on-open day-batch backfill.
+     * Queue one day rollup ({@code day} + {@code today} counts) for the Relay gateway
+     * ({@code batch_stats}). The {@link StatsGatewaySync} queue batches and rate-limits sends
+     * (1 commit per UUID per hour, honors 429 Retry-After). Last write per day wins.
+     * Returns true when the day is durably queued. Used by on-open day-batch backfill.
      */
     public static boolean uploadDayBatch(Context ctx, String userUuid, String dayKey,
                                          StatsStore.DayStats stats, String curriculumId) {
@@ -70,6 +72,29 @@ public final class TelemetryUploader {
                                          java.util.Map<String, StatsStore.QuestionStats> byFormat,
                                          ScheduleHealthPolicy.Snapshot schedule,
                                          StatsStore.LatencyBands latency) {
+        return uploadDayBatch(ctx, userUuid, dayKey, stats, curriculumId, byQuestion, byFormat,
+                schedule, latency, null);
+    }
+
+    public static boolean uploadDayBatch(Context ctx, String userUuid, String dayKey,
+                                         StatsStore.DayStats stats, String curriculumId,
+                                         java.util.Map<String, StatsStore.QuestionStats> byQuestion,
+                                         java.util.Map<String, StatsStore.QuestionStats> byFormat,
+                                         ScheduleHealthPolicy.Snapshot schedule,
+                                         StatsStore.LatencyBands latency,
+                                         java.util.Map<String, StatsStore.QuestionStats> byCurriculum) {
+        return uploadDayBatch(ctx, userUuid, dayKey, stats, curriculumId, byQuestion, byFormat,
+                schedule, latency, byCurriculum, null);
+    }
+
+    public static boolean uploadDayBatch(Context ctx, String userUuid, String dayKey,
+                                         StatsStore.DayStats stats, String curriculumId,
+                                         java.util.Map<String, StatsStore.QuestionStats> byQuestion,
+                                         java.util.Map<String, StatsStore.QuestionStats> byFormat,
+                                         ScheduleHealthPolicy.Snapshot schedule,
+                                         StatsStore.LatencyBands latency,
+                                         java.util.Map<String, StatsStore.QuestionStats> byCurriculum,
+                                         java.util.Map<String, StatsStore.QuestionStats> byTemplate) {
         if (ctx == null) return false;
         boolean runtime = new AppPrefs(ctx).isRemoteUploadEnabled();
         if (!BuildFingerprint.uploadAllowed(runtime)) return false;
@@ -81,7 +106,7 @@ public final class TelemetryUploader {
         }
         StatsStore.DayStats d = stats != null ? stats : new StatsStore.DayStats();
         StringBuilder sb = new StringBuilder(384);
-        sb.append("{\"user_uuid\":\"").append(JsonUtil.esc(uuid)).append('"');
+        sb.append("{\"schema\":\"quizgate.day_batch.v1\"");
         sb.append(",\"day\":\"").append(JsonUtil.esc(day)).append('"');
         if (curriculumId != null && !curriculumId.isEmpty()) {
             sb.append(",\"curriculum_id\":\"").append(JsonUtil.esc(curriculumId)).append('"');
@@ -99,9 +124,17 @@ public final class TelemetryUploader {
         sb.append(",\"right_play\":").append(d.rightPlay);
         sb.append(",\"wrong_play\":").append(d.wrongPlay);
         sb.append(",\"skipped_play\":").append(d.skippedPlay);
+        // Per-question basis (additive). solved = right; wrong_taps = wrong; first_try / missed
+        // count asks, so retries on one ask are not counted once per tap.
+        sb.append(",\"solved\":").append(d.answeredRight);
+        sb.append(",\"wrong_taps\":").append(d.answeredWrong);
+        sb.append(",\"first_try\":").append(d.firstTry);
+        sb.append(",\"missed\":").append(d.missed);
         sb.append('}');
         appendCountMap(sb, "by_question", byQuestion, 80);
         appendCountMap(sb, "by_format", byFormat, 8);
+        appendCountMap(sb, "by_curriculum", byCurriculum, 16);
+        appendCountMap(sb, "by_template", byTemplate, 12);
         if (schedule != null) {
             sb.append(",\"schedule\":{");
             sb.append("\"a11y\":").append(schedule.a11y);
@@ -135,7 +168,9 @@ public final class TelemetryUploader {
                     .append("\"}");
         }
         sb.append('}');
-        return postJson(ApiConfig.userSyncUrl(uuid), sb.toString(), "day_batch day=" + day);
+        boolean queued = StatsGatewaySync.enqueue(ctx, day, sb.toString());
+        Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch queued=" + queued + " day=" + day);
+        return queued;
     }
 
     private static void appendCountMap(
@@ -160,6 +195,8 @@ public final class TelemetryUploader {
             sb.append(",\"correct\":").append(q.correct);
             sb.append(",\"wrong\":").append(q.wrong);
             sb.append(",\"skipped\":").append(q.skipped);
+            sb.append(",\"first_try\":").append(q.firstTry);
+            sb.append(",\"missed\":").append(q.missed);
             sb.append('}');
             n++;
         }

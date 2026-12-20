@@ -331,7 +331,7 @@ public final class AlarmScheduler {
     /**
      * Push any banked jar minutes onto the already-armed next interval alarm.
      * Used when the child earns after Hard unlock teardown already ran
-     * {@link #scheduleAfterSessionEnd} (post-unlock continue / Earn more time).
+     * {@link #scheduleAfterSessionEnd} (practice Earn more time).
      * Refunds the jar when there is no future alarm to extend.
      *
      * @return bonus ms applied, or 0 when nothing changed

@@ -24,6 +24,8 @@ echo "== StatsDayPolicyTest =="
 java -cp "$OUT" StatsDayPolicyTest
 echo "== StatsStoreTest =="
 java -cp "$OUT" StatsStoreTest "$JSON"
+echo "== DaySnapshotTest =="
+java -cp "$OUT" DaySnapshotTest
 echo "== BoundedJsonlTest =="
 java -cp "$OUT" BoundedJsonlTest
 echo "== DiagnosticsStoreTest =="
@@ -77,8 +79,10 @@ echo "== AskClarityTest =="
 java -cp "$OUT" AskClarityTest "$ROOT"
 echo "== TimeEarnTest =="
 java -cp "$OUT" TimeEarnTest
-echo "== PostUnlockPlayOfferTest =="
-java -cp "$OUT" PostUnlockPlayOfferTest
+echo "== JarSchedulePolicyTest =="
+java -cp "$OUT" JarSchedulePolicyTest
+echo "== LockLaunchPolicyTest =="
+java -cp "$OUT" LockLaunchPolicyTest
 echo "== QuizLayoutPolicyTest =="
 java -cp "$OUT" QuizLayoutPolicyTest
 echo "== AskPagerPolicyTest =="
@@ -89,6 +93,8 @@ echo "== DayBatchSyncPolicyTest =="
 java -cp "$OUT" DayBatchSyncPolicyTest
 echo "== ScheduleHealthPolicyTest =="
 java -cp "$OUT" ScheduleHealthPolicyTest
+echo "== StatsUploadQueueTest =="
+java -cp "$OUT" StatsUploadQueueTest
 echo "== LevelUpPolicyTest =="
 java -cp "$OUT" LevelUpPolicyTest
 echo "== AutoLevelUpTest =="

@@ -6,7 +6,7 @@
 
 This is the sequencing document. Console click-paths stay in [`PLAY_STORE.md`](PLAY_STORE.md). Competitor / Apple notes stay in [`STORE_PUBLISH.md`](STORE_PUBLISH.md). Listing paste fields: [`store/play/LISTING_COPY.txt`](../store/play/LISTING_COPY.txt).
 
-**Admin UX/UI is coming soon.** Do **not** hold the tablet app’s first Play test on the Parent Admin redesign. Parent Admin and MCP can stay available at the current URLs; listing copy should describe them honestly. A later Play / admin update can ship the new dashboard.
+Parent Admin v1.1 is live at https://admin.quizgate.app. Listing copy should describe optional sharing and Parent Admin honestly (not MDM). First Play test still does not wait on extra admin features.
 
 ---
 
@@ -173,7 +173,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 
 ### Later (explicitly out of first publish)
 
-- Parent Admin UX kit → implement → deploy admin.quizgate.app.
+- Parent Admin v1.5 Chat is implemented on admin.quizgate.app; optional Nano helper download and WebMCP remain later.
 - Phone-first screenshot set if tablet-only frames are not enough.
 - Open testing if closed test is too small.
 - iOS / Family Controls.
@@ -195,14 +195,15 @@ If review asks for a demo video, show: parent grants → Arm → scheduled quiz 
 |------|-----|
 | Play submission | Not submitted |
 | Distribution today | GitHub Actions sideload APK |
-| `targetSdk` | 34 — **below** Play’s API 36 rule for new apps |
-| `debuggable` | `true` in checked-in manifest — **must be false** for store |
-| AAB / release keystore | Not ready |
-| Privacy URL | Live; updated 2026-12-17 |
+| `targetSdk` | 36 |
+| `minSdk` | 26 (Android 8.0) — notification channels + overlay windows |
+| `versionCode` / `versionName` | 2 / 1.1.0 |
+| `debuggable` | Manifest false; CI sideload sets `DEBUGGABLE=1` for lab `run-as` |
+| AAB / release keystore | Not ready — human; never commit the keystore |
+| Privacy URL | Live; in-app link in Parents → Remote & privacy |
 | Share anonymous progress | Runtime opt-in; compile kill-switch still false |
-| Listing Data safety draft | Stale vs live sharing |
-| In-app privacy link | Not found in Android UI — confirm/add |
-| Parent Admin | Live at admin.quizgate.app; UX revision upcoming, not a publish gate |
+| Listing Data safety draft | Updated for optional UUID sharing |
+| Parent Admin | Live v1.1 at admin.quizgate.app |
 | iOS | Stub only |
 
 Update this table when Phase 1 lands.

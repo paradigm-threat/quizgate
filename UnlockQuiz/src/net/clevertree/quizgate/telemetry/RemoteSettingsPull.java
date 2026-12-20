@@ -209,6 +209,9 @@ public final class RemoteSettingsPull {
             prefs.setMixCurriculumIds(settings.optString("mix_curriculum_ids",
                     prefs.getMixCurriculumIdsCsv()));
         }
+        if (settings.has("mix_weights")) {
+            prefs.setMixWeights(settings.optString("mix_weights", prefs.getMixWeightsCsv()));
+        }
         if (settings.has("mix_ask_pct")) {
             prefs.setMixAskPct(settings.optInt("mix_ask_pct", prefs.getMixAskPct()));
         }

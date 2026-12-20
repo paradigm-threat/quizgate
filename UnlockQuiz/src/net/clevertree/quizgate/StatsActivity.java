@@ -18,6 +18,8 @@ public class StatsActivity extends Activity {
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stats);
+        UiChrome.padSystemBars(this);
+        UiChrome.routeBack(this, this::returnToQuiz);
         TextView empty = findViewById(R.id.stats_empty);
         LinearLayout list = findViewById(R.id.stats_day_list);
         findViewById(R.id.stats_back).setOnClickListener(v -> returnToQuiz());

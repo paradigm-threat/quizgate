@@ -33,8 +33,8 @@ Parent Admin / the website is **optional** for daily family use. Typical parent 
 | Tool | Purpose |
 |------|---------|
 | `health` | Auth ok + whether **your** UUID has pending curation jobs |
-| `my_stats` | Profile summary + recent day-batch rollups |
-| `my_day_batch` | One day (`YYYY-MM-DD`) for your UUID |
+| `my_stats` | Profile summary + recent day-batch rollups: per-question `first_try`/`missed`/`solved`/`wrong_taps`, window `by_format` / `by_curriculum` / `by_template`, `live_hints` (frustrating/strong templates & formats), and `live_readiness` mix add/remove. `profile.analysis` is the gateway analyzer's latest level-up **proposal** from the tip (`proposal.applied` is always false; confirm in Parent Admin) — `profile.readiness` is retired. Days and analysis are read from the gateway-written tip files; `live_readiness` adds pack/mix hints on top. No live `recent_n`. |
+| `my_day_batch` | One day (`YYYY-MM-DD`) for your UUID, including `by_curriculum` / `by_template`, `counts_consistent`, `shown_total` and a normalized `device` when the tablet uploaded it (tip day file first, legacy history after) |
 | `my_pending` | Pending Intake jobs for your UUID only |
 | `curate_mine` | Drain/curate those jobs (cap ≤ 32); report `done_empty` / tip proposals |
 
@@ -49,14 +49,16 @@ MCP endpoint: https://api.quizgate.app/mcp
 Auth: Authorization Bearer from Parent Admin (Keep signed in). Never print or share the token.
 
 Daily job:
-1. Call health. If pending_jobs is 0, still call my_stats (days 14) for a snapshot, then stop if nothing pending.
+1. Call health. If pending_jobs is 0, still call my_stats (days 14) and write the basic report below.
 2. Call my_pending (limit 32). Note job types and days.
-3. If there is work, call curate_mine (limit 16–32) until pending_left is 0 or a round drains nothing.
-4. Call my_stats (days 14, max 30). Prefer live_readiness over tip profile.readiness when tip score is 0. Summarize asked/right/wrong/skipped, curriculum + level, level-up proposals.
-5. If results mention tip_commit or level-up eligible, tell the parent to review in Parent Admin (admin.quizgate.app). Do NOT invent tip writes or change other accounts.
-6. Keep the reply short: what drained, what is still pending, anything needing a human.
+3. If there is work, ask the parent to confirm, then call curate_mine (limit 16–32) until pending_left is 0 or a round drains nothing.
+4. Call my_stats (days 14, max 30). Prefer live_readiness over tip profile.readiness (it is stale: true). Summarize asked/solved/first_try/missed/skipped, curriculum + level, and any level bump. Accuracy is per question: first_try / (first_try + missed); wrong_taps are retries and are not an accuracy denominator. Mention live_hints (frustrating/strong templates and formats) when present. max_skip_pct null means the default rule (skipped ≤ answered).
+5. Use explicit pack connections, not difficulty guesses: first-touch → early-ready → first-access → basic-math, then subject ladders in the curricula index / catalog. Recommend mix add/remove only from by_curriculum rates. Pass bar is first-try accuracy above 90%, at least 5 correct, and skips no more than answered. If by_curriculum is missing, say pack-level mastery is unknown — do not infer from the blended total.
+6. Never recommend removing the active pack, and never recommend a mix removal that would leave the device with no curriculum. If the active pack is the only remaining pack, say keep current curriculum.
+7. If results mention tip_commit, a level bump, or mix add/remove, tell the parent to review in Parent Admin (admin.quizgate.app). Do NOT invent tip writes, silently change mix/level, or change other accounts. Existing devices such as an Alena first-access + basic-math mix stay as-is until the parent confirms.
+8. Keep the reply short: what drained, rates, bump or no bump, mix add/remove or no curriculum change, what is still pending, anything needing a human.
 
-Rules: UUID-scoped only; no fleet drain; no APPLY_TIP; no PII beyond what tools return; if unauthorized, tell the parent to re-login with Keep signed in and refresh the Bearer.
+Rules: UUID-scoped only; no fleet drain; no APPLY_TIP; no PII beyond what tools return; if unauthorized, tell the parent to re-login with Keep signed in and refresh the Bearer. Parent Admin Chat can run the same basic analysis on any browser. Advanced Chat narration uses an optional onboard helper when available; without it, only basic analysis runs.
 ```
 
 ## Smoke (operators)

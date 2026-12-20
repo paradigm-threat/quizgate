@@ -6,9 +6,53 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { enqueue } from "../lib/queue.mjs";
 import { loadProfile, emptyProfile, SERVICE_ID, SERVICE_EMAIL } from "../lib/userStore.mjs";
-import { drainOnce } from "./drain.mjs";
+import { drainOnce, scoreReadiness } from "./drain.mjs";
 
 describe("batch drain", () => {
+  it("scoreReadiness uses pack connections and never invents a removed pack", () => {
+    const missing = scoreReadiness(
+      { asked: 40, right: 40, wrong: 0, skipped: 0 },
+      [],
+      { curriculum_level: 1, mix_curriculum_ids: "" },
+      { curriculum_id: "first-access" },
+    );
+    assert.equal(missing.pack_mastery, "unknown");
+    assert.equal(missing.mix_add, null);
+    assert.equal(missing.next_curriculum_id, null);
+    assert.notEqual(missing.next_curriculum_id, "basic-math-advanced");
+
+    const add = scoreReadiness(
+      { asked: 20, right: 19, wrong: 1, skipped: 0 },
+      [],
+      { curriculum_level: 1, mix_curriculum_ids: "" },
+      {
+        curriculum_id: "first-access",
+        by_curriculum: {
+          "first-access": { shown: 20, correct: 19, wrong: 1, skipped: 0 },
+        },
+      },
+    );
+    assert.equal(add.mix_add, "basic-math");
+    assert.equal(add.next_curriculum_id, "basic-math");
+
+    const only = scoreReadiness(
+      { asked: 20, right: 20, wrong: 0, skipped: 0 },
+      [],
+      { curriculum_level: 3, mix_curriculum_ids: "" },
+      {
+        curriculum_id: "basic-math",
+        by_curriculum: {
+          "basic-math": { shown: 20, correct: 20, wrong: 0, skipped: 0 },
+        },
+      },
+    );
+    assert.equal(only.mix_add, "math-upper");
+    assert.equal(only.next_curriculum_id, "math-upper");
+    assert.notEqual(only.next_curriculum_id, "basic-math-advanced");
+    assert.deepEqual(only.mix_remove, []);
+    assert.equal(only.next_level, null);
+  });
+
   it("progress_sync proposes readiness without tip commit (Bunny gather path)", async () => {
     const users = mkdtempSync(join(tmpdir(), "qg-u-"));
     const queue = mkdtempSync(join(tmpdir(), "qg-q-"));

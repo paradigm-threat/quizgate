@@ -24,21 +24,30 @@ import {
   publishRemotes,
 } from "../lib/userStore.mjs";
 import { checkInbox, planAdminEmailAction } from "../lib/inboundMail.mjs";
-import { evaluateLevelUp } from "../lib/levelUpPolicy.mjs";
+import { evaluateLevelUp, ACCURACY_BASIS_QUESTION } from "../lib/levelUpPolicy.mjs";
 import {
-  aggregatePublicStats,
-  writePublicStats,
-} from "../lib/publicCurriculumStats.mjs";
+  DEFAULT_PACK_GRAPH,
+  analyzeBasicCuration,
+} from "../../site/admin/basicCuration.js";
 import { sendParentRegisteredEmail, smtpConfigured } from "../lib/mail.mjs";
 import { normalizeEmail } from "../lib/emailHash.mjs";
 import { diffProfileSummary, formatCommitMessage } from "../lib/profileDiff.mjs";
 
-export function scoreReadiness(today, recentQuiz, settings = {}) {
+export function scoreReadiness(today, recentQuiz, settings = {}, ctx = {}) {
   const asked = Number(today?.asked || 0);
   const right = Number(today?.right || 0);
   const wrong = Number(today?.wrong || 0);
   const skipped = Number(today?.skipped || 0);
-  const rate = asked > 0 ? right / asked : 0;
+  const firstTry = Number(today?.first_try ?? today?.firstTry ?? 0);
+  const missed = Number(today?.missed || 0);
+  const levelUp = evaluateLevelUp(
+    { asked, right, wrong, skipped, first_try: firstTry, missed },
+    settings || {},
+  );
+  // One accuracy basis for readiness and level-up: per question (first try) when the day
+  // carries counters, else the legacy right/asked rate.
+  const perQuestion = levelUp.accuracy_basis === ACCURACY_BASIS_QUESTION;
+  const rate = perQuestion ? levelUp.observed.accuracy_pct / 100 : asked > 0 ? right / asked : 0;
   const reasons = [];
   let score = rate;
   if (asked >= 20 && rate >= 0.85) {
@@ -50,29 +59,47 @@ export function scoreReadiness(today, recentQuiz, settings = {}) {
   } else {
     reasons.push("building_mastery");
   }
-  const levelUp = evaluateLevelUp(
-    { asked, right, wrong, skipped },
-    settings || {},
-  );
   reasons.push(...levelUp.reasons);
   // Soft: thresholds met → hint next level; SI may still withhold (document why).
-  let nextLevel = null;
-  if (levelUp.eligible) {
-    const cur = Number(settings?.curriculum_level);
-    const base = Number.isFinite(cur) && cur >= 0 ? Math.floor(cur) : 0;
-    nextLevel = base + 1;
-    reasons.push("eligible_next_level");
-  }
-  const next =
-    asked >= 30 && rate >= 0.9 ? "basic-math-advanced" : null;
+  const analysis = analyzeBasicCuration({
+    stats: {
+      profile: {
+        curriculum_id: ctx.curriculum_id || null,
+        settings: settings || {},
+      },
+      window: today
+        ? { asked, right, wrong, skipped, first_try: firstTry, missed }
+        : undefined,
+      days: today
+        ? [
+            {
+              today: { asked, right, wrong, skipped, first_try: firstTry, missed },
+              by_curriculum: ctx.by_curriculum || undefined,
+            },
+          ]
+        : [],
+    },
+    graph: ctx.graph || DEFAULT_PACK_GRAPH,
+  });
+  const nextLevel = analysis.nextLevel;
+  if (levelUp.eligible && nextLevel != null) reasons.push("eligible_next_level");
+  const next = analysis.mix_add || null;
   if (next) reasons.push("ready_next_curriculum");
+  if (analysis.mix_remove?.length) reasons.push("mastered_mix_remove");
+  if (analysis.packMastery === "unknown") reasons.push("pack_mastery_unknown");
   return {
     score,
     next_curriculum_id: next,
     next_level: nextLevel,
+    mix_add: analysis.mix_add,
+    mix_remove: analysis.mix_remove,
+    keep_curriculum: analysis.curriculum === "keep current curriculum",
+    pack_mastery: analysis.packMastery,
     level_up: levelUp,
     reasons,
-    recent_n: recentQuiz?.length || 0,
+    accuracy_basis: levelUp.accuracy_basis,
+    // recent_quiz only exists on the tip drain path; day-batch (live) callers omit it.
+    ...(Array.isArray(recentQuiz) ? { recent_n: recentQuiz.length } : {}),
   };
 }
 
@@ -88,7 +115,10 @@ function proposeProgressProfile(job) {
     settings: profile.settings,
     content_hints: profile.content_hints || [],
   });
-  const readiness = scoreReadiness(p.today, p.recent_quiz, profile.settings || {});
+  const readiness = scoreReadiness(p.today, p.recent_quiz, profile.settings || {}, {
+    curriculum_id: p.curriculum_id || profile.curriculum_id,
+    by_curriculum: p.by_curriculum || null,
+  });
   profile.updated_at_ms = Date.now();
   profile.readiness = readiness;
   if (p.curriculum_id) profile.curriculum_id = p.curriculum_id;
@@ -103,18 +133,9 @@ function proposeProgressProfile(job) {
       ...(profile.content_hints || []).slice(-8),
       `consider_level:${readiness.next_level}`,
     ];
-    // Auto level-up: apply soft-gate bump into tip settings (device also bumps locally).
-    const maxLevel = 3;
-    const next = Math.min(maxLevel, Math.floor(Number(readiness.next_level)));
-    if (Number.isFinite(next) && next >= 0) {
-      profile.settings = profile.settings || {};
-      const cur = Number(profile.settings.curriculum_level);
-      const base = Number.isFinite(cur) && cur >= 0 ? Math.floor(cur) : 0;
-      if (next > base) {
-        profile.settings.curriculum_level = next;
-        readiness.reasons.push("auto_level_applied");
-      }
-    }
+    // Propose only: curriculum_level never changes here. Parents confirm in Parent Admin;
+    // the gateway analyzer also writes users/<uuid>/analysis.json with the same proposal.
+    readiness.reasons.push("level_up_proposed");
   }
   const asked = Number(p.today?.asked || 0);
   const right = Number(p.today?.right || 0);
@@ -387,6 +408,17 @@ function applyAdminSettings(job) {
       .filter(Boolean)
       .join(",");
   }
+  if (patch.mix_weights != null && patch.mix_weights !== "") {
+    // pack:weight CSV, weight 1..100; malformed entries dropped (empty → equal split).
+    const parts = [];
+    for (const raw of String(patch.mix_weights).split(",")) {
+      const m = /^\s*([a-z0-9][a-z0-9_-]{0,63})\s*:\s*(\d{1,3})\s*$/i.exec(raw);
+      if (!m) continue;
+      const n = Math.min(100, Math.max(1, Number(m[2])));
+      parts.push(`${m[1]}:${n}`);
+    }
+    profile.settings.mix_weights = parts.join(",");
+  }
   if (patch.mix_ask_pct != null && patch.mix_ask_pct !== "") {
     const n = Number(patch.mix_ask_pct);
     if (Number.isFinite(n) && n >= 1 && n <= 99) {
@@ -513,30 +545,11 @@ export function pollInboundInbox() {
   }
 }
 
-/**
- * Optional: roll day-batch by_question/by_format into public site stats (no UUIDs).
- * Set QUIZGATE_PUBLIC_STATS_OUT to site/curricula/stats (or leave unset to skip).
- */
-export function refreshPublicCurriculumStats() {
-  const outDir = process.env.QUIZGATE_PUBLIC_STATS_OUT;
-  if (!outDir) return null;
-  const days = Number(process.env.QUIZGATE_PUBLIC_STATS_DAYS || 30);
-  const stats = aggregatePublicStats({ days });
-  const written = writePublicStats(outDir, stats);
-  return { packs: Object.keys(stats).length, written: written.length, outDir };
-}
-
 async function main() {
   const limit = Number(process.env.QUIZGATE_BATCH_LIMIT || 16);
   const out = await drainOnce(limit);
   const inbox = pollInboundInbox();
   if (inbox) out.inbound_mail = inbox;
-  try {
-    const pub = refreshPublicCurriculumStats();
-    if (pub) out.public_curriculum_stats = pub;
-  } catch (err) {
-    out.public_curriculum_stats = { ok: false, error: String(err?.message || err) };
-  }
   console.log(JSON.stringify(out, null, 2));
 }
 

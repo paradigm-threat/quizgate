@@ -78,13 +78,14 @@
     <string name="setup_req_intro">Ready means granted. Tap a missing item to open Settings — status refreshes when you return.</string>
     <string name="setup_samsung_care">Never Force stop QuizGate. On some Samsung One UI versions, this can interrupt or clear Accessibility.</string>
     <string name="setup_open_admin">Open Parent Admin</string>
+    <string name="setup_privacy_policy">Privacy policy</string>
     <string name="setup_copy_uuid">Copy Device UUID</string>
     <string name="setup_uuid_copied">Device UUID copied. Keep it private.</string>
-    <string name="setup_privacy_bullets">Shared when enabled: Device UUID, email verification hash, daily right/wrong/skipped totals, curriculum settings, coarse device family, schedule flags.\n\nNever shared as progress: names, contacts, location, Wi‑Fi names, or question text.</string>
-    <string name="setup_remote_disable_title">Turn off sharing?</string>
-    <string name="setup_remote_disable_body">New progress will stay on this device. Your local learning and schedule settings will not change.</string>
-    <string name="setup_remote_disable_confirm">Turn off</string>
-    <string name="setup_remote_disable_cancel">Keep sharing</string>
+    <string name="setup_privacy_bullets">Shared when enabled: Device UUID, email verification hash, daily right/wrong/skipped totals, curriculum settings, coarse device family, schedule flags.\n\nNever shared as progress: names, contacts, location, Wi‑Fi names, or question text. Student name and place stay on this tablet. Sharing does not guarantee absolute anonymity.</string>
+    <string name="setup_remote_disable_title">Turn off Share anonymous progress?</string>
+    <string name="setup_remote_disable_body">New progress will stay on this tablet. Parent Admin may no longer be available for this tablet. Turning off sharing is not a promise that previously shared records are deleted. Local learning and schedule settings will not change.</string>
+    <string name="setup_remote_disable_confirm">Turn off sharing</string>
+    <string name="setup_remote_disable_cancel">Keep sharing on</string>
     <string name="setup_remote_saving">Saving remote settings…</string>
     <string name="setup_req_status_ready">Ready</string>
     <string name="setup_req_status_needed">Needs attention</string>
@@ -133,9 +134,9 @@
     <string name="setup_minutes_label">Minutes jar</string>
     <string name="setup_sync_label">Auto-sync curricula (Wi‑Fi only)</string>
     <string name="setup_remote_label">Share anonymous progress</string>
-    <string name="setup_remote_help">Off by default. Choose to share daily quiz totals and limited device settings with Parent Admin. QuizGate still works locally without web access. Sync happens only while a quiz or Parents is open — not in the background. Email is stored only as a hash.</string>
+    <string name="setup_remote_help">Off by default. Share daily learning counts and limited QuizGate status and settings. No student names, emails or question text are included in shared progress. Sync happens only while a quiz or Parents is open, not in the background. QuizGate still works locally without web access. Parent email is used separately for Parent Admin sign-in and stored only as a hash. Sharing does not guarantee absolute anonymity.</string>
     <string name="setup_parent_email_hint">Parent email</string>
-    <string name="setup_parent_email_help">Optional for sharing. Required to sign in to Parent Admin. Use the same email on the web.</string>
+    <string name="setup_parent_email_help">Optional for sharing. Required to sign in to Parent Admin. Use the same email on the web. Add a Parent email to sign in to Parent Admin.</string>
     <string name="setup_uuid_help">A private code for this device. Keep it private. Copy it and use it with your saved Parent email to sign in.</string>
     <string name="setup_remote_save">Save remote settings</string>
     <string name="setup_remote_saved">Remote settings saved.</string>
@@ -156,10 +157,10 @@
     <string name="onboard_perf_auto">Auto (recommended)</string>
     <string name="onboard_perf_performance">Performance</string>
     <string name="onboard_perf_slim">Slim</string>
-    <string name="onboard_gate_title">Quizzes stay until answered</string>
-    <string name="onboard_gate_body">When a scheduled quiz opens, it stays on screen until your child answers (or you open Parents).\n\nAccessibility keeps the quiz on top if they tap Home or switch apps. You will turn on QuizGate under Accessibility next.\n\nPractice from the home-screen score widget or Parents is unlocked — Home leaves freely.</string>
-    <string name="onboard_remote_title">Share progress?</string>
-    <string name="onboard_remote_body">Optionally send anonymous daily counts (asked / right / wrong / skipped) to QuizGate so we can improve curricula. No names, emails, or question text.\n\nUpdates go only while a quiz or Parents is open — not while the tablet sits idle. If quizzes stop firing, we simply stop seeing new counts.\n\nYou can change this later under Parents.</string>
+    <string name="onboard_gate_title">A quiz stays until it is answered.</string>
+    <string name="onboard_gate_body">A scheduled Hard quiz stays until answered. Accessibility is required for Hard locks.\n\nWhen a scheduled quiz opens, it stays on screen until your child answers (or you open Parents). Accessibility keeps the quiz on top if they tap Home or switch apps.\n\nPractice from the home-screen score widget or Parents is unlocked — Home leaves freely.</string>
+    <string name="onboard_remote_title">Would you like to share progress?</string>
+    <string name="onboard_remote_body">Share daily learning counts and limited QuizGate status and settings. No student names, emails or question text are included in shared progress. Sync happens only while a quiz or Parents is open, not in the background.\n\nStudent name and place stay on this tablet. Sharing does not guarantee absolute anonymity. You can add a Parent email later in Parents.\n\nYou can change this later under Parents.</string>
     <string name="onboard_remote_share">Share anonymous progress</string>
     <string name="onboard_remote_local">Keep progress on this tablet</string>
     <string name="setup_local_profile_label">Student (on this tablet only)</string>
@@ -185,8 +186,8 @@
     <string name="notif_text">Time for a quick question</string>
     <string name="onboard_skip">Skip</string>
     <string name="onboard_continue">Continue</string>
-    <string name="onboard_welcome_title">Welcome to QuizGate</string>
-    <string name="onboard_welcome_body">Correct answers earn screen time.\nForever free — no ads, no purchases.\n\nA closed-loop SI curates curricula; you keep every final decision.</string>
+    <string name="onboard_welcome_title">Make screen time count.</string>
+    <string name="onboard_welcome_body">Correct answers earn screen time. QuizGate is forever free. You keep every final decision about learning. You can curate yourself or connect an optional AI or SI later.</string>
     <string name="onboard_photos_title">Quiz pictures</string>
     <string name="onboard_photos_body">Use photos from this tablet as quiz backdrops, or kid-friendly defaults (ocean, space, planes, nature, animals). You can skip and change later.</string>
     <string name="onboard_use_gallery">Use my photos</string>
@@ -215,7 +216,7 @@
     <string name="onboard_perm_usage_body">Usage access lets QuizGate remember which app your child was using. After a correct answer, it can return them there automatically. Quizzes still open without this.</string>
     <string name="onboard_perm_a11y_title">Accessibility for the lock</string>
     <string name="onboard_perm_a11y_body">Required. In Accessibility settings, turn on QuizGate. This only confines the quiz while a scheduled lock is active — it is not a screen reader and does not monitor the whole device. If your child leaves the quiz, QuizGate brings it back until they unlock or a parent opens Setup.</string>
-    <string name="onboard_done_title">You\'re ready</string>
+    <string name="onboard_done_title">Ready to arm scheduling?</string>
     <string name="onboard_done_body">All critical tablet settings look good. On the next screen, tap Arm scheduling. After that, opening QuizGate starts a practice question — parents stay available from the success screen.</string>
     <string name="onboard_done_body_missing">Before Arming, fix these on the next checklist — without them scheduled quizzes often never appear:\n\n%1$s\n\nArm is blocked until the required ones are on.</string>
 </resources>

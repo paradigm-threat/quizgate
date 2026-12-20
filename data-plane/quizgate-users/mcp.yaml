@@ -1,0 +1,55 @@
+name: quizgate-users
+version: "2.0.0"
+# Per-user batch writes through the Relay gateway (docs: relay-gateway/docs/USER_BATCH.md).
+# - batch_stats: tablets upload day stats; one commit per UUID per hour; analysis.json is rebuilt
+#   in the same commit (proposal only). Token: RELAY_QUIZGATE_WRITE_TOKEN (never the music token).
+# - admin_put_profile: Intake writes standing settings; no limiter; token RELAY_QUIZGATE_ADMIN_TOKEN
+#   (held by the Intake service only, never shipped in the APK).
+# - get_user: capability reads by UUID (no listing).
+tools:
+  batch_stats:
+    description: "Upload up to 8 QuizGate day-batches {day: YYYY-MM-DD, today:{...}, by_format?, by_curriculum?, by_template?, schedule?, latency?}. One commit per user per hour (429 + Retry-After). Rebuilds users/<uuid>/analysis.json (level-up proposal only)."
+    via: user_batch
+    userBatch:
+      user: uuid
+      branch: users
+      tokenEnv: RELAY_QUIZGATE_WRITE_TOKEN
+      minIntervalSecs: 3600
+      newUsersPerHour: 60
+      analyzer: quizgate_readiness
+      collections:
+        days:
+          path: "users/{user}/days/{id}.json"
+          id: day
+          idKind: date
+          merge: shallow
+          counter: sync_count
+          require: [today]
+          maxItems: 8
+          maxItemBytes: 65536
+          retain: 120
+  admin_put_profile:
+    description: "Admin only: merge standing settings into users/<uuid>/profile.json (curriculum_id, settings, content_hints). Not rate limited."
+    via: user_batch
+    userBatch:
+      user: uuid
+      branch: users
+      tokenEnv: RELAY_QUIZGATE_ADMIN_TOKEN
+      minIntervalSecs: 0
+      collections:
+        profile:
+          path: "users/{user}/profile.json"
+          single: true
+          merge: shallow
+          maxItemBytes: 65536
+  get_user:
+    description: "Read one user's profile, analysis or recent days by UUID. Read only."
+    via: user_read
+    userBatch:
+      user: uuid
+      branch: users
+      files:
+        profile: "users/{user}/profile.json"
+        analysis: "users/{user}/analysis.json"
+      lists:
+        days: "users/{user}/days"

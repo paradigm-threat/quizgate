@@ -67,6 +67,7 @@ public class OnboardingActivity extends Activity {
             return;
         }
         setContentView(R.layout.activity_onboarding);
+        UiChrome.padSystemBars(this);
         title = findViewById(R.id.onboard_title);
         body = findViewById(R.id.onboard_body);
         skip = findViewById(R.id.onboard_skip);

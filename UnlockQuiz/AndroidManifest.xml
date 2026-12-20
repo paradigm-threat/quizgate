@@ -2,10 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="net.clevertree.quizgate"
-    android:versionCode="1"
-    android:versionName="1.0">
+    android:versionCode="2"
+    android:versionName="1.1.0">
 
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+    <!-- minSdk 26 = Android 8.0: notification channels + TYPE_APPLICATION_OVERLAY. -->
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
@@ -46,7 +47,8 @@
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:debuggable="true"
+        android:debuggable="false"
+        android:enableOnBackInvokedCallback="true"
         android:supportsRtl="true"
         android:requestLegacyExternalStorage="true">
 
