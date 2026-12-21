@@ -21,6 +21,7 @@
 		B2065C710AF892B6EE1CB1D2 /* QuizModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573DB848BAF28D62D51D485D /* QuizModel.swift */; };
 		B925026A4F85C05B24D47CE4 /* QuizGateShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B591AC2A402FF86569DAE071 /* QuizGateShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C540356B8031E9959788AF7C /* QuizGateUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC165BFADC2C928DB2C1A5C /* QuizGateUITests.swift */; };
+		EE861EE55F8AD90AAA099D83 /* QuizGateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0342F1FB9DCB33069C7585C4 /* QuizGateCore */; };
 		F0809AE26A61CF8D2A6E2BC7 /* QuizGateShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 60B1AFB0C2935429092CCF98 /* QuizGateShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -100,6 +101,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		94AAF7F19BB6461FC62C850A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE861EE55F8AD90AAA099D83 /* QuizGateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -174,6 +183,7 @@
 			buildConfigurationList = B6530684F251CA6F84C45CFA /* Build configuration list for PBXNativeTarget "QuizGateMonitor" */;
 			buildPhases = (
 				D2B68F97332E27FDE74980AB /* Sources */,
+				94AAF7F19BB6461FC62C850A /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -181,6 +191,7 @@
 			);
 			name = QuizGateMonitor;
 			packageProductDependencies = (
+				0342F1FB9DCB33069C7585C4 /* QuizGateCore */,
 			);
 			productName = QuizGateMonitor;
 			productReference = C54401AF51AEE6F9A779CBFE /* QuizGateMonitor.appex */;
@@ -898,6 +909,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		0342F1FB9DCB33069C7585C4 /* QuizGateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QuizGateCore;
+		};
 		6805D6D9115C1E667F98AA4E /* QuizGateCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = QuizGateCore;

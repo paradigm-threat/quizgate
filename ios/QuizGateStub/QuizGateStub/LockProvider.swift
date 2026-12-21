@@ -2,6 +2,7 @@ import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
+import QuizGateCore
 import UserNotifications
 
 @MainActor
@@ -44,21 +45,34 @@ final class SimulatedLock: LockProvider {
 @MainActor
 final class ScreenTimeLock: LockProvider {
     let label = "Screen Time"
-    private let defaults = UserDefaults(suiteName: ScreenTimePolicy.group)
     private let center = DeviceActivityCenter()
     var selection = FamilyActivitySelection()
 
     init() {
-        if let data = defaults?.data(forKey: ScreenTimePolicy.selectionKey),
-           let saved = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data) {
-            selection = saved
+        if let saved = try? ScreenTimePolicy.withStorage({ try $0.read() }),
+           let decoded = try? JSONDecoder().decode(FamilyActivitySelection.self, from: saved.selection) {
+            selection = decoded
         }
     }
 
-    var due: Date? { defaults?.object(forKey: ScreenTimePolicy.dueKey) as? Date }
+    var due: Date? {
+        (try? ScreenTimePolicy.withStorage { try $0.read() })?.window.due
+    }
+
     func shouldPresent(at time: Date) -> Bool {
-        AuthorizationCenter.shared.authorizationStatus == .approved
-            && defaults?.bool(forKey: ScreenTimePolicy.pendingKey) == true
+        let approved = AuthorizationCenter.shared.authorizationStatus == .approved
+        var cancelled: DeviceActivityName?
+        let pending = (try? ScreenTimePolicy.withStorage { storage in
+            guard let current = try storage.read() else { return false }
+            if !approved || time >= current.window.expires {
+                cancelled = current.activity
+                try storage.clear()
+                return false
+            }
+            return current.window.pending
+        }) ?? false
+        if let cancelled { center.stopMonitoring([cancelled]) }
+        return pending
     }
 
     func authorize() async throws {
@@ -70,40 +84,55 @@ final class ScreenTimeLock: LockProvider {
         guard !selection.applicationTokens.isEmpty || !selection.categoryTokens.isEmpty || !selection.webDomainTokens.isEmpty else {
             throw SetupError.emptySelection
         }
-        guard let defaults else { throw SetupError.sharedStorage }
+        let earliest = Date().addingTimeInterval(5)
+        let start = Date(timeIntervalSince1970: ceil(max(earliest, time).timeIntervalSince1970))
+        let window = ShieldWindow(id: "quizgate.question." + UUID().uuidString, due: start)
+        let replacement = ScreenTimePolicy.Schedule(window: window, selection: try JSONEncoder().encode(selection))
         let calendar = Calendar.current
         let fields: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
         let schedule = DeviceActivitySchedule(
-            intervalStart: calendar.dateComponents(fields, from: time),
-            intervalEnd: calendar.dateComponents(fields, from: time.addingTimeInterval(60 * 60)),
+            intervalStart: calendar.dateComponents(fields, from: start),
+            intervalEnd: calendar.dateComponents(fields, from: window.expires),
             repeats: false
         )
-        let encoded = try JSONEncoder().encode(selection)
-        defaults.set(encoded, forKey: ScreenTimePolicy.selectionKey)
-        defaults.set(time, forKey: ScreenTimePolicy.dueKey)
+        var registered = false
         do {
-            try center.startMonitoring(ScreenTimePolicy.activity, during: schedule)
+            let prior = try ScreenTimePolicy.withStorage { storage in
+                let current = try storage.read()
+                try center.startMonitoring(replacement.activity, during: schedule)
+                registered = true
+                try storage.write(replacement)
+                ManagedSettingsStore(named: ScreenTimePolicy.store).clearAllSettings()
+                return current?.activity
+            }
+            if let prior { center.stopMonitoring([prior]) }
         } catch {
-            defaults.removeObject(forKey: ScreenTimePolicy.dueKey)
+            if registered { center.stopMonitoring([replacement.activity]) }
             throw error
         }
     }
 
     func clear() {
-        defaults?.removeObject(forKey: ScreenTimePolicy.dueKey)
-        defaults?.removeObject(forKey: ScreenTimePolicy.pendingKey)
-        center.stopMonitoring([ScreenTimePolicy.activity])
-        ManagedSettingsStore(named: ScreenTimePolicy.store).clearAllSettings()
+        var cancelled: DeviceActivityName?
+        do {
+            try ScreenTimePolicy.withStorage { storage in
+                cancelled = (try? storage.read())?.activity
+                try storage.clear()
+            }
+        } catch {
+            // Still release our own shields if the app group is unavailable.
+            ManagedSettingsStore(named: ScreenTimePolicy.store).clearAllSettings()
+        }
+        if let cancelled { center.stopMonitoring([cancelled]) }
     }
 
     enum SetupError: LocalizedError {
-        case guardianApproval, emptySelection, sharedStorage
+        case guardianApproval, emptySelection
 
         var errorDescription: String? {
             switch self {
             case .guardianApproval: return "Approve Family Controls before scheduling a quiz."
             case .emptySelection: return "Choose at least one app, category, or website."
-            case .sharedStorage: return "The Screen Time app group is unavailable."
             }
         }
     }

@@ -30,6 +30,24 @@ final class QuizPolicyTests: XCTestCase {
         XCTAssertEqual(QuizPolicy.minutesEarned(seconds: 0, alreadyEarned: 120), 0)
     }
 
+    func testShieldWindowRejectsStaleDuplicateAndQuietHoursCallbacks() throws {
+        let calendar = Calendar.current
+        let today = Date()
+        let due = try XCTUnwrap(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: today))
+        var window = ShieldWindow(id: "current", due: due)
+        XCTAssertFalse(window.canStart(callback: "replaced", at: due, calendar: calendar))
+        XCTAssertFalse(window.canStart(callback: "current", at: due.addingTimeInterval(-1), calendar: calendar))
+        XCTAssertTrue(window.canStart(callback: "current", at: due, calendar: calendar))
+        window.pending = true
+        XCTAssertFalse(window.canStart(callback: "current", at: due, calendar: calendar))
+        XCTAssertFalse(window.canEnd(callback: "replaced", at: window.expires))
+        XCTAssertFalse(window.canEnd(callback: "current", at: window.expires.addingTimeInterval(-1)))
+        XCTAssertTrue(window.canEnd(callback: "current", at: window.expires))
+        let night = try XCTUnwrap(calendar.date(bySettingHour: 20, minute: 0, second: 0, of: today))
+        let quietWindow = ShieldWindow(id: "quiet", due: night)
+        XCTAssertFalse(quietWindow.canStart(callback: "quiet", at: night, calendar: calendar))
+    }
+
     func testScheduleCrossesQuietHoursAndUsesLocalStatsBoundary() throws {
         let calendar = Calendar.current
         let now = Date()
