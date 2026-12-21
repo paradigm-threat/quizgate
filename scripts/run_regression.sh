@@ -48,11 +48,6 @@ run_device_smokes() {
 }
 if [[ -n "${SERIAL:-}" ]]; then
   run_device_smokes "$SERIAL"
-elif command -v adb >/dev/null 2>&1; then
-  DEV=$(adb devices 2>/dev/null | awk '/\tdevice$/{print $1; exit}')
-  if [[ -n "${DEV:-}" ]]; then
-    run_device_smokes "$DEV"
-  fi
 fi
 
 echo "REGRESSION OK"

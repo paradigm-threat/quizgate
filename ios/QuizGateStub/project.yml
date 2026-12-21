@@ -1,0 +1,137 @@
+name: QuizGateStub
+options:
+  deploymentTarget:
+    iOS: "16.0"
+configs:
+  Debug: debug
+  Release: release
+  ScreenTime: release
+packages:
+  QuizGateCore:
+    path: ../QuizGateCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+  configs:
+    Debug:
+      CODE_SIGNING_ALLOWED: NO
+    Release:
+      CODE_SIGNING_ALLOWED: NO
+    ScreenTime:
+      CODE_SIGN_STYLE: Automatic
+targets:
+  QuizGate:
+    type: application
+    platform: iOS
+    sources:
+      - QuizGateStub
+      - ScreenTime/ScreenTimePolicy.swift
+      - path: ../../curricula
+        type: folder
+    info:
+      path: QuizGateStub/Info.plist
+      properties:
+        CFBundleDisplayName: QuizGate
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        QuizGateScreenTimeEnabled: $(QUIZGATE_SCREEN_TIME_ENABLED)
+        UILaunchScreen: {}
+    dependencies:
+      - package: QuizGateCore
+      - target: QuizGateMonitor
+        embed: true
+      - target: QuizGateShieldConfiguration
+        embed: true
+      - target: QuizGateShieldAction
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.clevertree.quizgate
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: QuizGate
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        QUIZGATE_SCREEN_TIME_ENABLED: NO
+      configs:
+        ScreenTime:
+          CODE_SIGN_ENTITLEMENTS: ScreenTime/ScreenTime.entitlements
+          QUIZGATE_SCREEN_TIME_ENABLED: YES
+  QuizGateMonitor:
+    type: app-extension
+    platform: iOS
+    sources: [ScreenTime/Monitor.swift, ScreenTime/ScreenTimePolicy.swift]
+    info:
+      path: ScreenTime/Monitor-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).QuizGateMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.clevertree.quizgate.monitor
+      configs:
+        ScreenTime:
+          CODE_SIGN_ENTITLEMENTS: ScreenTime/ScreenTime.entitlements
+  QuizGateShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources: [ScreenTime/ShieldConfiguration.swift]
+    info:
+      path: ScreenTime/ShieldConfiguration-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).QuizGateShieldConfiguration
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.clevertree.quizgate.shieldconfiguration
+      configs:
+        ScreenTime:
+          CODE_SIGN_ENTITLEMENTS: ScreenTime/ScreenTime.entitlements
+  QuizGateShieldAction:
+    type: app-extension
+    platform: iOS
+    sources: [ScreenTime/ShieldAction.swift]
+    info:
+      path: ScreenTime/ShieldAction-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).QuizGateShieldAction
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: net.clevertree.quizgate.shieldaction
+      configs:
+        ScreenTime:
+          CODE_SIGN_ENTITLEMENTS: ScreenTime/ScreenTime.entitlements
+  QuizGateUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: QuizGate
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: net.clevertree.quizgate.uitests
+schemes:
+  QuizGate:
+    build:
+      targets:
+        QuizGate: all
+    test:
+      config: Debug
+      targets: [QuizGateUITests]
+  QuizGateStub:
+    build:
+      targets:
+        QuizGate: all

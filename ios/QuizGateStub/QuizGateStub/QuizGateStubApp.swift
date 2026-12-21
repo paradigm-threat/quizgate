@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct QuizGateStubApp: App {
+struct QuizGateApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

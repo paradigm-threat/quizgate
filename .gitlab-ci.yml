@@ -1,7 +1,7 @@
 # Mirror of GitHub Actions CI for clevertree/quizgate.
 # Device e2e (scripts/e2e_phone.sh) stays manual — needs a physical SERIAL.
 #
-# CI DISABLED (quota): workflow never runs. Jobs below kept for history.
+# Default pipelines remain disabled for quota. Opt in to iPad CI from Run pipeline with QUIZGATE_IOS_CI=1.
 # Re-enable: replace the `when: never` rule with the previous triggers:
 #   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -9,6 +9,7 @@
 
 workflow:
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $QUIZGATE_IOS_CI == "1"'
     - when: never
 
 stages:
@@ -20,6 +21,10 @@ variables:
   ANDROID_HOME: "$CI_PROJECT_DIR/.android-sdk"
 
 regression:
+  rules:
+    - if: '$QUIZGATE_IOS_CI == "1"'
+      when: never
+    - when: on_success
   stage: test
   image: eclipse-temurin:17-jdk
   before_script:
@@ -31,6 +36,10 @@ regression:
     - ./scripts/run_regression.sh
 
 android-apk:
+  rules:
+    - if: '$QUIZGATE_IOS_CI == "1"'
+      when: never
+    - when: on_success
   stage: build
   image: eclipse-temurin:17-jdk
   needs: [regression]
@@ -66,3 +75,20 @@ android-apk:
     key: android-sdk-34
     paths:
       - .android-sdk/
+
+ios-ipad:
+  stage: test
+  tags: [saas-macos-medium-m1]
+  image: macos-26-xcode-26
+  rules:
+    - if: '$QUIZGATE_IOS_CI == "1"'
+  script:
+    - swift test --package-path ios/QuizGateCore --scratch-path build/swift-core
+    - |
+      destination="$(xcrun simctl list devices available -j | python3 -c 'import json, sys; data = json.load(sys.stdin); print(next((d["udid"] for devices in data["devices"].values() for d in devices if d["name"].startswith("iPad Pro 11-inch")), ""))')"
+      test -n "$destination" || { echo 'No eligible iPad Pro 11-inch simulator' >&2; exit 1; }
+      xcodebuild -project ios/QuizGateStub/QuizGateStub.xcodeproj -scheme QuizGate         -destination "platform=iOS Simulator,id=$destination" -parallel-testing-enabled NO         -derivedDataPath build/ios -resultBundlePath build/quizgate-ipad.xcresult         CODE_SIGNING_ALLOWED=NO test
+  artifacts:
+    when: always
+    paths: [build/quizgate-ipad.xcresult]
+    expire_in: 14 days

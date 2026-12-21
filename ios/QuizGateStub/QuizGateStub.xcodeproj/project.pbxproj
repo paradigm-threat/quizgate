@@ -3,221 +3,906 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1000000000000000000000D /* QuizGateStubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* QuizGateStubApp.swift */; };
-		A1000000000000000000000E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* ContentView.swift */; };
+		0A65AE6D2B3B55923C98AF98 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E594C6C9CB450DA67C4B8C67 /* ScreenTimePolicy.swift */; };
+		121527D00AB35BD00EBE16E4 /* LockProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935A3A4060BCD45D7DF4301C /* LockProvider.swift */; };
+		1BA96D672B9B79254B9C1D27 /* ScreenTimePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E594C6C9CB450DA67C4B8C67 /* ScreenTimePolicy.swift */; };
+		223366E18E0BBB1C68810272 /* QuizGateCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6805D6D9115C1E667F98AA4E /* QuizGateCore */; };
+		32A317ED47D15D4F8CD330E0 /* QuizGateMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C54401AF51AEE6F9A779CBFE /* QuizGateMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		44BFADAF6180F183A911DFA2 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A1555DFA2FEECF0F8ECEBF0 /* Monitor.swift */; };
+		4A669C1F0410CFF7924D7C8E /* ShieldAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA5B9FF409EE2B04B752EC6 /* ShieldAction.swift */; };
+		4CEC93EC115E06785D6E7228 /* QuizGateStubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A3AEE796A8F3D8504AF51E /* QuizGateStubApp.swift */; };
+		5AF4295370E8C5E3A96488C4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A234CFFF2840F7E7C3DA3D /* ContentView.swift */; };
+		6382E46D0AE2FF57FAB1857B /* ShieldConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F382A5E5C423D9CC43411192 /* ShieldConfiguration.swift */; };
+		A3C3CF5A1DDCCC2687383246 /* curricula in Resources */ = {isa = PBXBuildFile; fileRef = 3C4C86A91CD008594143432D /* curricula */; };
+		B2065C710AF892B6EE1CB1D2 /* QuizModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573DB848BAF28D62D51D485D /* QuizModel.swift */; };
+		B925026A4F85C05B24D47CE4 /* QuizGateShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B591AC2A402FF86569DAE071 /* QuizGateShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C540356B8031E9959788AF7C /* QuizGateUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC165BFADC2C928DB2C1A5C /* QuizGateUITests.swift */; };
+		F0809AE26A61CF8D2A6E2BC7 /* QuizGateShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 60B1AFB0C2935429092CCF98 /* QuizGateShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		37099704B874BCCDCAA70296 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 050201735F68C3D91FA33DDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CC01FE43584D684F5925B98;
+			remoteInfo = QuizGateMonitor;
+		};
+		765DE9B1AE9C2E1215E37EA4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 050201735F68C3D91FA33DDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1B4FFC0955EEE5DBB25EB86;
+			remoteInfo = QuizGateShieldConfiguration;
+		};
+		A9A58C19E4B1E99FA4583C5F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 050201735F68C3D91FA33DDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1E405D305610B15EE99D439;
+			remoteInfo = QuizGate;
+		};
+		C57A884A4710ADBA464671D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 050201735F68C3D91FA33DDA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 467181B3A0790B79342E488C;
+			remoteInfo = QuizGateShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		73956BAA52D2CA2F5DE0F091 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				32A317ED47D15D4F8CD330E0 /* QuizGateMonitor.appex in Embed Foundation Extensions */,
+				F0809AE26A61CF8D2A6E2BC7 /* QuizGateShieldConfiguration.appex in Embed Foundation Extensions */,
+				B925026A4F85C05B24D47CE4 /* QuizGateShieldAction.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		A10000000000000000000006 /* QuizGateStub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuizGateStub.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1000000000000000000000A /* QuizGateStubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizGateStubApp.swift; sourceTree = "<group>"; };
-		A1000000000000000000000B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A1000000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		06A3AEE796A8F3D8504AF51E /* QuizGateStubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizGateStubApp.swift; sourceTree = "<group>"; };
+		2CDED46913297A76277387D6 /* QuizGate.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = QuizGate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C4C86A91CD008594143432D /* curricula */ = {isa = PBXFileReference; lastKnownFileType = folder; name = curricula; path = ../../curricula; sourceTree = SOURCE_ROOT; };
+		45E270D124A82A2B2F793FAE /* QuizGateCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = QuizGateCore; path = ../QuizGateCore; sourceTree = SOURCE_ROOT; };
+		4CC165BFADC2C928DB2C1A5C /* QuizGateUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizGateUITests.swift; sourceTree = "<group>"; };
+		573DB848BAF28D62D51D485D /* QuizModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizModel.swift; sourceTree = "<group>"; };
+		60B1AFB0C2935429092CCF98 /* QuizGateShieldConfiguration.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = QuizGateShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		66A234CFFF2840F7E7C3DA3D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		6A1555DFA2FEECF0F8ECEBF0 /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		6CA5B9FF409EE2B04B752EC6 /* ShieldAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldAction.swift; sourceTree = "<group>"; };
+		7A93F9CF72C358CD5646D1F7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		89E2AD0463BCC2B725FB8E59 /* QuizGateUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QuizGateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		935A3A4060BCD45D7DF4301C /* LockProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockProvider.swift; sourceTree = "<group>"; };
+		B591AC2A402FF86569DAE071 /* QuizGateShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = QuizGateShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C54401AF51AEE6F9A779CBFE /* QuizGateMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = QuizGateMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E594C6C9CB450DA67C4B8C67 /* ScreenTimePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimePolicy.swift; sourceTree = "<group>"; };
+		F382A5E5C423D9CC43411192 /* ShieldConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfiguration.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A10000000000000000000005 /* Frameworks */ = {
+		82F272F96DD48639838B0E16 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				223366E18E0BBB1C68810272 /* QuizGateCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A10000000000000000000009 = {
+		16959E17036215B6A25A6DB4 /* QuizGateStub */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000007 /* QuizGateStub */,
-				A10000000000000000000008 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		A10000000000000000000007 /* QuizGateStub */ = {
-			isa = PBXGroup;
-			children = (
-				A1000000000000000000000A /* QuizGateStubApp.swift */,
-				A1000000000000000000000B /* ContentView.swift */,
-				A1000000000000000000000C /* Info.plist */,
+				66A234CFFF2840F7E7C3DA3D /* ContentView.swift */,
+				7A93F9CF72C358CD5646D1F7 /* Info.plist */,
+				935A3A4060BCD45D7DF4301C /* LockProvider.swift */,
+				06A3AEE796A8F3D8504AF51E /* QuizGateStubApp.swift */,
+				573DB848BAF28D62D51D485D /* QuizModel.swift */,
 			);
 			path = QuizGateStub;
 			sourceTree = "<group>";
 		};
-		A10000000000000000000008 /* Products */ = {
+		1FB98E5F95C2EBF557FE3A10 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000006 /* QuizGateStub.app */,
+				2CDED46913297A76277387D6 /* QuizGate.app */,
+				C54401AF51AEE6F9A779CBFE /* QuizGateMonitor.appex */,
+				B591AC2A402FF86569DAE071 /* QuizGateShieldAction.appex */,
+				60B1AFB0C2935429092CCF98 /* QuizGateShieldConfiguration.appex */,
+				89E2AD0463BCC2B725FB8E59 /* QuizGateUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		375AF816D258E06151B202CD /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				45E270D124A82A2B2F793FAE /* QuizGateCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		85FE1892105EA33E7D6FF17C /* ScreenTime */ = {
+			isa = PBXGroup;
+			children = (
+				6A1555DFA2FEECF0F8ECEBF0 /* Monitor.swift */,
+				E594C6C9CB450DA67C4B8C67 /* ScreenTimePolicy.swift */,
+				6CA5B9FF409EE2B04B752EC6 /* ShieldAction.swift */,
+				F382A5E5C423D9CC43411192 /* ShieldConfiguration.swift */,
+			);
+			path = ScreenTime;
+			sourceTree = "<group>";
+		};
+		F5E9FF1F081658A47CF57141 = {
+			isa = PBXGroup;
+			children = (
+				3C4C86A91CD008594143432D /* curricula */,
+				375AF816D258E06151B202CD /* Packages */,
+				16959E17036215B6A25A6DB4 /* QuizGateStub */,
+				85FE1892105EA33E7D6FF17C /* ScreenTime */,
+				FA630F5B49EC456A2B744CC3 /* UITests */,
+				1FB98E5F95C2EBF557FE3A10 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FA630F5B49EC456A2B744CC3 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				4CC165BFADC2C928DB2C1A5C /* QuizGateUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000002 /* QuizGateStub */ = {
+		1CC01FE43584D684F5925B98 /* QuizGateMonitor */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000010 /* Build configuration list for PBXNativeTarget "QuizGateStub" */;
+			buildConfigurationList = B6530684F251CA6F84C45CFA /* Build configuration list for PBXNativeTarget "QuizGateMonitor" */;
 			buildPhases = (
-				A10000000000000000000003 /* Sources */,
-				A10000000000000000000005 /* Frameworks */,
-				A10000000000000000000004 /* Resources */,
+				D2B68F97332E27FDE74980AB /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = QuizGateStub;
-			productName = QuizGateStub;
-			productReference = A10000000000000000000006 /* QuizGateStub.app */;
+			name = QuizGateMonitor;
+			packageProductDependencies = (
+			);
+			productName = QuizGateMonitor;
+			productReference = C54401AF51AEE6F9A779CBFE /* QuizGateMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3EE8E43FB068C40AE88DE008 /* QuizGateUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAD347279AD1DF4EAAA769C2 /* Build configuration list for PBXNativeTarget "QuizGateUITests" */;
+			buildPhases = (
+				48D59E9BFE3A8157B1B0A1A5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8458C4CB47C27635A7EA2223 /* PBXTargetDependency */,
+			);
+			name = QuizGateUITests;
+			packageProductDependencies = (
+			);
+			productName = QuizGateUITests;
+			productReference = 89E2AD0463BCC2B725FB8E59 /* QuizGateUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		467181B3A0790B79342E488C /* QuizGateShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9EFE8674104C3FAA0F319A50 /* Build configuration list for PBXNativeTarget "QuizGateShieldAction" */;
+			buildPhases = (
+				FD81F99A502CF82E0CAA48F8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuizGateShieldAction;
+			packageProductDependencies = (
+			);
+			productName = QuizGateShieldAction;
+			productReference = B591AC2A402FF86569DAE071 /* QuizGateShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B1E405D305610B15EE99D439 /* QuizGate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD2BC071BE44715229A84698 /* Build configuration list for PBXNativeTarget "QuizGate" */;
+			buildPhases = (
+				167DF588714E207AA4878B5C /* Sources */,
+				CA5C8B03DFEC8AE97C630211 /* Resources */,
+				82F272F96DD48639838B0E16 /* Frameworks */,
+				73956BAA52D2CA2F5DE0F091 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				52FAEBF00341262D972B08F0 /* PBXTargetDependency */,
+				F0B96D4F0F18FEE21C7EDABE /* PBXTargetDependency */,
+				33569869E474C4BFE550B18B /* PBXTargetDependency */,
+			);
+			name = QuizGate;
+			packageProductDependencies = (
+				6805D6D9115C1E667F98AA4E /* QuizGateCore */,
+			);
+			productName = QuizGate;
+			productReference = 2CDED46913297A76277387D6 /* QuizGate.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F1B4FFC0955EEE5DBB25EB86 /* QuizGateShieldConfiguration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA52E706FD8B110434A336CB /* Build configuration list for PBXNativeTarget "QuizGateShieldConfiguration" */;
+			buildPhases = (
+				CA6D0BF53714D79A6322025E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuizGateShieldConfiguration;
+			packageProductDependencies = (
+			);
+			productName = QuizGateShieldConfiguration;
+			productReference = 60B1AFB0C2935429092CCF98 /* QuizGateShieldConfiguration.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A10000000000000000000001 /* Project object */ = {
+		050201735F68C3D91FA33DDA /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3EE8E43FB068C40AE88DE008 = {
+						TestTargetID = B1E405D305610B15EE99D439;
+					};
+				};
 			};
-			buildConfigurationList = A1000000000000000000000F /* Build configuration list for PBXProject "QuizGateStub" */;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = B1FBD775BE42F09730D7CD6C /* Build configuration list for PBXProject "QuizGateStub" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = A10000000000000000000009;
-			productRefGroup = A10000000000000000000008 /* Products */;
+			mainGroup = F5E9FF1F081658A47CF57141;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2CEDF4AAF645F81EDEF993C0 /* XCLocalSwiftPackageReference "../QuizGateCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1FB98E5F95C2EBF557FE3A10 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000002 /* QuizGateStub */,
+				B1E405D305610B15EE99D439 /* QuizGate */,
+				1CC01FE43584D684F5925B98 /* QuizGateMonitor */,
+				F1B4FFC0955EEE5DBB25EB86 /* QuizGateShieldConfiguration */,
+				467181B3A0790B79342E488C /* QuizGateShieldAction */,
+				3EE8E43FB068C40AE88DE008 /* QuizGateUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A10000000000000000000004 /* Resources */ = {
+		CA5C8B03DFEC8AE97C630211 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A3C3CF5A1DDCCC2687383246 /* curricula in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A10000000000000000000003 /* Sources */ = {
+		167DF588714E207AA4878B5C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1000000000000000000000E /* ContentView.swift in Sources */,
-				A1000000000000000000000D /* QuizGateStubApp.swift in Sources */,
+				5AF4295370E8C5E3A96488C4 /* ContentView.swift in Sources */,
+				121527D00AB35BD00EBE16E4 /* LockProvider.swift in Sources */,
+				4CEC93EC115E06785D6E7228 /* QuizGateStubApp.swift in Sources */,
+				B2065C710AF892B6EE1CB1D2 /* QuizModel.swift in Sources */,
+				0A65AE6D2B3B55923C98AF98 /* ScreenTimePolicy.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		48D59E9BFE3A8157B1B0A1A5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C540356B8031E9959788AF7C /* QuizGateUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA6D0BF53714D79A6322025E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6382E46D0AE2FF57FAB1857B /* ShieldConfiguration.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2B68F97332E27FDE74980AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44BFADAF6180F183A911DFA2 /* Monitor.swift in Sources */,
+				1BA96D672B9B79254B9C1D27 /* ScreenTimePolicy.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD81F99A502CF82E0CAA48F8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A669C1F0410CFF7924D7C8E /* ShieldAction.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		33569869E474C4BFE550B18B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 467181B3A0790B79342E488C /* QuizGateShieldAction */;
+			targetProxy = C57A884A4710ADBA464671D8 /* PBXContainerItemProxy */;
+		};
+		52FAEBF00341262D972B08F0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CC01FE43584D684F5925B98 /* QuizGateMonitor */;
+			targetProxy = 37099704B874BCCDCAA70296 /* PBXContainerItemProxy */;
+		};
+		8458C4CB47C27635A7EA2223 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1E405D305610B15EE99D439 /* QuizGate */;
+			targetProxy = A9A58C19E4B1E99FA4583C5F /* PBXContainerItemProxy */;
+		};
+		F0B96D4F0F18FEE21C7EDABE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1B4FFC0955EEE5DBB25EB86 /* QuizGateShieldConfiguration */;
+			targetProxy = 765DE9B1AE9C2E1215E37EA4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
-		A10000000000000000000011 /* Debug */ = {
+		1F346C56CC22223A555E73D0 /* ScreenTime */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = QuizGate;
+			};
+			name = ScreenTime;
+		};
+		22C1480CAE7C58BC12847393 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = QuizGate;
+			};
+			name = Release;
+		};
+		2EE9619D0F527852E3E6EE7B /* ScreenTime */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ScreenTime/ScreenTime.entitlements;
+				INFOPLIST_FILE = "ScreenTime/Monitor-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.monitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ScreenTime;
+		};
+		34871048F8373E4ED6923E4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = QuizGateStub/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = QuizGate;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate;
+				QUIZGATE_SCREEN_TIME_ENABLED = NO;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		37993F23878BD32441D2378A /* ScreenTime */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ScreenTime/ScreenTime.entitlements;
+				INFOPLIST_FILE = "ScreenTime/ShieldAction-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldaction;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ScreenTime;
+		};
+		519CB13D6D99865CF294D91E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/Monitor-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.monitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		641F14E13504EFD0808F1A2F /* ScreenTime */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ScreenTime/ScreenTime.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = QuizGateStub/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = QuizGate;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate;
+				QUIZGATE_SCREEN_TIME_ENABLED = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ScreenTime;
+		};
+		8799A6C2D63887F4E6F5E0E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/ShieldAction-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldaction;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		88DEF6AEF5863733E1EE9102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/Monitor-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.monitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		932675F8B97D6E398EC5074D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
 				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_DYNAMIC_NO_PIC = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9902E6771A116FA79077FDA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/ShieldConfiguration-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldconfiguration;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B8AA5E94C3EFD807DB56653B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/ShieldConfiguration-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldconfiguration;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B8D2AD3100ECB884CB140861 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = QuizGateStub/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = QuizGate;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate;
+				QUIZGATE_SCREEN_TIME_ENABLED = NO;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CF6C3D0F4D5BF6F41F04960C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		A10000000000000000000012 /* Release */ = {
+		D3AA9595BDA89D2744A47FCD /* ScreenTime */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Release;
+			name = ScreenTime;
 		};
-		A10000000000000000000013 /* Debug */ = {
+		D72C1330F41D91C7332A58FE /* ScreenTime */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = QuizGateStub/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = ScreenTime/ScreenTime.entitlements;
+				INFOPLIST_FILE = "ScreenTime/ShieldConfiguration-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.stub;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldconfiguration;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = ScreenTime;
+		};
+		EFD9807AC59DC78D1361E8F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "ScreenTime/ShieldAction-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.shieldaction;
+				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		A10000000000000000000014 /* Release */ = {
+		FC61F3A84D4D19584CFB3284 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = QuizGateStub/Info.plist;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.stub;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = net.clevertree.quizgate.uitests;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = QuizGate;
 			};
-			name = Release;
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1000000000000000000000F /* Build configuration list for PBXProject "QuizGateStub" */ = {
+		9EFE8674104C3FAA0F319A50 /* Build configuration list for PBXNativeTarget "QuizGateShieldAction" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A10000000000000000000011 /* Debug */,
-				A10000000000000000000012 /* Release */,
+				EFD9807AC59DC78D1361E8F3 /* Debug */,
+				8799A6C2D63887F4E6F5E0E9 /* Release */,
+				37993F23878BD32441D2378A /* ScreenTime */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		A10000000000000000000010 /* Build configuration list for PBXNativeTarget "QuizGateStub" */ = {
+		B1FBD775BE42F09730D7CD6C /* Build configuration list for PBXProject "QuizGateStub" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A10000000000000000000013 /* Debug */,
-				A10000000000000000000014 /* Release */,
+				CF6C3D0F4D5BF6F41F04960C /* Debug */,
+				932675F8B97D6E398EC5074D /* Release */,
+				D3AA9595BDA89D2744A47FCD /* ScreenTime */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
+		};
+		B6530684F251CA6F84C45CFA /* Build configuration list for PBXNativeTarget "QuizGateMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				519CB13D6D99865CF294D91E /* Debug */,
+				88DEF6AEF5863733E1EE9102 /* Release */,
+				2EE9619D0F527852E3E6EE7B /* ScreenTime */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CA52E706FD8B110434A336CB /* Build configuration list for PBXNativeTarget "QuizGateShieldConfiguration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8AA5E94C3EFD807DB56653B /* Debug */,
+				9902E6771A116FA79077FDA6 /* Release */,
+				D72C1330F41D91C7332A58FE /* ScreenTime */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DAD347279AD1DF4EAAA769C2 /* Build configuration list for PBXNativeTarget "QuizGateUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC61F3A84D4D19584CFB3284 /* Debug */,
+				22C1480CAE7C58BC12847393 /* Release */,
+				1F346C56CC22223A555E73D0 /* ScreenTime */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD2BC071BE44715229A84698 /* Build configuration list for PBXNativeTarget "QuizGate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34871048F8373E4ED6923E4F /* Debug */,
+				B8D2AD3100ECB884CB140861 /* Release */,
+				641F14E13504EFD0808F1A2F /* ScreenTime */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2CEDF4AAF645F81EDEF993C0 /* XCLocalSwiftPackageReference "../QuizGateCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../QuizGateCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6805D6D9115C1E667F98AA4E /* QuizGateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QuizGateCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = A10000000000000000000001 /* Project object */;
+	rootObject = 050201735F68C3D91FA33DDA /* Project object */;
 }
