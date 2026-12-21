@@ -606,7 +606,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "1, 2, 3, _",
+      "symbolic": "0, 1, 2, 3, _",
       "promptMedia": null,
       "choices": [
         "4",
@@ -629,7 +629,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "4, 5, 6, _",
+      "symbolic": "3, 4, 5, 6, _",
       "promptMedia": null,
       "choices": [
         "7",
@@ -652,7 +652,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "6, 7, 8, _",
+      "symbolic": "5, 6, 7, 8, _",
       "promptMedia": null,
       "choices": [
         "9",
@@ -795,15 +795,15 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "A, B, C, _",
+      "symbolic": "A, B, C, D, _",
       "promptMedia": null,
       "choices": [
-        "D",
-        "C",
         "E",
-        "B"
+        "D",
+        "F",
+        "C"
       ],
-      "correct": "D",
+      "correct": "E",
       "formats": [
         "choice"
       ],
@@ -818,15 +818,15 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "C, D, E, _",
+      "symbolic": "F, G, H, _",
       "promptMedia": null,
       "choices": [
+        "I",
         "F",
-        "E",
         "G",
-        "D"
+        "H"
       ],
-      "correct": "F",
+      "correct": "I",
       "formats": [
         "choice"
       ],
@@ -890,8 +890,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "2, 2, 3, 3, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "2, 2, 3, 3, 2, 2, 3, 3, _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -915,8 +915,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "3, 3, 4, 4, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "3, 3, 4, 4, 3, 3, 4, 4, _",
       "promptMedia": null,
       "choices": [
         "3",
@@ -1284,8 +1284,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "2, 2, 3, 3, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "2, 2, 3, 3, 2, 2, 3, 3, _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -1308,8 +1308,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "3, 3, 4, 4, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "3, 3, 4, 4, 3, 3, 4, 4, _",
       "promptMedia": null,
       "choices": [
         "3",

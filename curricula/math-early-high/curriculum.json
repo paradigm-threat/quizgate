@@ -95,7 +95,7 @@
         "exponents"
       ],
       "type": "world",
-      "spoken": "What is 2 cubed times 2 squared?",
+      "spoken": "Which power of two is equal to two cubed times two squared?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [

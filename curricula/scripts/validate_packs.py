@@ -4,11 +4,23 @@ from __future__ import annotations
 
 import hashlib
 import json
+import operator
+import re
 import sys
 import unicodedata
+from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BINARY_EQUATION = re.compile(r"(\d+)\s*([+−×÷-])\s*(\d+)\s*=\s*_")
+OPERATORS = {
+    "+": operator.add, "-": operator.sub, "−": operator.sub,
+    "×": operator.mul, "÷": operator.truediv,
+}
+
+
+def normalized(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 
 def validate_pack(pack_dir: Path) -> None:
@@ -29,6 +41,7 @@ def validate_pack(pack_dir: Path) -> None:
     if not items:
         raise SystemExit(f"{pack_dir.name}: empty items")
     ids = set()
+    stimuli = {}
     for item in items:
         iid = item.get("id")
         if not iid:
@@ -44,7 +57,7 @@ def validate_pack(pack_dir: Path) -> None:
                 raise SystemExit(f"{pack_dir.name}: {iid} need 2–4 choices")
         elif len(choices) not in (3, 4):
             raise SystemExit(f"{pack_dir.name}: {iid} need 3 or 4 choices")
-        labels = [" ".join(unicodedata.normalize("NFKC", choice).casefold().split()) for choice in choices]
+        labels = [normalized(choice) for choice in choices]
         if not all(labels) or len(set(labels)) != len(labels):
             raise SystemExit(f"{pack_id}: {iid} blank or duplicate choice labels")
         if typ == "picture" and not (item.get("promptMedia") or item.get("choiceMedia")):
@@ -64,6 +77,31 @@ def validate_pack(pack_dir: Path) -> None:
         prompt = item.get("promptMedia")
         if prompt:
             _check_media_ref(pack_dir, iid, prompt)
+        display = item.get("symbolic") or ""
+        stimulus = (normalized(item["spoken"]), normalized(display), prompt,
+                    tuple(sorted(zip(labels, media or [""] * len(labels)))))
+        answer = normalized(item["correct"])
+        previous = stimuli.get(stimulus)
+        if previous and previous[1] != answer:
+            raise SystemExit(f"{pack_id}: {iid} and {previous[0]} show identical prompts and choices with different keys")
+        stimuli[stimulus] = (iid, answer)
+        if "pattern_pairs" in item.get("skills", []):
+            cycle = [part.strip() for part in display.removesuffix(", _").split(",")]
+            half = len(cycle) // 2
+            if len(cycle) != 8 or cycle[:half] != cycle[half:] or cycle[0] != item["correct"]:
+                raise SystemExit(f"{pack_id}: {iid} must show both repeats of the pair pattern and key its next term")
+
+        equation = BINARY_EQUATION.fullmatch(display)
+        if equation:
+            left, op, right = equation.groups()
+            try:
+                result = OPERATORS[op](Fraction(left), Fraction(right))
+                matches = result == Fraction(item["correct"])
+            except (ValueError, ZeroDivisionError):
+                matches = False
+            if not matches:
+                raise SystemExit(f"{pack_id}: {iid} answer does not solve {display}")
+
     expected_media = manifest.get("mediaSha256") or ""
     if expected_media:
         actual_media = _media_sha(pack_dir)

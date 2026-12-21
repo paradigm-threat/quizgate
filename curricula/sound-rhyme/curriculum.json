@@ -24,7 +24,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the B sound?",
+      "spoken": "Which picture name starts with the same sound as bear?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -52,7 +52,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the D sound?",
+      "spoken": "Which picture name starts with the same sound as duck?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -80,7 +80,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the C sound?",
+      "spoken": "Which picture name starts with the same sound as cup?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -108,7 +108,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the F sound?",
+      "spoken": "Which picture name starts with the same sound as fan?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -136,7 +136,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the A sound?",
+      "spoken": "Which picture name starts with the same sound as ant?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -164,7 +164,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the H sound?",
+      "spoken": "Which picture name starts with the same sound as hand?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -186,26 +186,26 @@
       "template": "letter_sound"
     },
     {
-      "id": "sound-rhyme.start.o",
+      "id": "sound-rhyme.start.bird",
       "tier": "T",
       "skills": [
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the O sound?",
+      "spoken": "Which picture name starts with the same sound as bed?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
         "fish",
-        "ball",
-        "orange"
+        "cat",
+        "bird"
       ],
       "choiceMedia": [
         "media:fish.webp",
-        "media:ball.webp",
-        "media:orange.webp"
+        "media:cat.webp",
+        "media:bird.webp"
       ],
-      "correct": "orange",
+      "correct": "bird",
       "formats": [
         "choice"
       ],
@@ -220,7 +220,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the S sound?",
+      "spoken": "Which picture name starts with the same sound as sun?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -248,7 +248,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the T sound?",
+      "spoken": "Which picture name starts with the same sound as tap?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -276,7 +276,7 @@
         "initial-sound"
       ],
       "type": "picture",
-      "spoken": "Which picture starts with the M sound?",
+      "spoken": "Which picture name starts with the same sound as map?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -303,14 +303,19 @@
       "skills": [
         "rhyme"
       ],
-      "type": "read",
-      "spoken": "Which word rhymes with cat?",
+      "type": "picture",
+      "spoken": "Which picture name rhymes with cat?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
         "dog",
-        "cup",
+        "ball",
         "hat"
+      ],
+      "choiceMedia": [
+        "media:dog.webp",
+        "media:ball.webp",
+        "media:hat.webp"
       ],
       "correct": "hat",
       "formats": [
@@ -321,21 +326,26 @@
       "template": "rhyme"
     },
     {
-      "id": "sound-rhyme.rhyme.dog",
+      "id": "sound-rhyme.rhyme.noon",
       "tier": "T",
       "skills": [
         "rhyme"
       ],
-      "type": "read",
-      "spoken": "Which word rhymes with dog?",
+      "type": "picture",
+      "spoken": "Which picture name rhymes with noon?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
         "sun",
-        "frog",
+        "moon",
         "cat"
       ],
-      "correct": "frog",
+      "choiceMedia": [
+        "media:sun.webp",
+        "media:moon.webp",
+        "media:cat.webp"
+      ],
+      "correct": "moon",
       "formats": [
         "choice"
       ],
@@ -344,21 +354,26 @@
       "template": "rhyme"
     },
     {
-      "id": "sound-rhyme.rhyme.sun",
+      "id": "sound-rhyme.rhyme.bun",
       "tier": "T",
       "skills": [
         "rhyme"
       ],
-      "type": "read",
-      "spoken": "Which word rhymes with sun?",
+      "type": "picture",
+      "spoken": "Which picture name rhymes with bun?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
-        "run",
+        "sun",
         "fish",
-        "map"
+        "tree"
       ],
-      "correct": "run",
+      "choiceMedia": [
+        "media:sun.webp",
+        "media:fish.webp",
+        "media:tree.webp"
+      ],
+      "correct": "sun",
       "formats": [
         "choice"
       ],
@@ -372,14 +387,19 @@
       "skills": [
         "rhyme"
       ],
-      "type": "read",
-      "spoken": "Which word rhymes with bee?",
+      "type": "picture",
+      "spoken": "Which picture name rhymes with bee?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
         "dog",
         "ball",
         "tree"
+      ],
+      "choiceMedia": [
+        "media:dog.webp",
+        "media:ball.webp",
+        "media:tree.webp"
       ],
       "correct": "tree",
       "formats": [
@@ -390,21 +410,26 @@
       "template": "rhyme"
     },
     {
-      "id": "sound-rhyme.rhyme.cake",
+      "id": "sound-rhyme.rhyme.wall",
       "tier": "T",
       "skills": [
         "rhyme"
       ],
-      "type": "read",
-      "spoken": "Which word rhymes with cake?",
+      "type": "picture",
+      "spoken": "Which picture name rhymes with wall?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
         "sun",
-        "lake",
+        "ball",
         "hat"
       ],
-      "correct": "lake",
+      "choiceMedia": [
+        "media:sun.webp",
+        "media:ball.webp",
+        "media:hat.webp"
+      ],
+      "correct": "ball",
       "formats": [
         "choice"
       ],
@@ -419,7 +444,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with A?",
+      "spoken": "Which lowercase letter matches A?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -442,7 +467,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with B?",
+      "spoken": "Which lowercase letter matches B?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -465,7 +490,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with M?",
+      "spoken": "Which lowercase letter matches M?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -488,7 +513,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with S?",
+      "spoken": "Which lowercase letter matches S?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -511,7 +536,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with G?",
+      "spoken": "Which lowercase letter matches G?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -534,7 +559,7 @@
         "letter-case"
       ],
       "type": "read",
-      "spoken": "Which small letter goes with T?",
+      "spoken": "Which lowercase letter matches T?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [

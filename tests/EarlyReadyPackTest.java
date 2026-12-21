@@ -8,6 +8,8 @@ import net.clevertree.quizgate.core.RenderFormat;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.HashSet;
 
 public class EarlyReadyPackTest {
     public static void main(String[] args) throws Exception {
@@ -35,6 +37,19 @@ public class EarlyReadyPackTest {
         }
         Assert.isTrue(sawWorld, "world items");
         Assert.isTrue(sawRead, "gated read items in catalog");
+
+        for (Question item : pack.catalog.all()) {
+            if (item.id.startsWith("er.t.ml.") || item.id.startsWith("er.t.ml2.")) {
+                String[] pair = item.symbolic.split(" or ");
+                Assert.eq(2, pair.length, "show the two numbers named in the comparison");
+                Assert.eq(new HashSet<>(Arrays.asList(pair)), new HashSet<>(item.choices),
+                        "offer only shown numbers id=" + item.id);
+                int a = Integer.parseInt(pair[0]);
+                int b = Integer.parseInt(pair[1]);
+                int answer = item.id.contains(".more") ? Math.max(a, b) : Math.min(a, b);
+                Assert.eq(Integer.toString(answer), item.correct, "unique comparison key id=" + item.id);
+            }
+        }
 
         LocalProfile empty = new LocalProfile("", "");
         Catalog gated = empty.materialize(l0);

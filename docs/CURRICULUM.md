@@ -62,11 +62,11 @@ User stats are never stored under `curricula/` or `site/` (the old `site/curricu
 
 **Goal:** cover obvious, generally taught modern school topics through age 18 so regular practice can help a learner stay competitive with public school and work toward standardized-test readiness. Packs are short recall checks. Teaching bulk content is out of scope. Current packs, including the original four, are **testing · preliminary AI-generated templates**.
 
-**first-touch v1** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match-same, colors, shapes, animals, count 1–3, big/little. Choice-only; no pad.
+**First Touch v5** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match pictures, find a named color, shape, or animal, identify groups of one to three dots, and match two groups with the same count. Picture choices only.
 
-**early-ready v1** (ages 3–5): `type: "world"` / `read`, text-safe MC — count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local profile reads. Choice-only; no pad.
+**Early Ready v4** (ages 3–5): `type: "world"` / `read`, text-safe MC — count up to four, compare two displayed numbers, choose opposites, answer yes/no, and identify a numeral; optional local profile reads. Choice-only; no pad.
 
-**first-access v4** (ages 5–8, pre-math): `type: "access"` sequences (~75% numbers / ~25% letters) plus optional `type: "read"` self/place asks. Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+**First Access v9** (ages 5–8, pre-math): `type: "access"` sequences (~75% numbers / ~25% letters) plus optional `type: "read"` self/place asks. Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
 
 **Local-only student profile** (Parents → Learning): `learner_name` and `home_place` (free-text “I live in …”, e.g. Savannah) live in app prefs only — **never** tip / Bunny / Intake. Curriculum items may set `"requires": ["learner_name", …]` and use `{learner_name}` / `{home_place}` tokens. Unset required fields → those asks are **dropped** from the pick pool. Choice *values* keep unresolved tokens so day-batch `choice` cannot leak the typed name/place; UI labels show the resolved text. Distractors for place asks are hardcoded (cities + funny places) in the item.
 

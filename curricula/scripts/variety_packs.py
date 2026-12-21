@@ -437,9 +437,11 @@ def pack_visual_count():
     ]
     for i, (how, obj, ns, ans) in enumerate(cmp):
         plural = WORD[obj][1]
+        comparison = {"more": "most", "fewer": "fewest"}[how] if len(ns) > 2 else how
         lab = [f"{n} {WORD[obj][0 if n == 1 else 1]}" for n in ns]
         items.append(mk(P, f"cmp.{how}.{obj}{i}", "more-fewer", "picture",
-                        f"Which group has {how} {plural}?", lab,
+                        f"Which group has the {comparison} {plural}?" if len(ns) > 2
+                        else f"Which group has {comparison} {plural}?", lab,
                         f"{ans} {WORD[obj][0 if ans == 1 else 1]}", level=1,
                         media=[f"count-{obj}-{n}" for n in ns], template="more_less"))
     for obj, n, asked in [("apple", 3, 3), ("star", 4, 5), ("ball", 2, 2), ("fish", 5, 4)]:
@@ -578,30 +580,34 @@ def pack_size_space():
 def pack_sound_rhyme():
     P = "sound-rhyme"
     items = []
-    starts = [("b", "ball", ["dog", "cat"]), ("d", "dog", ["apple", "fish"]),
-              ("c", "cat", ["ball", "star"]), ("f", "fish", ["hat", "dog"]),
-              ("a", "apple", ["dog", "tree"]), ("h", "hat", ["cat", "orange"]),
-              ("o", "orange", ["fish", "ball"]), ("s", "star", ["apple", "hat"]),
-              ("t", "tree", ["cat", "ball"]), ("m", "moon", ["dog", "apple"])]
-    for i, (letter, ans, others) in enumerate(starts):
+    starts = [
+        ("b", "bear", "ball", ["dog", "cat"]), ("d", "duck", "dog", ["apple", "fish"]),
+        ("c", "cup", "cat", ["ball", "star"]), ("f", "fan", "fish", ["hat", "dog"]),
+        ("a", "ant", "apple", ["dog", "tree"]), ("h", "hand", "hat", ["cat", "orange"]),
+        ("bird", "bed", "bird", ["fish", "cat"]), ("s", "sun", "star", ["apple", "hat"]),
+        ("t", "tap", "tree", ["cat", "ball"]), ("m", "map", "moon", ["dog", "apple"]),
+    ]
+    for i, (slug, example, ans, others) in enumerate(starts):
         opts = rot(others + [ans], i)
-        items.append(mk(P, f"start.{letter}", "initial-sound", "picture",
-                        f"Which picture starts with the {letter.upper()} sound?",
+        items.append(mk(P, f"start.{slug}", "initial-sound", "picture",
+                        f"Which picture name starts with the same sound as {example}?",
                         opts, ans, level=0 if i < 6 else 1,
                         media=opts, template="letter_sound"))
-    rhymes = [("cat", "hat", ["dog", "cup"]), ("dog", "frog", ["cat", "sun"]),
-              ("sun", "run", ["fish", "map"]), ("bee", "tree", ["dog", "ball"]),
-              ("cake", "lake", ["hat", "sun"])]
+    rhymes = [
+        ("cat", "hat", ["dog", "ball"]), ("noon", "moon", ["cat", "sun"]),
+        ("bun", "sun", ["fish", "tree"]), ("bee", "tree", ["dog", "ball"]),
+        ("wall", "ball", ["hat", "sun"]),
+    ]
     for i, (w, ans, others) in enumerate(rhymes):
         opts = rot(others + [ans], i)
-        items.append(mk(P, f"rhyme.{w}", "rhyme", "read", f"Which word rhymes with {w}?",
-                        opts, ans, level=1, template="rhyme"))
+        items.append(mk(P, f"rhyme.{w}", "rhyme", "picture", f"Which picture name rhymes with {w}?",
+                        opts, ans, level=1, media=opts, template="rhyme"))
     for i, (up, ans, others) in enumerate([("A", "a", ["e", "o"]), ("B", "b", ["d", "p"]),
                                            ("M", "m", ["n", "w"]), ("S", "s", ["z", "c"]),
                                            ("G", "g", ["q", "y"]), ("T", "t", ["f", "l"])]):
         opts = rot(others + [ans], i)
         items.append(mk(P, f"case.{up.lower()}", "letter-case", "read",
-                        f"Which small letter goes with {up}?", opts, ans, level=1,
+                        f"Which lowercase letter matches {up}?", opts, ans, level=1,
                         template="letter_case"))
     return items
 

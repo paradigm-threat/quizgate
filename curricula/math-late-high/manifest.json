@@ -7,11 +7,11 @@
   "next": null,
   "prev": "math-early-high",
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "bundled": false,
   "status": "testing",
   "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Math: Late high school.",
-  "contentSha256": "cab178014b5df03590fdb0c3912830a860bd5b259dacbbf6d43a436484e216be",
-  "sizeBytes": 4355
+  "contentSha256": "c590ce3b2e9bb319460df586649ada5c997744c74f220e855e146049faa1f0ac",
+  "sizeBytes": 8529
 }

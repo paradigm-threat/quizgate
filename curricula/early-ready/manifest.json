@@ -7,11 +7,11 @@
   "next": "first-access",
   "prev": "first-touch",
   "locale": "en",
-  "version": 3,
+  "version": 4,
   "minAppVersion": 1,
-  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135 text-safe readiness before first-access: count 1\u20133, opposites, silly yes/no, more/less, find-the-numeral, optional local name/place reads. Choice-only (no pad). Colors/shapes/match/animals wait for picture UI (first-touch).",
-  "contentSha256": "7fde163806cc280e0bd19d06887b58a2882c77692dd4b6bd40a86bf8178815be",
-  "sizeBytes": 18781,
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135 text-safe readiness before first-access: count 1\u20134, opposites, silly yes/no, more/less, find-the-numeral, optional local name/place reads. Choice-only (no pad). Colors/shapes/match/animals wait for picture UI (first-touch).",
+  "contentSha256": "9a12c6fe885f567bf9842f44b6ea06b4cdd8c6b9f06e7323302cebb972d2ec83",
+  "sizeBytes": 18741,
   "status": "testing",
   "bundled": true
 }

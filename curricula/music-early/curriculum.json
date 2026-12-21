@@ -179,15 +179,15 @@
         "rhythm-pattern"
       ],
       "type": "world",
-      "spoken": "The repeating rhythm is clap, clap, pause. What comes after the pause?",
+      "spoken": "Listen to the repeating rhythm: clap, clap, pause. What is the very next action?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
-        "two claps",
-        "two pauses",
-        "one clap and a pause"
+        "clap once",
+        "pause again",
+        "tap your foot"
       ],
-      "correct": "two claps",
+      "correct": "clap once",
       "formats": [
         "choice"
       ],

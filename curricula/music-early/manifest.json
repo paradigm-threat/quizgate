@@ -7,11 +7,11 @@
   "next": "music-upper",
   "prev": null,
   "locale": "en",
-  "version": 1,
+  "version": 2,
   "minAppVersion": 1,
   "bundled": false,
   "status": "testing",
   "description": "Testing \u00b7 preliminary AI-generated template. Short music questions for ages 5\u20138 about keeping a beat, singing, listening, and more.",
-  "contentSha256": "ceb298c262846ea5e04884c2c1bd908c70c21ce0c4de29674f05b150adf1cf33",
-  "sizeBytes": 4251
+  "contentSha256": "c21c9cae1aa8121296095b574c897501c5d3dd3c5c6e5e4e68ff9d099f094dc0",
+  "sizeBytes": 4255
 }

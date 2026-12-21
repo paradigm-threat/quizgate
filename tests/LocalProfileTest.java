@@ -48,6 +48,13 @@ public class LocalProfileTest {
         Assert.eq("Phoenix", mLive.displayLabel(1), "city distractor");
         Assert.eq("On the Moon", mLive.displayLabel(2), "funny place");
 
+        Question localMatch = new LocalProfile("Alena", "  PHOENIX  ").materialize(live);
+        Assert.eq(3, localMatch.choices.size(), "remove the distractor matching the local place");
+        Assert.eq("PHOENIX", localMatch.displayLabel(0), "keep the local answer label");
+        Assert.eq("{home_place}", localMatch.correct, "keep the original answer token");
+        Assert.isTrue(!localMatch.choices.contains("Phoenix"), "drop the duplicate literal value");
+        Assert.eq("On the Moon", localMatch.displayLabel(1), "remaining labels stay aligned");
+
         Catalog cat = new Catalog(Arrays.asList(name, live, access));
         Catalog gated = empty.materialize(cat);
         Assert.eq(1, gated.size(), "empty profile keeps only access");

@@ -70,12 +70,15 @@ def convert(source: Path, destination: Path):
 
 def main():
     items = json.loads((PACK / "curriculum.json").read_text())["items"]
-    assets = {
-        ref.removeprefix("drawable:")
+    references = {
+        ref
         for item in items
         for ref in [item.get("promptMedia"), *item.get("choiceMedia", [])]
-        if ref and ref.removeprefix("drawable:").startswith("ft_")
+        if ref
     }
+    names = {ref.removeprefix("media:").removeprefix("drawable:").removesuffix(".png")
+             for ref in references}
+    assets = {name for name in names if name.startswith("ft_")}
     out = PACK / "media"
     out.mkdir(exist_ok=True)
     for name in sorted(assets):

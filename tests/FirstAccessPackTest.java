@@ -53,6 +53,12 @@ public class FirstAccessPackTest {
             if ("access".equals(q.type)) {
                 Assert.isTrue(!looksReverseStem(q.symbolic),
                         "L1 must not include reverse stem id=" + q.id + " " + q.symbolic);
+                if (l0.byId(q.id) == null) {
+                    for (Question intro : l0.all()) {
+                        Assert.isTrue(!q.symbolic.equals(intro.symbolic),
+                                "L1 adds a new sequence rather than an L0 repeat id=" + q.id);
+                    }
+                }
             }
         }
         Assert.isTrue(sawAccess, "access items");

@@ -300,7 +300,7 @@
         "more-fewer"
       ],
       "type": "picture",
-      "spoken": "Which group has more stars?",
+      "spoken": "Which group has the most stars?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -328,7 +328,7 @@
         "more-fewer"
       ],
       "type": "picture",
-      "spoken": "Which group has more apples?",
+      "spoken": "Which group has the most apples?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -382,7 +382,7 @@
         "more-fewer"
       ],
       "type": "picture",
-      "spoken": "Which group has fewer fish?",
+      "spoken": "Which group has the fewest fish?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -410,7 +410,7 @@
         "more-fewer"
       ],
       "type": "picture",
-      "spoken": "Which group has fewer apples?",
+      "spoken": "Which group has the fewest apples?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [

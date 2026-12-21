@@ -18,29 +18,6 @@
   "status": "testing",
   "items": [
     {
-      "id": "math-late-high.quadratics",
-      "tier": "T",
-      "skills": [
-        "quadratics"
-      ],
-      "type": "world",
-      "spoken": "Which pair gives both solutions of x squared minus five x plus six equals zero?",
-      "symbolic": "",
-      "promptMedia": null,
-      "choices": [
-        "\u22122 and \u22123",
-        "2 and 3",
-        "1 and 6",
-        "\u22121 and \u22126"
-      ],
-      "correct": "2 and 3",
-      "formats": [
-        "choice"
-      ],
-      "weight": 1,
-      "level": 2
-    },
-    {
       "id": "math-late-high.trig-ratios",
       "tier": "T",
       "skills": [
@@ -87,27 +64,50 @@
       "level": 0
     },
     {
-      "id": "math-late-high.exp-growth",
+      "id": "math-late-high.trig-ratios.cosine",
       "tier": "T",
       "skills": [
-        "exp-growth"
+        "trig-ratios"
       ],
       "type": "world",
-      "spoken": "A population grows by twenty percent each year. What is the yearly multiplier?",
+      "spoken": "In a right triangle, an angle has an adjacent leg of four and a hypotenuse of five. What is its cosine?",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
-        "1.2",
-        "0.2",
-        "0.8",
-        "2"
+        "4/5",
+        "3/5",
+        "5/4",
+        "3/4"
       ],
-      "correct": "1.2",
+      "correct": "4/5",
       "formats": [
         "choice"
       ],
       "weight": 1,
-      "level": 2
+      "level": 0
+    },
+    {
+      "id": "math-late-high.probability.marbles",
+      "tier": "T",
+      "skills": [
+        "probability"
+      ],
+      "type": "world",
+      "spoken": "A bag has three red and two blue marbles. If you draw one at random, what is the chance it is blue?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3/5",
+        "2/5",
+        "2/3",
+        "1/5"
+      ],
+      "correct": "2/5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
     },
     {
       "id": "math-late-high.sequences",
@@ -133,29 +133,6 @@
       "level": 1
     },
     {
-      "id": "math-late-high.log-intro",
-      "tier": "T",
-      "skills": [
-        "log-intro"
-      ],
-      "type": "world",
-      "spoken": "What is the base-two logarithm of thirty-two?",
-      "symbolic": "",
-      "promptMedia": null,
-      "choices": [
-        "4",
-        "8",
-        "5",
-        "16"
-      ],
-      "correct": "5",
-      "formats": [
-        "choice"
-      ],
-      "weight": 1,
-      "level": 3
-    },
-    {
       "id": "math-late-high.circles",
       "tier": "T",
       "skills": [
@@ -179,6 +156,167 @@
       "level": 1
     },
     {
+      "id": "math-late-high.sequences.fourth-term",
+      "tier": "T",
+      "skills": [
+        "sequences"
+      ],
+      "type": "world",
+      "spoken": "An arithmetic sequence starts at seven and decreases by three at each step. What is its fourth term?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u22125",
+        "1",
+        "\u22122",
+        "4"
+      ],
+      "correct": "\u22122",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-late-high.circles.circumference",
+      "tier": "T",
+      "skills": [
+        "circles"
+      ],
+      "type": "world",
+      "spoken": "A circle has a diameter of ten units. What is its circumference in units?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5\u03c0",
+        "20\u03c0",
+        "25\u03c0",
+        "10\u03c0"
+      ],
+      "correct": "10\u03c0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-late-high.quadratics",
+      "tier": "T",
+      "skills": [
+        "quadratics"
+      ],
+      "type": "world",
+      "spoken": "Which pair gives both solutions of x squared minus five x plus six equals zero?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "\u22122 and \u22123",
+        "2 and 3",
+        "1 and 6",
+        "\u22121 and \u22126"
+      ],
+      "correct": "2 and 3",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.exp-growth",
+      "tier": "T",
+      "skills": [
+        "exp-growth"
+      ],
+      "type": "world",
+      "spoken": "A population grows by twenty percent each year. What is the yearly multiplier?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1.2",
+        "0.2",
+        "0.8",
+        "2"
+      ],
+      "correct": "1.2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.quadratics.from-roots",
+      "tier": "T",
+      "skills": [
+        "quadratics"
+      ],
+      "type": "world",
+      "spoken": "Which equation has solutions negative two and positive three?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "(x + 2)(x \u2212 3) = 0",
+        "(x \u2212 2)(x + 3) = 0",
+        "(x + 2)(x + 3) = 0",
+        "(x \u2212 2)(x \u2212 3) = 0"
+      ],
+      "correct": "(x + 2)(x \u2212 3) = 0",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.exp-growth.two-years",
+      "tier": "T",
+      "skills": [
+        "exp-growth"
+      ],
+      "type": "world",
+      "spoken": "A quantity starts at one hundred and grows by ten percent each year. What is it after two years?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "120",
+        "121",
+        "110",
+        "102"
+      ],
+      "correct": "121",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-late-high.log-intro",
+      "tier": "T",
+      "skills": [
+        "log-intro"
+      ],
+      "type": "world",
+      "spoken": "What is the base-two logarithm of thirty-two?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "8",
+        "5",
+        "16"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
       "id": "math-late-high.stats-spread",
       "tier": "T",
       "skills": [
@@ -195,6 +333,52 @@
         "3, 5, 7"
       ],
       "correct": "5, 5, 5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-late-high.log-intro.inverse",
+      "tier": "T",
+      "skills": [
+        "log-intro"
+      ],
+      "type": "world",
+      "spoken": "The base-three logarithm of x is four. What is x?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "12",
+        "64",
+        "81",
+        "27"
+      ],
+      "correct": "81",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-late-high.stats-spread.shift",
+      "tier": "T",
+      "skills": [
+        "stats-spread"
+      ],
+      "type": "world",
+      "spoken": "Each value in a data set increases by five. What happens to the standard deviation?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It increases by five",
+        "It decreases by five",
+        "It doubles",
+        "It stays the same"
+      ],
+      "correct": "It stays the same",
       "formats": [
         "choice"
       ],
