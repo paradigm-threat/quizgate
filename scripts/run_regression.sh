@@ -32,7 +32,7 @@ echo "== Data-plane JS tests =="
   else
     npm install --omit=dev
   fi
-  node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/adminChat.test.mjs lib/basicCuration.test.mjs lib/dayBatch.test.mjs lib/mcp.test.mjs
+  node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/adminChat.test.mjs lib/basicCuration.test.mjs lib/dayBatch.test.mjs lib/mcp.test.mjs intake/server.test.mjs
 )
 
 # Optional device gates (install -r + process kill; never force-stop).

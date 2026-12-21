@@ -63,7 +63,7 @@ export function isAiRemoteEnabled(uuid) {
 /**
  * Start 2FA: UUID + email must match tip hash. Sends email if SMTP configured.
  */
-export async function requestOtp(uuid, email) {
+export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail) {
   if (!isUuid(uuid)) return { ok: false, error: "invalid_uuid", status: 400 };
   const norm = normalizeEmail(email);
   if (!norm.includes("@")) return { ok: false, error: "invalid_email", status: 400 };
@@ -81,6 +81,11 @@ export async function requestOtp(uuid, email) {
   }
 
   const code = generateOtp();
+  try {
+    await sendOtp(norm, code, { uuidHint: uuid });
+  } catch {
+    return { ok: false, error: "otp_delivery_failed", status: 502 };
+  }
   const id = randomBytes(16).toString("hex");
   const rec = {
     id,
@@ -91,20 +96,6 @@ export async function requestOtp(uuid, email) {
     created_at_ms: Date.now(),
   };
   writeFileSync(join(ensureDir("otp"), `${id}.json`), JSON.stringify(rec));
-  // Test-only: plaintext last OTP for ops/browser verification (never enable in public docs as default).
-  if (process.env.QUIZGATE_OTP_DEBUG === "1") {
-    writeFileSync(
-      join(ensureDir("otp"), `_last_debug.json`),
-      JSON.stringify({
-        otp_id: id,
-        uuid: rec.uuid,
-        code,
-        expires_at_ms: rec.expires_at_ms,
-        created_at_ms: rec.created_at_ms,
-      }),
-    );
-  }
-  await sendTwoFactorEmail(norm, code, { uuidHint: uuid });
   return { ok: true, otp_id: id, expires_in_s: Math.floor(OTP_TTL_MS / 1000) };
 }
 
@@ -114,6 +105,9 @@ export async function requestOtp(uuid, email) {
  * @param {{ remember?: boolean }} [opts] remember=true → no expiry (trusted computer)
  */
 export function verifyOtp(otpId, code, opts = {}) {
+  if (typeof otpId !== "string" || !/^[a-f0-9]{32}$/.test(otpId)) {
+    return { ok: false, error: "auth_failed", status: 401 };
+  }
   const fp = join(ensureDir("otp"), `${otpId}.json`);
   if (!existsSync(fp)) return { ok: false, error: "auth_failed", status: 401 };
   const rec = JSON.parse(readFileSync(fp, "utf8"));

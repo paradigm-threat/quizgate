@@ -7,8 +7,8 @@
 import { createServer } from "node:http";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { enqueue, pendingCount, listPending } from "../lib/queue.mjs";
 import { cacheGet, cacheSet, cacheDedupePost } from "../lib/cache.mjs";
 import {
@@ -47,7 +47,6 @@ const ALLOWED_ADMIN_ORIGINS = new Set([
   "https://quizgate.app",
   "https://www.quizgate.app",
 ]);
-let requestCorsOrigin = process.env.QUIZGATE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN;
 
 function corsOriginFromReq(req) {
   const origin = String(req?.headers?.origin || "");
@@ -55,21 +54,11 @@ function corsOriginFromReq(req) {
   return process.env.QUIZGATE_ADMIN_ORIGIN || DEFAULT_ADMIN_ORIGIN;
 }
 
-mkdirSync(MEDIA_CACHE, { recursive: true });
-setInterval(() => {
-  try {
-    purgeExpiredAuth();
-  } catch {
-    /* */
-  }
-}, 60_000).unref?.();
-
 function json(res, status, body, extraHeaders = {}) {
   const payload = typeof body === "string" ? body : JSON.stringify(body);
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
-    "access-control-allow-origin": requestCorsOrigin,
     "access-control-allow-headers": "content-type, authorization",
     "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS",
     ...extraHeaders,
@@ -120,14 +109,9 @@ async function handleRealtime(kind, buf, contentType) {
   return { ok: false, error: "unknown_realtime_kind" };
 }
 
-const server = createServer(async (req, res) => {
+async function handleRequest(req, res, sendOtp) {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const path = url.pathname;
-  requestCorsOrigin = corsOriginFromReq(req);
-
-  if (req.method === "OPTIONS") {
-    return json(res, 204, "");
-  }
 
   if (req.method === "GET" && path === "/health") {
     // Public health: no fleet pending counts (those are ops-scoped).
@@ -148,7 +132,6 @@ const server = createServer(async (req, res) => {
     const out = await handleMcpHttp(req.method, url, req.headers, raw);
     if (out.handled) {
       const cors = {
-        "access-control-allow-origin": requestCorsOrigin,
         "access-control-allow-headers":
           "content-type, authorization, x-ops-secret",
         "access-control-allow-methods": "GET,POST,DELETE,OPTIONS",
@@ -160,6 +143,10 @@ const server = createServer(async (req, res) => {
       }
       return json(res, out.httpStatus || 200, out.body, cors);
     }
+  }
+
+  if (req.method === "OPTIONS") {
+    return json(res, 204, "");
   }
 
   if (req.method === "GET" && path === "/v1/queue/pending") {
@@ -181,7 +168,7 @@ const server = createServer(async (req, res) => {
     } catch {
       return json(res, 400, { error: "invalid_json" });
     }
-    const out = await requestOtp(body.uuid, body.email);
+    const out = await requestOtp(body?.uuid, body?.email, sendOtp);
     return json(res, out.status || (out.ok ? 200 : 400), out);
   }
 
@@ -193,8 +180,8 @@ const server = createServer(async (req, res) => {
     } catch {
       return json(res, 400, { error: "invalid_json" });
     }
-    const out = verifyOtp(body.otp_id, body.code, {
-      remember: Boolean(body.remember),
+    const out = verifyOtp(body?.otp_id, body?.code, {
+      remember: Boolean(body?.remember),
     });
     return json(res, out.status || (out.ok ? 200 : 401), out);
   }
@@ -523,8 +510,35 @@ const server = createServer(async (req, res) => {
   }
 
   return json(res, 405, { error: "method_not_allowed" });
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`quizgate-intake listening :${PORT} (api.quizgate.app) smtp=${mailReady()}`);
-});
+export function createIntakeServer({ sendOtp } = {}) {
+  mkdirSync(MEDIA_CACHE, { recursive: true });
+  const server = createServer((req, res) => {
+    res.setHeader("access-control-allow-origin", corsOriginFromReq(req));
+    res.setHeader("vary", "Origin");
+    handleRequest(req, res, sendOtp).catch(() => {
+      console.error("quizgate-intake: request failed");
+      if (res.headersSent) {
+        res.destroy();
+        return;
+      }
+      json(res, 500, { error: "internal_error" });
+    });
+  });
+  const purgeTimer = setInterval(() => {
+    try {
+      purgeExpiredAuth();
+    } catch {
+      /* */
+    }
+  }, 60_000).unref();
+  server.once("close", () => clearInterval(purgeTimer));
+  return server;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  createIntakeServer().listen(PORT, () => {
+    console.log(`quizgate-intake listening :${PORT} (api.quizgate.app) smtp=${mailReady()}`);
+  });
+}
