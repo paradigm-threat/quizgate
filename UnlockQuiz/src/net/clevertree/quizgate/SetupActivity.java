@@ -162,11 +162,15 @@ public class SetupActivity extends Activity {
         }
         Button openAdmin = findViewById(R.id.btn_open_admin);
         if (openAdmin != null) {
-            openAdmin.setOnClickListener(v -> openParentAdmin());
+            openAdmin.setOnClickListener(v -> openExternalPage(BuildFingerprint.ADMIN_URL));
         }
         Button privacy = findViewById(R.id.btn_privacy_policy);
         if (privacy != null) {
-            privacy.setOnClickListener(v -> openPrivacyPolicy());
+            privacy.setOnClickListener(v -> openExternalPage(BuildFingerprint.PRIVACY_URL));
+        }
+        Button feedback = findViewById(R.id.btn_send_feedback);
+        if (feedback != null) {
+            feedback.setOnClickListener(v -> openExternalPage(BuildFingerprint.FEEDBACK_URL));
         }
         bindSectionRail();
         bindPerfModeSpinner();
@@ -243,21 +247,12 @@ public class SetupActivity extends Activity {
         Toast.makeText(this, R.string.setup_uuid_copied, Toast.LENGTH_LONG).show();
     }
 
-    private void openParentAdmin() {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(BuildFingerprint.ADMIN_URL));
+    private void openExternalPage(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         try {
-            startActivity(i);
+            startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(this, BuildFingerprint.ADMIN_URL, Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void openPrivacyPolicy() {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(BuildFingerprint.PRIVACY_URL));
-        try {
-            startActivity(i);
-        } catch (Exception e) {
-            Toast.makeText(this, BuildFingerprint.PRIVACY_URL, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, url, Toast.LENGTH_LONG).show();
         }
     }
 

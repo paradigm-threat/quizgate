@@ -20,6 +20,8 @@ public final class BuildFingerprint {
     public static final String API_BASE = "https://api.quizgate.app";
     public static final String ADMIN_URL = "https://admin.quizgate.app";
     public static final String PRIVACY_URL = "https://quizgate.app/privacy";
+    /** Public feedback form (submit_feedback via the same MCP endpoint agents use). */
+    public static final String FEEDBACK_URL = "https://quizgate.app/support#feedback";
 
     private BuildFingerprint() {}
 

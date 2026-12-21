@@ -10,13 +10,12 @@ Package: `net.clevertree.quizgate`
 
 - Site: https://quizgate.app  
 - Privacy: https://quizgate.app/privacy  
-- GitLab (**primary**): https://gitlab.com/clevertree/quizgate  
-- GitHub (secondary / Actions CI): https://github.com/paradigm-threat/quizgate  
+- GitLab: https://gitlab.com/clevertree/quizgate
 - Clevertree thank-you: https://clevertree.net/thankyou  
 - Vercel team: **clevertrees-projects** · project **quizgate** · root directory `site` · production branch `main` · domain `quizgate.app`
 - Site deploy: `./scripts/deploy_site.sh` (must run from repo root; `cd site && vercel` breaks rootDirectory)
 
-**Team note — remotes:** push/pull **GitLab** first. Site deploys historically expect GitHub → Vercel; if GitHub is unavailable, treat GitLab as source of truth for the app and sync site separately.
+GitLab hosts the source. The Vercel site release uses the committed GitLab checkout with the deploy script above.
 
 Photos are loaded from the device gallery at runtime (MediaStore). No personal photos are bundled in the APK or repo.
 
@@ -29,8 +28,7 @@ DEBUGGABLE=1 ./scripts/build_apk.sh   # lab sideload; enables run-as dumps
 ```
 
 **CI/CD**
-- **GitLab CI**: **disabled** (compute quota). `.gitlab-ci.yml` has `workflow: rules: - when: never`. Re-enable notes are in that file / `AGENTS.md`.
-- **GitHub Actions** (current CI): `regression` → `android-apk` (uploads `QuizGate.apk`) + `ios-stub` on `main` / PRs
+- **GitLab CI** runs on demand. Start a web pipeline with `QUIZGATE_CURRICULUM_CI=1`, `QUIZGATE_ANDROID_CI=1`, or `QUIZGATE_IOS_CI=1`. See `.gitlab-ci.yml` for runner requirements.
 - Device e2e (`SERIAL=<id> ./scripts/e2e_phone.sh`) stays **manual**
 - Play **AAB + release keystore** are still human steps — CI ships sideload APK only
 
@@ -60,6 +58,12 @@ Remote admin (`admin.quizgate.app`): [`docs/REMOTE_ADMIN.md`](docs/REMOTE_ADMIN.
 Rapid-fire time earn: [`docs/TIME_EARN.md`](docs/TIME_EARN.md).  
 Email (outbound Gmail 2FA + inbound `batch@quizgate.app` Maildir): [`docs/EMAIL.md`](docs/EMAIL.md).  
 Agent orientation: [`AGENTS.md`](AGENTS.md).
+
+## Feedback and curriculum review
+
+Open [Send feedback](https://quizgate.app/support#feedback), use **Suggest** next to a question on the [curriculum browser](https://quizgate.app/curricula), or choose **Send feedback** in Android Setup. The question links include the pack version and exact configuration for the curator. A receipt gives you the feedback ID.
+
+Reviewers can use the [audit plan](docs/CURRICULUM_AUDIT_PLAN.md) and [review worksheet](docs/curriculum-review.csv). The [MCP contract and triage workflow](docs/MCP.md#public-feedback-no-auth-irc-channel) and [Intake runbook](data-plane/infra/INTAKE_HOST.md#public-feedback-irc--ledger) cover operation and deployment.
 
 ## Install / test
 

@@ -79,6 +79,8 @@
     <string name="setup_samsung_care">Never Force stop QuizGate. On some Samsung One UI versions, this can interrupt or clear Accessibility.</string>
     <string name="setup_open_admin">Open Parent Admin</string>
     <string name="setup_privacy_policy">Privacy policy</string>
+    <string name="setup_send_feedback">Suggest a change or send feedback</string>
+    <string name="setup_send_feedback_hint">Opens quizgate.app. Anyone can suggest a curriculum or question change; no account needed. Do not include your child\'s name or Device UUID.</string>
     <string name="setup_copy_uuid">Copy Device UUID</string>
     <string name="setup_uuid_copied">Device UUID copied. Keep it private.</string>
     <string name="setup_privacy_bullets">Shared when enabled: Device UUID, email verification hash, daily right/wrong/skipped totals, curriculum settings, coarse device family, schedule flags.\n\nNever shared as progress: names, contacts, location, Wi‑Fi names, or question text. Student name and place stay on this tablet. Sharing does not guarantee absolute anonymity.</string>

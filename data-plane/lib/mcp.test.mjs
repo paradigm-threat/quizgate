@@ -88,10 +88,19 @@ describe("quizgate parent MCP", () => {
     assert.equal(h.auth, "parent_admin_bearer");
   });
 
-  it("tools/list rejects missing auth with WWW-Authenticate", async () => {
+  it("tools/list with no Authorization is public: submit_feedback only", async () => {
     const out = await handleMcpRpc(
       { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} },
       {},
+    );
+    assert.equal(out.httpStatus, 200);
+    assert.deepEqual(out.body.result.tools.map((t) => t.name), ["submit_feedback"]);
+  });
+
+  it("tools/list rejects an invalid Bearer with WWW-Authenticate", async () => {
+    const out = await handleMcpRpc(
+      { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} },
+      { authorization: "Bearer not-a-real-token" },
     );
     assert.equal(out.httpStatus, 401);
     assert.equal(out.body.error.message, "unauthorized");
@@ -145,6 +154,7 @@ describe("quizgate parent MCP", () => {
       "my_day_batch",
       "my_pending",
       "curate_mine",
+      "submit_feedback",
     ]);
   });
 

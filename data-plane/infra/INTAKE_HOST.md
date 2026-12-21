@@ -29,6 +29,13 @@ curl -sS 'https://api.quizgate.app/mcp?health=1'
 # {"ok":true,"mcpEnabled":true,"toolCount":5,...}
 ```
 
+### Public feedback (IRC + ledger)
+
+- Unit drop-in `/etc/systemd/system/quizgate-intake.service.d/feedback.conf` loads `EnvironmentFile=/etc/quizgate/feedback.env` (mode 600, never commit): `QUIZGATE_FEEDBACK_DIR=/var/quizgate/feedback`, `QUIZGATE_FEEDBACK_TRIAGE_TOKEN`, `QUIZGATE_FEEDBACK_DEV_TOKEN`, `QUIZGATE_FEEDBACK_PEPPER` (pseudonym/IP hashing), `QUIZGATE_IRC_HOST=127.0.0.1`, `QUIZGATE_IRC_PORT=6667`, `QUIZGATE_IRC_NICK=quizgate-fb`, `QUIZGATE_IRC_CHANNEL=#quizgate-feedback`, `QUIZGATE_IRC_PASSWORD=quizgate-fb:<password>` (Ergo `PASS account:password`). Local copies live in `~/.config/quizgate-deploy/tokens.env`.
+- Ergo (`flashback-ergo`, `/opt/relay/chat/ergo/ircd.yaml`): the bot is the NickServ account `quizgate-fb` and the founder of the ChanServ-registered `#quizgate-feedback` (modes `+ntm`: public read, only the relay speaks). The bot re-applies `+ntm` and the topic when it holds ops. One-time setup is a loopback IRC session: `NS REGISTER`, join, `CS REGISTER #quizgate-feedback`.
+- Rotate tokens: edit `feedback.env`, `systemctl restart quizgate-intake`, update the Grokbot/Cursor connector vaults.
+- Smoke: anonymous `tools/list` must return only `submit_feedback`; a wrong Bearer must return 401.
+
 ### Parent MCP + ops lock
 
 - Parent MCP: `POST /mcp` with Parent Admin Bearer — see [`docs/MCP.md`](../../docs/MCP.md).

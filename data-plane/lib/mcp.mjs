@@ -22,6 +22,12 @@ import { mergeCountMap, deriveContentHints, graphFromIndex, DEFAULT_PACK_GRAPH }
 import { loadProfile, emptyProfile, isUuid, readAnalysis } from "./userStore.mjs";
 import { drainOnce, drainOnceForUuid, scoreReadiness } from "../batch/drain.mjs";
 import { bunnyConfigured, getDayBatchInbox } from "./bunnyInbox.mjs";
+import {
+  callFeedbackTool,
+  feedbackRoleFromHeaders,
+  feedbackToolNames,
+  feedbackToolsForRole,
+} from "./feedbackMcp.mjs";
 
 /** Default when client omits protocolVersion. */
 export const MCP_PROTOCOL = "2024-11-05";
@@ -163,6 +169,8 @@ export function mcpHealthPublic() {
     toolCount: PARENT_TOOLS.length,
     protocol: MCP_PROTOCOL,
     auth: "parent_admin_bearer",
+    // submit_feedback needs no Authorization header at all.
+    publicTools: ["submit_feedback"],
     host: "api.quizgate.app",
   };
 }
@@ -249,9 +257,14 @@ function resolvePrincipal(headers) {
   if (isOpsAuthorized(headers)) {
     return { ok: true, role: "ops", uuid: null };
   }
-  const session = sessionFromAuthHeader(
-    headers.authorization || headers.Authorization,
-  );
+  const authHeader = headers.authorization || headers.Authorization;
+  // No credentials at all: public principal (submit_feedback only).
+  if (!authHeader || !String(authHeader).trim()) {
+    return { ok: true, role: "public", uuid: null };
+  }
+  const feedbackRole = feedbackRoleFromHeaders(headers);
+  if (feedbackRole) return { ok: true, role: feedbackRole, uuid: null };
+  const session = sessionFromAuthHeader(authHeader);
   if (!session?.uuid) {
     return { ok: false, error: "unauthorized", status: 401 };
   }
@@ -432,17 +445,22 @@ async function callOpsTool(name, args) {
 }
 
 function toolsListForPrincipal(principal) {
-  if (principal.role === "ops") {
-    return [...PARENT_TOOLS, ...OPS_TOOLS];
+  switch (principal.role) {
+    case "ops":
+      return [...PARENT_TOOLS, ...OPS_TOOLS, ...feedbackToolsForRole("ops")];
+    case "parent":
+      return [...PARENT_TOOLS, ...feedbackToolsForRole("parent")];
+    default:
+      // public / triage / dev: feedback tools only
+      return feedbackToolsForRole(principal.role);
   }
-  return PARENT_TOOLS;
 }
 
 /**
  * Handle one JSON-RPC request object.
  * @returns {{ httpStatus: number, body?: object, empty?: boolean, headers?: Record<string,string> }}
  */
-export async function handleMcpRpc(rpc, headers = {}) {
+export async function handleMcpRpc(rpc, headers = {}, meta = {}) {
   if (!rpc || typeof rpc !== "object") {
     return {
       httpStatus: 400,
@@ -510,6 +528,30 @@ export async function handleMcpRpc(rpc, headers = {}) {
       };
     }
 
+    if (feedbackToolNames().has(name)) {
+      const fb = await callFeedbackTool(name, args, {
+        role: principal.role,
+        uuid: principal.uuid,
+        ip: meta.ip,
+      });
+      const body = { jsonrpc: "2.0", id, result: toolResult(fb.obj, fb.isError) };
+      if (fb.retryAfterSecs) {
+        return {
+          httpStatus: 429,
+          headers: { "Retry-After": String(fb.retryAfterSecs) },
+          body,
+        };
+      }
+      return { httpStatus: 200, body };
+    }
+
+    if (principal.role === "public" || principal.role === "triage" || principal.role === "dev") {
+      return {
+        httpStatus: 200,
+        body: { jsonrpc: "2.0", id, error: { code: -32601, message: "unknown_tool" } },
+      };
+    }
+
     if (principal.role === "ops") {
       const ops = await callOpsTool(name, args);
       if (ops) {
@@ -566,7 +608,7 @@ export async function handleMcpRpc(rpc, headers = {}) {
  * Express-style handler pieces for Intake server.
  * @returns {{ handled: boolean, httpStatus?: number, body?: object, empty?: boolean, headers?: Record<string,string> }}
  */
-export async function handleMcpHttp(method, url, headers, rawBody) {
+export async function handleMcpHttp(method, url, headers, rawBody, meta = {}) {
   if (method === "OPTIONS" && url.pathname === "/mcp") {
     return {
       handled: true,
@@ -611,7 +653,7 @@ export async function handleMcpHttp(method, url, headers, rawBody) {
       const results = [];
       let allNotify = true;
       for (const item of rpc) {
-        const one = await handleMcpRpc(item, headers);
+        const one = await handleMcpRpc(item, headers, meta);
         if (!one.empty) allNotify = false;
         if (one.body !== undefined) results.push(one.body);
       }
@@ -620,7 +662,7 @@ export async function handleMcpHttp(method, url, headers, rawBody) {
       }
       return { handled: true, httpStatus: 200, body: results };
     }
-    const one = await handleMcpRpc(rpc, headers);
+    const one = await handleMcpRpc(rpc, headers, meta);
     return {
       handled: true,
       httpStatus: one.httpStatus,

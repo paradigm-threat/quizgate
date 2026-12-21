@@ -38,7 +38,7 @@
 <main id="main" class="wrap page">
   <p class="eyebrow">LEGAL</p>
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: 19 December 2026</p>
+  <p class="meta">Last updated: 21 December 2026</p>
 
   <div class="summary">
     <p><strong>Summary.</strong> QuizGate is local-first. The Android quiz lock can be used without connecting an AI/SI agent. Optional pack downloads and optional <strong>Share anonymous progress</strong> are separate from the basic quiz-lock experience. Progress sharing uses a Device UUID and anonymized quiz rollups at api.quizgate.app so a parent can review learning and adjust curriculum / lock settings only — not to remotely control the Android device, screen, files or other apps. If you connect your own AI/SI agent through the MCP endpoint, that provider’s terms apply to what you authorize. You can also curate without any bot. Treat the UUID and Parent Admin session as secrets. The Android app has no ads or in-app purchases.</p>
@@ -76,11 +76,14 @@
   <h2>Parent-owned AI/SI / MCP (optional)</h2>
   <p>QuizGate exposes an MCP endpoint (<code>https://api.quizgate.app/mcp</code>) so a parent can connect an AI/SI agent under their own subscription — or skip the agent and curate themselves. Clevertree does not require a Clevertree-hosted tutor. The endpoint agent is up to you (SI, ordinary AI, or human). MCP access uses Bearer authentication with the Parent Admin session token issued after Device UUID + parent email + one-time code sign-in (preferably with “Keep me signed in”). The Device UUID is not the Bearer credential; it identifies the tablet for sign-in and scopes tools to that tablet’s anonymized progress and curriculum / lock settings — not to remote-control the device. When you connect an external agent, that provider’s terms, logging and retention apply to what you authorize the agent to access. QuizGate does not control those providers.</p>
 
+  <h2>Public feedback</h2>
+  <p>You can submit feedback from the website or through the public MCP tool without signing in. QuizGate stores the report and its curriculum or app context for review. Your message and context may appear in the public IRC channel. An optional reply address stays in the feedback ledger for authorized curators. QuizGate uses a derived network identifier to limit spam. A submission from a signed-in parent session can show a pseudonym. Keep children’s information, progress records and credentials out of feedback.</p>
+
   <h2>Children</h2>
   <p>QuizGate is intended for families with a parent or guardian. We do not knowingly collect personal information from children for marketing. Parents control device permissions.</p>
 
   <h2>Third parties</h2>
-  <p>This marketing site may be hosted on Vercel. Hosting providers may process standard request logs under their own policies. Source repositories are hosted on GitHub and GitLab.</p>
+  <p>This marketing site may be hosted on Vercel. Hosting providers may process standard request logs under their own policies. This project is hosted on GitLab.</p>
 
   <h2>Changes</h2>
   <p>We will revise this page when product behavior changes. The “Last updated” date above will change accordingly.</p>
