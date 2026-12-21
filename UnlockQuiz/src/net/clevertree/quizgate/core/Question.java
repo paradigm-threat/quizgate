@@ -169,15 +169,16 @@ public final class Question {
         return choices.get(index);
     }
 
+    int minimumChoices() {
+        return "picture".equals(type) || "world".equals(type) || "read".equals(type) ? 2 : 3;
+    }
+
     public void validate() {
         if (id == null || id.isEmpty()) throw new IllegalStateException("empty id");
         if (spoken == null || spoken.isEmpty()) throw new IllegalStateException(id + " empty spoken");
-        boolean allowTwo = "picture".equals(type) || "world".equals(type) || "read".equals(type);
-        if (choices == null
-                || choices.size() < (allowTwo ? 2 : 3)
-                || choices.size() > 4) {
-            throw new IllegalStateException(id + " need "
-                    + (allowTwo ? "2–4" : "3 or 4") + " choices");
+        int minimum = minimumChoices();
+        if (choices == null || choices.size() < minimum || choices.size() > 4) {
+            throw new IllegalStateException(id + " need " + minimum + "–4 choices");
         }
         if (correct == null || !choices.contains(correct)) {
             throw new IllegalStateException(id + " correct not in choices: " + correct + " " + choices);

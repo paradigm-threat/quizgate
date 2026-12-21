@@ -27,25 +27,34 @@ public final class CatalogLoader {
         if (cached != null && key.equals(cacheKey)) return cached;
         CurriculumPack active = CurriculumStore.getActive(ctx);
         String tier = prefs.getActiveTier();
+        LocalProfile local = prefs.localProfile();
+        Catalog primary = local.materialize(active.catalogFiltered(tier, prefs.getPackCurriculumLevel(active.id)));
         List<Catalog> packs = new ArrayList<>();
-        packs.add(active.catalogFiltered(tier, prefs.getPackCurriculumLevel(active.id)));
         List<String> loadedMixIds = new ArrayList<>();
         for (String mixId : prefs.getMixCurriculumIds()) {
             if (mixId.equals(active.id)) continue;
             CurriculumPack mix = CurriculumStore.loadById(ctx, mixId);
             if (mix == null) continue;
-            packs.add(mix.catalogFiltered(tier, prefs.getPackCurriculumLevel(mixId)));
+            Catalog eligible = local.materialize(mix.catalogFiltered(tier, prefs.getPackCurriculumLevel(mixId)));
+            if (eligible == null) continue;
+            packs.add(eligible);
             loadedMixIds.add(mixId);
         }
-        if (packs.size() == 1) {
-            cached = packs.get(0);
+        int[] mixWeights = CatalogMix.weightsFor(loadedMixIds, prefs.getMixWeights());
+        if (primary != null) {
+            packs.add(0, primary);
+            cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct(), mixWeights);
+        } else if (!packs.isEmpty()) {
+            cached = mixWeights == null
+                    ? CatalogMix.mergeEqualPackWeight(packs)
+                    : CatalogMix.mergeWithPackShares(packs, mixWeights);
         } else {
-            cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct(),
-                    CatalogMix.weightsFor(loadedMixIds, prefs.getMixWeights()));
+            // The APK ships a starter pool that does not require a network or learner profile.
+            CurriculumPack starter = CurriculumStore.loadBundled(ctx, "basic-math");
+            cached = starter == null ? null : starter.catalogFiltered("all", 0);
+            if (cached == null) throw new IllegalStateException("No bundled starter questions");
+            android.util.Log.i("QuizGate", "catalog_fallback active=" + active.id);
         }
-        // Gate + resolve local-only learner tokens (name / place). Unset → drop ask.
-        LocalProfile local = prefs.localProfile();
-        cached = local.materialize(cached);
         cacheKey = key;
         logMixComposition(prefs, packs.size(), cached);
         return cached;

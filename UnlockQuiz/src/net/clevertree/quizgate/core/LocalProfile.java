@@ -63,7 +63,8 @@ public final class LocalProfile {
     /**
      * Drop asks whose {@link Question#requires} are unset; substitute tokens in
      * spoken/symbolic/labels. Choice tokens that are profile placeholders stay
-     * as {@code {key}} so uploads never carry the typed name/place.
+     * as {@code {key}} so uploads never carry the typed name/place. Returns
+     * {@code null} if the catalog has no eligible questions.
      */
     public Catalog materialize(Catalog catalog) {
         if (catalog == null) return null;
@@ -72,7 +73,7 @@ public final class LocalProfile {
             Question m = materialize(q);
             if (m != null) out.add(m);
         }
-        if (out.isEmpty()) return catalog;
+        if (out.isEmpty()) return null;
         return new Catalog(out);
     }
 
@@ -104,7 +105,7 @@ public final class LocalProfile {
             labels.add(label);
             if (choiceMedia != null) choiceMedia.add(q.choiceMedia.get(i));
         }
-        if (choices.size() < 2) return null;
+        if (choices.size() < q.minimumChoices()) return null;
         return new Question(q.id, q.type, spoken, symbolic, choices, correct, labels,
                 q.weight, q.formats, q.requires, q.promptMedia, choiceMedia, q.template);
     }

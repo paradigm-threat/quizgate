@@ -32,19 +32,18 @@ FLAT_ARGS=()
 while IFS= read -r -d '' f; do FLAT_ARGS+=("$f"); done < <(find "$RES_FLAT" -name '*.flat' -print0)
 
 # Store / default: not debuggable. Lab dumps: DEBUGGABLE=1 ./scripts/build_apk.sh
-AAPT_EXTRA=()
+AAPT_LINK_ARGS=(link)
 if [[ "${DEBUGGABLE:-0}" == "1" ]]; then
-  AAPT_EXTRA+=(--debug-mode)
+  AAPT_LINK_ARGS+=(--debug-mode)
   echo "build: debuggable sideload (DEBUGGABLE=1)"
 else
   echo "build: release-like (debuggable=false)"
 fi
 
-"$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$PLAT" \
+"$BT/aapt2" "${AAPT_LINK_ARGS[@]}" -o "$OUT/unsigned.apk" -I "$PLAT" \
   --manifest "$APP/AndroidManifest.xml" \
   --java "$GEN" \
   --auto-add-overlay \
-  "${AAPT_EXTRA[@]}" \
   "${FLAT_ARGS[@]}" \
   -A "$APP/assets"
 

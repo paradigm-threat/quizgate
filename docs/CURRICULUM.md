@@ -53,7 +53,7 @@ User stats are never stored under `curricula/` or `site/` (the old `site/curricu
 ### Shared pack sync (all users) + offline
 
 1. Edit pack under `curricula/` → `python3 curricula/scripts/sync_pack_hashes.py` refreshes sha, `.qgpack`, **asks catalog**, and **index** (`version`, `packUrl`, `asksUrl`, `description`, `updatedAt`).
-2. Deploy site (`./scripts/deploy_site.sh --prod`) so `quizgate.app` serves the same pack to everyone.
+2. Commit the site and pack changes on GitLab, then deploy from the checkout linked to the QuizGate Vercel project with `./scripts/deploy_site.sh --prod`. The script uploads the committed site directory and verifies the live index and pack downloads.
 3. Devices with **curriculum sync** enabled (default on) pull the index on Setup / Sync now, and throttled (**≤1×/day**) on app open (`Diag.syncDayBatchesOnOpen` → `CurriculumIndexClient`). Any network is fine. `bundled: true` means “also in APK”, **not** “skip updates”.
 4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack — never re-downloads an unchanged sha. `CurriculumStore` loads the **higher version** of installed vs APK assets.
 5. **Admin tip profile** (active pack id, levels, mix) pulls separately and more often — unlock / Setup / fresh quiz start — with curriculum keys deferred while an ask is held ([`TELEMETRY.md`](TELEMETRY.md) · [`REMOTE_ADMIN.md`](REMOTE_ADMIN.md)).

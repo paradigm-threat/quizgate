@@ -69,6 +69,7 @@ public final class CurriculumIndexClient {
     }
 
     /** @deprecated Use {@link #hasNetwork}. */
+    @Deprecated
     public static boolean isWifi(Context ctx) {
         return hasNetwork(ctx);
     }
@@ -80,16 +81,20 @@ public final class CurriculumIndexClient {
         conn.setConnectTimeout(12000);
         conn.setReadTimeout(20000);
         conn.setRequestMethod("GET");
-        int code = conn.getResponseCode();
-        if (code != 200) throw new IllegalStateException("index HTTP " + code);
-        java.io.BufferedReader br = new java.io.BufferedReader(
-                new java.io.InputStreamReader(conn.getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
-        StringBuilder sb = new StringBuilder();
-        String line;
-        while ((line = br.readLine()) != null) sb.append(line).append('\n');
-        br.close();
-        conn.disconnect();
-        return parseIndex(sb.toString());
+        conn.setUseCaches(false);
+        try {
+            int code = conn.getResponseCode();
+            if (code != 200) throw new IllegalStateException("index HTTP " + code);
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(conn.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                StringBuilder json = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) json.append(line).append('\n');
+                return parseIndex(json.toString());
+            }
+        } finally {
+            conn.disconnect();
+        }
     }
 
     public static List<IndexEntry> parseIndex(String json) {
