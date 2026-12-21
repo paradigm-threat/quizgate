@@ -387,7 +387,7 @@ public class QuizActivity extends Activity {
         }
         activePack = CurriculumStore.getActive(this);
         catalog = CatalogLoader.get(this);
-        picker = new QuestionPicker(catalog, random);
+        picker = newPicker();
         if (getIntent() != null && getIntent().hasExtra("force_qid")) {
             picker.preferFirst(getIntent().getStringExtra("force_qid"));
         }
@@ -704,7 +704,7 @@ public class QuizActivity extends Activity {
         }
         if (adbForce) {
             catalog = CatalogLoader.get(this);
-            picker = new QuestionPicker(catalog, random);
+            picker = newPicker();
             if (intent.hasExtra("force_qid")) {
                 picker.preferFirst(intent.getStringExtra("force_qid"));
             }
@@ -745,7 +745,7 @@ public class QuizActivity extends Activity {
         }
         if (adbForce) {
             catalog = CatalogLoader.get(this);
-            picker = new QuestionPicker(catalog, random);
+            picker = newPicker();
             if (intent.hasExtra("force_qid")) {
                 picker.preferFirst(intent.getStringExtra("force_qid"));
             }
@@ -760,7 +760,7 @@ public class QuizActivity extends Activity {
         if (stats == null) stats = Diag.stats(this);
         if (activePack == null) activePack = CurriculumStore.getActive(this);
         if (catalog == null) catalog = CatalogLoader.get(this);
-        if (picker == null) picker = new QuestionPicker(catalog, random);
+        if (picker == null) picker = newPicker();
         startRound(trigger);
     }
 
@@ -3782,10 +3782,28 @@ public class QuizActivity extends Activity {
         }
     }
 
-    /** Bump active curriculum_level when today's stats clear soft gates. */
+    /**
+     * Fresh picker wired to the persisted variety history (a lock session is a single ask, so
+     * every session builds a new picker — see {@link QuestionPicker#attachStore}).
+     */
+    private QuestionPicker newPicker() {
+        final AppPrefs p = prefs != null ? prefs : new AppPrefs(this);
+        return new QuestionPicker(catalog, random).attachStore(new QuestionPicker.RecentStore() {
+            @Override public String load() { return p.getPickerRecent(); }
+            @Override public void save(String state) { p.setPickerRecent(state); }
+        });
+    }
+
+    /** Bump active curriculum_level when today's stats clear soft gates (once per stats day). */
     private void maybeAutoLevelUp() {
         if (prefs == null || !prefs.isAutoLevelUpEnabled()) return;
         try {
+            // Today's counters do not reset after a bump, so without this guard every following
+            // answer re-evaluates the same eligible day and cascades L1 → L2 → L3 in two taps.
+            String statsDay = StatsStore.dayKey(clock.nowMillis(), TimeZone.getDefault(),
+                    prefs.getStatsDayBarrierHour());
+            if (net.clevertree.quizgate.core.AutoLevelUp.alreadyBumpedToday(
+                    prefs.getAutoLevelUpDay(), statsDay)) return;
             StatsStore.DayStats day = stats.dayStats(clock.nowMillis(), TimeZone.getDefault());
             int before = prefs.getCurriculumLevel();
             int after = net.clevertree.quizgate.core.AutoLevelUp.maybeBump(
@@ -3796,10 +3814,11 @@ public class QuizActivity extends Activity {
                     prefs.getLevelUpMaxSkipPct());
             if (after > before) {
                 prefs.setCurriculumLevel(after);
+                prefs.setAutoLevelUpDay(statsDay);
                 CatalogLoader.clearCache();
                 CurriculumStore.clearCache();
                 catalog = CatalogLoader.get(this);
-                picker = new QuestionPicker(catalog, random);
+                picker = newPicker();
                 Log.i(AlarmScheduler.TAG, "auto_level_up " + before + "→" + after
                         + " right=" + day.answeredRight + " wrong=" + day.answeredWrong
                         + " skip=" + day.skipped);

@@ -298,7 +298,22 @@ public final class StatsStore {
      * shares one denominator.
      */
     public synchronized DaySnapshot daySnapshot(String dayKey, TimeZone zone) throws IOException {
+        return daySnapshot(dayKey, zone, false);
+    }
+
+    /**
+     * Same as {@link #daySnapshot(String, TimeZone)}. With {@code inferAttempts}, events that
+     * predate the {@code attempt} field (every day before the per-question counters shipped)
+     * get an attempt reconstructed from event order per {@code session_id + question_id}, the
+     * same rule {@code QuizActivity.logPresented} applies live: the n-th wrong tap is attempt n,
+     * the correct tap is attempt (wrongs so far + 1), and a correct tap resets the count. Without
+     * this a legacy day uploads {@code first_try = missed = 0} and level-up falls back to the
+     * tap-based accuracy (a hard ask with many wrong taps tanks the score).
+     */
+    public synchronized DaySnapshot daySnapshot(String dayKey, TimeZone zone, boolean inferAttempts)
+            throws IOException {
         DaySnapshot snap = new DaySnapshot();
+        Map<String, Integer> wrongSoFar = new HashMap<>();
         String day = canonicalDayKey(dayKey);
         if (day.isEmpty() || !eventsFile.exists()) return snap;
         TimeZone z = zone == null ? TimeZone.getDefault() : zone;
@@ -312,8 +327,20 @@ public final class StatsStore {
                 if (ts <= 0) continue;
                 if (!day.equals(dayKeyFor(ts, z))) continue;
                 int attempt = attemptOf(line);
-                applyEvent(snap.today, type, JsonUtil.extract(line, "session_type"), attempt);
                 String qid = TelemetryRedaction.safeToken(JsonUtil.extract(line, "question_id"));
+                if (inferAttempts && attempt == 0 && !qid.isEmpty()
+                        && ("wrong".equals(type) || "correct".equals(type))) {
+                    String key = JsonUtil.extract(line, "session_id") + "|" + qid;
+                    int prior = wrongSoFar.getOrDefault(key, 0);
+                    if ("wrong".equals(type)) {
+                        attempt = prior + 1;
+                        wrongSoFar.put(key, attempt);
+                    } else {
+                        attempt = prior + 1;
+                        wrongSoFar.remove(key);
+                    }
+                }
+                applyEvent(snap.today, type, JsonUtil.extract(line, "session_type"), attempt);
                 if (!qid.isEmpty()) {
                     applyQuestionEvent(snap.byQuestion.computeIfAbsent(qid, k -> new QuestionStats()),
                             type, attempt);

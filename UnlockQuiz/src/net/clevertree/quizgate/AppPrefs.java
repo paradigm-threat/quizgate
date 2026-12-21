@@ -180,6 +180,24 @@ public final class AppPrefs {
         CurriculumStore.clearCache();
     }
 
+    /** Opaque {@link net.clevertree.quizgate.core.QuestionPicker} variety history. */
+    public String getPickerRecent() {
+        return sp.getString("picker_recent", "");
+    }
+
+    public void setPickerRecent(String state) {
+        sp.edit().putString("picker_recent", state == null ? "" : state).apply();
+    }
+
+    /** Stats day of the last device auto level-up (at most one bump per stats day). */
+    public String getAutoLevelUpDay() {
+        return sp.getString("auto_level_up_day", "");
+    }
+
+    public void setAutoLevelUpDay(String dayKey) {
+        sp.edit().putString("auto_level_up_day", dayKey == null ? "" : dayKey).apply();
+    }
+
     public int getMixAskPct() {
         return net.clevertree.quizgate.core.CatalogMix.clampMixAskPct(
                 sp.getInt("mix_ask_pct", 50));

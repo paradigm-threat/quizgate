@@ -43,6 +43,8 @@ echo "== QuestionPickerTest =="
 java -cp "$OUT" QuestionPickerTest
 echo "== CatalogMixTest =="
 java -cp "$OUT" CatalogMixTest
+echo "== PickerVarietyTest =="
+java -cp "$OUT" PickerVarietyTest
 echo "== MathPresentationTest =="
 java -cp "$OUT" MathPresentationTest
 echo "== AccessPadTest =="

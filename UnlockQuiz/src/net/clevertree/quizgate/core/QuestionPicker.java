@@ -16,19 +16,91 @@ public final class QuestionPicker {
     static final int COOLDOWN_MIN_POOL = 8;
     /** Divisor for a repeat of the latest template (the one before uses half). */
     static final int TEMPLATE_DOWNWEIGHT = 4;
+    /** Presented formats remembered for the equation (digit-pad) cap. */
+    public static final int RECENT_FORMATS = 6;
+    /**
+     * At most this many digit-pad asks in the last {@link #RECENT_FORMATS} while another
+     * format is allowed — pad fill-ins have the lowest success and were 30–44% of live asks.
+     */
+    public static final int EQUATION_MAX_RECENT = 2;
 
     private final ArrayDeque<String> recentIds = new ArrayDeque<>();
     private final ArrayDeque<String> recentTemplates = new ArrayDeque<>();
+    private final ArrayDeque<RenderFormat> recentFormats = new ArrayDeque<>();
     private RenderFormat lastFormat;
     private final Catalog catalog;
     private final Random random;
     private String preferredFirstId;
+    private RecentStore store;
     /** When set, always use this format (ADB / screenshots / tests). */
     private RenderFormat forcedFormat;
 
     public QuestionPicker(Catalog catalog, Random random) {
         this.catalog = catalog;
         this.random = random;
+    }
+
+    /**
+     * Where the variety history (recent ids / templates / formats) survives between pickers.
+     * A Hard lock session is one ask and builds a fresh picker each time, so without this the
+     * id/template cooldown, the digit-pad repeat rule and the equation cap never see the
+     * previous ask. Strings are opaque to the store.
+     */
+    public interface RecentStore {
+        String load();
+        void save(String state);
+    }
+
+    /** Restore history from {@code store} and persist after every pick. Returns this. */
+    public QuestionPicker attachStore(RecentStore store) {
+        this.store = store;
+        if (store != null) importRecent(store.load());
+        return this;
+    }
+
+    String exportRecent() {
+        return String.join("\t", recentIds) + "\n" + String.join("\t", recentTemplates) + "\n"
+                + joinFormats();
+    }
+
+    private String joinFormats() {
+        StringBuilder sb = new StringBuilder();
+        for (RenderFormat f : recentFormats) {
+            if (sb.length() > 0) sb.append('\t');
+            sb.append(f.id);
+        }
+        return sb.toString();
+    }
+
+    void importRecent(String raw) {
+        recentIds.clear();
+        recentTemplates.clear();
+        recentFormats.clear();
+        lastFormat = null;
+        if (raw == null || raw.isEmpty()) return;
+        String[] parts = raw.split("\n", -1);
+        if (parts.length > 0) {
+            for (String id : parts[0].split("\t")) if (!id.isEmpty()) recentIds.addLast(id);
+        }
+        if (parts.length > 1) {
+            for (String t : parts[1].split("\t")) if (!t.isEmpty()) recentTemplates.addLast(t);
+        }
+        if (parts.length > 2) {
+            for (String f : parts[2].split("\t")) {
+                RenderFormat rf = RenderFormat.fromId(f);
+                if (rf != null) recentFormats.addLast(rf);
+            }
+        }
+        while (recentIds.size() > RECENT_IDS) recentIds.removeFirst();
+        while (recentTemplates.size() > RECENT_TEMPLATES) recentTemplates.removeFirst();
+        while (recentFormats.size() > RECENT_FORMATS) recentFormats.removeFirst();
+        lastFormat = recentFormats.peekLast();
+    }
+
+    private void persist() {
+        // ADB / screenshot forcing is not child traffic: keep it out of the shared history.
+        if (store == null || forcedFormat != null || preferredFirstId != null) return;
+        store.save(exportRecent());
     }
 
     /** For ADB/dev: force the first question id if present in catalog. */
@@ -72,13 +144,22 @@ public final class QuestionPicker {
         String excludeId = previous == null ? "" : previous.id;
         String prevOp = opKind(previous);
         List<Question> pool = new ArrayList<>();
-        List<Question> differentOp = new ArrayList<>();
         for (Question q : catalog.all()) {
-            if (q.id.equals(excludeId)) continue;
-            pool.add(q);
+            if (!q.id.equals(excludeId)) pool.add(q);
+        }
+        // Pack share first (mix_ask_pct / mix_weights), exactly like pick(): the op-kind bias
+        // must only steer *within* the chosen pack. Biasing across the whole mixed pool sent
+        // ~65% of post-skip asks to whichever pack's op-kind differed (arithmetic vs sequences),
+        // lifting a 15% mix pack to ~21% at a 15% skip rate.
+        List<Question> use = pool;
+        if (pool.size() > COOLDOWN_MIN_POOL) {
+            Map<String, List<Question>> byPack = groupByPack(pool);
+            if (byPack.size() > 1) use = pickGroupByMass(byPack);
+        }
+        List<Question> differentOp = new ArrayList<>();
+        for (Question q : use) {
             if (!opKind(q).equals(prevOp)) differentOp.add(q);
         }
-        List<Question> use = pool;
         if (!differentOp.isEmpty() && random.nextInt(100) < 65) {
             use = differentOp;
         }
@@ -87,15 +168,23 @@ public final class QuestionPicker {
                 : pick(use);
         RenderFormat format = chooseFormatAfterSkip(q, previousFormat);
         PresentedQuestion out = MathPresentation.present(q, format, random);
-        lastFormat = out.format;
+        noteFormat(out.format);
         return out;
     }
 
     PresentedQuestion present(Question q) {
         RenderFormat format = chooseFormat(q);
         PresentedQuestion out = MathPresentation.present(q, format, random);
-        lastFormat = out.format;
+        noteFormat(out.format);
         return out;
+    }
+
+    private void noteFormat(RenderFormat f) {
+        lastFormat = f;
+        if (f == null) return;
+        recentFormats.addLast(f);
+        while (recentFormats.size() > RECENT_FORMATS) recentFormats.removeFirst();
+        persist();
     }
 
     /**
@@ -110,21 +199,26 @@ public final class QuestionPicker {
         }
         List<Question> use = pool;
         if (pool.size() > COOLDOWN_MIN_POOL) {
-            Map<String, List<Question>> byPack = new LinkedHashMap<>();
-            for (Question q : pool) {
-                String pack = CurriculumIds.fromQuestionIdOr(q.id, "?");
-                List<Question> g = byPack.get(pack);
-                if (g == null) {
-                    g = new ArrayList<>();
-                    byPack.put(pack, g);
-                }
-                g.add(q);
-            }
+            Map<String, List<Question>> byPack = groupByPack(pool);
             if (byPack.size() > 1) use = pickGroupByMass(byPack);
         }
         Question q = use.size() > COOLDOWN_MIN_POOL ? pickCooled(use) : pickWeighted(use);
         remember(q);
         return q;
+    }
+
+    private static Map<String, List<Question>> groupByPack(List<Question> pool) {
+        Map<String, List<Question>> byPack = new LinkedHashMap<>();
+        for (Question q : pool) {
+            String pack = CurriculumIds.fromQuestionIdOr(q.id, "?");
+            List<Question> g = byPack.get(pack);
+            if (g == null) {
+                g = new ArrayList<>();
+                byPack.put(pack, g);
+            }
+            g.add(q);
+        }
+        return byPack;
     }
 
     private List<Question> pickGroupByMass(Map<String, List<Question>> byPack) {
@@ -194,6 +288,7 @@ public final class QuestionPicker {
         while (recentIds.size() > RECENT_IDS) recentIds.removeFirst();
         recentTemplates.addLast(q.effectiveTemplate());
         while (recentTemplates.size() > RECENT_TEMPLATES) recentTemplates.removeFirst();
+        persist();
     }
 
     /** First-access pad asks: never two digit-pad (equation) asks in a row when other formats exist. */
@@ -207,6 +302,17 @@ public final class QuestionPicker {
         return out;
     }
 
+    /** Drop EQUATION when it already filled {@link #EQUATION_MAX_RECENT} of the recent asks. */
+    List<RenderFormat> withoutEquationOverload(List<RenderFormat> allowed) {
+        if (allowed.size() < 2 || !allowed.contains(RenderFormat.EQUATION)) return allowed;
+        int n = 0;
+        for (RenderFormat f : recentFormats) if (f == RenderFormat.EQUATION) n++;
+        if (n < EQUATION_MAX_RECENT) return allowed;
+        List<RenderFormat> out = new ArrayList<>(allowed);
+        out.remove(RenderFormat.EQUATION);
+        return out;
+    }
+
     private RenderFormat chooseFormat(Question q) {
         if (forcedFormat != null) return forcedFormat;
         // Deterministic ADB / force_qid smoke: stay on equation + digit/MC entry.
@@ -214,6 +320,7 @@ public final class QuestionPicker {
         List<RenderFormat> allowed = RenderFormat.allowedFor(q);
         if (allowed.isEmpty()) return RenderFormat.EQUATION;
         allowed = withoutRepeatedPad(q, allowed);
+        allowed = withoutEquationOverload(allowed);
         if (allowed.size() == 1) return allowed.get(0);
         return allowed.get(random.nextInt(allowed.size()));
     }
@@ -228,6 +335,7 @@ public final class QuestionPicker {
         List<RenderFormat> allowed = new ArrayList<>(RenderFormat.allowedFor(q));
         if (allowed.isEmpty()) return RenderFormat.EQUATION;
         allowed = new ArrayList<>(withoutRepeatedPad(q, allowed));
+        allowed = new ArrayList<>(withoutEquationOverload(allowed));
         if (allowed.size() == 1) return allowed.get(0);
 
         List<RenderFormat> easy = new ArrayList<>();

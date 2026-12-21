@@ -24,7 +24,7 @@ import {
   publishRemotes,
 } from "../lib/userStore.mjs";
 import { checkInbox, planAdminEmailAction } from "../lib/inboundMail.mjs";
-import { evaluateLevelUp, ACCURACY_BASIS_QUESTION } from "../lib/levelUpPolicy.mjs";
+import { evaluateLevelUp } from "../lib/levelUpPolicy.mjs";
 import {
   DEFAULT_PACK_GRAPH,
   analyzeBasicCuration,
@@ -44,10 +44,12 @@ export function scoreReadiness(today, recentQuiz, settings = {}, ctx = {}) {
     { asked, right, wrong, skipped, first_try: firstTry, missed },
     settings || {},
   );
-  // One accuracy basis for readiness and level-up: per question (first try) when the day
-  // carries counters, else the legacy right/asked rate.
-  const perQuestion = levelUp.accuracy_basis === ACCURACY_BASIS_QUESTION;
-  const rate = perQuestion ? levelUp.observed.accuracy_pct / 100 : asked > 0 ? right / asked : 0;
+  // ONE accuracy basis for readiness and level-up: `score` starts from
+  // level_up.observed.accuracy_pct / 100, whose basis is accuracy_basis
+  // (first_try_per_question when first_try/missed exist, else right_over_taps =
+  // right / (right + wrong)). It used to fall back to right / asked here, which silently
+  // disagreed with accuracy_pct (49% vs 35%) while accuracy_basis claimed right_over_taps.
+  const rate = levelUp.observed.accuracy_pct / 100;
   const reasons = [];
   let score = rate;
   if (asked >= 20 && rate >= 0.85) {
@@ -98,6 +100,10 @@ export function scoreReadiness(today, recentQuiz, settings = {}, ctx = {}) {
     level_up: levelUp,
     reasons,
     accuracy_basis: levelUp.accuracy_basis,
+    // score = accuracy_pct / 100 on accuracy_basis, +0.1 at >=20 asked & >=85%, capped at 0.3
+    // under 5 asked (see reasons). Never right / asked.
+    accuracy_pct: levelUp.observed.accuracy_pct,
+    score_basis: levelUp.accuracy_basis,
     // recent_quiz only exists on the tip drain path; day-batch (live) callers omit it.
     ...(Array.isArray(recentQuiz) ? { recent_n: recentQuiz.length } : {}),
   };

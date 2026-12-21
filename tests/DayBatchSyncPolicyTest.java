@@ -86,6 +86,12 @@ public class DayBatchSyncPolicyTest {
         Assert.isTrue(got.contains("2026-11-05"), "padded key");
         Assert.eq(1, got.size(), "deduped");
 
+        // A ledger without the current header (older build) reads empty → closed days re-sent once.
+        java.nio.file.Files.writeString(ledger.getFile().toPath(), "2026-11-05\n2026-11-06\n");
+        Assert.eq(0, ledger.load().size(), "headerless ledger is stale");
+        ledger.markUploaded("2026-11-07");
+        Assert.eq(1, ledger.load().size(), "rewritten with header");
+
         Assert.eq("2026-11-05", StatsStore.canonicalDayKey("2026-11-5"), "canonical");
         System.out.println("DayBatchSyncPolicyTest OK");
     }

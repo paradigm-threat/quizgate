@@ -11,6 +11,14 @@ public final class AutoLevelUp {
     private AutoLevelUp() {}
 
     /**
+     * Day counters do not reset after a bump, so an eligible day would re-bump on every
+     * following answer (L1 → L3 in two taps). Allow at most one auto bump per stats day.
+     */
+    public static boolean alreadyBumpedToday(String lastBumpDay, String statsDay) {
+        return lastBumpDay != null && !lastBumpDay.isEmpty() && lastBumpDay.equals(statsDay);
+    }
+
+    /**
      * @return new level if bumped, or {@code currentLevel} if unchanged
      */
     public static int maybeBump(int currentLevel, boolean enabled,

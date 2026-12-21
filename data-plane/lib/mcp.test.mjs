@@ -303,6 +303,51 @@ describe("quizgate parent MCP", () => {
     assert.ok(sc.live_hints.includes("frustrating:format:equation"));
   });
 
+  it("my_stats excludes an inconsistent day's breakdowns and labels the window", async () => {
+    const uuid = "7c2c3a0f-5b63-4d17-8b7f-6e6b1a8b2d21";
+    const dir = join(usersRoot, "users", uuid);
+    mkdirSync(join(dir, "days"), { recursive: true });
+    // Closed day, one denominator everywhere.
+    writeFileSync(
+      join(dir, "days", "2026-12-19.json"),
+      JSON.stringify({
+        day: "2026-12-19",
+        updated_at_ms: 1_800_000_500_000,
+        today: { asked: 10, right: 5, wrong: 6, skipped: 1 },
+        by_format: { choice: { shown: 10, correct: 5, wrong: 6, skipped: 1 } },
+        by_curriculum: { "first-access": { shown: 10, correct: 5, wrong: 6, skipped: 1 } },
+      }),
+    );
+    // First-of-day snapshot: today.asked 0 but by_format saw one shown (two device snapshots).
+    writeFileSync(
+      join(dir, "days", "2026-12-20.json"),
+      JSON.stringify({
+        day: "2026-12-20",
+        updated_at_ms: 1_800_000_000_000,
+        today: { asked: 0, right: 0, wrong: 0, skipped: 0 },
+        by_format: { choice: { shown: 1, correct: 0, wrong: 0, skipped: 0 } },
+      }),
+    );
+    const token = seedSession(uuid);
+    const out = await handleMcpRpc(
+      { jsonrpc: "2.0", id: 31, method: "tools/call", params: { name: "my_stats", arguments: {} } },
+      { authorization: "Bearer " + token },
+    );
+    const sc = out.body.result.structuredContent;
+    assert.equal(sc.window.asked, 10);
+    assert.equal(sc.window.by_format.choice.shown, 10, "orphan shown:1 is not summed");
+    assert.equal(sc.window.by_curriculum["first-access"].shown, 10);
+    assert.deepEqual(sc.window.breakdown_excluded_days, [
+      { day: "2026-12-20", asked: 0, by_format_shown: 1 },
+    ]);
+    assert.equal(sc.window.days, 2);
+    assert.equal(sc.window.from, "2026-12-19");
+    assert.equal(sc.window.to, "2026-12-20");
+    // Settings-only stamp is named as such; stats freshness lives elsewhere.
+    assert.ok("settings_updated_at_ms" in sc.profile);
+    assert.equal(sc.days[1].source, "tip");
+  });
+
   it("my_stats and my_day_batch read gateway-written tip days + analysis", async () => {
     const uuid = "6b1b2f9e-4a52-4c06-9a6e-5d5a0f7a1c10";
     const dir = join(usersRoot, "users", uuid);

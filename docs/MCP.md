@@ -61,6 +61,14 @@ Daily job:
 Rules: UUID-scoped only; no fleet drain; no APPLY_TIP; no PII beyond what tools return; if unauthorized, tell the parent to re-login with Keep signed in and refresh the Bearer. Parent Admin Chat can run the same basic analysis on any browser. Advanced Chat narration uses an optional onboard helper when available; without it, only basic analysis runs.
 ```
 
+## Reading `my_stats` correctly
+
+- **Windows.** `window` = the last *N stored day records* (`window.days`, `from`/`to`; active days, not calendar days). `profile.analysis` (gateway) = the last **7** records (`analysis.window_days`) and is the only level-up *proposal*. `live_readiness` uses the whole `window`. The 7 vs 14 split is intentional.
+- **Accuracy.** `live_readiness.score` = `accuracy_pct / 100` on `accuracy_basis` (`first_try_per_question` when `first_try`/`missed` exist, else `right_over_taps` = `right / (right + wrong)`), +0.1 at ≥20 asked & ≥85%, capped 0.3 under 5 asked. It is never `right / asked`. `level_up.observed.accuracy_pct` is the same number ×100.
+- **Breakdowns.** `window.by_*` sum only days whose `by_format` shown total equals `today.asked`; others are listed in `window.breakdown_excluded_days` (a first-of-day record taken as the first ask was displayed). `days[].source` is `tip` (commit time) or `legacy_intake` (receive time) — different writers, so `received_at_ms` is not monotonic across days.
+- **`profile.updated_at_ms`** (= `settings_updated_at_ms`) is the standing profile (settings/admin) only; stats freshness is `profile.analysis.updated_at_ms` and `days[].received_at_ms`.
+- **`first_try`/`missed` = 0** on days uploaded before 2026-12-20 only meant "unknown" (events had no `attempt`). The tablet now reconstructs them from event order when it uploads a closed day, and re-sends closed days once (ledger header `#v2-first-try`).
+
 ## Smoke (operators)
 
 ```bash

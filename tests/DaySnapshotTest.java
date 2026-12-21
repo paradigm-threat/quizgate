@@ -74,6 +74,35 @@ public class DaySnapshotTest {
         Assert.eq(0, snap.byFormat.get("equation").correct, "equation never solved");
         Assert.eq(3, snap.latency.n, "latency counts correct answers with latency_ms");
 
+        // Legacy days (no `attempt` on any event): the upload snapshot reconstructs first-try
+        // vs retry from event order per session+question; the plain snapshot keeps them unknown.
+        File legacyDir = Files.createTempDirectory("day-snap-legacy").toFile();
+        StatsStore legacy = new StatsStore(legacyDir);
+        legacy.setDayBarrierHour(0);
+        long l = System.currentTimeMillis();
+        String[][] seq = {
+                {"shown", "a"}, {"correct", "a"},                 // first try
+                {"shown", "b"}, {"wrong", "b"}, {"wrong", "b"}, {"correct", "b"}, // missed, 3 taps
+                {"shown", "c"}, {"wrong", "c"},                   // missed, never solved
+                {"shown", "d"}, {"skipped", "d"},                 // skipped
+        };
+        for (int i = 0; i < seq.length; i++) {
+            legacy.appendEvent(new StatsEvent(l + i, "sess", seq[i][0], seq[i][1], "", 0, -1L,
+                    "first-access", StatsStore.SESSION_LOCK, false, "choice"), utc);
+        }
+        String day = StatsStore.dayKey(l, utc, 0);
+        StatsStore.DaySnapshot plain = legacy.daySnapshot(day, utc);
+        Assert.eq(0, plain.today.firstTry + plain.today.missed, "plain snapshot: legacy stays unknown");
+        StatsStore.DaySnapshot inferred = legacy.daySnapshot(day, utc, true);
+        Assert.eq(1, inferred.today.firstTry, "inferred first_try");
+        Assert.eq(2, inferred.today.missed, "inferred missed (b, c)");
+        Assert.eq(3, inferred.today.answeredWrong, "wrong taps unchanged");
+        Assert.eq(2, inferred.today.answeredRight, "solved unchanged");
+        Assert.eq(1, inferred.byQuestion.get("a").firstTry, "by_question first_try");
+        Assert.eq(1, inferred.byQuestion.get("b").missed, "by_question missed counts once");
+        Assert.eq(inferred.today.firstTry, inferred.byFormat.get("choice").firstTry, "by_format first_try");
+        Assert.eq(inferred.today.questionsAsked, sumShown(inferred.byFormat), "shown invariant holds");
+
         System.out.println("DaySnapshotTest OK");
     }
 

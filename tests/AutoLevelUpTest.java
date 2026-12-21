@@ -21,6 +21,9 @@ public class AutoLevelUpTest {
                 "retries count once per ask → L1");
         Assert.eq(0, AutoLevelUp.maybeBump(0, true, 12, 12, 7, 0, 75, 5, -1),
                 "same day on legacy per-tap basis stays L0");
+        Assert.isTrue(AutoLevelUp.alreadyBumpedToday("2026-12-20", "2026-12-20"), "same day blocks");
+        Assert.isTrue(!AutoLevelUp.alreadyBumpedToday("2026-12-19", "2026-12-20"), "new day allows");
+        Assert.isTrue(!AutoLevelUp.alreadyBumpedToday("", "2026-12-20"), "never bumped allows");
         System.out.println("AutoLevelUpTest OK");
     }
 }

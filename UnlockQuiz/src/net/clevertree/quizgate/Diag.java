@@ -245,7 +245,7 @@ public final class Diag {
                 java.util.Map<String, StatsStore.QuestionStats> byTpl = null;
                 StatsStore.LatencyBands latency = null;
                 try {
-                    StatsStore.DaySnapshot snap = store.daySnapshot(day, zone);
+                    StatsStore.DaySnapshot snap = store.daySnapshot(day, zone, true);
                     if (snap.hasEvents()) {
                         latency = snap.latency;
                         if (snap.today.questionsAsked >= rollup.questionsAsked) {

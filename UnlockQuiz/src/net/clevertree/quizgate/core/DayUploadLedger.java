@@ -10,9 +10,15 @@ import java.util.Set;
 
 /**
  * Persistent set of closed calendar days that have been successfully upserted
- * to Intake. One key per line in {@code uploaded_days.txt} under stats/.
+ * to the tip. One key per line in {@code uploaded_days.txt} under stats/, after a
+ * {@link #MARK} header. A ledger written without the current header (older builds uploaded
+ * {@code first_try = missed = 0} for every legacy day) reads as empty, so closed days are
+ * re-sent once with reconstructed per-question counters; the gateway merges by day.
  */
 public final class DayUploadLedger {
+    /** Bump when already-uploaded closed days must be re-sent. */
+    public static final String MARK = "#v2-first-try";
+
     private final File file;
 
     public DayUploadLedger(File statsDir) {
@@ -25,7 +31,8 @@ public final class DayUploadLedger {
         Set<String> out = new HashSet<>();
         if (!file.exists()) return out;
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            String line;
+            String line = br.readLine();
+            if (line == null || !MARK.equals(line.trim())) return out;
             while ((line = br.readLine()) != null) {
                 String day = StatsStore.canonicalDayKey(line.trim());
                 if (!day.isEmpty()) out.add(day);
@@ -43,6 +50,8 @@ public final class DayUploadLedger {
         if (parent != null && !parent.exists()) parent.mkdirs();
         File tmp = new File(file.getAbsolutePath() + ".tmp");
         try (FileWriter fw = new FileWriter(tmp, false)) {
+            fw.write(MARK);
+            fw.write('\n');
             for (String d : cur) {
                 fw.write(d);
                 fw.write('\n');

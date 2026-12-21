@@ -9,6 +9,31 @@ import { loadProfile, emptyProfile, SERVICE_ID, SERVICE_EMAIL } from "../lib/use
 import { drainOnce, scoreReadiness } from "./drain.mjs";
 
 describe("batch drain", () => {
+  it("scoreReadiness score is accuracy_pct on accuracy_basis, never right/asked", () => {
+    // Live device 2fa33c7a: 159 asked, 78 solved, 142 wrong taps, no per-question counters.
+    const taps = scoreReadiness(
+      { asked: 159, right: 78, wrong: 142, skipped: 10 },
+      null,
+      {},
+      {},
+    );
+    assert.equal(taps.accuracy_basis, "right_over_taps");
+    assert.equal(taps.level_up.observed.accuracy_pct, 35);
+    assert.equal(taps.accuracy_pct, 35);
+    assert.equal(taps.score, 0.35);
+    assert.notEqual(taps.score, 78 / 159);
+    // Per-question basis: score follows first_try / (first_try + missed).
+    const perQ = scoreReadiness(
+      { asked: 40, right: 36, wrong: 30, skipped: 0, first_try: 30, missed: 10 },
+      null,
+      {},
+      {},
+    );
+    assert.equal(perQ.accuracy_basis, "first_try_per_question");
+    assert.equal(perQ.score, 0.75);
+    assert.equal(perQ.score_basis, "first_try_per_question");
+  });
+
   it("scoreReadiness uses pack connections and never invents a removed pack", () => {
     const missing = scoreReadiness(
       { asked: 40, right: 40, wrong: 0, skipped: 0 },

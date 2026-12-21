@@ -15,6 +15,7 @@ import {
   readDayBatch,
   assertDayKey,
   normalizeDevice,
+  countsConsistency,
 } from "./dayBatch.mjs";
 import { mergeCountMap, deriveContentHints } from "../../site/admin/basicCuration.js";
 import { loadProfile, emptyProfile, isUuid, readAnalysis } from "./userStore.mjs";
@@ -63,7 +64,7 @@ const PARENT_TOOLS = [
   {
     name: "my_stats",
     description:
-      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats). profile.analysis is the gateway analyzer's level-up proposal from the tip; live_readiness adds pack/mix hints. window.by_format / by_curriculum / by_template are summed over the returned days; counts use first_try / missed per question (retries count once), right/wrong stay as solved / wrong taps.",
+      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats). profile.analysis is the gateway analyzer's level-up proposal from the tip; live_readiness adds pack/mix hints. window.by_* are summed over returned days whose by_format total matches today.asked (others listed in window.breakdown_excluded_days); window covers the last N stored day records; profile.analysis uses the last 7; live_readiness.score = accuracy_pct/100 on accuracy_basis; profile.updated_at_ms is settings-only; counts use first_try / missed per question (retries count once), right/wrong stay as solved / wrong taps.",
     inputSchema: {
       type: "object",
       properties: {
@@ -195,7 +196,10 @@ function leanDayBatch(rec) {
     day: rec.day,
     curriculum_id: rec.curriculum_id,
     sync_count: rec.sync_count,
+    // legacy Intake mirror = receive time; gateway tip day = commit time (second precision).
+    // Different writers, so ordering across days is not a bucketing signal.
     received_at_ms: rec.received_at_ms ?? rec.updated_at_ms,
+    source: rec.received_at_ms != null ? "legacy_intake" : "tip",
     today: {
       asked: t.asked,
       right: t.right,
@@ -271,11 +275,29 @@ async function callParentTool(name, args, uuid) {
         window.first_try += Number(t.first_try) || 0;
         window.missed += Number(t.missed) || 0;
       }
-      // Window rollups by format / pack / template (sum of the per-day maps).
+      // Window rollups by format / pack / template (sum of the per-day maps). A day whose
+      // by_format shown total disagrees with today.asked came from two different device
+      // snapshots (e.g. a first-of-day record taken as the first ask was displayed); its
+      // breakdowns are left out so every window.by_* total equals the asked of the days it
+      // covers. Those days are listed in window.breakdown_excluded_days.
+      const breakdownDays = [];
+      const breakdownExcluded = [];
+      for (const d of rawDays) {
+        const c = countsConsistency(d?.today, d?.by_format);
+        if (c && !c.counts_consistent) {
+          breakdownExcluded.push({
+            day: d.day,
+            asked: Number(d?.today?.asked) || 0,
+            by_format_shown: c.shown_total,
+          });
+        } else {
+          breakdownDays.push(d);
+        }
+      }
       const windowMaps = {
-        by_format: mergeCountMap(rawDays, "by_format"),
-        by_curriculum: mergeCountMap(rawDays, "by_curriculum"),
-        by_template: mergeCountMap(rawDays, "by_template"),
+        by_format: mergeCountMap(breakdownDays, "by_format"),
+        by_curriculum: mergeCountMap(breakdownDays, "by_curriculum"),
+        by_template: mergeCountMap(breakdownDays, "by_template"),
       };
       const live_readiness = scoreReadiness(
         window,
@@ -287,16 +309,22 @@ async function callParentTool(name, args, uuid) {
         },
       );
       const live_hints = deriveContentHints(windowMaps);
+      const analysis = readAnalysis(uuid);
+      const readAnalysisDays = analysis?.window_days;
       return toolResult({
         user_uuid: uuid,
         profile: {
           curriculum_id: profile.curriculum_id,
           // Gateway analyzer output (users/<uuid>/analysis.json): level-up PROPOSAL only,
           // refreshed on every accepted upload. live_readiness adds pack/mix hints on top.
-          analysis: readAnalysis(uuid),
+          analysis,
           settings: profile.settings,
           content_hints: profile.content_hints,
+          // Last change to the standing profile (settings / admin), NOT the last stats upload.
+          // Stats freshness: profile.analysis.updated_at_ms and days[].received_at_ms.
           updated_at_ms: profile.updated_at_ms,
+          settings_updated_at_ms: profile.updated_at_ms,
+          analysis_window_days: Array.isArray(readAnalysisDays) ? readAnalysisDays.length : null,
           admin: {
             ai_enabled: Boolean(profile.admin?.ai_enabled || profile.remote_ai),
             human_enabled: Boolean(profile.admin?.human_enabled),
@@ -308,6 +336,12 @@ async function callParentTool(name, args, uuid) {
         live_hints,
         window: {
           ...window,
+          // The window is the last `days` stored day records (active days, not calendar days);
+          // profile.analysis uses the last 7 such records, live_readiness uses all of these.
+          days: rawDays.length,
+          from: rawDays[0]?.day ?? null,
+          to: rawDays[rawDays.length - 1]?.day ?? null,
+          breakdown_excluded_days: breakdownExcluded,
           by_format: shownShape(windowMaps.by_format),
           by_curriculum: shownShape(windowMaps.by_curriculum),
           by_template: shownShape(windowMaps.by_template),
