@@ -248,6 +248,32 @@ describe("quizgate parent MCP", () => {
     assert.equal(sc.live_readiness.pack_mastery, "known");
   });
 
+  it("my_stats follows the published subject ladder for packs beyond the bundled set", async () => {
+    const uuid = randomUUID();
+    const user = join(usersRoot, "users", uuid);
+    mkdirSync(user, { recursive: true });
+    writeFileSync(join(user, "profile.json"), JSON.stringify({
+      curriculum_id: "math-upper",
+      settings: { level_up_min_accuracy_pct: 80 },
+    }));
+    writeDayBatch(uuid, {
+      day: new Date().toISOString().slice(0, 10),
+      today: { asked: 20, right: 19, wrong: 1, skipped: 0, first_try: 19, missed: 1 },
+      by_curriculum: {
+        "math-upper": { shown: 20, correct: 19, wrong: 1, skipped: 0, first_try: 19, missed: 1 },
+      },
+    });
+    const token = seedSession(uuid);
+    const out = await handleMcpRpc(
+      { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "my_stats" } },
+      { authorization: "Bearer " + token },
+    );
+    assert.equal(out.httpStatus, 200);
+    const readiness = out.body.result.structuredContent.live_readiness;
+    assert.equal(readiness.level_up.thresholds.min_accuracy_pct, 80);
+    assert.equal(readiness.next_curriculum_id, "math-middle");
+  });
+
   it("my_stats: per-question basis, stale tip readiness, no recent_n, null skip cap, window maps", async () => {
     const batch = {
       day: "2026-12-19",

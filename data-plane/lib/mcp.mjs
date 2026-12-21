@@ -2,6 +2,7 @@
  * Parent-owned MCP (Streamable HTTP JSON-RPC) for QuizGate Intake.
  * Auth: Parent Admin Bearer (UUID-scoped). Ops secret for fleet tools only.
  */
+import { readFileSync } from "node:fs";
 import { sessionFromAuthHeader } from "./adminAuth.mjs";
 import { isOpsAuthorized, opsSecretConfigured } from "./opsAuth.mjs";
 import {
@@ -17,7 +18,7 @@ import {
   normalizeDevice,
   countsConsistency,
 } from "./dayBatch.mjs";
-import { mergeCountMap, deriveContentHints } from "../../site/admin/basicCuration.js";
+import { mergeCountMap, deriveContentHints, graphFromIndex, DEFAULT_PACK_GRAPH } from "../../site/admin/basicCuration.js";
 import { loadProfile, emptyProfile, isUuid, readAnalysis } from "./userStore.mjs";
 import { drainOnce, drainOnceForUuid, scoreReadiness } from "../batch/drain.mjs";
 import { bunnyConfigured, getDayBatchInbox } from "./bunnyInbox.mjs";
@@ -52,6 +53,17 @@ function unauthorizedResult(id) {
   };
 }
 
+function loadPublishedPackGraph() {
+  try {
+    const index = new URL("../../site/curricula/index.json", import.meta.url);
+    return graphFromIndex(JSON.parse(readFileSync(index, "utf8")));
+  } catch {
+    return DEFAULT_PACK_GRAPH;
+  }
+}
+
+const publishedPackGraph = loadPublishedPackGraph();
+
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const PARENT_TOOLS = [
@@ -64,7 +76,7 @@ const PARENT_TOOLS = [
   {
     name: "my_stats",
     description:
-      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats). profile.analysis is the gateway analyzer's level-up proposal from the tip; live_readiness adds pack/mix hints. window.by_* are summed over returned days whose by_format total matches today.asked (others listed in window.breakdown_excluded_days); window covers the last N stored day records; profile.analysis uses the last 7; live_readiness.score = accuracy_pct/100 on accuracy_basis; profile.updated_at_ms is settings-only; counts use first_try / missed per question (retries count once), right/wrong stay as solved / wrong taps.",
+      "Lean profile + recent day-batch rollups for your UUID (Parent Admin stats). profile.analysis is the gateway analyzer's level-up proposal from the tip; live_readiness adds pack/mix hints. live_readiness.level_up reports the effective level thresholds, observed counts, and reasons. Pack mastery is separate from level advancement. window.by_* are summed over returned days whose by_format total matches today.asked (others listed in window.breakdown_excluded_days); window covers the last N stored day records; profile.analysis uses the last 7; live_readiness.score = accuracy_pct/100 on accuracy_basis; profile.updated_at_ms is settings-only; counts use first_try / missed per question (retries count once), right/wrong stay as solved / wrong taps.",
     inputSchema: {
       type: "object",
       properties: {
@@ -306,6 +318,7 @@ async function callParentTool(name, args, uuid) {
         {
           curriculum_id: profile.curriculum_id,
           by_curriculum: windowMaps.by_curriculum,
+          graph: publishedPackGraph,
         },
       );
       const live_hints = deriveContentHints(windowMaps);

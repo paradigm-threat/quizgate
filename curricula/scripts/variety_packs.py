@@ -510,12 +510,24 @@ def pack_odd_one_out():
         (["bird", "fish", "dog"], "banana"), (["cat", "bird", "fish"], "shoe"),
     ]
     items = []
+    categories = {
+        "apple": "fruit", "banana": "fruit", "orange": "fruit",
+        "bird": "animal", "cat": "animal", "dog": "animal", "fish": "animal",
+        "boat": "vehicle", "bus": "vehicle", "toy-car": "vehicle",
+        "hat": "wear", "shirt": "wear", "shoe": "wear",
+    }
+    prompts = {
+        "fruit": "Tap the fruit.",
+        "animal": "Tap the animal.",
+        "vehicle": "Tap the thing you can ride in.",
+        "wear": "Tap the thing you can wear.",
+    }
     for i, (same, odd) in enumerate(rows):
         opts = list(same)
         opts.insert(i % 4, odd)
         label = lambda n: "car" if n == "toy-car" else n
         items.append(mk(P, f"odd.{i + 1:02d}", "odd-one-out", "picture",
-                        "Which one does not belong?", [label(o) for o in opts], label(odd),
+                        prompts[categories[odd]], [label(o) for o in opts], label(odd),
                         level=0 if i < 8 else 1, media=opts, template="odd_one_out"))
     return items
 

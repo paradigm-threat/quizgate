@@ -1,6 +1,27 @@
 import XCTest
 
 final class QuizGateUITests: XCTestCase {
+
+    func testFirstTouchPicturesAreAvailableForPractice() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-test", "--test-first-touch", "--test-gate"]
+        app.launch()
+
+        let practice = app.buttons["quizgate.practice"]
+        XCTAssertTrue(practice.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["quizgate.lockState"].exists)
+        app.buttons["Parents"].tap()
+        XCTAssertTrue(app.staticTexts["quizgate.practiceOnly"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["quizgate.simulate"].isEnabled)
+        app.buttons["Done"].tap()
+        practice.tap()
+        XCTAssertTrue(app.images["quizgate.promptImage"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Read question"].exists)
+        app.buttons["quizgate.answer.red"].tap()
+        XCTAssertTrue(app.staticTexts["Correct!"].exists)
+    }
+
+
     func testWrongAnswerThenCorrectAnswerReleasesSimulatedLock() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-test", "--test-gate"]

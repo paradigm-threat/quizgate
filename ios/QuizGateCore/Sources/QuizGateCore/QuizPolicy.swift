@@ -23,6 +23,16 @@ public struct Ask: Decodable, Identifiable {
     public let symbolic: String
     public let correct: String
     public let choices: [String]
+    public let promptMedia: String?
+    public let choiceMedia: [String]?
+
+    public var media: [String] { [promptMedia].compactMap { $0 } + (choiceMedia ?? []) }
+
+    public func media(for choice: String) -> String? {
+        guard let choiceMedia, choiceMedia.count == choices.count,
+              let index = choices.firstIndex(of: choice) else { return nil }
+        return choiceMedia[index]
+    }
 
     public var id: String { configID }
     public var questionKey: String { questionID }
@@ -30,6 +40,7 @@ public struct Ask: Decodable, Identifiable {
     enum CodingKeys: String, CodingKey {
         case configID = "config_id", questionID = "question_id"
         case level, format, spoken, symbolic = "display_symbolic", correct = "correct_choice", choices
+        case promptMedia = "prompt_media", choiceMedia = "choice_media"
     }
 
     public var isTextPlayable: Bool {

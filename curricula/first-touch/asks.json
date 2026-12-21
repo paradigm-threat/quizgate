@@ -1,7 +1,7 @@
 {
   "schema": "quizgate.asks.v1",
   "pack_id": "first-touch",
-  "pack_version": 3,
+  "pack_version": 4,
   "pack_title": "First Touch",
   "content_sha256": "ce935d0a55975f38791d5a2bbb3d8d3118fe86fb29c22d1db8b868e88cbad0e9",
   "ask_count": 26,

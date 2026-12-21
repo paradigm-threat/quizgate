@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,11 @@ def validate_pack(pack_dir: Path) -> None:
                 raise SystemExit(f"{pack_dir.name}: {iid} need 2–4 choices")
         elif len(choices) not in (3, 4):
             raise SystemExit(f"{pack_dir.name}: {iid} need 3 or 4 choices")
+        labels = [" ".join(unicodedata.normalize("NFKC", choice).casefold().split()) for choice in choices]
+        if not all(labels) or len(set(labels)) != len(labels):
+            raise SystemExit(f"{pack_id}: {iid} blank or duplicate choice labels")
+        if typ == "picture" and not (item.get("promptMedia") or item.get("choiceMedia")):
+            raise SystemExit(f"{pack_id}: {iid} picture question needs media")
         if item.get("correct") not in choices:
             raise SystemExit(f"{pack_dir.name}: {iid} correct not in choices")
         if "spoken" not in item or not item["spoken"]:
@@ -73,6 +79,10 @@ def _check_media_ref(pack_dir: Path, iid: str, ref: str) -> None:
     if not isinstance(ref, str) or not ref.strip():
         raise SystemExit(f"{pack_dir.name}: {iid} empty media ref")
     s = ref.strip()
+    drawable = s.removeprefix("drawable:")
+    if pack_dir.name == "first-touch" and drawable.startswith("ft_"):
+        if not (pack_dir / "media" / f"{drawable}.png").is_file():
+            raise SystemExit(f"{pack_dir.name}: {iid} missing picture preview {drawable}")
     if s.startswith("media:"):
         name = s[6:].strip()
         if not name or ".." in name or "/" in name or "\\" in name:

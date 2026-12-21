@@ -28,19 +28,20 @@
 .asks-table{width:100%;border-collapse:collapse;font-size:13px}
 .asks-table th,.asks-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--outline);vertical-align:top}
 .asks-table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2)}
-.asks-table tbody tr{cursor:pointer}
 .asks-table tbody tr:hover{background:var(--surface-2)}
 .asks-table code{font-size:12px}
-.asks-table .sym{white-space:nowrap}
+.asks-table .sym{white-space:pre-wrap;overflow-wrap:anywhere}
+.ask-detail-button{min-height:32px;padding:4px 10px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--muted);border-radius:6px;cursor:pointer}
+.ask-detail-button:focus-visible,.ask-detail pre:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .asks-table .stats{color:var(--muted);font-size:12px;font-weight:750;max-width:220px}
 .ask-prompt{display:block;width:72px;height:72px;object-fit:contain;margin:0 0 6px;border-radius:10px;background:var(--surface-2)}
 .ask-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ask-choice{width:56px;height:56px;object-fit:contain;border-radius:10px;border:2px solid transparent;background:var(--surface-2)}
 .ask-choice.correct{border-color:var(--accent,#2e8b57)}
-.ask-detail{margin-top:22px;padding:18px 20px;background:var(--surface-2);border-radius:16px;border:1px solid var(--outline)}
+.ask-detail{width:min(40rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:18px 20px;color:var(--text);background:var(--surface-2);border-radius:16px;border:1px solid var(--outline)}
+.ask-detail::backdrop{background:rgb(0 0 0 / 55%)}
 .ask-detail h2{margin:0 0 10px;font-size:18px}
 .ask-detail pre{margin:0 0 14px;white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:320px;overflow:auto}
 @media(max-width:700px){
-  .asks-table th:nth-child(1),.asks-table td:nth-child(1),
-  .asks-table th:nth-child(6),.asks-table td:nth-child(6){display:none}
+  .asks-table th:nth-child(1),.asks-table td:nth-child(1){display:none}
 }

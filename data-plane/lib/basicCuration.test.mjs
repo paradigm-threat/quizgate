@@ -45,6 +45,17 @@ describe("basic curation analysis", () => {
     assert.equal(report.bump, "recommend level 2");
   });
 
+  it("uses the configured skip cap for level changes while keeping pack mastery separate", () => {
+    const stats = statsFixture({
+      active: "basic-math",
+      window: { asked: 10, right: 8, wrong: 0, skipped: 2, first_try: 8, missed: 0 },
+    });
+    stats.profile.settings.level_up_max_skip_pct = 10;
+    assert.equal(analyzeBasicCuration({ stats }).nextLevel, null);
+    stats.profile.settings.level_up_max_skip_pct = 20;
+    assert.equal(analyzeBasicCuration({ stats }).nextLevel, 2);
+  });
+
   it("does not bump when accuracy is below the soft gate", () => {
     const report = analyzeBasicCuration({
       stats: statsFixture({

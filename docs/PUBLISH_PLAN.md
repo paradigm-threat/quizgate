@@ -134,6 +134,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 - [ ] Pack media sync works (`.qgpack` includes `media/`; device loads pack WebP; browse shows prompt images).
 - [ ] Public browse updated for the full ladder.
 - [ ] Docs state the school/test-readiness goal without claiming a finished curriculum.
+- [ ] Educator review, age-band suitability, platform and mode eligibility, and staged verification are recorded for the packs in this release. Follow the [curriculum audit plan](CURRICULUM_AUDIT_PLAN.md).
 - [ ] Do **not** upload to Play until this section is checked. Sideload QA may continue.
 
 ---

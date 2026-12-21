@@ -1,7 +1,9 @@
+import AVFoundation
 import FamilyControls
 import Foundation
 import QuizGateCore
 import SwiftUI
+import UIKit
 import UserNotifications
 
 @MainActor
@@ -37,6 +39,10 @@ final class QuizModel: ObservableObject {
     private let defaults: UserDefaults
     private let provider: any LockProvider
     private var deck: [Ask] = []
+    private var images: [String: UIImage] = [:]
+    private let speaker = AVSpeechSynthesizer()
+    private(set) var canSchedule = false
+    var canPractice: Bool { !deck.isEmpty }
     private var visited: [Ask] = []
     private var skipped: Set<String> = []
     private var start = Date()
@@ -70,7 +76,12 @@ final class QuizModel: ObservableObject {
             provider = SimulatedLock(defaults: defaults)
         }
         #endif
-        packID = defaults.string(forKey: "quizgatePack") ?? "basic-math"
+        #if DEBUG
+        let uiTestPack = uiTest && ProcessInfo.processInfo.arguments.contains("--test-first-touch") ? "first-touch" : nil
+        #else
+        let uiTestPack: String? = nil
+        #endif
+        packID = uiTestPack ?? defaults.string(forKey: "quizgatePack") ?? "basic-math"
         let day = QuizPolicy.statsDay(for: Date())
         let previous = defaults.data(forKey: "quizgateStats").flatMap { try? JSONDecoder().decode(Stats.self, from: $0) }
         stats = previous?.day == day ? previous ?? Stats(day: day) : Stats(day: day)
@@ -97,16 +108,54 @@ final class QuizModel: ObservableObject {
     }
 
     private func loadAsks() {
+        images = [:]
+        deck = []
+        canSchedule = false
         do {
-            let all = try decode(AskList.self, path: "\(packID)/asks.json").asks.filter(\.isTextPlayable)
-            let levels = Array(Set(all.map(\.level))).sorted()
-            let eligible = Set(levels.prefix(2))
-            deck = all.filter { eligible.contains($0.level) }
+            let all = try decode(AskList.self, path: "\(packID)/asks.json").asks
+            for ref in Set(all.flatMap(\.media)) { images[ref] = loadImage(ref) }
+            let playable = all.filter { ask in
+                ask.isTextPlayable &&
+                    (ask.choiceMedia == nil || ask.choiceMedia?.count == ask.choices.count) &&
+                    ask.media.allSatisfy { images[$0] != nil }
+            }
+            let levels = Set(Set(playable.map(\.level)).sorted().prefix(2))
+            deck = playable.filter { levels.contains($0.level) }
+            // Keep picture packs in practice until their unlock interaction is reviewed.
+            canSchedule = !deck.isEmpty && all.allSatisfy { $0.media.isEmpty }
             if deck.isEmpty { errorMessage = "No playable questions were found in this pack." }
         } catch {
-            deck = []
             errorMessage = "Could not load this quiz pack."
         }
+        if !canSchedule && provider.due != nil {
+            clearSchedule()
+        }
+    }
+
+    private func loadImage(_ reference: String) -> UIImage? {
+        var filename: String
+        if reference.hasPrefix("media:") {
+            filename = String(reference.dropFirst(6))
+            if filename.hasSuffix(".svg") { filename = String(filename.dropLast(4)) + ".webp" }
+        } else {
+            let name = reference.hasPrefix("drawable:") ? String(reference.dropFirst(9)) : reference
+            guard packID == "first-touch", name.hasPrefix("ft_") else { return nil }
+            filename = name + ".png"
+        }
+        guard !filename.contains("/"), !filename.contains("\\"), !filename.contains(".."),
+              let url = Bundle.main.resourceURL?.appendingPathComponent("curricula/\(packID)/media/\(filename)")
+        else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }
+
+    func image(for reference: String) -> UIImage? { images[reference] }
+
+    func speakPrompt() {
+        guard let ask else { return }
+        speaker.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: ask.spoken)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en")
+        speaker.speak(utterance)
     }
 
     func refresh(now: Date = Date()) {
@@ -125,6 +174,7 @@ final class QuizModel: ObservableObject {
     }
 
     func arm() {
+        guard canSchedule else { return }
         do {
             let time = QuizPolicy.nextDue(after: Date(), intervalMinutes: Int.random(in: 30...50), bonus: defaults.integer(forKey: "minuteJar"))
             try provider.arm(for: time)
@@ -134,7 +184,7 @@ final class QuizModel: ObservableObject {
     }
 
     func simulateNow() {
-        guard provider is SimulatedLock, !deck.isEmpty else { return }
+        guard provider is SimulatedLock, canSchedule else { return }
         do {
             try provider.arm(for: Date())
             due = provider.due
@@ -149,7 +199,11 @@ final class QuizModel: ObservableObject {
     }
 
     func begin(_ mode: Mode) {
-        guard !deck.isEmpty else { return }
+        if mode == .gate && !canSchedule {
+            clearSchedule()
+            return
+        }
+        guard canPractice else { return }
         self.mode = mode
         visited = []
         skipped = []
@@ -160,6 +214,7 @@ final class QuizModel: ObservableObject {
     }
 
     func endPractice() {
+        speaker.stopSpeaking(at: .immediate)
         ask = nil
         feedback = nil
         canEarn = false
@@ -169,7 +224,8 @@ final class QuizModel: ObservableObject {
     func showNext() {
         guard !deck.isEmpty else { return }
         let candidates = deck.filter { candidate in !visited.suffix(6).contains { $0.questionKey == candidate.questionKey } }
-        let next = isUITest ? deck.first : (candidates.isEmpty ? deck : candidates).randomElement()
+        let fixture = packID == "first-touch" ? deck.first { $0.promptMedia != nil } : deck.first
+        let next = isUITest ? fixture : (candidates.isEmpty ? deck : candidates).randomElement()
         guard let next else { return }
         visited.append(next)
         if visited.count > 24 { visited.removeFirst() }
@@ -201,6 +257,8 @@ final class QuizModel: ObservableObject {
         canEarn = false
         didUnlock = false
         start = Date()
+        speaker.stopSpeaking(at: .immediate)
+        if !ask.media.isEmpty && !isUITest && !UIAccessibility.isVoiceOverRunning { speakPrompt() }
     }
 
     func answer(_ value: String) {

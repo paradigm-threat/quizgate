@@ -60,6 +60,7 @@ struct ContentView: View {
             Button("Practice") { model.begin(.practice) }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                .disabled(!model.canPractice)
                 .accessibilityIdentifier("quizgate.practice")
         }
     }
@@ -108,6 +109,10 @@ struct ContentView: View {
                         }
                     }
                     Section(model.lockLabel) {
+                        if !model.canSchedule {
+                            Text("Choose a supported text pack to schedule an unlock quiz. Picture packs are available in Practice.")
+                                .accessibilityIdentifier("quizgate.practiceOnly")
+                        }
                         if let provider = model.screenTime {
                             Button("Authorize Family Controls") {
                                 Task {
@@ -126,6 +131,7 @@ struct ContentView: View {
                                 settings = false
                                 model.simulateNow()
                             }
+                            .disabled(!model.canSchedule)
                             .accessibilityIdentifier("quizgate.simulate")
                             #endif
                         }
@@ -135,6 +141,7 @@ struct ContentView: View {
                                 model.arm()
                             }
                         }
+                        .disabled(!model.canSchedule)
                         if model.due != nil {
                             Button("Clear schedule", role: .destructive) { model.clearSchedule() }
                         }
@@ -171,6 +178,17 @@ private struct AskView: View {
             Text(ask.spoken).font(.title.bold()).multilineTextAlignment(.center)
                 .accessibilityIdentifier("quizgate.question")
                 .accessibilityAddTraits(.isHeader)
+            if !ask.media.isEmpty {
+                Button { model.speakPrompt() } label: {
+                    Label("Read question", systemImage: "speaker.wave.2")
+                }
+            }
+            if let reference = ask.promptMedia, let image = model.image(for: reference) {
+                Image(uiImage: image)
+                    .resizable().scaledToFit().frame(maxWidth: 240, maxHeight: 144)
+                    .accessibilityLabel(mediaDescription(reference))
+                    .accessibilityIdentifier("quizgate.promptImage")
+            }
             if !ask.symbolic.isEmpty {
                 Text(ask.symbolic).font(.title.monospacedDigit()).multilineTextAlignment(.center)
             }
@@ -217,11 +235,33 @@ private struct AskView: View {
                 model.answer(choice)
                 time = Date()
             } label: {
-                Text(display(choice)).frame(minWidth: 48, maxWidth: .infinity, minHeight: 48)
+                if let reference = ask.media(for: choice), let image = model.image(for: reference) {
+                    Image(uiImage: image)
+                        .resizable().scaledToFit().frame(width: 76, height: 76)
+                        .accessibilityLabel(display(choice))
+                        .accessibilityIdentifier("quizgate.choiceImage.\(choice)")
+                } else {
+                    Text(display(choice)).frame(minWidth: 48, maxWidth: .infinity, minHeight: 48)
+                }
             }
             .buttonStyle(.borderedProminent)
             .disabled(locked || model.attempt.disabled.contains(choice))
             .accessibilityIdentifier("quizgate.answer.\(choice)")
+        }
+    }
+
+    private func mediaDescription(_ reference: String) -> String {
+        let name = reference.split(separator: ":").last.map(String.init) ?? reference
+        let asset = (name as NSString).deletingPathExtension
+        switch asset {
+        case "ft_count_1": return "One dot"
+        case "ft_count_2": return "Two dots"
+        case "ft_count_3": return "Three dots"
+        case "ft_size_big": return "Big circle"
+        case "ft_size_little": return "Little circle"
+        default:
+            return asset.replacingOccurrences(of: "^(ft_(shape_|animal_)?)", with: "", options: .regularExpression)
+                .replacingOccurrences(of: "[-_]", with: " ", options: .regularExpression)
         }
     }
 

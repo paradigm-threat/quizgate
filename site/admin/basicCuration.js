@@ -1,8 +1,9 @@
 /** Scripted Parent Admin basic curation. No DOM, no secrets, no Nano. */
+import { evaluateLevelUp, DEFAULT_MIN_CORRECT } from "./levelUpPolicy.js";
 
 export const PACK_MAX_LEVEL = 3;
 export const MASTERY_ACCURACY_EXCLUSIVE = 90;
-export const DEFAULT_MIN_CORRECT = 5;
+export { DEFAULT_MIN_CORRECT };
 
 /** Repo ladder used when index.json cannot be loaded. */
 export const DEFAULT_PACK_GRAPH = {
@@ -227,17 +228,6 @@ function todayCounts(stats) {
   return null;
 }
 
-function levelUpEligible(counts, settings) {
-  if (!counts) return false;
-  const minAcc = Number(settings?.level_up_min_accuracy_pct);
-  const minCorrect = Number(settings?.level_up_min_correct);
-  const accNeed = Number.isFinite(minAcc) && minAcc >= 1 ? minAcc : 75;
-  const correctNeed = Number.isFinite(minCorrect) && minCorrect >= 1 ? minCorrect : DEFAULT_MIN_CORRECT;
-  const right = Number(counts.right) || 0;
-  const acc = answeredAccuracyPct(counts);
-  return right >= correctNeed && acc != null && acc >= accNeed && skipsOk(counts);
-}
-
 export const HINT_MIN_SHOWN = 8;
 export const HINT_FRUSTRATING_BELOW_PCT = 40;
 export const HINT_STRONG_AT_OR_ABOVE_PCT = 85;
@@ -290,7 +280,7 @@ export function analyzeBasicCuration({ stats, graph, pendingDrained } = {}) {
     bump = "unknown";
   } else if (level >= PACK_MAX_LEVEL) {
     bump = "no bump";
-  } else if (levelUpEligible(bumpCounts, settings)) {
+  } else if (evaluateLevelUp(bumpCounts, settings).eligible) {
     nextLevel = Math.min(PACK_MAX_LEVEL, level + 1);
     bump = "recommend level " + nextLevel;
   }

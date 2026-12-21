@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T13:19:27Z",
+  "updatedAt": "2026-12-21T16:03:20Z",
   "curricula": [
     {
       "id": "basic-math",
@@ -71,19 +71,20 @@
       "ageMax": 3,
       "difficultyRank": 1,
       "locale": "en",
-      "version": 3,
+      "version": 4,
       "minAppVersion": 1,
       "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 1\u20133 picture taps: match-same, colors, shapes, animals, count 1\u20133, big/little. No reading gate; no letter/number pad. Requires picture-choice UI.",
       "contentSha256": "ce935d0a55975f38791d5a2bbb3d8d3118fe86fb29c22d1db8b868e88cbad0e9",
       "sizeBytes": 13219,
-      "packUrl": "https://quizgate.app/curricula/packs/first-touch-v3.qgpack",
+      "packUrl": "https://quizgate.app/curricula/packs/first-touch-v4.qgpack",
       "bundled": true,
-      "asksUrl": "https://quizgate.app/curricula/packs/first-touch-v3-asks.json",
-      "asksSha256": "45a567314cb488012ea9c6180bbe00a57d313a6583e42cf1cfd30618b8242a6f",
+      "asksUrl": "https://quizgate.app/curricula/packs/first-touch-v4-asks.json",
+      "asksSha256": "dc50f0f1cba4bd51930811731b61ffc6775486846b99b5b539daa1e748a76668",
       "asksSizeBytes": 7695,
       "next": "early-ready",
       "prev": null,
-      "status": "testing"
+      "status": "testing",
+      "mediaSha256": "376db9d46eeda83306ee4bc89406d01b18945ed5636878ececf36a4e876cfd2e"
     },
     {
       "id": "arts-early",
@@ -1229,20 +1230,20 @@
       "ageMax": 5,
       "difficultyRank": 6,
       "locale": "en",
-      "version": 1,
+      "version": 2,
       "minAppVersion": 1,
       "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Odd One Out: short picture checks, offered as a mix pack.",
-      "contentSha256": "3311d5de1b21823e6236c46d607fea9270cddae88adcc7082b2f7b0e0c01e967",
-      "sizeBytes": 11260,
-      "packUrl": "https://quizgate.app/curricula/packs/odd-one-out-v1.qgpack",
+      "contentSha256": "0599f90dcab8a0232328c967ea0069cbdb0c8b2cb6f83c465035a5f1f5daec56",
+      "sizeBytes": 11164,
+      "packUrl": "https://quizgate.app/curricula/packs/odd-one-out-v2.qgpack",
       "bundled": false,
       "next": null,
       "prev": null,
       "mediaSha256": "8a6576cca730c71d4dda07e5c534c8e1fe3a143ced758b07a6c0cf5efc8bf335",
       "status": "testing",
-      "asksUrl": "https://quizgate.app/curricula/packs/odd-one-out-v1-asks.json",
-      "asksSha256": "6d2dcedfccb76d2387d0b040f6c3bcbc52d2d924c5ae6cc37d50906be6aeab51",
-      "asksSizeBytes": 6302
+      "asksUrl": "https://quizgate.app/curricula/packs/odd-one-out-v2-asks.json",
+      "asksSha256": "2ecd518d2d30ebf3ff2408e57a0993beb2312369f19b0a609c0c55434d7595ea",
+      "asksSizeBytes": 6206
     },
     {
       "id": "pattern-visual",
