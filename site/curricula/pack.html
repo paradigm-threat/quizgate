@@ -35,6 +35,7 @@
     <h1 id="packTitle">Pack</h1>
     <p id="packLead" class="lead"></p>
     <p id="packMeta" class="muted small"></p>
+    <p class="small"><a id="suggestPack" href="/support#feedback">Suggest a change to this curriculum</a> &middot; anyone can, no account. Use a row&rsquo;s <em>Suggest</em> link for one question.</p>
 
     <div class="toolbar">
       <label class="sr-only" for="q">Search asks</label>
@@ -67,10 +68,11 @@
             <th>Display</th>
             <th>Correct</th>
             <th>Details</th>
+            <th>Feedback</th>
           </tr>
         </thead>
         <tbody id="asksBody">
-          <tr><td colspan="6">Loading…</td></tr>
+          <tr><td colspan="7">Loading…</td></tr>
         </tbody>
       </table>
     </div>
@@ -78,6 +80,7 @@
     <dialog id="askDetail" class="ask-detail" aria-labelledby="detailTitle">
       <h2 id="detailTitle" tabindex="-1">Question details</h2>
       <pre id="askDetailPre" tabindex="0" aria-label="Question configuration"></pre>
+      <p><a id="askDetailSuggest" href="/support#feedback">Suggest a change to this question</a></p>
       <form method="dialog"><button class="btn btn-outline">Close</button></form>
     </dialog>
   </main>
@@ -98,6 +101,12 @@
           return decodeURIComponent(parts[i + 1]);
         }
         return '';
+      }
+
+      function suggestHref(questionId) {
+        const p = new URLSearchParams({ kind: 'content_error', curriculum: packId });
+        if (questionId) p.set('question', questionId);
+        return '/support?' + p.toString() + '#feedback';
       }
 
       function escapeHtml(s) {
@@ -203,6 +212,8 @@
         return;
       }
 
+      document.getElementById('suggestPack').href = '/support?' +
+        new URLSearchParams({ kind: 'suggestion', curriculum: packId }).toString() + '#feedback';
       titleEl.textContent = entry.title;
       leadEl.textContent = entry.description || '';
       metaEl.textContent = 'v' + entry.version + ' · ages ' + entry.ageMin + '–' + entry.ageMax;
@@ -229,7 +240,7 @@
         });
         countLine.textContent = `Showing ${rows.length} of ${asks.length} configurations`;
         if (!rows.length) {
-          body.innerHTML = '<tr><td colspan="6">No asks match.</td></tr>';
+          body.innerHTML = '<tr><td colspan="7">No asks match.</td></tr>';
           return;
         }
         body.innerHTML = rows.map((a) => {
@@ -240,6 +251,7 @@
             <td><code class="sym">${escapeHtml(a.display_symbolic)}</code></td>
             <td><strong>${escapeHtml(a.correct_choice)}</strong></td>
             <td><button type="button" class="ask-detail-button" data-config="${escapeHtml(a.config_id)}" aria-label="Details for ${escapeHtml(a.spoken)}">Details</button></td>
+            <td><a class="ask-suggest" href="${suggestHref(a.question_id)}" aria-label="Suggest a change to question ${escapeHtml(a.question_id)}">Suggest</a></td>
           </tr>`;
         }).join('');
       }
@@ -251,6 +263,7 @@
         if (!cfg) return;
         detailTrigger = button;
         detailPre.textContent = JSON.stringify(cfg, null, 2);
+        document.getElementById('askDetailSuggest').href = suggestHref(cfg.question_id);
         detail.showModal();
         document.getElementById('detailTitle').focus();
       });

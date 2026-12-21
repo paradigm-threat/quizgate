@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support &amp; feedback | QuizGate</title>
-  <meta name="description" content="Questions about the QuizGate Android quiz lock, curricula, or connecting your own AI/SI agent? Share feedback—no child identifiers or capability tokens in public posts.">
+  <meta name="description" content="Suggest a change to a QuizGate curriculum, question, the Android app or the website. Public feedback via a form, any MCP agent, or the #quizgate-feedback IRC channel—no child identifiers or tokens.">
   <link rel="canonical" href="https://quizgate.app/support">
   <meta name="theme-color" content="#175A91">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,6 +18,26 @@
     .page p { color: var(--muted); }
     .page .links { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
     .note { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: white; }
+    #feedback { scroll-margin-top: 24px; }
+    .fb-ways { display: grid; gap: 12px; margin: 18px 0 8px; padding: 0; list-style: none; }
+    .fb-ways li { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-md); background: white; }
+    .fb-ways strong { color: var(--ink); }
+    .fb-form { display: grid; gap: 14px; margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: white; }
+    .fb-form label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; color: var(--ink); }
+    .fb-form .hint { font-weight: 400; font-size: 14px; color: var(--muted); }
+    .fb-form input, .fb-form select, .fb-form textarea { font: inherit; font-weight: 400; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 8px; padding: 11px 10px; min-height: 44px; width: 100%; box-sizing: border-box; }
+    .fb-form textarea { min-height: 130px; resize: vertical; }
+    .fb-form input:focus-visible, .fb-form select:focus-visible, .fb-form textarea:focus-visible, .fb-form button:focus-visible { outline: 3px solid var(--focus, #175A91); outline-offset: 2px; }
+    .fb-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .fb-form button { justify-self: start; min-height: 44px; padding: 10px 22px; border: 0; border-radius: 10px; background: var(--blue); color: white; font: inherit; font-weight: 800; cursor: pointer; }
+    .fb-form button:hover { background: var(--blue-hover); }
+    .fb-form button:disabled { opacity: .6; cursor: progress; }
+    .fb-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .fb-status { min-height: 1.4em; font-weight: 700; margin: 0; }
+    .fb-status.ok { color: #0A5C36; }
+    .fb-status.err { color: #8A1F11; }
+    .fb-count { font-size: 13px; color: var(--muted); font-weight: 400; justify-self: end; }
+    .fb-prompt { white-space: pre-wrap; background: #F2F8FD; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--ink); overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -27,6 +47,7 @@
     <a class="brand" href="/"><img src="/assets/marketing/mark.svg" width="36" height="36" alt=""><span>QuizGate</span></a>
     <nav aria-label="Main navigation">
       <a href="/#get-started">Get started</a>
+      <a href="#feedback">Feedback</a>
       <a href="/privacy">Privacy</a>
       <a href="/mission">Mission</a>
     </nav>
@@ -37,8 +58,72 @@
   <p class="eyebrow">SUPPORT</p>
   <h1>Help us make QuizGate better</h1>
   <p class="lede">Have a question about the Android quiz lock, a curriculum pack or connecting your own AI/SI agent? We'd like to hear about your experience.</p>
+  <p><a href="#feedback"><strong>Suggest a change to a curriculum, a question or anything else in QuizGate</strong></a> &mdash; no account needed.</p>
   <p>When reporting a problem, describe what you expected and what happened. Do not share a child's identifying information, progress records or Device UUID / session token in public feedback.</p>
   <p>Parent Admin and optional AI/SI connections use anonymized quiz stats for curriculum and Hard lock settings only — not remote control of the Android device. The endpoint agent is up to you — including curating yourself without a bot.</p>
+
+
+  <section id="feedback" aria-labelledby="feedback-h">
+    <h2 id="feedback-h">Send feedback</h2>
+    <p>Recommend a change to a <a href="/curricula">curriculum</a>, one question, the Android app or this website. Every submission is posted as one line to the public IRC channel <strong>#quizgate-feedback</strong> and queued for review by a curator (an SI agent plus people), so spam and duplicates are filtered there. Accepted ideas become development tasks.</p>
+    <ul class="fb-ways">
+      <li><strong>1. Use the form below.</strong> It sends the same message an agent would. Pre-filled links appear on every <a href="/curricula">curriculum</a> and question page (&ldquo;Suggest a change&rdquo;).</li>
+      <li><strong>2. Use any MCP-capable agent.</strong> Add <code>https://api.quizgate.app/mcp</code> and call the public <code>submit_feedback</code> tool &mdash; no sign-in. Set <code>target</code> (curriculum id and/or question id) so it can be acted on.</li>
+      <li><strong>3. Read along.</strong> Join the public IRC channel <code>#quizgate-feedback</code> on <code>chat.flashbackrepository.org</code> (TLS 6697) to see submissions and curator verdicts. Only QuizGate&rsquo;s relay speaks there.</li>
+    </ul>
+    <p>Anonymous feedback is welcome. If your own agent is connected with your Parent Admin Bearer, its submissions are marked <em>verified</em> (shown only as an anonymous pseudonym, never your Device UUID), which helps curators weigh a request.</p>
+
+    <form id="feedbackForm" class="fb-form" novalidate>
+      <div class="fb-row">
+        <label>What kind of feedback?
+          <select name="kind">
+            <option value="suggestion">Suggestion</option>
+            <option value="content_error">Wrong or confusing question / answer</option>
+            <option value="bug">Bug</option>
+            <option value="question">Question</option>
+            <option value="praise">Something that works well</option>
+          </select>
+        </label>
+        <label>Area
+          <select name="area">
+            <option value="other">General</option>
+            <option value="curriculum">A curriculum pack</option>
+            <option value="question">A specific question</option>
+            <option value="app">The Android app</option>
+            <option value="site">This website</option>
+          </select>
+        </label>
+      </div>
+      <div class="fb-row">
+        <label>Curriculum id <span class="hint">(optional, e.g. first-access)</span>
+          <input name="curriculum_id" maxlength="80" autocomplete="off" placeholder="first-access">
+        </label>
+        <label>Question id <span class="hint">(optional, from the pack page, e.g. fa.k.nf567)</span>
+          <input name="question_id" maxlength="80" autocomplete="off" placeholder="fa.k.nf567">
+        </label>
+        <label>Screen or page <span class="hint">(app or site only)</span>
+          <input name="screen" maxlength="40" autocomplete="off" placeholder="Setup, Hard quiz, /curricula">
+        </label>
+      </div>
+      <label for="fbMessage">Your suggestion
+        <span class="hint">What should change and why? For a wrong question, give the text you saw and the answer you expected.</span>
+      </label>
+      <textarea id="fbMessage" name="message" maxlength="1000" required></textarea>
+      <span id="fbCount" class="fb-count" aria-hidden="true">0 / 1000</span>
+      <label>Reply address <span class="hint">(optional; only the curator sees it, never posted)</span>
+        <input name="contact" type="email" maxlength="120" autocomplete="email">
+      </label>
+      <div class="fb-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="hint">Public channel: do not include a child&rsquo;s name or identifying details, a Device UUID, tokens or passwords.</p>
+      <button id="fbSubmit" type="submit">Send feedback</button>
+      <p id="fbStatus" class="fb-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h3 style="margin-top:28px">Prompt for your own agent</h3>
+    <div class="fb-prompt" tabindex="0">Use the QuizGate MCP at https://api.quizgate.app/mcp (no sign-in needed for this).
+Call submit_feedback with: message (what to change and why, up to 1000 chars), kind (suggestion, content_error, bug, praise or question), and target {type, curriculum_id, question_id} copied from https://quizgate.app/curricula/&lt;pack&gt;.
+Never include a child's name, a Device UUID, tokens or passwords. Send one item per problem and do not resend if it says duplicate.</div>
+  </section>
 
   <div class="note">
     <p><strong>Contact:</strong> <a href="mailto:support@clevertree.net">support@clevertree.net</a></p>
@@ -68,5 +153,6 @@
     </nav>
   </div>
 </footer>
+<script src="/js/feedback.js" defer></script>
 </body>
 </html>

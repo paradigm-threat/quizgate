@@ -66,11 +66,27 @@ function json(res, status, body, extraHeaders = {}) {
   res.end(payload);
 }
 
-function readBody(req) {
+function readBody(req, maxBytes = Infinity) {
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on("data", (c) => chunks.push(c));
-    req.on("end", () => resolve(Buffer.concat(chunks)));
+    let size = 0;
+    let tooLarge = false;
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > maxBytes) {
+        // Keep draining (without buffering) so the client still receives the 413.
+        tooLarge = true;
+        chunks.length = 0;
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => {
+      if (!tooLarge) return resolve(Buffer.concat(chunks));
+      const err = new Error("body_too_large");
+      err.code = "body_too_large";
+      reject(err);
+    });
     req.on("error", reject);
   });
 }
@@ -127,9 +143,22 @@ async function handleRequest(req, res, sendOtp) {
 
   // Parent-owned MCP (Streamable HTTP). Auth on tools/list + tools/call.
   if (path === "/mcp") {
-    const raw =
-      req.method === "POST" ? await readBody(req) : Buffer.alloc(0);
-    const out = await handleMcpHttp(req.method, url, req.headers, raw);
+    // /mcp accepts anonymous writes (submit_feedback): keep request bodies small.
+    let raw;
+    try {
+      raw = req.method === "POST" ? await readBody(req, 64 * 1024) : Buffer.alloc(0);
+    } catch (e) {
+      if (e?.code === "body_too_large") return json(res, 413, { error: "body_too_large" });
+      throw e;
+    }
+    // Last X-Forwarded-For entry is the one our own proxy appended (client-supplied
+    // earlier entries are spoofable); fall back to the socket address.
+    const xff = String(req.headers["x-forwarded-for"] || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const ip = xff.length ? xff[xff.length - 1] : req.socket?.remoteAddress || "";
+    const out = await handleMcpHttp(req.method, url, req.headers, raw, { ip });
     if (out.handled) {
       const cors = {
         "access-control-allow-headers":

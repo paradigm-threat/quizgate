@@ -652,6 +652,24 @@
                     android:textSize="14sp"
                     android:backgroundTint="@color/kit_control"
                     android:textColor="@color/kit_on_forest"/>
+
+                <Button
+                    android:id="@+id/btn_send_feedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/setup_send_feedback"
+                    android:textSize="14sp"
+                    android:backgroundTint="@color/kit_control"
+                    android:textColor="@color/kit_on_forest"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/setup_send_feedback_hint"
+                    android:textColor="@color/kit_muted"
+                    android:textSize="12sp"/>
             </LinearLayout>
 
             <!-- Permissions -->

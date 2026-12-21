@@ -92,6 +92,10 @@ curl -sS -X POST "$QUIZGATE_GATEWAY_URL" \
 curl -sS "https://api.quizgate.app/v1/users/$UUID/profile"
 Upload remains **OFF** in the APK (`TELEMETRY_UPLOAD_ENABLED = false`) until privacy + Play Data safety are updated for production.
 
+## Public feedback (no auth) + dev tasks
+
+`/mcp` also serves an unauthenticated `submit_feedback` tool: ledger under `QUIZGATE_FEEDBACK_DIR` (`items/`, `tasks/`, `index.jsonl`), one throttled line to IRC `#quizgate-feedback` (loopback Ergo), triage/dev tools behind two separate bearer tokens. Code: `data-plane/lib/feedbackStore.mjs`, `feedbackMcp.mjs`, `ircFeedback.mjs`. Contract and prompts: [MCP.md](MCP.md#public-feedback-no-auth-irc-channel). Feedback is not user stats and never touches the tip.
+
 ## Inbound mail (batch)
 
 Relay OpenSMTPD on pub1 accepts **`batch@quizgate.app`** (catch-all) into the shared fleet Maildir. Batch polls with the same helper as relay-ops Inbox:
