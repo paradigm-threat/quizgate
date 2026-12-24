@@ -54,6 +54,8 @@ public final class UiContrastCatalog {
         out.add(new Pair("on_accent", "accent", Contrast.KID_UI, "OK / primary CTA"));
         out.add(new Pair("on_accent", "btn_secondary_fill", Contrast.KID_UI, "secondary CTA"));
         out.add(new Pair("on_accent", "success", Contrast.KID_UI, "success CTA"));
+        out.add(new Pair("on_accent", "tf_yes", Contrast.KID_UI, "Yes answer button"));
+        out.add(new Pair("on_accent", "tf_no", Contrast.KID_UI, "No answer button"));
         // Stats chrome
         out.add(new Pair("header", "surface_stats_ready", Contrast.AA_NORMAL, "stats on ready card"));
         out.add(new Pair("stats_mood_great", "surface_stats_great", Contrast.AA_NORMAL, "right count"));

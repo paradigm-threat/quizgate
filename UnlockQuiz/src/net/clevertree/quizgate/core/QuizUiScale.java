@@ -21,7 +21,7 @@ public final class QuizUiScale {
     public static final float MAX_SCALE = 1.12f;
     /**
      * Question / prompt text target vs control scale (header, spoken, symbolic,
-     * digit answer, choice marks). Digit-pad key glyphs stay at
+     * digit answer, Yes/No labels). Digit-pad key glyphs stay at
      * control scale. Fit may shrink text below this so chrome never clips.
      */
     public static final float TEXT_MULT = 2f;

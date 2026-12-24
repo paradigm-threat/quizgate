@@ -177,7 +177,7 @@ Regenerate one pack from the locked catalog:
 ```
 
 - **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately. Access sequences use ASCII blank `_` (not □ — reads as a broken glyph on some devices).
-- **`true_false`** — child taps ✓ / ✗. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
+- **`true_false`** — child taps a large green **Yes** or red **No**. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
 - **`choice`** — same blank prompt as equation (access: `_`); always show shuffled catalog `choices` (one correct). Ignores digit-pad pref for that ask.
 
 ### Ask clarity checklist (agents + CI)

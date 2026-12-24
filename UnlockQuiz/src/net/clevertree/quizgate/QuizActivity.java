@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -1406,7 +1407,7 @@ public class QuizActivity extends Activity {
 
     /**
      * Framework/Material {@link Button} keeps default insets + font padding that
-     * shove single glyphs (digits, ✓/✗) toward the bottom of fixed-height tiles.
+     * shove short labels (digits, Yes/No) toward the bottom of fixed-height tiles.
      */
     private static void centerQuizButtonLabel(Button btn) {
         btn.setGravity(Gravity.CENTER);
@@ -1507,7 +1508,7 @@ public class QuizActivity extends Activity {
         }
     }
 
-    /** Pickles-style True/False: green check + red X (not digit pad). */
+    /** Yes / No: large green and red buttons with readable words. */
     private void buildTrueFalseChoices() {
         hintCorrectButton = null;
         refreshUiScale();
@@ -1527,10 +1528,12 @@ public class QuizActivity extends Activity {
 
         String correct = session != null && session.getCurrent() != null
                 ? session.getCurrent().correctChoice : null;
-        Button trueBtn = styleTrueFalseButton(getString(R.string.choice_true_mark),
-                Color.parseColor("#27AE60"), PresentedQuestion.CHOICE_TRUE);
-        Button falseBtn = styleTrueFalseButton(getString(R.string.choice_false_mark),
-                Color.parseColor("#E74C3C"), PresentedQuestion.CHOICE_FALSE);
+        Button trueBtn = styleTrueFalseButton(
+                getString(R.string.choice_true), R.color.tf_yes,
+                PresentedQuestion.CHOICE_TRUE);
+        Button falseBtn = styleTrueFalseButton(
+                getString(R.string.choice_false), R.color.tf_no,
+                PresentedQuestion.CHOICE_FALSE);
         if (PresentedQuestion.CHOICE_TRUE.equals(correct)) hintCorrectButton = trueBtn;
         if (PresentedQuestion.CHOICE_FALSE.equals(correct)) hintCorrectButton = falseBtn;
         row.addView(trueBtn);
@@ -1538,35 +1541,37 @@ public class QuizActivity extends Activity {
         choices.addView(row);
     }
 
-    private Button styleTrueFalseButton(String mark, int fill, String choice) {
+    private Button styleTrueFalseButton(String label, int fillRes, String choice) {
         refreshUiScale();
         float dens = getResources().getDisplayMetrics().density;
         boolean land = getResources().getConfiguration().orientation
                 == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-        int base = land ? QuizUiScale.BASE_TF_COMPACT_DP : QuizUiScale.BASE_TF_DP;
-        int size = QuizUiScale.scaledDp(base, uiScale, dens);
+        int height = QuizUiScale.scaledDp(
+                land ? QuizUiScale.BASE_TF_COMPACT_DP : QuizUiScale.BASE_TF_DP,
+                uiScale, dens);
         Button btn = new Button(this);
-        btn.setText(mark);
+        btn.setText(label);
         btn.setAllCaps(false);
-        // Marks stay ≤2× control so oval tiles do not clip when prompts max-out.
-        float markScale = Math.min(textScale, uiScale * QuizUiScale.TEXT_MULT);
+        btn.setTypeface(Typeface.DEFAULT_BOLD);
+        float labelScale = Math.min(textScale, uiScale * QuizUiScale.TEXT_MULT);
         btn.setTextSize(TypedValue.COMPLEX_UNIT_SP,
-                QuizUiScale.sp(land ? 28f : 36f, markScale));
-        btn.setTextColor(Color.WHITE);
+                QuizUiScale.sp(land ? 28f : 34f, labelScale));
+        btn.setTextColor(getResources().getColor(R.color.on_accent, getTheme()));
         GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(fill);
+        bg.setShape(GradientDrawable.RECTANGLE);
+        bg.setCornerRadius(QuizUiScale.scaledDp(22, uiScale, dens));
+        bg.setColor(getResources().getColor(fillRes, getTheme()));
         bg.setStroke(QuizUiScale.scaledDp(3, uiScale, dens),
                 getResources().getColor(R.color.button_stroke, getTheme()));
         btn.setBackground(bg);
         btn.setTag(bg); // idle hint stroke pulse
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                0, height, 1f);
         int m = QuizUiScale.scaledDp(land ? 8 : 12, uiScale, dens);
         lp.setMargins(m, m, m, m);
         btn.setLayoutParams(lp);
         centerQuizButtonLabel(btn);
-        btn.setContentDescription(PresentedQuestion.CHOICE_TRUE.equals(choice)
-                ? getString(R.string.choice_true) : getString(R.string.choice_false));
+        btn.setContentDescription(label);
         btn.setTag(R.id.quiz_choice_token, choice);
         btn.setOnClickListener(v -> onChoice(choice, btn));
         return btn;

@@ -227,6 +227,14 @@ private struct AskView: View {
         })
     }
 
+    private func yesNoTint(_ choice: String) -> Color? {
+        guard ask.format == "true_false" else { return nil }
+        // Matches Android tf_yes / tf_no: white labels stay readable.
+        return choice == "true"
+            ? Color(red: 0.122, green: 0.478, blue: 0.251)
+            : Color(red: 0.753, green: 0.224, blue: 0.169)
+    }
+
     private var locked: Bool { time < model.attempt.nextTry }
 
     private var choices: some View {
@@ -241,10 +249,14 @@ private struct AskView: View {
                         .accessibilityLabel(display(choice))
                         .accessibilityIdentifier("quizgate.choiceImage.\(choice)")
                 } else {
-                    Text(display(choice)).frame(minWidth: 48, maxWidth: .infinity, minHeight: 48)
+                    Text(display(choice))
+                        .font(ask.format == "true_false" ? .title.bold() : .body)
+                        .frame(minWidth: 48, maxWidth: .infinity,
+                               minHeight: ask.format == "true_false" ? 72 : 48)
                 }
             }
             .buttonStyle(.borderedProminent)
+            .tint(yesNoTint(choice))
             .disabled(locked || model.attempt.disabled.contains(choice))
             .accessibilityIdentifier("quizgate.answer.\(choice)")
         }
@@ -267,7 +279,7 @@ private struct AskView: View {
 
     private func display(_ choice: String) -> String {
         guard ask.format == "true_false" else { return choice }
-        return choice == "true" ? "True" : "False"
+        return choice == "true" ? "Yes" : "No"
     }
 
     private var digitPad: some View {

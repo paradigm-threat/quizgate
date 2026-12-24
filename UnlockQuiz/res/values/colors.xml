@@ -9,6 +9,9 @@
     <color name="accent">#B4530A</color>
     <color name="accent_dark">#A04810</color>
     <color name="success">#1F7A40</color>
+    <!-- Yes / No quiz answers: white labels must clear WCAG AA on these fills. -->
+    <color name="tf_yes">#1F7A40</color>
+    <color name="tf_no">#C0392B</color>
     <color name="on_accent">#FFFFFF</color>
     <color name="button">#FFFFFF</color>
     <color name="button_stroke">#1A3A4A</color>
