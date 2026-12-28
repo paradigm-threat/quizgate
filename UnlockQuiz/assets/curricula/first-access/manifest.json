@@ -7,11 +7,11 @@
   "next": "basic-math",
   "prev": "early-ready",
   "locale": "en",
-  "version": 8,
+  "version": 9,
   "minAppVersion": 1,
-  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only, plus type-this-number/letter echo asks from L0; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness.",
-  "contentSha256": "710ec82c2f6f25824dcbf8550037a954281872b3d41340e2ce26c77d5b001ab6",
-  "sizeBytes": 27277,
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138 pre-math UI readiness: what-comes-next number/letter sequences, pad rush-blockers, plus optional local-only reading asks (student name / place) when set on the tablet. L0\u2013L1 choice+equation for access (no opaque true/false); read items are choice-only. L0\u2013L1 forward sequences + letters A\u2013I only, plus type-this-number/letter echo asks from L0; reverse number/letter sequences start at L2; L2 also patterns+answer-centered pad; L3 randomized pad readiness. v9: clearer L0 forward counts, pad-only echo, reverse/skip items gated to L4, fewer equation asks.",
+  "contentSha256": "caedd642c8ca3844e0aa8f6e7f6cec2a64714655140a9b9d9edd364a9bc9908c",
+  "sizeBytes": 26330,
   "status": "testing",
   "bundled": true
 }

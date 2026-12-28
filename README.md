@@ -8,6 +8,8 @@ Clevertree quiz lock for young kids: about every **40 min (±10m → next fire
 
 Package: `net.clevertree.quizgate`
 
+**License:** software [MPL-2.0](LICENSE); original curriculum [CC BY-SA 4.0](curricula/LICENSE). See [`NOTICE`](NOTICE).
+
 - Site: https://quizgate.app  
 - Privacy: https://quizgate.app/privacy  
 - GitLab (**primary**): https://gitlab.com/clevertree/quizgate  
@@ -126,7 +128,7 @@ Logcat triage tag: **`QuizGateDiag`**. Network upload of diagnostics stays **OFF
 - Curriculum: bundled on-ramp **first-touch → early-ready → first-access → basic-math**, plus optional sync of ages 5–18 subject packs from [`curricula/catalog.json`](curricula/catalog.json). Packs are short recall of obvious school topics (testing · preliminary AI templates), not textbooks — see [`docs/CURRICULUM.md`](docs/CURRICULUM.md)
 - Math: spoken + `2 + 5 = _` (digit pad by default)
 - **Ask carousel** — swipe left/right (or chevrons) between questions; back restores the same ask; skip counts once per question only after a committed forward settle (50% page width); soft bias toward yes/no or multiple-choice on newly generated asks
-- Wrong → fade + "Retry in" countdown → new question
+- Wrong (default pack `wrongBehavior: disable`): MC / true-false greys the wrong control and locks the grid for `wrongChoiceLockMs` (default **1600** ms; Parent Admin can override); same ask stays until correct, swipe, or consoling. Fill-in pads still advance after error chrome. Mash shows up as `wrong_taps` well above `missed` on choice — a later, separate raise is possible after observing more days; see [`docs/CURRICULUM.md`](docs/CURRICULUM.md).
 - 3 wrong → fail overlay + 6s countdown → unlock
 - Leave without answering → bypass (no reopen), logged as skipped
 - YouTube / music: soft-pause **before** the quiz is brought to the foreground (exclusive audio focus + media-pause burst + short settle so auto-PiP is less likely); resume after unlock (best-effort). On API 31+ the quiz window uses `setHideOverlayWindows` for foreign `TYPE_APPLICATION_OVERLAY` windows. Critical quiz controls are **centered** in the usable band (stats bar at the bottom) — fixed, not draggable. Overlay/PiP clearance is MediaGate + OverlayGate + Accessibility confine. Expanding PiP leaves the quiz and counts as bypass. **Usage access** required to return to the prior app after the session

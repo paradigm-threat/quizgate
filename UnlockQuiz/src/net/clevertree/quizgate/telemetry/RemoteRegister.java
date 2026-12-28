@@ -18,7 +18,15 @@ import java.nio.charset.StandardCharsets;
 public final class RemoteRegister {
     private RemoteRegister() {}
 
+    public static boolean withdraw(Context ctx) {
+        return register(ctx, false, null, false);
+    }
+
     public static boolean register(Context ctx, boolean aiEnabled, String parentEmail) {
+        return register(ctx, aiEnabled, parentEmail, true);
+    }
+
+    private static boolean register(Context ctx, boolean aiEnabled, String parentEmail, boolean keepEnabledOnSuccess) {
         if (ctx == null) return false;
         String uuid = AnonUserId.getOrCreate(ctx);
         try {
@@ -46,7 +54,7 @@ public final class RemoteRegister {
                 Log.i(BuildFingerprint.DIAG_LOG_TAG, "remote_register status=" + code);
                 if (ok) {
                     AppPrefs prefs = new AppPrefs(ctx);
-                    prefs.setRemoteManagementEnabled(true);
+                    prefs.setRemoteManagementEnabled(keepEnabledOnSuccess && aiEnabled);
                     prefs.setRemoteAiEnabled(aiEnabled);
                     if (parentEmail != null && parentEmail.contains("@")) {
                         prefs.setParentEmail(parentEmail.trim());

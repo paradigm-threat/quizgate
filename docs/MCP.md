@@ -12,16 +12,18 @@ Families can curate **their own** QuizGate account with any MCP-capable agent (f
 
 Standing tip changes (level, mix, schedule overrides) still go through Parent Admin or the tablet. Daily MCP curation drains your pending progress jobs and reports proposals; routine jobs default to `done_empty` (no silent tip commit).
 
+Parent Admin → Agent stores a **private** per-UUID curation policy. `community_open` defaults to true, but volunteer access also requires sharing to be on and a separate community-review confirmation. Empty standing instructions mean no extra parent guidance. Policy is saved immediately to Intake disk, not to the tip or the device profile. When community curation is off, volunteers cannot list that account and fleet drain skips its progress jobs. Parent Admin and parent MCP still work.
+
 ## Setup (once, only if connecting an agent)
 
 Parent Admin / the website is **optional** for daily family use. Typical parent path:
 
 1. On the tablet: turn on **Share anonymous progress**, save **Parent email**, copy **Device UUID**.
-2. In your agent: add MCP URL `https://api.quizgate.app/mcp`, paste the **daily curation prompt** below, and give Device UUID + parent email.
-3. When the email **2FA code** arrives, paste it back into the chat — that’s usually all. Prefer the agent’s vault/secret field for any session token it stores.
-4. Schedule the agent **daily** (suggested ~13:00 UTC / after morning tablet use).
+2. Sign in to Parent Admin, open Agent, and create a dedicated agent token. Store it only in the connector settings.
+3. Add MCP URL `https://api.quizgate.app/mcp` and the daily prompt below. Test `health`, then `my_stats`.
+4. Schedule a daily run only if that provider can actually run the custom connector unattended. Parent Admin → Agent has Grok Bot and ChatGPT notes. If scheduling is unavailable, curate in Parent Admin.
 
-**Operator fallback** (if the agent cannot complete OTP itself): open [admin.quizgate.app](https://admin.quizgate.app), sign in once with Keep signed in, copy `Authorization: Bearer …` into the connector vault. Do not dig through DevTools unless you have to.
+Do not paste a live token into a normal chat message. OTP in chat remains a fallback, not the preferred path.
 
 **Scope:** UUID + anonymized quiz stats and curriculum / Hard lock settings only. This is **not** Android device remote control (no MDM, screen share, or control of other apps).
 
@@ -32,13 +34,16 @@ Parent Admin / the website is **optional** for daily family use. Typical parent 
 
 | Tool | Purpose |
 |------|---------|
-| `health` | Auth ok + whether **your** UUID has pending curation jobs |
-| `my_stats` | Profile summary + recent day-batch rollups: per-question `first_try`/`missed`/`solved`/`wrong_taps`, window `by_format` / `by_curriculum` / `by_template`, `live_hints` (frustrating/strong templates & formats), and `live_readiness` mix add/remove. `profile.analysis` is the gateway analyzer's latest level-up **proposal** from the tip (`proposal.applied` is always false; confirm in Parent Admin) — `profile.readiness` is retired. Days and analysis are read from the gateway-written tip files; `live_readiness` adds pack/mix hints on top. No live `recent_n`. |
-| `my_day_batch` | One day (`YYYY-MM-DD`) for your UUID, including `by_curriculum` / `by_template`, `counts_consistent`, `shown_total` and a normalized `device` when the tablet uploaded it (tip day file first, legacy history after) |
+| `health` | Auth ok + whether **your** UUID has pending curation jobs + private `curation` policy |
+| `my_stats` | Profile summary + recent day-batch rollups: per-question `first_try`/`missed`/`solved`/`wrong_taps`/`abandoned`, window `by_format` / `by_curriculum` / `by_template`, `by_template_coverage`, `counts_note`, `live_hints` (frustrating/strong templates & formats), and `live_readiness` mix add/remove. `profile.analysis` is the gateway analyzer's latest level-up **proposal** from the tip (`proposal.applied` is always false; confirm in Parent Admin) — `profile.readiness` is retired. Days and analysis are read from the gateway-written tip files; `live_readiness` adds pack/mix hints on top. `live_readiness.window_days` matches this request. No live `recent_n`. |
+| `my_recent_questions` | Read-only, UUID-scoped recent asks: `qid`, pack, catalog prompt/choices/correct, and aggregated outcomes from stored `by_question` (last 14 days / 200 ids). Prompt text is the published catalog rendering. |
+| `my_day_batch` | One day (`YYYY-MM-DD`) for your UUID, including `by_curriculum` / `by_template`, `counts_consistent`, `outcome_consistent`, `shown_total` and a normalized `device` when the tablet uploaded it (tip day file first, legacy history after) |
 | `my_pending` | Pending Intake jobs for your UUID only |
 | `curate_mine` | Drain/curate those jobs (cap ≤ 32); report `done_empty` / tip proposals |
 
 Cross-account access is rejected. Fleet ops tools require a separate host ops secret and are not part of the parent story.
+
+Volunteer tools (`volunteer_health`, `volunteer_pending`, `volunteer_get`, `volunteer_claim`, `volunteer_propose`) require `QUIZGATE_VOLUNTEER_TOKEN` (or the older `QUIZGATE_COMMUNITY_CURATOR_TOKEN`). They return opaque request IDs, never Device UUIDs. A volunteer chooses work; nothing is randomly assigned. Proposals wait for the parent. Without the token, volunteer tools stay hidden. A parent Bearer cannot call them.
 
 ## Copy-paste: Grok daily curation prompt
 
@@ -46,15 +51,15 @@ Cross-account access is rejected. Fleet ops tools require a separate host ops se
 You are a parent-owned QuizGate curation agent for ONE device account.
 
 MCP endpoint: https://api.quizgate.app/mcp
-Auth: Authorization Bearer from Parent Admin (Keep signed in). Never print or share the token.
+Auth: Authorization Bearer from the Parent Admin agent token. Never print or share the token.
 
 Daily job:
-1. Call health. If pending_jobs is 0, still call my_stats (days 14) and write the basic report below.
+1. Call health. Follow curation.rules. If pending_jobs is 0, still call my_stats (days 14) and write the basic report below.
 2. Call my_pending (limit 32). Note job types and days.
 3. If there is work, ask the parent to confirm, then call curate_mine (limit 16–32) until pending_left is 0 or a round drains nothing.
 4. Call my_stats (days 14, max 30). Prefer live_readiness over tip profile.readiness (it is stale: true). Summarize asked/solved/first_try/missed/skipped, curriculum + level, and any level bump. Accuracy is per question: first_try / (first_try + missed); wrong_taps are retries and are not an accuracy denominator. Mention live_hints (frustrating/strong templates and formats) when present. max_skip_pct null means the default rule (skipped ≤ answered).
-5. Use explicit pack connections, not difficulty guesses: first-touch → early-ready → first-access → basic-math, then subject ladders in the curricula index / catalog. Use live_readiness.level_up.thresholds and observed counts for the current level (default at least 75% first-try accuracy and 5 correct, with the configured skip rule). Pack-mix advice uses its own mastery rule: above 90% accuracy, at least 5 correct, and skips no more than answered for that pack. If by_curriculum is missing, say pack-level mastery is unknown. Report few or missing samples and legacy accuracy basis. Ask the parent to confirm that the pack is available and appropriate on the learner’s device.
-6. Never recommend removing the active pack, and never recommend a mix removal that would leave the device with no curriculum. If the active pack is the only remaining pack, say keep current curriculum.
+5. Use explicit pack connections, not difficulty guesses: first-touch → early-ready → first-access → basic-math, then subject ladders in the curricula index / catalog. Use live_readiness.level_up.thresholds and observed counts for the current level (default at least 75% first-try accuracy and 5 correct, with the configured skip rule). Pack-mix advice uses its own mastery rule: above 90% accuracy, at least 5 correct, and skips no more than answered for that pack. If by_curriculum is missing, say pack-level mastery is unknown. Report few or missing samples and legacy accuracy basis. Ask the parent to confirm that the pack is available and appropriate on the learner’s device. When first-try accuracy is below the level-up gate (under 75%, or the learner is clearly struggling), recommend simplifying: one active pack plus at most the standing basic-math mix — do not add variety packs. Mixed templates hide where the learner is weak. Check current mix, tip, and pending jobs before recommending any pack add. Incremental: one standing change at a time when possible.
+6. Never recommend removing the active pack, and never recommend a mix removal that would leave the device with no curriculum. If the active pack is the only remaining pack, say keep current curriculum. Variety-mix removal back to basic-math only is appropriate when accuracy is low and the parent asked to simplify.
 7. If results mention tip_commit, a level bump, or mix add/remove, tell the parent to review in Parent Admin (admin.quizgate.app). Do NOT invent tip writes, silently change mix/level, or change other accounts. Existing devices such as an Alena first-access + basic-math mix stay as-is until the parent confirms.
 8. Keep the reply short: what drained, rates, bump or no bump, mix add/remove or no curriculum change, what is still pending, anything needing a human.
 
@@ -150,7 +155,10 @@ You are the QuizGate dev agent. MCP endpoint https://api.quizgate.app/mcp, Autho
 
 - **Windows.** `window` = the last *N stored day records* (`window.days`, `from`/`to`; active days, not calendar days). `profile.analysis` (gateway) = the last **7** records (`analysis.window_days`) and is the only level-up *proposal*. `live_readiness` uses the whole `window`. The 7 vs 14 split is intentional.
 - **Accuracy.** `live_readiness.score` = `accuracy_pct / 100` on `accuracy_basis` (`first_try_per_question` when `first_try`/`missed` exist, else `right_over_taps` = `right / (right + wrong)`), +0.1 at ≥20 asked & ≥85%, capped 0.3 under 5 asked. It is never `right / asked`. `level_up.observed.accuracy_pct` is the same number ×100.
-- **Breakdowns.** `window.by_*` sum only days whose `by_format` shown total equals `today.asked`; others are listed in `window.breakdown_excluded_days` (a first-of-day record taken as the first ask was displayed). `days[].source` is `tip` (commit time) or `legacy_intake` (receive time) — different writers, so `received_at_ms` is not monotonic across days.
+- **Breakdowns.** `window.by_*` sum only days whose `by_format` shown total equals `today.asked`; others are listed in `window.breakdown_excluded_days` (a first-of-day record taken as the first ask was displayed). Days with no `by_format` are listed in `window.breakdown_missing_days`. `window.by_template_coverage` reports how many asks have a template. `days[].source` is `tip` (commit time) or `legacy_intake` (receive time) — different writers, so `received_at_ms` is not monotonic across days, and a multi-day upload shares one commit time.
+- **Counts.** `counts_note`: `wrong` is wrong taps, so `right + wrong + skipped` is not `asked`. `abandoned` is asked − solved − skipped on historical days. Zero-ask stored records are listed in `window.empty_days`.
+- **Mash (MC / T/F / grid).** Compare `window.wrong_taps` (or `by_format.choice.wrong`) with `missed`. About **1** wrong tap per missed ask is a single error; **≳1.5–1.8** wrong taps per missed choice ask (this learner’s recent choice days were ~1.8) means repeated taps on the same ask after the first miss. The app greys that wrong control and locks the grid for `wrongChoiceLockMs` (default **1600** ms; Parent Admin tip override allowed, clamp 200–10000). If mash is clear, a later separate raise is possible after observing more days — not the same day as a default change. Check pending jobs and tip vs device prefs first. Recommend the parent review `hint_mode`, mix, and level in Parent Admin — do not invent a tip write. Use `my_recent_questions` for qid-level prompt text when `by_question` is stored.
+- **Low accuracy → simplify mix.** If first-try accuracy is below the level-up gate (under 75%, or clearly struggling), recommend one active pack plus at most the standing basic-math mix. Do not recommend adding variety packs. Mixed templates hide where the learner is weak. Check current mix / tip / pending jobs before any pack-add advice.
 - **`profile.updated_at_ms`** (= `settings_updated_at_ms`) is the standing profile (settings/admin) only; stats freshness is `profile.analysis.updated_at_ms` and `days[].received_at_ms`.
 - **`first_try`/`missed` = 0** on days uploaded before 2026-12-20 only meant "unknown" (events had no `attempt`). The tablet now reconstructs them from event order when it uploads a closed day, and re-sends closed days once (ledger header `#v2-first-try`).
 

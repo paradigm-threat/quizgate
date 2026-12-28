@@ -84,13 +84,13 @@ jobs:
           packages: platform-tools
       - name: Install platform and build-tools
         run: |
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --install "platforms;android-36" "build-tools;36.1.0"
           yes | sdkmanager --licenses >/dev/null || true
       - name: Build APK
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
           echo "ANDROID_HOME=$ANDROID_HOME"
-          ./scripts/build_apk.sh
+          DEBUGGABLE=1 ./scripts/build_apk.sh
       - name: Upload QuizGate.apk
         uses: actions/upload-artifact@v7
         with:

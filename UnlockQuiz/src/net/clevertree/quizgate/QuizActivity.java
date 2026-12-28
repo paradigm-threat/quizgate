@@ -810,6 +810,7 @@ public class QuizActivity extends Activity {
     /** Lock launch found a leftover practice hold — discard it and start Hard. */
     private void dropHeldPracticeAskForLock() {
         Log.i(AlarmScheduler.TAG, "lock launch dropped held practice ask");
+        abandonHeldAskIfOpen();
         clearHeldAsk();
         session = null;
         playMode = false;
@@ -836,6 +837,7 @@ public class QuizActivity extends Activity {
         int roundSize = ScreenLockPolicy.lockRoundSize();
         WrongBehavior wrong = WrongBehavior.fromId(
                 activePack != null ? activePack.wrongBehavior : null);
+        abandonHeldAskIfOpen();
         clearHeldAsk();
         slotUiByIndex.clear();
         heldChoiceOrder = null;
@@ -2536,6 +2538,7 @@ public class QuizActivity extends Activity {
             cancelNavArm();
             setForwardNavArmed(false);
             setDigitPadEnabled(false);
+            logPresented("abandoned", q, "", session.getMissStreak());
             clearHeldAsk();
             showFailTransitionThenFinish();
             return;
@@ -2552,9 +2555,11 @@ public class QuizActivity extends Activity {
             return;
         }
         // Fill-in / legacy WRONG_CONTINUE — next ask after error chrome.
+        // The missed pad ask is closed here; otherwise it has no solved/skipped event.
         currentAnswered = true;
         cancelNavArm();
         setForwardNavArmed(false);
+        logPresented("abandoned", q, "", session.getMissStreak());
         showErrorTransitionThen(session.getCurrent());
     }
 
@@ -2594,8 +2599,15 @@ public class QuizActivity extends Activity {
         return android.os.SystemClock.elapsedRealtime() < answerLockUntilElapsed;
     }
 
-    /** Pack {@code wrongChoiceLockMs} (default 1600), clamped. */
+    /**
+     * Tip {@code wrongChoiceLockMs} override when set; otherwise pack value
+     * (default 1600), clamped 200–10000.
+     */
     private long wrongChoiceLockMs() {
+        if (prefs != null) {
+            int override = prefs.getWrongChoiceLockMsOverride();
+            if (override > 0) return WrongChoiceLockPolicy.clampMs(override);
+        }
         long raw = activePack != null
                 ? activePack.wrongChoiceLockMs
                 : WrongChoiceLockPolicy.DEFAULT_LOCK_MS;
@@ -3767,7 +3779,7 @@ public class QuizActivity extends Activity {
             Diag.nonFatal(this, "stats_event", e);
         }
         if ("correct".equals(type) || "wrong".equals(type) || "skipped".equals(type)
-                || "bypass".equals(type) || "consoling".equals(type)) {
+                || "abandoned".equals(type) || "bypass".equals(type) || "consoling".equals(type)) {
             Diag.breadcrumb(this, DiagBreadcrumb.builder(now, DiagnosticsStore.KIND_QUIZ)
                     .sessionType(sessionType)
                     .curriculumId(curriculumId)
@@ -3778,7 +3790,8 @@ public class QuizActivity extends Activity {
                     .trigger(session != null ? session.getTrigger() : "")
                     .build());
         }
-        if ("shown".equals(type) || "correct".equals(type) || "wrong".equals(type) || "skipped".equals(type)) {
+        if ("shown".equals(type) || "correct".equals(type) || "wrong".equals(type)
+                || "skipped".equals(type) || "abandoned".equals(type)) {
             refreshQuizDayStats();
             ScoreWidgetProvider.refreshAllOnAnswer(this);
         }
@@ -3793,10 +3806,43 @@ public class QuizActivity extends Activity {
      */
     private QuestionPicker newPicker() {
         final AppPrefs p = prefs != null ? prefs : new AppPrefs(this);
-        return new QuestionPicker(catalog, random).attachStore(new QuestionPicker.RecentStore() {
+        return new QuestionPicker(catalog, random)
+                .setCurriculumLevel(p.getCurriculumLevel())
+                .attachStore(new QuestionPicker.RecentStore() {
             @Override public String load() { return p.getPickerRecent(); }
             @Override public void save(String state) { p.setPickerRecent(state); }
         });
+    }
+
+    /**
+     * Close a held ask that will not be restored. Screen-off keeps the hold so
+     * wake can restore the same ask; stale pending / a fresh startRound logs abandoned.
+     */
+    private void abandonHeldAskIfOpen() {
+        if (prefs == null || !prefs.hasHeldAsk()) return;
+        if (currentAnswered && session != null && session.getCurrent() != null
+                && prefs.getHeldAskQid().equals(session.getCurrent().id())) {
+            return;
+        }
+        PresentedQuestion cur = session != null ? session.getCurrent() : null;
+        if (cur != null && !currentAnswered) {
+            logPresented("abandoned", cur, "", session.getMissStreak());
+            currentAnswered = true;
+            return;
+        }
+        try {
+            if (stats == null) stats = Diag.stats(this);
+            String qid = prefs.getHeldAskQid();
+            String format = prefs.getHeldAskFormat();
+            String sessionType = prefs.getHeldAskPlay()
+                    ? StatsStore.SESSION_PLAY : StatsStore.SESSION_LOCK;
+            stats.appendEvent(new StatsEvent(clock.nowMillis(), prefs.getHeldAskSessionId(),
+                    "abandoned", qid, "", prefs.getHeldAskMiss(), -1L,
+                    CurriculumIds.fromQuestionIdOr(qid, prefs.getActiveCurriculumId()),
+                    sessionType, false, format, 0, ""), TimeZone.getDefault());
+        } catch (Exception e) {
+            Log.e(AlarmScheduler.TAG, "abandon held ask", e);
+        }
     }
 
     /** Bump active curriculum_level when today's stats clear soft gates (once per stats day). */

@@ -23,6 +23,11 @@ public final class QuestionPicker {
      * format is allowed — pad fill-ins have the lowest success and were 30–44% of live asks.
      */
     public static final int EQUATION_MAX_RECENT = 2;
+    /**
+     * Level 0–1 (young / getting-started): at most one digit-pad ask in the last
+     * {@link #RECENT_FORMATS}. L2+ keeps {@link #EQUATION_MAX_RECENT}.
+     */
+    public static final int EQUATION_MAX_YOUNG = 1;
 
     private final ArrayDeque<String> recentIds = new ArrayDeque<>();
     private final ArrayDeque<String> recentTemplates = new ArrayDeque<>();
@@ -34,6 +39,7 @@ public final class QuestionPicker {
     private RecentStore store;
     /** When set, always use this format (ADB / screenshots / tests). */
     private RenderFormat forcedFormat;
+    private int equationMaxRecent = EQUATION_MAX_RECENT;
 
     public QuestionPicker(Catalog catalog, Random random) {
         this.catalog = catalog;
@@ -112,6 +118,12 @@ public final class QuestionPicker {
     /** Force render format (e.g. {@link RenderFormat#EQUATION} for digit-pad e2e). */
     public QuestionPicker preferFormat(RenderFormat format) {
         this.forcedFormat = format;
+        return this;
+    }
+
+    /** Tighten the digit-pad cap for curriculum level 0–1. */
+    public QuestionPicker setCurriculumLevel(int level) {
+        this.equationMaxRecent = level <= 1 ? EQUATION_MAX_YOUNG : EQUATION_MAX_RECENT;
         return this;
     }
 
@@ -307,7 +319,7 @@ public final class QuestionPicker {
         if (allowed.size() < 2 || !allowed.contains(RenderFormat.EQUATION)) return allowed;
         int n = 0;
         for (RenderFormat f : recentFormats) if (f == RenderFormat.EQUATION) n++;
-        if (n < EQUATION_MAX_RECENT) return allowed;
+        if (n < equationMaxRecent) return allowed;
         List<RenderFormat> out = new ArrayList<>(allowed);
         out.remove(RenderFormat.EQUATION);
         return out;

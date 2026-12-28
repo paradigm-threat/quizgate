@@ -83,6 +83,7 @@ describe("admin jobs", () => {
           hint_strong_after_ms: 10000,
           hint_blocks_after_ms: 15000,
           hint_blocks_enabled: false,
+          wrongChoiceLockMs: 50,
         },
       });
       await drainOnce(4);
@@ -103,6 +104,7 @@ describe("admin jobs", () => {
       assert.equal(p.settings.hint_strong_after_ms, 10000);
       assert.equal(p.settings.hint_blocks_after_ms, 15000);
       assert.equal(p.settings.hint_blocks_enabled, false);
+      assert.equal(p.settings.wrongChoiceLockMs, 200);
 
       // Blank / omitted fields must not wipe prior overrides or invent defaults on tip.
       enqueue({
@@ -115,6 +117,8 @@ describe("admin jobs", () => {
       p = loadProfile(uuid);
       assert.equal(p.settings.time_earn_cap_minutes, 90);
       assert.equal(p.settings.stats_day_barrier_hour, 6);
+
+      assert.equal(p.settings.time_earn_cap_minutes, 90);
     } finally {
       delete process.env.QUIZGATE_USERS_ROOT;
       delete process.env.QUIZGATE_QUEUE_DIR;

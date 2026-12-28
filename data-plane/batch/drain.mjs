@@ -9,12 +9,14 @@
 import { fileURLToPath } from "node:url";
 import {
   listPending,
+  listPendingAll,
   listPendingForUuid,
   leaseJob,
   completeJob,
   pendingCount,
   pendingCountForUuid,
 } from "../lib/queue.mjs";
+import { fleetMayProcessJob } from "../lib/curationPolicy.mjs";
 import {
   SERVICE_ID,
   isUuid,
@@ -407,6 +409,18 @@ function applyAdminSettings(job) {
   if (patch.hint_blocks_enabled != null && patch.hint_blocks_enabled !== "") {
     profile.settings.hint_blocks_enabled = Boolean(patch.hint_blocks_enabled);
   }
+  if (Object.prototype.hasOwnProperty.call(patch, "wrongChoiceLockMs")) {
+    const raw = patch.wrongChoiceLockMs;
+    // 0 / null / blank clears the tip override so the device uses pack default.
+    if (raw == null || raw === "" || Number(raw) === 0) {
+      delete profile.settings.wrongChoiceLockMs;
+    } else {
+      const n = Number(raw);
+      if (Number.isFinite(n) && n > 0) {
+        profile.settings.wrongChoiceLockMs = Math.min(10_000, Math.max(200, Math.floor(n)));
+      }
+    }
+  }
   if (patch.mix_curriculum_ids != null && patch.mix_curriculum_ids !== "") {
     profile.settings.mix_curriculum_ids = String(patch.mix_curriculum_ids)
       .split(",")
@@ -414,16 +428,21 @@ function applyAdminSettings(job) {
       .filter(Boolean)
       .join(",");
   }
-  if (patch.mix_weights != null && patch.mix_weights !== "") {
+  if (Object.prototype.hasOwnProperty.call(patch, "mix_weights")) {
     // pack:weight CSV, weight 1..100; malformed entries dropped (empty → equal split).
-    const parts = [];
-    for (const raw of String(patch.mix_weights).split(",")) {
-      const m = /^\s*([a-z0-9][a-z0-9_-]{0,63})\s*:\s*(\d{1,3})\s*$/i.exec(raw);
-      if (!m) continue;
-      const n = Math.min(100, Math.max(1, Number(m[2])));
-      parts.push(`${m[1]}:${n}`);
+    if (patch.mix_weights == null || patch.mix_weights === "") {
+      // Empty string so the tablet pull overwrites leftover variety weights.
+      profile.settings.mix_weights = "";
+    } else {
+      const parts = [];
+      for (const raw of String(patch.mix_weights).split(",")) {
+        const m = /^\s*([a-z0-9][a-z0-9_-]{0,63})\s*:\s*(\d{1,3})\s*$/i.exec(raw);
+        if (!m) continue;
+        const n = Math.min(100, Math.max(1, Number(m[2])));
+        parts.push(`${m[1]}:${n}`);
+      }
+      profile.settings.mix_weights = parts.join(",");
     }
-    profile.settings.mix_weights = parts.join(",");
   }
   if (patch.mix_ask_pct != null && patch.mix_ask_pct !== "") {
     const n = Number(patch.mix_ask_pct);
@@ -435,10 +454,15 @@ function applyAdminSettings(job) {
     profile.settings.auto_level_up = Boolean(patch.auto_level_up);
   }
   if (patch.pack_levels && typeof patch.pack_levels === "object") {
-    profile.settings.pack_levels = {
-      ...(profile.settings.pack_levels || {}),
-      ...patch.pack_levels,
-    };
+    const next = { ...(profile.settings.pack_levels || {}) };
+    for (const [packId, level] of Object.entries(patch.pack_levels)) {
+      if (level == null || level === "") {
+        delete next[packId];
+      } else {
+        next[packId] = level;
+      }
+    }
+    profile.settings.pack_levels = next;
   }
   if (Array.isArray(patch.content_hints)) {
     profile.content_hints = patch.content_hints.slice(-20);
@@ -506,8 +530,14 @@ async function processLeasedJobs(jobs) {
 }
 
 export async function drainOnce(limit = 8) {
-  const pending = listPending(limit);
-  const results = await processLeasedJobs(pending);
+  const cap = Math.min(64, Math.max(1, Number(limit) || 8));
+  const eligible = [];
+  for (const job of listPendingAll()) {
+    if (!fleetMayProcessJob(job)) continue;
+    eligible.push(job);
+    if (eligible.length >= cap) break;
+  }
+  const results = await processLeasedJobs(eligible);
   return { drained: results.length, pending_left: pendingCount(), results };
 }
 

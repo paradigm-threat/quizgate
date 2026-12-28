@@ -320,7 +320,7 @@ describe("dayBatch", () => {
     // Live case: rollup said asked 0 while by_format shown 1.
     assert.deepEqual(
       countsConsistency({ asked: 0 }, { choice: { shown: 1 } }),
-      { counts_consistent: false, shown_total: 1 },
+      { counts_consistent: false, shown_total: 1, reason: "shown_mismatch" },
     );
     const root = mkdtempSync(join(tmpdir(), "qg-batches-"));
     process.env.QUIZGATE_BATCH_DIR = root;

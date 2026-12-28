@@ -54,6 +54,11 @@ export function listPending(limit = 32) {
   return out;
 }
 
+/** All pending jobs, FIFO by filename. Used when a drain must skip some UUIDs. */
+export function listPendingAll() {
+  return listPending(Number.MAX_SAFE_INTEGER);
+}
+
 /**
  * Pending jobs for one tip UUID (FIFO). Scans the pending bin; returns at most
  * {@code limit} matches (not first N jobs globally).

@@ -826,6 +826,8 @@ public class SetupActivity extends Activity {
                             prefs.setRemoteManagementEnabled(false);
                             if (remoteManagement != null) remoteManagement.setChecked(false);
                             Toast.makeText(this, R.string.setup_remote_saved, Toast.LENGTH_SHORT).show();
+                            final Context app = getApplicationContext();
+                            new Thread(() -> RemoteRegister.withdraw(app), "qg-remote-withdraw").start();
                         })
                         .setNegativeButton(R.string.setup_remote_disable_cancel, (d, w) -> {
                             if (remoteManagement != null) remoteManagement.setChecked(true);

@@ -275,6 +275,10 @@ input, select, textarea {
   padding: 13px 14px;
   background: #fff;
 }
+#curationRules { min-height: 120px; resize: vertical; }
+#curationPolicyCard .remember-row { margin: 12px 0 16px; }
+.help-list { margin: 8px 0 16px 1.2em; padding: 0; }
+.help-list li + li { margin-top: 6px; }
 .remember-row input, .choice input { width: 22px; min-height: 22px; margin-top: 2px; }
 .remember-hint, .help { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
 .safety-note, .callout {

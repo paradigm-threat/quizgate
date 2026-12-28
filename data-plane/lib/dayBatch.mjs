@@ -69,7 +69,7 @@ const SPLIT_KEYS = ["asked", "right", "wrong", "skipped"].flatMap((k) => [
 ]);
 
 /** Per-question counters: asks solved / wrong taps / solved on first tap / asks needing a retry. */
-const QUESTION_KEYS = ["solved", "wrong_taps", "first_try", "missed"];
+const QUESTION_KEYS = ["solved", "wrong_taps", "first_try", "missed", "abandoned", "still_open"];
 
 export function normalizeToday(today) {
   if (!today || typeof today !== "object") {
@@ -128,6 +128,7 @@ function normalizeCountBlock(v) {
   // Additive per-question counters (omitted by older clients).
   if (v.first_try != null) out.first_try = nonNegInt(v.first_try);
   if (v.missed != null) out.missed = nonNegInt(v.missed);
+  if (v.abandoned != null) out.abandoned = nonNegInt(v.abandoned);
   return out;
 }
 
@@ -285,15 +286,59 @@ function sumShown(map) {
  * when there is no by_format to compare.
  */
 export function countsConsistency(today, byFormat) {
+  const asked = Number(today?.asked) || 0;
+  const skipped = Number(today?.skipped) || 0;
   const shown = sumShown(byFormat);
-  if (shown == null) return null;
-  return { counts_consistent: shown === (Number(today?.asked) || 0), shown_total: shown };
+  if (shown == null) {
+    if (skipped > asked) {
+      return { counts_consistent: false, shown_total: null, reason: "skips_exceed_asked" };
+    }
+    return null;
+  }
+  const shownOk = shown === asked;
+  const skipsOk = skipped <= asked;
+  const out = {
+    counts_consistent: shownOk && skipsOk,
+    shown_total: shown,
+  };
+  if (!skipsOk) out.reason = "skips_exceed_asked";
+  else if (!shownOk) out.reason = "shown_mismatch";
+  return out;
+}
+
+/**
+ * One shown ask has one terminal outcome. Historical days without {@code abandoned}
+ * derive it as asked − solved − skipped (never negative). Skip wins over a prior miss,
+ * so first_try + missed should be ≤ asked − skipped.
+ */
+export function deriveOutcomes(today) {
+  const t = today || {};
+  const asked = Number(t.asked) || 0;
+  const solved = t.solved != null ? Number(t.solved) || 0 : Number(t.right) || 0;
+  const skipped = Number(t.skipped) || 0;
+  const stillOpen = t.still_open != null ? Number(t.still_open) || 0 : 0;
+  const abandoned =
+    t.abandoned != null
+      ? Number(t.abandoned) || 0
+      : Math.max(0, asked - solved - skipped - stillOpen);
+  const firstTry = Number(t.first_try) || 0;
+  const missed = Number(t.missed) || 0;
+  const outcomeSum = solved + skipped + abandoned + stillOpen;
+  return {
+    solved,
+    wrong_taps: t.wrong_taps != null ? Number(t.wrong_taps) || 0 : Number(t.wrong) || 0,
+    abandoned,
+    still_open: stillOpen,
+    unresolved: Math.max(0, asked - solved - skipped),
+    outcome_consistent: outcomeSum === asked && skipped <= asked,
+    attempts_consistent: firstTry + missed <= Math.max(0, asked - skipped),
+  };
 }
 
 /** Build LWW day-batch record from previous + incoming fields (no I/O). */
 export function buildDayBatch(
   uuid,
-  { today, curriculum_id, day, by_question, by_format, by_curriculum, by_template, schedule, latency, device } = {},
+  { today, curriculum_id, day, by_question, by_format, by_curriculum, by_template, schedule, latency, device, app_version } = {},
   prev = null,
 ) {
   if (!isUuid(uuid)) throw new Error("invalid_uuid");
@@ -353,6 +398,8 @@ export function buildDayBatch(
   if (sched) rec.schedule = sched;
   if (lat) rec.latency = lat;
   if (dev) rec.device = dev;
+  const ver = app_version != null ? String(app_version).trim().slice(0, 32) : prev?.app_version;
+  if (ver) rec.app_version = ver;
   return rec;
 }
 

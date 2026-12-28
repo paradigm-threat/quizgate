@@ -336,6 +336,13 @@
               </div>
               <div class="row">
                 <div>
+                  <label for="wrongLockMs">Wrong-choice lock (ms)</label>
+                  <input id="wrongLockMs" type="number" min="200" max="10000" placeholder="No change">
+                  <p class="muted small">Anti-mash lock after a wrong MC / true-false tap. Default 1600. Clamp 200–10000. Leave blank to keep the current pack/tip value.</p>
+                </div>
+              </div>
+              <div class="row">
+                <div>
                   <label for="hintPulse">Hint pulse (ms)</label>
                   <input id="hintPulse" type="number" min="0" placeholder="No change">
                 </div>
@@ -430,6 +437,35 @@
 
         <section class="page hidden" id="page-agent" data-page="agent">
           <header class="pagehead"><div><h1>Agent</h1><p>You can do everything by hand. Chat stays with you across Parent Admin. You keep every final decision.</p></div></header>
+          <article class="panel section" id="curationPolicyCard">
+            <h2>Who curates this tablet?</h2>
+            <p class="section-sub">This applies to this Device UUID only. Empty standing instructions mean no extra parent-specified restrictions. Community volunteers still see only eligible shared progress, never your family’s identity. <a href="https://quizgate.app/privacy">Privacy</a></p>
+            <p id="curationState" class="small">Loading current server state…</p>
+            <label class="remember-row" for="curationCommunityConsent">
+              <input id="curationCommunityConsent" type="checkbox">
+              <span>
+                <strong>I understand shared progress may be reviewed by community volunteers</strong>
+                <span class="remember-hint">Required before any volunteer can see this tablet’s shared progress. Historical Share anonymous progress is not treated as that permission.</span>
+              </span>
+            </label>
+            <label class="remember-row" for="curationCommunityOpen">
+              <input id="curationCommunityOpen" type="checkbox" checked>
+              <span>
+                <strong>Allow anonymous community curation</strong>
+                <span class="remember-hint">Community volunteers may review the learning information you’ve chosen to share and propose changes, without receiving your family’s identity. You decide what changes to accept.</span>
+              </span>
+            </label>
+            <label for="curationRules">Standing curation instructions (optional)</label>
+            <textarea id="curationRules" rows="5" maxlength="4000" placeholder="Focus on helping with difficult questions before increasing the level. Do not change the tablet’s schedule."></textarea>
+            <p class="help">Empty means no additional instructions. Plain text is guidance, not an access list. Do not enter names, medical records, email addresses, passwords, or other sensitive details.</p>
+            <div id="selfCurationNote" class="callout warn hidden">
+              <p>Community curation is off. You’ll manage this tablet’s curation yourself, either here in Parent Admin or by connecting your own AI agent through MCP. QuizGate still works without a bot.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnSaveCuration" class="btn" type="button">Save curation preference</button>
+            </div>
+            <p id="curationSaveMsg" class="msg" role="status"></p>
+          </article>
           <article class="card agent-manual">
             <div>
               <h2>Manual curation</h2>
@@ -451,18 +487,38 @@
               <div><dt>Your own cloud agent</dt><dd>Daily schedule, even if you are away and this computer is off.</dd></div>
             </dl>
           </article>
-          <details class="agent-disclosure" id="cloud-agent">
+          <details class="agent-disclosure" id="cloud-agent" open>
             <summary>Bring your own MCP agent</summary>
             <div class="agent-stack">
-              <p>For daily scheduled reviews, travel, or when this computer is off, use your own cloud agent (for example Grok, ChatGPT or another compatible agent). QuizGate does not host a daily curator. Manual curation is always available.</p>
-              <p>1. Sign in with Keep me signed in on this secure computer.</p>
-              <p>2. Set the MCP endpoint in your agent:</p>
-              <pre class="code">https://api.quizgate.app/mcp</pre>
-              <p>3. Use your Parent Admin Bearer as authorization, not your Device UUID.</p>
-              <p class="callout warn">Treat the Bearer like a password. Never paste it into a chat that gets published. Onboard help never asks for or receives it.</p>
+              <p>Connect a compatible agent to <code>https://api.quizgate.app/mcp</code>. Create a dedicated agent token below. Do not paste a token into a normal chat message, a public channel, or a screenshot. Manual curation remains available if a provider cannot connect or schedule.</p>
+              <p id="agentTokenStatus" class="small">No agent token created yet.</p>
+              <div class="btn-row">
+                <button id="btnCreateAgentToken" class="btn" type="button">Create agent token</button>
+                <button id="btnRevokeAgentToken" class="btn btn-secondary" type="button">Revoke agent token</button>
+              </div>
+              <p id="agentTokenOnce" class="callout warn hidden"></p>
+              <h3>Grok Bot</h3>
+              <ol class="help-list">
+                <li>In Grok Bot, open Connect apps, then Add a custom connector. Choose Type Remote HTTPS.</li>
+                <li>Server URL: <code>https://api.quizgate.app/mcp</code>. Add an HTTP header <code>Authorization</code> with value <code>Bearer</code> plus the agent token. Store the token only there.</li>
+                <li>Call <code>health</code>, then <code>my_stats</code>, and confirm the account is yours.</li>
+                <li>Ask the Bot to create a daily routine after tablet use, then open the routine, check When to run, and use Test if it is shown. A one-time chat is not proof that the scheduled run used the connector.</li>
+                <li>Delete or pause the routine, then revoke the token here, when you want to stop.</li>
+              </ol>
+              <h3>ChatGPT</h3>
+              <ol class="help-list">
+                <li>Current OpenAI help says custom MCP connections are for ChatGPT Business and Enterprise/Edu on the web, subject to workspace roles. Personal plans may not be able to add this server.</li>
+                <li>If your workspace can add a custom MCP server, use Plugins → Add custom MCP server and the HTTPS endpoint above. Use the authentication method ChatGPT actually offers. Do not invent a header field if the UI does not provide one.</li>
+                <li>Scheduled tasks can use eligible apps; that does not guarantee a custom MCP plugin will run unattended. If it cannot, curate in Parent Admin.</li>
+              </ol>
               <h3>Daily prompt</h3>
-              <pre class="code" id="agentPrompt">Check health, then my_pending for my account. Curate up to 32 jobs per call; check pending after each result before explicitly requesting another call. On timeout or partial result, refetch pending before retry. Use my_stats, preferring live_readiness, and my_day_batch if needed. Report what closed without a tip, what remains and any level-up or settings proposal. Do not write standing tips or settings without my intentional review in Parent Admin.</pre>
-              <p>To rotate access, Sign out and sign in again, then update your agent with the new Bearer.</p>
+              <pre class="code" id="agentPrompt">Every day at the time I choose, use my authorized QuizGate connection to review only my device account. Read the current curation preference and standing instructions if the connection provides them. Never access other accounts or use fleet/operator tools.
+
+Check health and pending work, then review recent learning statistics and question outcomes. Compare the child's current learning level, first-try success, missed/solved questions, wrong taps and abandoned attempts where the actual tools provide them. When available, compare an unclear question's published catalog prompt, choices and correct answer with recent outcomes. Do not assume that low accuracy means low aptitude; check unclear wording, insufficient practice or other plausible explanations. Recommend an appropriate change in difficulty, content or mix in either direction when supported by the evidence and the parent's standing guidance. Leave the settings alone when the evidence is weak.
+
+If the authorized tools allow submitting or processing a proposal, follow the documented safe, parent-scoped workflow; never automatically accept a proposal, change standing lock/settings, merge a public curriculum, or bypass the parent's approval. Do not send personal information or private chat context back to the service. Do not reveal credentials or identifiers in the report.
+
+Summarize what you reviewed, what needs attention, your recommended changes and why, and any outstanding parent decisions. Keep it brief if nothing changed. If the connection is unauthorized, revoked, unsupported in this scheduled run, or requires my confirmation, stop and explain the problem instead of claiming the review succeeded. Never fabricate data or tool actions.</pre>
             </div>
           </details>
           <details class="agent-disclosure">
@@ -484,6 +540,7 @@
               <li>Schedule flags (not a detailed activity trail)</li>
             </ul>
             <p class="hint"><strong>Never shared:</strong> names, contacts, location, SSIDs, question text or Parent email. Parent email is used separately for sign-in and stored as a peppered hash.</p>
+            <p>Community curation is open unless you turn it off on the Agent page. Standing rules stay with this UUID. The tablet does not receive those rules.</p>
             <p>Sync happens only while a quiz or Parents is open, not in the background. To stop sharing, turn off Share anonymous progress in Parents on the tablet. Turning it off does not by itself confirm that past records were deleted. The web cannot enable sharing.</p>
             <h2>Chat in this browser</h2>
             <p>Chat history stays in this browser only. QuizGate does not receive it. Sign out clears it. Known review events and basic curation can appear without an on-device helper. When a helper reply is available, it runs in this browser and only sees the scripted report facts. Your own MCP agent provider has its own terms. Basic curation still works with the helper off.</p>

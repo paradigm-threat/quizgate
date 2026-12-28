@@ -77,16 +77,27 @@ User stats are never stored under `curricula/` or `site/` (the old `site/curricu
 | **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **all** answer controls stay locked for `wrongChoiceLockMs` (default **1600**, clamped 200–10000) with a pulse on the remaining options, then only unselected controls re-enable — prevents mashing every choice. **Same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3, with the same lock between tries) then submits one wrong outcome. |
 | `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
 
-Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`.
+Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`. The tablet uses a tip/Parent Admin **`wrongChoiceLockMs`** override when present (clamp 200–10000); otherwise it reads the **loaded pack** value (newer bundled vs installed SHA). Parent Admin blank / omitted tip key keeps the pack default (1600).
+
+### Detecting mash and raising the lock
+
+Mash on the same MC / true-false / access-pad grid is repeated wrong taps before the ask is solved or skipped. The app already greys the wrong control and locks every answer control for `wrongChoiceLockMs`. Parent-visible signals (day batch / MCP `my_stats`, not live `recent_n`):
+
+- **`wrong_taps` ≫ `missed`** on `choice` (or true-false). `missed` counts questions not first-try correct; `wrong_taps` counts every wrong tap. A careful miss is about **1** wrong tap per missed ask; **~1.8** (this tablet’s recent choice format) means extra taps after the first miss — typical mash.
+- Several greys on one 4-option ask, consoling unlocks (`maxWrong`), and short tap latencies on the same qid.
+- High `wrong_taps` with chance-level first-try, especially when `equation` / pad share is low.
+
+When mash is clear, a **later, separate** raise of `wrongChoiceLockMs` (for example 1600 → 2500–4000, still within 200–10000) is possible after observing more days, together with a Parent Admin review of **`hint_mode`**, **mix**, and **level** (and pack `maxWrong`). Do **not** stack that raise on the same day as a product-default or other lock-duration change. Before changing `wrongChoiceLockMs` or other standing knobs, check whether a lock/default change already landed the same day, check pending admin jobs, and compare tip vs device prefs. Incremental: one knob, then wait. Do that as an explicit parent/admin pack or settings change — do **not** silently rewrite a live device. Parent Admin can set a tip **`wrongChoiceLockMs`** override so parents can raise the mash lock without a pack rebuild; blank keeps the pack default (1600). See [`PEDAGOGY.md`](PEDAGOGY.md) and [`MCP.md`](MCP.md).
 
 ### first-access levels
 
 | Level | Contents |
 |------:|----------|
-| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; `choice`+`equation` only (no opaque T/F); optional read asks when local profile fields are set; **"Type this number/letter." echo** asks (v6+). **No reverse.** |
-| **1** | Harder forward numbers + forward letters A–I; `choice`+`equation` only. **No reverse.** |
-| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2); equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
-| **3** | Same skills with **randomized / non-adjacent pad** (readiness for chaos before basic-math) |
+| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; sequence asks prefer **choice** (v9); optional read asks when local profile fields are set; **"Type this number/letter." echo** asks stay pad-only. **No reverse.** **No true/false.** |
+| **1** | Harder forward numbers + forward letters A–I; choice-first sequences. **No reverse.** **No true/false.** |
+| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2). A few reverse/confusing items are gated at **L4** until ready. |
+| **3** | Same remaining skills, choice-first; echo stays pad. |
+| **4** | Held reverse / skip-count items (`l1nr987`, `l1nr765`, `l1nr321`, `l2lrPON`, `l3skip246`) until a later parent review. |
 
 **basic-math v9:** items carry a progression **`level`** (integer ≥0). Device pref `curriculum_level` (default **0**) includes items with `item.level <=` that value.
 
@@ -131,7 +142,7 @@ Per-pack depth / mix rate:
 
 | `mix_weights` | Optional `pack:weight` CSV (weights 1–100) that splits the mix share across mix packs (e.g. `basic-math:8,visual-count:7`). Unlisted packs weigh 1; empty = equal split. `mix_ask_pct` still sets the combined mix share. Tip setting, deferred while an ask is held. |
 
-**Variety packs (testing, mix-only):** `visual-count`, `shape-color`, `odd-one-out`, `size-space`, `sound-rhyme`, `pattern-visual` (ages ~3–6, `next`/`prev` null, not bundled). Generated by `curricula/scripts/variety_packs.py` (flat icons via `pack_media.ICONS`, wide pattern strips via `ICON_DIMS`), then `sync_pack_hashes.py`. Offer them to a learner by adding ids to `mix_curriculum_ids` (curator/admin); the Alena tip is unchanged until a parent confirms. Items may carry an optional `template` (`visual_count`, `more_less`, `yes_no_picture`, `shape_match`, `color_find`, `odd_one_out`, `size_compare`, `spatial`, `letter_sound`, `rhyme`, `letter_case`, `pattern_visual`) that telemetry rolls up as `by_template`; without one the engine uses a type default.
+**Variety packs (testing, mix-only):** `visual-count`, `shape-color`, `odd-one-out`, `size-space`, `sound-rhyme`, `pattern-visual` (ages ~3–6, `next`/`prev` null, not bundled). Generated by `curricula/scripts/variety_packs.py` (flat icons via `pack_media.ICONS`, wide pattern strips via `ICON_DIMS`), then `sync_pack_hashes.py`. Offer them to a learner by adding ids to `mix_curriculum_ids` (curator/admin) only after checking current mix, tip, and pending jobs. When first-try accuracy is low (below the level-up gate, e.g. under **75%**, or the learner is clearly struggling), **simplify**: one active pack plus at most the standing `basic-math` mix — do **not** add variety packs. Mixed templates hide where the learner is weak, so you cannot tell what to change or when to bump. Incremental: one standing change at a time when possible. Items may carry an optional `template` (`visual_count`, `more_less`, `yes_no_picture`, `shape_match`, `color_find`, `odd_one_out`, `size_compare`, `spatial`, `letter_sound`, `rhyme`, `letter_case`, `pattern_visual`) that telemetry rolls up as `by_template`; without one the engine uses a type default.
 
 **Anti-repetition (`QuestionPicker`):** pack shares are decided first (mix %/weights unchanged); inside a pack, ids seen in the last 8 picks are skipped, repeats of the last two templates are down-weighted (1/4, 1/2), pools of 8 or fewer are untouched, the pool is never emptied, and first-access never shows two digit-pad (equation) asks in a row. A held ask is never re-picked.
 

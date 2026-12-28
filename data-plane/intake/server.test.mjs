@@ -33,6 +33,7 @@ test("Intake serves the parent login, device profile, and MCP over HTTP", { time
     QUIZGATE_SMTP_PASS: "fixture",
     QUIZGATE_TIP_REMOTE: "",
     QUIZGATE_USERS_ROOT: users,
+    QUIZGATE_POLICY_DIR: join(root, "policy"),
   });
   execFileSync("git", ["init", "-q", users]);
 
@@ -118,7 +119,10 @@ test("Intake serves the parent login, device profile, and MCP over HTTP", { time
 
   const deviceProfile = await request(`/v1/users/${uuid}/profile`);
   assert.equal(deviceProfile.status, 200);
-  assert.equal((await deviceProfile.json()).curriculum_id, profile.curriculum_id);
+  const deviceBody = await deviceProfile.json();
+  assert.equal(deviceBody.curriculum_id, profile.curriculum_id);
+  assert.equal(deviceBody.admin, undefined);
+  assert.equal(JSON.stringify(deviceBody).includes("email_hash"), false);
   const legacySync = await request(`/v1/users/${uuid}/sync`, { method: "POST", body: {} });
   assert.equal(legacySync.status, 410);
 
@@ -139,6 +143,50 @@ test("Intake serves the parent login, device profile, and MCP over HTTP", { time
   assert.equal(job.user_uuid, uuid);
   assert.equal(job.type, "admin_settings");
   assert.equal(job.patch.interval_ms, 2_700_000);
+
+  const sharingOn = await request(`/v1/users/${uuid}/remote`, {
+    method: "POST",
+    body: { ai_enabled: true },
+  });
+  assert.equal(sharingOn.status, 202);
+  const deniedPolicy = await request(`/v1/admin/users/${other}/curation-policy`, { token });
+  assert.equal(deniedPolicy.status, 403);
+  const policyGet = await request(`/v1/admin/users/${uuid}/curation-policy`, { token });
+  assert.equal(policyGet.status, 200);
+  const policyBody = await policyGet.json();
+  assert.equal(policyBody.community_open, true);
+  assert.equal(policyBody.community_consent, false);
+  assert.equal(policyBody.volunteer_eligible, false);
+  const stringBool = await request(`/v1/admin/users/${uuid}/curation-policy`, {
+    method: "PATCH",
+    token,
+    body: { community_open: "false" },
+  });
+  assert.equal(stringBool.status, 400);
+  const saved = await request(`/v1/admin/users/${uuid}/curation-policy`, {
+    method: "PATCH",
+    token,
+    body: {
+      community_open: false,
+      community_consent: true,
+      rules: "Parents only.",
+    },
+  });
+  assert.equal(saved.status, 200);
+  const savedBody = await saved.json();
+  assert.equal(savedBody.community_open, false);
+  assert.equal(savedBody.rules, "Parents only.");
+  assert.equal(savedBody.volunteer_eligible, false);
+  const issued = await request(`/v1/admin/users/${uuid}/agent-token`, {
+    method: "POST",
+    token,
+  });
+  assert.equal(issued.status, 200);
+  const issuedBody = await issued.json();
+  assert.ok(String(issuedBody.token).startsWith("qgagt_"));
+  const agentStats = await request(statsPath, { token: issuedBody.token });
+  assert.equal(agentStats.status, 200);
+  assert.equal((await request(`/v1/admin/users/${other}/stats`, { token: issuedBody.token })).status, 403);
 
   const preflight = await request("/mcp", { method: "OPTIONS", origin: SITE_ORIGIN });
   assert.equal(preflight.status, 204);

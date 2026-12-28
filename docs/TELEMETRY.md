@@ -50,14 +50,16 @@ SharedPreferences (including optional resume package) are **excluded** from back
 
 ### Quiz event (`events.jsonl`)
 
-`ts`, `session_id`, `type` (`shown`/`correct`/`wrong`/`skipped`/`bypass`/`consoling`), `question_id`, short `choice` (digits/catalog tokens / `true`|`false` only; free-text scrubbed), `miss_streak`, optional `latency_ms`, `curriculum_id`, `session_type` (`play` = voluntary / practice · `lock` = scheduled Hard quiz — **label only**, does not change ability), optional `render_format` (`equation`|`true_false`|`choice` — ask-time UI, not question text), optional `attempt` (1 = first try at this ask; counts taps on the same ask — `wrong` at `attempt=1` is a first-try miss, `correct` at `attempt=1` is a first-try solve), optional `template` (ask template token — authored `template` field or a coarse default from `type`: `next_in_sequence`, `arithmetic`, `picture_match`, `world_fact`, `reading`).
+`ts`, `session_id`, `type` (`shown`/`correct`/`wrong`/`skipped`/`abandoned`/`bypass`/`consoling`), `question_id`, short `choice` (digits/catalog tokens / `true`|`false` only; free-text scrubbed), `miss_streak`, optional `latency_ms`, `curriculum_id`, `session_type` (`play` = voluntary / practice · `lock` = scheduled Hard quiz — **label only**, does not change ability), optional `render_format` (`equation`|`true_false`|`choice` — ask-time UI, not question text), optional `attempt` (1 = first try at this ask; counts taps on the same ask — `wrong` at `attempt=1` is a first-try miss, `correct` at `attempt=1` is a first-try solve), optional `template` (ask template token — authored `template` field or a coarse default from `type`: `next_in_sequence`, `arithmetic`, `picture_match`, `world_fact`, `reading`).
 
 **Definitions (one vocabulary everywhere):**
 
 - **asked** (= **shown**) — distinct asks presented (`shown` events; a held/rotated ask is one). `today.asked` and the per-format/per-pack `shown` come from the *same* events pass (`StatsStore.daySnapshot`), so `sum(by_format.shown) == asked` (see `counts_consistent`, `shown_total`, `snapshot_at_ms` on the stored batch).
 - **solved** — asks eventually answered correctly (`correct` events).
 - **first_try** — asks solved on the first tap (`correct` with `attempt=1`).
-- **missed** — asks whose *first* tap was wrong (`wrong` with `attempt=1`). Never inflated by anti-mash retries.
+- **missed** — asks whose *first* tap was wrong (`wrong` with `attempt=1`) and that were not later skipped. Never inflated by anti-mash retries.
+- **abandoned** — shown asks that ended with no solve and no skip (consoling unlock, digit-pad advance after a miss, stale pending clear). A skip after a miss counts as skipped only.
+- **still_open** — today's in-progress ask; closed days infer leftover shown asks as abandoned.
 - **wrong_taps** — every wrong tap (retries included). Diagnostic only; **not** an accuracy denominator.
 - **Accuracy (level-up basis `first_try_per_question`)** = `first_try / (first_try + missed)`; older clients fall back to `right_over_taps`.
 
@@ -97,7 +99,7 @@ Built by `TelemetryPayload` / `Diag.buildPayload()`. Includes:
 
 `Diag.syncDayBatchesOnOpen` / `flushAfterInteractiveSession` is the UI entry point. It queues lean day batches via `TelemetryUploader.uploadDayBatch` → `StatsGatewaySync` / `StatsUploadQueue` (JSON-RPC `tools/call batch_stats` with `X-Relay-User: <uuid>`; token from build-time `StatsGatewayStamp`, absent = off):
 
-- `day` + `today` counts (including lock/play) plus `solved`, `wrong_taps`, `first_try`, `missed`
+- `day` + `today` counts (including lock/play) plus `solved`, `wrong_taps`, `first_try`, `missed`, `abandoned`, `still_open`, and `app_version`
 - optional `by_question` / `by_format` (`equation`|`true_false`|`choice` → shown/correct/wrong/skipped, plus `first_try`/`missed` when known)
 - optional `by_curriculum` (pack id → shown/correct/wrong/skipped from event `curriculum_id`; empty ids omitted)
 - optional `by_template` (ask template token → same counts; max 12 keys, tokens `[a-z0-9_]{1,32}`) — which *kinds* of asks frustrate or bore; server rolls it into `my_stats` window + auto `content_hints`
