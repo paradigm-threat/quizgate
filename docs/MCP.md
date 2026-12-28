@@ -70,3 +70,28 @@ curl -sS -X POST https://api.quizgate.app/mcp \
 ```
 
 See also: [DATA_PLANE.md](DATA_PLANE.md) · [REMOTE_ADMIN.md](REMOTE_ADMIN.md) · [INTAKE_HOST.md](../data-plane/infra/INTAKE_HOST.md).
+
+## Curriculum question review
+
+Relay Mesh exposes curation at `https://api.clevertree.chat/mcp`. The pilot covers First Touch, Early Ready, First Access, and Basic Math. QuizGate family sign-in and public feedback use their existing endpoints.
+
+Pair with `mcp_auth_begin`, specifying `service_id: "curriculum-curator"` and `approval_method: "passkey"`. Open the approval link on Relay. An allowlisted Relay administrator with an enrolled authenticator can enter the current six-digit code on that page. A curator with a role-specific passkey can use the passkey option. The MCP client redeems the approved request with its private proof. Enter rotating codes only on Relay's page. Educators use the separate `curriculum-educator` service with a role-specific passkey. Their credential can read questions and record decisions.
+
+| Tool | Use |
+| --- | --- |
+| `list_curriculum_questions` | Pass `pack`. Filter by `mode` and `review_status`. Use the returned `next_offset` and `revision` to page through a stable snapshot. |
+| `get_curriculum_question` | Pass `pack` and `question_id`. Read the source question, available rendered configurations, effective educator review, and recent decisions. |
+| `record_curriculum_decision` | Pass the pack, question, current revision, unique request ID, rationale, decision, and mode. Decisions are `approved`, `needs_revision`, `practice_only`, and `withdrawn`. Modes are `editorial`, `practice`, and `unlock`. Curator editorial records are proposals. Educator practice and unlock approval require current rendered configurations. |
+| `edit_curriculum_question` | Pass the same target, revision, request ID, and rationale with a `changes` object. Change `spoken`, `symbolic`, `choices`, `correct`, or an existing `promptMedia` reference. New media assets and media-backed choice reordering go through maintainer review. |
+
+After a stale revision response, reread the question and use a new request ID for a revised decision. After an unconfirmed write, retry the same request ID and exact arguments. The result identifies the Git commit. The commit records the Relay account and role, reviewed source revision, question fingerprint, pack version, decision, and rationale. Keep identifying learner information out of the rationale. An edit invalidates prior approvals of the question. A flagged pack or disputed decision requires approval by two distinct educator accounts.
+
+### Stage before enabling the service
+
+1. Confirm the exact QuizGate GitLab commit that matches the Android candidate. Create and protect `curation/mcp` from that revision. Grant branch write access to the Relay service identity only. Keep force pushes disabled and retain review commits when merging.
+2. Provision a dedicated bare clone with the verified QuizGate GitLab project as `origin`. Configure the Relay service account to authenticate to GitLab and sign commits. Point `RELAY_CURRICULUM_GIT_DIR` to that clone and `RELAY_CURRICULUM_REGISTRY_PATH` to the reviewed Relay catalog's `catalog/quizgate-mcp-services.json`.
+3. List allowed Relay accounts in the catalog. Leave the educator list empty until a named educator is approved. A Relay host operator issues the private enrollment link with `python -m clevertree_chat.mcp_passkeys <relay-account> --curriculum-service curriculum-curator` or `curriculum-educator`. The passkey is usable only for the enrolled role.
+4. On staging, use a synthetic question to list, read, record a decision, and edit. Verify a signed GitLab commit for each write, a stable retry receipt, and denial for anonymous, cross-role, or out-of-pack requests. Test an expired or reused rotating code and confirm that the educator role still requires its own passkey. Keep the production service disabled until this check passes.
+5. After real edits, maintainers regenerate the derived pack, index, and preview artifacts with the existing curriculum tools. Run the curriculum checks and review the changes through GitLab. Use a merge that preserves the original review commits. Follow the existing release approval process to publish packs.
+
+The endpoint leaves family accounts, learner stats, and deployed curriculum assets outside the writer's scope.
