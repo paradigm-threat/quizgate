@@ -122,7 +122,7 @@ Help: https://support.google.com/googleplay/android-developer/answer/9845334
 | Item | Status |
 |------|--------|
 | Sideload **APK** (CI artifact) | Ready — **GitHub Actions** builds/uploads `QuizGate.apk` (GitLab CI off for quota) |
-| Play **AAB** + release keystore | **Not ready** — human Gradle/bundletool + Play App Signing; keep keystore out of git |
+| Play **AAB** + release keystore | Local signed build via `scripts/build_play_bundle.sh`; Play App Signing is configured in Console |
 | `targetSdk` | **36**. `minSdk` stays **26** (Android 8.0). |
 | Release `debuggable` | Manifest `false`. CI sideload uses `DEBUGGABLE=1` for lab dumps. |
 | Privacy URL live | Yes — also **Privacy policy** in Parents → Remote & privacy |
@@ -130,7 +130,18 @@ Help: https://support.google.com/googleplay/android-developer/answer/9845334
 | Screenshots (≥2) | Yes — 7 tablet frames incl. success + stats; add phone portraits before phone-primary launch |
 | In-app privacy link | Parents → Remote & privacy → Privacy policy |
 
-Until AAB exists: finish the **listing + App content** now; use CI APK for sideload QA; build the release bundle as the next engineering task.
+### Build the Internal Testing bundle
+
+Use JDK 17 or newer with Android SDK platform 36, build-tools 36.0.0, Python 3.9 or newer, and Bundletool 1.17.1. Use the existing Play upload keystore and the matching key alias. Load `QUIZGATE_UPLOAD_PASSWORD` from your secret store into the build process.
+
+```sh
+ANDROID_HOME=/path/to/android-sdk \
+BUNDLETOOL=/path/to/bundletool \
+QUIZGATE_UPLOAD_KEYSTORE=/private/path/to/quizgate-upload.p12 \
+./scripts/build_play_bundle.sh
+```
+
+The script writes `build/play/QuizGate-<version>-<code>.aab` after validating code signing and the compiled manifest. The bundle enables the Internal Testing enrollment gate. The script rejects an embedded progress write token and checks that `USE_EXACT_ALARM` is absent. Keep the upload key and password outside Git. Use the sideload APK for device QA and send the AAB only to the Play Internal Testing track.
 
 ---
 
@@ -184,7 +195,7 @@ Field notes if asked: without Appear on top → schedule may fire but UI may not
 
 | Permission | Why | Critical? |
 |------------|-----|-----------|
-| Exact alarms | Schedule quizzes (40±10 + morning) while interactive | Yes — schedule |
+| Alarms & reminders | More precise scheduled quiz starts while interactive | Optional. Android can delay inexact alarms. |
 | `POST_NOTIFICATIONS` + High channel | Alarm cue / FGS / FSI | Yes — cue |
 | Battery unrestricted | OEM reliability for in-use alarms | Yes — schedule |
 | **Accessibility** | Confine quiz during active lock; screen off/on → pending wake lock | Yes — **Hard confine + screen events** |
@@ -218,7 +229,7 @@ use Accessibility confine.
 QuizGate is a parent-configured educational quiz lock. No login. Forever free; no ads; no IAP.
 1. Install → onboarding (photos, schedule, performance, lock explainer) → Setup → Arm.
 2. Accessibility confines scheduled quizzes only during an active lock (Home/Back do not dismiss). One correct unlocks; never stack a second lock right after.
-3. Also needed: exact alarms, notifications (High “Unlock quiz” channel), battery unrestricted.
+3. Also check notifications (High “Unlock quiz” channel) and battery settings. Grant Alarms & reminders for more precise scheduling.
    Accessibility is Arm-critical; Appear on top helps open over other apps.
 4. Tap “Test quiz now” or the score widget for unlocked practice. Parent override: long-press the spoken question.
 Privacy: https://quizgate.app/privacy

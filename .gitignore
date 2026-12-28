@@ -48,6 +48,8 @@ node_modules/
 .env
 .env.*
 *.jks
+*.p12
+*.aab
 !debug.keystore
 .vercel
 data-plane/.data/

@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="net.clevertree.quizgate"
     android:versionCode="3"
-    android:versionName="1.1.0">
+    android:versionName="1.1.1">
 
     <!-- minSdk 26 = Android 8.0: notification channels + TYPE_APPLICATION_OVERLAY. -->
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
@@ -120,6 +120,12 @@
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".ExactAlarmAccessReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
             </intent-filter>
         </receiver>
 

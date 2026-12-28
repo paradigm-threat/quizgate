@@ -14,10 +14,9 @@ Parent Admin v1.1 is live at https://admin.quizgate.app. Listing copy should des
 
 Do these before any Play upload. Everything else can follow.
 
-1. **Play technical gates that currently block a new app**
-   - `targetSdkVersion` is still **34**. New Play apps must target **API 36** (Android 16) as of 2026-08-31; the 2026-11-01 extension window has passed. Bump compile/target to 36, rebuild, and retest Hard lock / overlay / exact alarms / Accessibility on a real tablet.
-   - Manifest currently has **`android:debuggable="true"`**. Store builds must not be debuggable.
-   - Play needs a signed **AAB** + **Play App Signing**. Today CI ships a **debug-signed sideload APK** only. Create a release keystore, keep it out of git, enroll Play App Signing.
+1. **Play technical gates**
+   - The current Android candidate targets API 36 and is non-debuggable. Recheck the signed artifact and test Hard lock, overlay, exact alarms, and Accessibility on a real tablet.
+   - Build locally with [`scripts/build_play_bundle.sh`](../scripts/build_play_bundle.sh), using the existing upload key kept outside Git. Play App Signing and the internal-track upload are separate Console steps.
 2. **Policy honesty**
    - Live privacy page already describes optional **Share anonymous progress**. Listing copy / Data safety draft still say stats stay local and sync is off. Align Console forms with the APK: sharing is **off by default**, parent-opt-in, UUID-scoped, not MDM.
    - Add an **in-app privacy policy link** (Setup / Remote & privacy). Reviewers and Families policy expect it.
@@ -94,7 +93,7 @@ Do **not** market the first Play build as a finished Parent Admin / SI product. 
 Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `am force-stop` QuizGate.
 
 - [ ] Fresh install / `pm clear` onboarding: photos, schedule, performance, grants one at a time.
-- [ ] Arm blocked until exact alarms, notifications, battery, **Accessibility**.
+- [ ] Verify required grants such as notifications and **Accessibility**. With Alarms & reminders off, Android can delay scheduled starts.
 - [ ] Scheduled Hard quiz stays until answered; Home/Back do not dismiss.
 - [ ] One correct answer unlocks; **no** immediate second Hard lock (120s grace).
 - [ ] Screen off cancels alarms; wake opens Hard quiz when pending.
@@ -168,7 +167,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 ### Phase 2 — Internal testing
 
 1. Create the Play app (QuizGate, Education, Free).
-2. Use a lab device to test the release build before upload. On Android 12+, verify the parent can grant **Alarms & reminders**, arm QuizGate, complete a scheduled quiz, and re-arm. Repeat with access denied to check the inexact fallback and the setup status. Check screen-off and wake, parent recovery, and Accessibility recovery. Avoid force-stopping the app.
+2. Use a lab device to test the release build before upload. On Android 12+, verify the parent can grant **Alarms & reminders**, arm QuizGate, complete a scheduled quiz, and re-arm. Repeat with access denied on a fresh install and revoked after an exact alarm is armed. Reopen QuizGate after revocation. It should restore an inexact alarm without moving a future deadline. Re-grant access and verify the next deadline is restored as exact. Check the setup status in each state. Check screen-off and wake, parent recovery, and Accessibility recovery. Avoid force-stopping the app.
 3. Confirm the [adult-only curriculum gate](#adult-only-internal-testing-gate). Verify the final bundle is non-debuggable, uses the existing upload certificate, and declares `SCHEDULE_EXACT_ALARM` only. The [Play policy for exact alarms](https://support.google.com/googleplay/android-developer/answer/16558241?hl=en) restricts `USE_EXACT_ALARM`.
 4. When these checks pass, upload the signed AAB to **Test and release → Testing → Internal testing → Releases**. Review and roll out to the internal track. Install from Play on the lab tablet, then verify an update with a higher version code. Fill out the store listing and App content before inviting people outside the team.
 

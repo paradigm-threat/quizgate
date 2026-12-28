@@ -39,7 +39,7 @@ public class QuizGateApp extends Application {
         // Heal a silent dead schedule: pause if Accessibility is off, re-arm if it is on.
         try {
             A11yArm.registerSettingsWatch(this);
-            A11yArm.reconcile(this, "app_start");
+            A11yArm.restoreAfterProcessStart(this);
         } catch (Exception e) {
             Log.w(BuildFingerprint.DIAG_LOG_TAG, "a11y arm reconcile on start", e);
         }

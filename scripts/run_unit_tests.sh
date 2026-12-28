@@ -18,6 +18,8 @@ echo "== CatalogTest =="
 java -cp "$OUT" CatalogTest "$JSON"
 echo "== QuizSessionTest =="
 java -cp "$OUT" QuizSessionTest "$JSON"
+echo "== ExactAlarmPolicyTest =="
+java -cp "$OUT" ExactAlarmPolicyTest
 echo "== SchedulerTest =="
 java -cp "$OUT" SchedulerTest
 echo "== StatsDayPolicyTest =="
