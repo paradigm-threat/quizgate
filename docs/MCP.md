@@ -75,7 +75,7 @@ See also: [DATA_PLANE.md](DATA_PLANE.md) Â· [REMOTE_ADMIN.md](REMOTE_ADMIN.md) Â
 
 Relay Mesh exposes curation at `https://api.clevertree.chat/mcp`. The pilot covers First Touch, Early Ready, First Access, and Basic Math. QuizGate family sign-in and public feedback use their existing endpoints.
 
-Pair with `mcp_auth_begin`, specifying `service_id: "curriculum-curator"` and `approval_method: "passkey"`. An operator enrolls your role-specific passkey after adding your Relay account to the trusted catalog. Complete the phone approval and redeem the request using its private proof. Educators use the separate `curriculum-educator` service and a passkey enrolled for that role. Their credential can read questions and record decisions.
+Pair with `mcp_auth_begin`, specifying `service_id: "curriculum-curator"` and `approval_method: "passkey"`. Open the approval link on Relay. An allowlisted Relay administrator with an enrolled authenticator can enter the current six-digit code on that page. A curator with a role-specific passkey can use the passkey option. The MCP client redeems the approved request with its private proof. Enter rotating codes only on Relay's page. Educators use the separate `curriculum-educator` service with a role-specific passkey. Their credential can read questions and record decisions.
 
 | Tool | Use |
 | --- | --- |
@@ -91,7 +91,7 @@ After a stale revision response, reread the question and use a new request ID fo
 1. Confirm the exact QuizGate GitLab commit that matches the Android candidate. Create and protect `curation/mcp` from that revision. Grant branch write access to the Relay service identity only. Keep force pushes disabled and retain review commits when merging.
 2. Provision a dedicated bare clone with the verified QuizGate GitLab project as `origin`. Configure the Relay service account to authenticate to GitLab and sign commits. Point `RELAY_CURRICULUM_GIT_DIR` to that clone and `RELAY_CURRICULUM_REGISTRY_PATH` to the reviewed Relay catalog's `catalog/quizgate-mcp-services.json`.
 3. List allowed Relay accounts in the catalog. Leave the educator list empty until a named educator is approved. A Relay host operator issues the private enrollment link with `python -m clevertree_chat.mcp_passkeys <relay-account> --curriculum-service curriculum-curator` or `curriculum-educator`. The passkey is usable only for the enrolled role.
-4. On staging, use a synthetic question to list, read, record a decision, and edit. Verify a signed GitLab commit for each write, a stable retry receipt, and denial for anonymous, cross-role, or out-of-pack requests. Keep the production service disabled until this check passes.
+4. On staging, use a synthetic question to list, read, record a decision, and edit. Verify a signed GitLab commit for each write, a stable retry receipt, and denial for anonymous, cross-role, or out-of-pack requests. Test an expired or reused rotating code and confirm that the educator role still requires its own passkey. Keep the production service disabled until this check passes.
 5. After real edits, maintainers regenerate the derived pack, index, and preview artifacts with the existing curriculum tools. Run the curriculum checks and review the changes through GitLab. Use a merge that preserves the original review commits. Follow the existing release approval process to publish packs.
 
 The endpoint leaves family accounts, learner stats, and deployed curriculum assets outside the writer's scope.
