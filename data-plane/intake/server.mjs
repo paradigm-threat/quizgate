@@ -36,6 +36,9 @@ import { smtpConfigured as mailReady } from "../lib/mail.mjs";
 import { handleMcpHttp, mcpHealthPublic } from "../lib/mcp.mjs";
 import { isOpsAuthorized, opsSecretConfigured } from "../lib/opsAuth.mjs";
 
+import { createCurriculumReview } from "../lib/curriculumReview.mjs";
+import { createHelpRoom } from "../lib/helpRoom.mjs";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const MEDIA_CACHE = process.env.QUIZGATE_CACHE_DIR || join(ROOT, ".data/media");
@@ -46,6 +49,7 @@ const ALLOWED_ADMIN_ORIGINS = new Set([
   DEFAULT_ADMIN_ORIGIN,
   "https://quizgate.app",
   "https://www.quizgate.app",
+  ...(/^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.QUIZGATE_HELP_LOCAL_ORIGIN || "") ? [process.env.QUIZGATE_HELP_LOCAL_ORIGIN] : []),
 ]);
 
 function corsOriginFromReq(req) {
@@ -125,7 +129,7 @@ async function handleRealtime(kind, buf, contentType) {
   return { ok: false, error: "unknown_realtime_kind" };
 }
 
-async function handleRequest(req, res, sendOtp) {
+async function handleRequest(req, res, sendOtp, review, help) {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const path = url.pathname;
 
@@ -186,6 +190,23 @@ async function handleRequest(req, res, sendOtp) {
     return json(res, 200, {
       jobs: listPending(Number(url.searchParams.get("limit") || 32)),
     });
+  }
+
+  if (path.startsWith("/v1/review/") || path.startsWith("/v1/help/")) {
+    let body = {};
+    if (req.method === "POST") {
+      try {
+        body = JSON.parse((await readBody(req, 8192)).toString("utf8"));
+        if (!body || Array.isArray(body) || typeof body !== "object") throw new Error("invalid_json");
+      } catch (error) {
+        return json(res, error.code === "body_too_large" ? 413 : 400, { error: error.code || "invalid_json" });
+      }
+    }
+    const remote = String(req.headers["x-forwarded-for"] || "").split(",").at(-1).trim();
+    const out = path.startsWith("/v1/review/")
+      ? review(req.method, url, req.headers.authorization, body)
+      : await help.handle(req.method, url, req.headers, body, remote || req.socket.remoteAddress);
+    return json(res, out.status, out.body);
   }
 
   // ---------- Admin auth (no enumeration) ----------
@@ -541,12 +562,17 @@ async function handleRequest(req, res, sendOtp) {
   return json(res, 405, { error: "method_not_allowed" });
 }
 
-export function createIntakeServer({ sendOtp } = {}) {
+export function createIntakeServer({ sendOtp, review = createCurriculumReview({
+  dir: process.env.QUIZGATE_REVIEW_DIR,
+  catalogDir: process.env.QUIZGATE_REVIEW_CATALOG_DIR || resolve(ROOT, "../site/curricula"),
+  ownerToken: process.env.QUIZGATE_REVIEW_OWNER_TOKEN,
+  mailReady: process.env.QUIZGATE_REVIEW_MAIL_READY === "1",
+}), help = createHelpRoom() } = {}) {
   mkdirSync(MEDIA_CACHE, { recursive: true });
   const server = createServer((req, res) => {
     res.setHeader("access-control-allow-origin", corsOriginFromReq(req));
     res.setHeader("vary", "Origin");
-    handleRequest(req, res, sendOtp).catch(() => {
+    handleRequest(req, res, sendOtp, review, help).catch(() => {
       console.error("quizgate-intake: request failed");
       if (res.headersSent) {
         res.destroy();
@@ -562,7 +588,7 @@ export function createIntakeServer({ sendOtp } = {}) {
       /* */
     }
   }, 60_000).unref();
-  server.once("close", () => clearInterval(purgeTimer));
+  server.once("close", () => { clearInterval(purgeTimer); help.close(); });
   return server;
 }
 

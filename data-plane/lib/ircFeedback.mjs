@@ -26,6 +26,7 @@ export class FeedbackIrc {
     this.nick = (opts.nick || "quizgate-fb").slice(0, 24);
     this.channel = opts.channel || "#quizgate-feedback";
     this.topic = opts.topic || "";
+    this.onMessage = opts.onMessage;
     this.useTls = Boolean(opts.tls);
     this.password = opts.password || "";
     this.intervalMs = opts.intervalMs ?? 1000;
@@ -42,6 +43,7 @@ export class FeedbackIrc {
     this.drainTimer = null;
     this.nickTries = 0;
     this.opped = false;
+    this.moderated = false;
   }
 
   get enabled() {
@@ -188,6 +190,12 @@ export class FeedbackIrc {
       this.#send(`PONG ${parts.slice(1).join(" ")}`);
       return;
     }
+    const message = /^:([^ !]+)[^ ]* PRIVMSG ([^ ]+) :(.*)$/.exec(line);
+    if (message && message[2].toLowerCase() === this.channel.toLowerCase()
+        && message[1].toLowerCase() !== this.nick.toLowerCase()) {
+      this.onMessage?.(message[1], message[3]);
+      return;
+    }
     const cmd = parts[0].startsWith(":") ? parts[1] : parts[0];
     if (cmd === "001") {
       this.backoff = this.backoffMin;
@@ -201,12 +209,19 @@ export class FeedbackIrc {
       // NAMES reply: ":srv 353 me = #chan :@op +voice nick" — track our own op status.
       const names = line.split(" :")[1] || "";
       this.opped = names.split(" ").some((n) => n === `@${this.nick}` || n === `~${this.nick}`);
+    } else if (cmd === "324" && parts[3]?.toLowerCase() === this.channel.toLowerCase()) {
+      this.moderated = Boolean(parts[4]?.includes("m"));
+    } else if (cmd === "MODE" && parts[2]?.toLowerCase() === this.channel.toLowerCase()) {
+      // Numeric 324 is authoritative after channel operators change modes.
+      this.moderated = false;
+      this.#send(`MODE ${this.channel}`);
     } else if (cmd === "366") {
       this.ready = true;
       if (this.opped) {
         this.#send(`MODE ${this.channel} +ntm`);
         if (this.topic) this.#send(`TOPIC ${this.channel} :${this.topic}`);
       }
+      this.#send(`MODE ${this.channel}`);
     } else if (cmd === "404" || cmd === "442") {
       // Cannot send to channel: treat as not ready so lines wait / expire.
       this.ready = false;
