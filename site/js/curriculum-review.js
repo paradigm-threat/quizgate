@@ -111,6 +111,7 @@ byId("review-login").addEventListener("submit", async (event) => {
     byId("review-record").hidden = session.role !== "reviewer";
     byId("review-owner").hidden = session.role !== "owner";
     sessionStatus.textContent = session.role === "owner" ? "Owner workspace open." : `Signed in as ${session.displayName}.`;
+    sessionStatus.focus();
     if (session.role === "owner") loadQueue();
   } catch (error) { sessionStatus.textContent = error.message; }
 });
@@ -173,6 +174,7 @@ function renderRequest(row) {
   const display = field(form, "Public display name for approval", "text", "displayName");
   display.maxLength = 60;
   const verified = field(form, "I verified this applicant’s identity", "checkbox", "verified");
+  verified.parentElement.classList.add("review-check");
   for (const [decision, label] of [["replied", "Mark replied"], ["approved", "Approve access"], ["declined", "Decline"], ["revoked", "Revoke access"]]) {
     if (row.status === "approved" && decision !== "revoked") continue;
     if (row.status !== "approved" && decision === "revoked") continue;
