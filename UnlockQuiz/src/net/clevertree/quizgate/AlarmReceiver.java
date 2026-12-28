@@ -73,6 +73,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 AlarmScheduler.scheduleMorning(context, sched.nextMorningAlarm(now));
             }
         }
+        if (CatalogLoader.select(context, true) == null) return;
         ForegroundApp.captureNow(context);
         // Pause while the player is still foreground, settle, then bring quiz up —
         // avoids YouTube auto-enter system PiP on the task switch when possible.

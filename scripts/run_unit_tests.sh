@@ -61,6 +61,8 @@ echo "== WrongChoiceLockPolicyTest =="
 java -cp "$OUT" WrongChoiceLockPolicyTest
 echo "== CurriculumParserTest =="
 java -cp "$OUT" CurriculumParserTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
+echo "== CurriculumApprovalTest =="
+java -cp "$OUT" CurriculumApprovalTest "$ROOT/UnlockQuiz/assets/curricula"
 echo "== FirstAccessPackTest =="
 java -cp "$OUT" FirstAccessPackTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
 echo "== EarlyReadyPackTest =="

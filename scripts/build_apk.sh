@@ -40,12 +40,20 @@ else
   echo "build: release-like (debuggable=false)"
 fi
 
+ASSET_ROOT="$APP/assets"
+if [[ "${QUIZGATE_INTERNAL_TEST:-0}" == "1" ]]; then
+  ASSET_ROOT="$OUT/internal-assets"
+  mkdir -p "$ASSET_ROOT"
+  cp -R "$APP/assets/." "$ASSET_ROOT/"
+  printf '1\n' > "$ASSET_ROOT/internal-curriculum-testing"
+fi
+
 "$BT/aapt2" "${AAPT_LINK_ARGS[@]}" -o "$OUT/unsigned.apk" -I "$PLAT" \
   --manifest "$APP/AndroidManifest.xml" \
   --java "$GEN" \
   --auto-add-overlay \
   "${FLAT_ARGS[@]}" \
-  -A "$APP/assets"
+  -A "$ASSET_ROOT"
 
 # Embed short git SHA for QuizGateDiag / telemetry fingerprint (optional class).
 SHA="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"

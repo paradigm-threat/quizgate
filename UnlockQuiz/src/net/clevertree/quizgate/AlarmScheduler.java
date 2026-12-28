@@ -86,6 +86,10 @@ public final class AlarmScheduler {
         if (ctx == null) return;
         if (reason == null || reason.isEmpty()) reason = "arm_interactive";
         AppPrefs prefs = new AppPrefs(ctx);
+        if (CatalogLoader.select(ctx, true) == null) {
+            cancelAllAlarms(ctx);
+            return;
+        }
         if (blockIfA11yOff(ctx, reason)) return;
         boolean interactive = ScreenLockGate.isInteractive(ctx);
         if (!ScreenLockPolicy.shouldArmSchedule(
@@ -128,6 +132,10 @@ public final class AlarmScheduler {
     }
 
     public static void armAll(Context ctx) {
+        if (CatalogLoader.select(ctx, true) == null) {
+            cancelAllAlarms(ctx);
+            return;
+        }
         AppPrefs prefs = new AppPrefs(ctx);
         prefs.setArmed(true);
         boolean interactive = ScreenLockGate.isInteractive(ctx);

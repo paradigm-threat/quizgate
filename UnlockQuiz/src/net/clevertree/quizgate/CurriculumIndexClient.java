@@ -129,7 +129,7 @@ public final class CurriculumIndexClient {
         if (ctx == null) return;
         final Context app = ctx.getApplicationContext();
         AppPrefs prefs = new AppPrefs(app);
-        if (!prefs.isSyncEnabled()) {
+        if (!CurriculumAccess.preview(app, false) || !prefs.isSyncEnabled()) {
             Log.i(TAG, "sync disabled");
             return;
         }
@@ -163,6 +163,7 @@ public final class CurriculumIndexClient {
             List<IndexEntry> entries = fetchIndex(app, prefs.getCurriculumIndexUrl());
             int installed = 0;
             for (IndexEntry e : entries) {
+                if (!CurriculumAccess.preview(app, false)) break;
                 // bundled:true = also in APK; still update when packUrl is newer.
                 if (!needsInstall(app, e)) {
                     Log.i(TAG, "up-to-date id=" + e.id + " v=" + e.version);

@@ -14,6 +14,14 @@ public final class AppPrefs {
         sp = ctx.getApplicationContext().getSharedPreferences(NAME, Context.MODE_PRIVATE);
     }
 
+    public String getCurriculumAgeRange() {
+        return sp.getString("curriculum_age_range", "");
+    }
+
+    public void setCurriculumAgeRange(String range) {
+        sp.edit().putString("curriculum_age_range", range).apply();
+    }
+
     public boolean isArmed() {
         return sp.getBoolean("armed", false);
     }

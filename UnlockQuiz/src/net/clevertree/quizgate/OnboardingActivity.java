@@ -143,6 +143,7 @@ public class OnboardingActivity extends Activity {
 
     private void onNext() {
         if (step == STEP_WELCOME) {
+            CurriculumChooser.showOnboarding(this);
             step = STEP_PHOTOS;
             showStep();
         } else if (step == STEP_PHOTOS) {
@@ -290,12 +291,14 @@ public class OnboardingActivity extends Activity {
             showPermissionStep();
         } else if (step == STEP_DONE) {
             title.setText(R.string.onboard_done_title);
-            String missing = ScheduleAuth.missingRequiredSummary(this);
-            if (!missing.isEmpty()) {
-                body.setText(getString(R.string.onboard_done_body_missing, missing));
-            } else {
-                body.setText(R.string.onboard_done_body);
+            String missing = ScheduleAuth.missingCriticalSummary(this);
+            String done = missing.isEmpty()
+                    ? getString(R.string.onboard_done_body)
+                    : getString(R.string.onboard_done_body_missing, missing);
+            if (!ScheduleAuth.isGranted(this, ScheduleAuth.Gap.EXACT_ALARM)) {
+                done += "\n\n" + getString(R.string.setup_req_exact_detail);
             }
+            body.setText(done);
             next.setText(R.string.onboard_continue);
         }
     }

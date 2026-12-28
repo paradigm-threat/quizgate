@@ -21,6 +21,13 @@ public class PackageReplacedReceiver extends BroadcastReceiver {
         if (!Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) return;
         Log.i(BuildFingerprint.DIAG_LOG_TAG, "package replaced — preserving stats, re-arm if needed");
         AppPrefs prefs = new AppPrefs(context);
+        // A held variant from the previous APK may share an ID with newly approved content.
+        prefs.clearHeldAsk();
+        HardGate.clearSessionQuiet(context);
+        if (CatalogLoader.select(context, true) == null) {
+            prefs.setPendingScreenLock(false);
+            AlarmScheduler.cancelAllAlarms(context);
+        }
         long now = System.currentTimeMillis();
         try {
             Diag.schedule(context, new DiagnosticsStore.ScheduleEvent(
@@ -30,7 +37,7 @@ public class PackageReplacedReceiver extends BroadcastReceiver {
         } catch (Throwable t) {
             Log.w(AlarmScheduler.TAG, "package replaced diag", t);
         }
-        if (prefs.isArmed()) {
+        if (prefs.isArmed() && CatalogLoader.select(context, true) != null) {
             // Re-arm only while interactive; otherwise pend lock (no idle wake).
             if (ScreenLockGate.isInteractive(context) && !prefs.isPendingScreenLock()) {
                 AlarmScheduler.armWhileInteractive(context);
