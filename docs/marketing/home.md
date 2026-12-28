@@ -213,7 +213,7 @@ Your AI provider has its own terms, data handling and account controls. Check th
 
 The Android app is free forever, with no ads or in-app purchases. Optional external AI subscriptions are separate.
 
-QuizGate is a Clevertree LLC project. A future QuizGate Educational Foundation and nonprofit status are goals, not current status.
+QuizGate is a Clevertree LLC project. The goal is one umbrella nonprofit that can later steward QuizGate and related public-benefit projects. That nonprofit is not formed, and QuizGate is not a recognized charity.
 
 [Read our mission →](/mission)
 

@@ -10,6 +10,8 @@ Package: `net.clevertree.quizgate`
 
 **License:** software [MPL-2.0](LICENSE); original curriculum [CC BY-SA 4.0](curricula/LICENSE). See [`NOTICE`](NOTICE).
 
+**Stewardship:** Clevertree LLC operates QuizGate today. The long-term goal is one umbrella nonprofit, working name Clevertree Foundation. That organization is not formed, and QuizGate is not a recognized 501(c)(3). Plan: [`docs/501C3_PLAN.md`](docs/501C3_PLAN.md).
+
 - Site: https://quizgate.app  
 - Privacy: https://quizgate.app/privacy  
 - GitLab (**primary**): https://gitlab.com/clevertree/quizgate  

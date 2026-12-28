@@ -95,4 +95,4 @@ Mission and nonprofit intent: [https://quizgate.app/mission](https://quizgate.ap
 ## Related docs
 - [`docs/CURRICULUM.md`](CURRICULUM.md) — pack format, sync, SI batch  
 - [`docs/TIME_EARN.md`](TIME_EARN.md) — earn bands and caps  
-- [`docs/501C3_PLAN.md`](501C3_PLAN.md) — educational nonprofit direction  
+- [`docs/501C3_PLAN.md`](501C3_PLAN.md) — umbrella nonprofit roadmap; status incubating  

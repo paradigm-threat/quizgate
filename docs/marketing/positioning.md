@@ -28,7 +28,7 @@ Plain, calm, practical. Explain Model Context Protocol once. Use AI/SI on first 
 | Scale | One compatible account may curate one or many authorized devices, subject to provider limits | Unlimited devices or access to another family's data |
 | Parent control | Parent makes decisions; can override on tablet or Parent Admin | AI always decides correctly or unverified approval workflows |
 | Lock | Hard Accessibility-based Android quiz lock; practice earns time | Tamper-proof or unbypassable guarantee |
-| Nonprofit | Clevertree LLC; proposed QuizGate Educational Foundation; future nonprofit goal | Present nonprofit or charitable deduction claims |
+| Nonprofit | Clevertree LLC incubating; umbrella Clevertree Foundation is a future goal | Present nonprofit or charitable deduction claims |
 
 ## Report examples
 

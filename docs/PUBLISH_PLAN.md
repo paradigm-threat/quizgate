@@ -43,7 +43,7 @@ Sideload from GitHub Actions can continue during this work. That is how we QA to
 | Parent Admin UI/UX redesign | Current admin works; redesign is a later release. Do not invent new admin features in the first store listing. |
 | MCP / BYO agent polish | Optional. Core lock works with sharing off and no agent. |
 | iOS store build | Runs on its own track ([iOS early access](#ios-early-access-testflight)); it does not gate Android, and Android does not gate it. Start the Apple account + entitlement requests early because approval is slow. |
-| Form 1023 / nonprofit filing | Explicitly deferred. Public copy stays “not a recognized 501(c)(3) yet.” |
+| Form 1023 / nonprofit filing | Not a Play-store gate. Public copy stays incubating / not a recognized 501(c)(3). Filing itself waits on directors, complete facts, and explicit human authorization — not on store approval. See `docs/501C3_PLAN.md`. |
 | Open testing / public production launch | After internal + closed test, Accessibility review, and a clean policy pack. |
 
 ---
