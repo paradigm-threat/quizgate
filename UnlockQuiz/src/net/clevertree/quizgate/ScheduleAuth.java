@@ -181,13 +181,13 @@ public final class ScheduleAuth {
         }
     }
 
+    static boolean canScheduleExactAlarms(AlarmManager manager) {
+        return manager != null && (Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms());
+    }
+
     public static Snapshot snapshot(Context ctx) {
         long ts = new SystemClock().nowMillis();
-        boolean exact = true;
-        if (Build.VERSION.SDK_INT >= 31) {
-            AlarmManager am = ctx.getSystemService(AlarmManager.class);
-            exact = am != null && am.canScheduleExactAlarms();
-        }
+        boolean exact = canScheduleExactAlarms(ctx.getSystemService(AlarmManager.class));
         boolean batt = true;
         if (Build.VERSION.SDK_INT >= 23) {
             PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);

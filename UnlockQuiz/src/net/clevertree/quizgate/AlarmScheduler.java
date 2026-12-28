@@ -4,11 +4,11 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.util.Log;
 
 import net.clevertree.quizgate.core.A11yArmPolicy;
 import net.clevertree.quizgate.core.DiagnosticsStore;
+import net.clevertree.quizgate.core.ExactAlarmPolicy;
 import net.clevertree.quizgate.core.JarSchedulePolicy;
 import net.clevertree.quizgate.core.Scheduler;
 import net.clevertree.quizgate.core.ScreenLockPolicy;
@@ -20,6 +20,8 @@ public final class AlarmScheduler {
     public static final String TAG = "QuizGate";
     public static final int REQ_INTERVAL = 1001;
     public static final int REQ_MORNING = 1002;
+
+    private enum ArmUpdate { KEEP, RESTORE, RESAMPLE }
 
     private AlarmScheduler() {}
 
@@ -70,19 +72,24 @@ public final class AlarmScheduler {
      * when {@code next_alarm_at} still looks future.
      */
     public static void armWhileInteractive(Context ctx) {
-        armWhileInteractive(ctx, "arm_interactive", true);
+        armWhileInteractive(ctx, "arm_interactive", ArmUpdate.RESAMPLE);
     }
 
     /**
      * Like {@link #armWhileInteractive(Context)} but keeps an already-future alarm
-     * when {@code force} is false (settings observer / Setup resume must not
+     * on normal reconciliation (settings observer / Setup resume must not
      * slide the window). Accessibility off still cancels and surfaces.
      */
     public static void armWhileInteractive(Context ctx, String reason) {
-        armWhileInteractive(ctx, reason, false);
+        armWhileInteractive(ctx, reason, ArmUpdate.KEEP);
     }
 
-    private static void armWhileInteractive(Context ctx, String reason, boolean force) {
+    /** Restore AlarmManager entries after process death or an exact-alarm grant. */
+    static void restoreArmedWindows(Context ctx, String reason) {
+        armWhileInteractive(ctx, reason, ArmUpdate.RESTORE);
+    }
+
+    private static void armWhileInteractive(Context ctx, String reason, ArmUpdate update) {
         if (ctx == null) return;
         if (reason == null || reason.isEmpty()) reason = "arm_interactive";
         AppPrefs prefs = new AppPrefs(ctx);
@@ -103,12 +110,13 @@ public final class AlarmScheduler {
         }
         long now = System.currentTimeMillis();
         long existing = prefs.nextAlarmAt();
-        if (!force && existing > now + 30_000L) {
+        if (update == ArmUpdate.KEEP && existing > now + 30_000L) {
             A11yArm.clearBlocked(ctx);
             Log.i(TAG, "armWhileInteractive keep next=" + existing + " reason=" + reason);
             return;
         }
-        scheduleArmedWindows(ctx, prefs, reason);
+        long restoreAt = update == ArmUpdate.RESTORE ? existing : 0L;
+        scheduleArmedWindows(ctx, prefs, reason, restoreAt);
     }
 
     /**
@@ -159,17 +167,19 @@ public final class AlarmScheduler {
             return;
         }
         prefs.setPendingScreenLock(false);
-        scheduleArmedWindows(ctx, prefs, "arm");
+        scheduleArmedWindows(ctx, prefs, "arm", 0L);
     }
 
-    private static void scheduleArmedWindows(Context ctx, AppPrefs prefs, String armReason) {
+    private static void scheduleArmedWindows(Context ctx, AppPrefs prefs, String armReason,
+                                             long restoreAt) {
         if (blockIfA11yOff(ctx, armReason)) return;
         A11yArm.clearBlocked(ctx);
         long now = new SystemClock().nowMillis();
         Scheduler sched = scheduler(ctx);
         long morningAt = sched.nextMorningAlarm(now);
         scheduleMorning(ctx, morningAt);
-        long next = sched.nextAfterUnlock(now);
+        long next = ExactAlarmPolicy.intervalToRestore(now, restoreAt,
+                () -> sched.nextAfterUnlock(now));
         scheduleInterval(ctx, next);
         prefs.setNextAlarmAt(next);
         ScheduleAuth.Snapshot auth = ScheduleAuth.snapshot(ctx);
@@ -378,52 +388,35 @@ public final class AlarmScheduler {
     }
 
     private static void setExact(Context ctx, long atMs, int req, String action) {
-        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager am = ctx.getSystemService(AlarmManager.class);
+        if (am == null) {
+            Log.w(TAG, "AlarmManager unavailable action=" + action);
+            return;
+        }
         // Broadcast → AlarmReceiver → QuizLaunch. Appear-on-top (SYSTEM_ALERT_WINDOW)
         // is the BAL exemption that lets QuizActivity open over other apps on Android 10+/16.
         // Activity PendingIntents from AlarmManager are still BAL-blocked without overlay.
         Intent broadcast = new Intent(ctx, AlarmReceiver.class).setAction(action);
         PendingIntent pi = PendingIntent.getBroadcast(ctx, req, broadcast,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Intent show = new Intent(ctx, SetupActivity.class);
-        show.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent showPi = PendingIntent.getActivity(ctx, req + 50, show,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        try {
-            AlarmManager.AlarmClockInfo info = new AlarmManager.AlarmClockInfo(atMs, showPi);
-            am.setAlarmClock(info, pi);
-            Log.i(TAG, "alarm_clock broadcast action=" + action + " at=" + atMs);
-            return;
-        } catch (SecurityException se) {
-            Log.e(TAG, "setAlarmClock SecurityException — falling back", se);
-        } catch (Exception e) {
-            Log.e(TAG, "setAlarmClock failed — falling back", e);
-        }
-        try {
-            if (Build.VERSION.SDK_INT >= 31) {
-                boolean canExact = am.canScheduleExactAlarms();
-                if (canExact) {
-                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
-                    Log.i(TAG, "exact alarm broadcast action=" + action + " at=" + atMs);
-                } else {
-                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
-                    Log.w(TAG, "INEXACT fallback action=" + action + " at=" + atMs
-                            + " — open exact-alarm settings");
-                }
-            } else {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
-                Log.i(TAG, "exact alarm broadcast action=" + action + " at=" + atMs);
-            }
-        } catch (SecurityException se) {
-            Log.e(TAG, "setExact SecurityException — exact alarm revoked", se);
-            try {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
-            } catch (Exception e2) {
-                am.set(AlarmManager.RTC_WAKEUP, atMs, pi);
-            }
-        } catch (Exception e) {
-            Log.e(TAG, "setExact failed", e);
-            am.set(AlarmManager.RTC_WAKEUP, atMs, pi);
-        }
+        ExactAlarmPolicy.Mode mode = ExactAlarmPolicy.schedule(
+                () -> ScheduleAuth.canScheduleExactAlarms(am),
+                () -> {
+                    Intent show = new Intent(ctx, SetupActivity.class);
+                    show.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    PendingIntent showPi = PendingIntent.getActivity(ctx, req + 50, show,
+                            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                    am.setAlarmClock(new AlarmManager.AlarmClockInfo(atMs, showPi), pi);
+                },
+                () -> am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi),
+                () -> {
+                    try {
+                        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMs, pi);
+                    } catch (RuntimeException e) {
+                        Log.w(TAG, "inexact idle alarm failed; scheduling ordinary alarm", e);
+                        am.set(AlarmManager.RTC_WAKEUP, atMs, pi);
+                    }
+                });
+        Log.i(TAG, "alarm scheduled mode=" + mode + " action=" + action + " at=" + atMs);
     }
 }
