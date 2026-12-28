@@ -337,11 +337,12 @@
                     android:textSize="14sp"
                     android:textStyle="bold"/>
 
-                <Spinner
-                    android:id="@+id/curriculum_spinner"
+                <Button
+                    android:id="@+id/btn_curriculum_picker"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="6dp"/>
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/curriculum_choose_title" />
 
                 <TextView
                     android:layout_width="match_parent"

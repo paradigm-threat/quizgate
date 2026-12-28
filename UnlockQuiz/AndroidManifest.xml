@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="net.clevertree.quizgate"
-    android:versionCode="2"
+    android:versionCode="3"
     android:versionName="1.1.0">
 
     <!-- minSdk 26 = Android 8.0: notification channels + TYPE_APPLICATION_OVERLAY. -->
@@ -10,7 +10,6 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
     <!-- Appear on top: BAL exemption so scheduled locks can open while another app is foreground (Android 10+/16). -->

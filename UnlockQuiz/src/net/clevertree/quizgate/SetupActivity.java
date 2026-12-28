@@ -61,7 +61,7 @@ public class SetupActivity extends Activity {
     private TextView pillArmed;
     private TextView pillA11y;
     private ScrollView setupScroll;
-    private Spinner curriculumSpinner;
+    private Button curriculumPicker;
     private Spinner tierSpinner;
     private Spinner perfModeSpinner;
     private TextView perfDetail;
@@ -72,7 +72,6 @@ public class SetupActivity extends Activity {
     private Button addWidget;
     private LinearLayout reqList;
     private View reqCard;
-    private final List<CurriculumPack> packList = new ArrayList<>();
     private boolean suppressSpinner;
     private boolean suppressPerfSpinner;
     private boolean skipAuthWarn;
@@ -106,7 +105,9 @@ public class SetupActivity extends Activity {
         learnerName = findViewById(R.id.learner_name);
         homePlace = findViewById(R.id.home_place);
         uuidLine = findViewById(R.id.setup_uuid_line);
-        curriculumSpinner = findViewById(R.id.curriculum_spinner);
+        curriculumPicker = findViewById(R.id.btn_curriculum_picker);
+        curriculumPicker.setOnClickListener(v ->
+                CurriculumChooser.show(this, this::refreshCurriculumPicker));
         tierSpinner = findViewById(R.id.tier_spinner);
         perfModeSpinner = findViewById(R.id.perf_mode_spinner);
         perfDetail = findViewById(R.id.setup_perf_detail);
@@ -181,7 +182,7 @@ public class SetupActivity extends Activity {
             }
             Toast.makeText(this, "Syncing curricula…", Toast.LENGTH_SHORT).show();
             CurriculumIndexClient.syncIfEnabled(this);
-            curriculumSpinner.postDelayed(this::bindCurriculumSpinners, 2500);
+            curriculumPicker.postDelayed(this::refreshCurriculumPicker, 2500);
         });
 
         findViewById(R.id.btn_setup_interval_minus).setOnClickListener(v -> bumpInterval(-1));
@@ -198,7 +199,7 @@ public class SetupActivity extends Activity {
         if (addWidget != null) {
             addWidget.setOnClickListener(v -> requestHomeWidget());
         }
-        bindCurriculumSpinners();
+        refreshCurriculumPicker();
         applyDevExtras(getIntent());
         // Hard-only: migrate any legacy soft pref.
         new AppPrefs(this).setGateMode(GateMode.HARD);
@@ -340,33 +341,29 @@ public class SetupActivity extends Activity {
         }
     }
 
-    private void bindCurriculumSpinners() {
-        AppPrefs prefs = new AppPrefs(this);
-        packList.clear();
-        packList.addAll(CurriculumStore.listInstalledAndBundled(this));
-        List<String> labels = new ArrayList<>();
-        int selected = 0;
-        for (int i = 0; i < packList.size(); i++) {
-            CurriculumPack p = packList.get(i);
-            labels.add(p.title + " (ages " + p.ageMin + "–" + p.ageMax + ")");
-            if (p.id.equals(prefs.getActiveCurriculumId())) selected = i;
-        }
-        if (labels.isEmpty()) labels.add("basic-math");
-        suppressSpinner = true;
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, labels);
-        curriculumSpinner.setAdapter(adapter);
-        curriculumSpinner.setSelection(Math.min(selected, Math.max(0, labels.size() - 1)));
-        curriculumSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (suppressSpinner || position < 0 || position >= packList.size()) return;
-                prefs.setActiveCurriculumId(packList.get(position).id);
-                bindTierSpinner(packList.get(position));
-                refreshStatus();
+    private void refreshCurriculumPicker() {
+        String selectedId = new AppPrefs(this).getActiveCurriculumId();
+        List<CurriculumPack> packs = CatalogLoader.available(this);
+        CurriculumPack selected = null;
+        for (CurriculumPack pack : packs) {
+            if (pack.id.equals(selectedId)) {
+                selected = pack;
+                break;
             }
-            @Override public void onNothingSelected(AdapterView<?> parent) {}
-        });
-        if (!packList.isEmpty()) bindTierSpinner(packList.get(Math.min(selected, packList.size() - 1)));
-        suppressSpinner = false;
+        }
+        if (selected == null && !packs.isEmpty()) selected = packs.get(0);
+        boolean preview = CurriculumAccess.preview(this, false);
+        findViewById(R.id.btn_sync_now).setEnabled(preview);
+        syncEnabled.setEnabled(preview);
+        tierSpinner.setEnabled(selected != null);
+        if (selected == null) {
+            curriculumPicker.setText(R.string.curriculum_choose_title);
+            tierSpinner.setOnItemSelectedListener(null);
+            tierSpinner.setAdapter(null);
+            return;
+        }
+        curriculumPicker.setText(getString(R.string.curriculum_choose_selected, CurriculumChooser.label(this, selected)));
+        bindTierSpinner(selected);
     }
 
     private void bindTierSpinner(CurriculumPack pack) {
@@ -472,6 +469,7 @@ public class SetupActivity extends Activity {
         super.onResume();
         // Parent is in Setup — never keep a stale hard confine from e2e / process death.
         HardGate.clearSessionQuiet(this);
+        CurriculumAccess.recordRecoveryOnSetup(this);
         A11yArm.reconcile(this, "setup_resume");
         // Stale/orphan clear + notif only — do not auto-launch Hard over Parents.
         // Orphan = pending with no held ask after quiet hard clear → re-arms schedule.
@@ -526,52 +524,63 @@ public class SetupActivity extends Activity {
     }
 
     private void armNow() {
+        if (CatalogLoader.select(this, true) == null) {
+            Toast.makeText(this, R.string.curriculum_lock_unavailable, Toast.LENGTH_LONG).show();
+            return;
+        }
         AlarmScheduler.armAll(this);
         refreshStatus();
         ScheduleAuth.Snapshot snap = ScheduleAuth.snapshot(this);
         if (!skipAuthWarn && snap.hasCriticalGap()) {
-            showAuthCriticalBlock();
+            showAuthCriticalBlock(snap);
             return;
         }
         if (!skipAuthWarn && snap.hasRequiredGap()) {
-            showAuthSoftWarn();
+            showAuthSoftWarn(snap);
             return;
         }
         finishArmSuccess();
     }
 
     /**
-     * Hard-block Arm when critical grants are missing (exact / notif / battery /
-     * Accessibility). Without these, alarms fire but confine cannot hold.
+     * Explain the grants needed for reliable scheduling and confinement.
      */
-    private void showAuthCriticalBlock() {
+    private void showAuthCriticalBlock(ScheduleAuth.Snapshot snap) {
         String missing = ScheduleAuth.missingCriticalSummary(this);
         if (missing.isEmpty()) {
             finishArmSuccess();
             return;
         }
+        String message = getString(R.string.setup_auth_critical_body, missing);
+        if (!snap.exactAlarm) {
+            message += "\n\n" + getString(R.string.setup_req_exact_detail);
+        }
         new AlertDialog.Builder(this)
                 .setTitle(R.string.setup_auth_critical_title)
-                .setMessage(getString(R.string.setup_auth_critical_body, missing))
+                .setMessage(message)
                 .setPositiveButton(R.string.setup_auth_critical_fix, (d, w) -> {
                     if (reqCard != null) reqCard.requestFocus();
-                    ScheduleAuth.promptNextGap(this);
+                    ScheduleAuth.openGap(this, snap.firstCriticalGap());
                     refreshStatus();
                 })
                 .setCancelable(true)
                 .show();
     }
 
-    /** Soft warning for non-critical gaps (FSI / usage) — Arm may proceed. */
-    private void showAuthSoftWarn() {
+    /** Explain optional improvements while keeping Arm available. */
+    private void showAuthSoftWarn(ScheduleAuth.Snapshot snap) {
         String missing = ScheduleAuth.missingRequiredSummary(this);
-        if (missing.isEmpty()) {
-            finishArmSuccess();
-            return;
+        String message = missing.isEmpty() ? "" : getString(R.string.setup_auth_warn_body, missing);
+        if (!snap.batteryUnrestricted) {
+            String battery = getString(R.string.setup_auth_warn_battery);
+            message = message.isEmpty() ? battery : battery + "\n\n" + message;
         }
-        String message = getString(R.string.setup_auth_warn_body, missing);
+        if (!snap.exactAlarm) {
+            String fallback = getString(R.string.setup_req_exact_detail);
+            message = message.isEmpty() ? fallback : fallback + "\n\n" + message;
+        }
         new AlertDialog.Builder(this)
-                .setTitle(R.string.setup_auth_warn_title)
+                .setTitle(snap.exactAlarm ? R.string.setup_auth_warn_title : R.string.setup_auth_fallback_title)
                 .setMessage(message)
                 .setNegativeButton(R.string.setup_auth_warn_back, (d, w) -> {
                     if (reqCard != null) reqCard.requestFocus();

@@ -19,35 +19,27 @@ import java.util.Set;
 
 /** Loads bundled + installed curriculum packs; prefers the higher version. */
 public final class CurriculumStore {
-    private static CurriculumPack activeCached;
-    private static String activeCacheKey;
-
     private CurriculumStore() {}
 
     public static File installedDir(Context ctx) {
         return new File(ctx.getFilesDir(), "curricula");
     }
 
-    public static synchronized void clearCache() {
-        activeCached = null;
-        activeCacheKey = null;
+    public static void clearCache() {
         CatalogLoader.clearCache();
     }
 
-    public static CurriculumPack getActive(Context ctx) {
-        AppPrefs prefs = new AppPrefs(ctx);
-        String id = prefs.getActiveCurriculumId();
-        // Active pack object is rules/metadata (wrongBehavior, roundSize). Ask pool
-        // mixing lives in CatalogLoader and includes mix ids + per-pack levels.
-        String key = id + "|" + prefs.getActiveTier() + "|L" + prefs.getCurriculumLevel()
-                + "|mix=" + prefs.getMixCurriculumIdsCsv();
-        if (activeCached != null && key.equals(activeCacheKey)) return activeCached;
-        CurriculumPack pack = loadById(ctx, id);
-        if (pack == null) pack = loadBundled(ctx, "basic-math");
-        if (pack == null) throw new RuntimeException("No curriculum available");
-        activeCached = pack;
-        activeCacheKey = key;
-        return pack;
+    static String bundledContentSha(Context ctx, String id) {
+        try (InputStream input = ctx.getAssets().open("curricula/" + id + "/curriculum.json")) {
+            java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[8192];
+            for (int count; (count = input.read(buffer)) != -1;) digest.update(buffer, 0, count);
+            StringBuilder hex = new StringBuilder();
+            for (byte value : digest.digest()) hex.append(String.format(java.util.Locale.ROOT, "%02x", value));
+            return hex.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     /**
@@ -184,7 +176,7 @@ public final class CurriculumStore {
         return f.isFile() ? f : null;
     }
 
-    private static String readAsset(Context ctx, String path) throws Exception {
+    static String readAsset(Context ctx, String path) throws Exception {
         InputStream in = ctx.getAssets().open(path);
         return readStream(in);
     }

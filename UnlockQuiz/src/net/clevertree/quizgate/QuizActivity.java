@@ -222,6 +222,7 @@ public class QuizActivity extends Activity {
     private final Runnable hintSoftPulseTick = this::runHintSoftPulse;
     private final Runnable hintStrongTick = this::runHintStrongReveal;
     private final Runnable hintBlocksTick = this::runHintCountBlocks;
+    private boolean previewQuestions;
     private boolean hintStrongDone;
     private boolean hintBlocksDone;
 
@@ -244,7 +245,6 @@ public class QuizActivity extends Activity {
         // Pause YouTube / music / game audio while the quiz is up (required even if
         // overlay/PiP hide is unavailable on the OEM). Alarm path already settled a
         // pre-pause; this reinforces and keeps the sticky resume latch.
-        mediaGate.pauseForQuiz(this);
         spoken = findViewById(R.id.spoken);
         if (spoken != null) {
             spoken.setOnLongClickListener(v -> {
@@ -361,8 +361,6 @@ public class QuizActivity extends Activity {
             // Practice must never activate Hard confine (clear stale session from a prior lock).
             HardGate.clearSessionQuiet(this);
             resetTimeEarnSession();
-        } else {
-            HardGate.startSession(this);
         }
         if (playMode || !PerformanceMode.allowReturnToApp(prefs)) {
             restorePreviousApp = false;
@@ -385,16 +383,17 @@ public class QuizActivity extends Activity {
         if (!hadHeldAsk) {
             net.clevertree.quizgate.telemetry.RemoteSettingsPull.applyPendingIfSafe(this);
         }
-        activePack = CurriculumStore.getActive(this);
-        catalog = CatalogLoader.get(this);
+        if (!loadEligibleQuestions()) return;
+        if (!playMode) HardGate.startSession(this);
+        mediaGate.pauseForQuiz(this);
         picker = newPicker();
-        if (getIntent() != null && getIntent().hasExtra("force_qid")) {
+        if (previewQuestions && getIntent() != null && getIntent().hasExtra("force_qid")) {
             picker.preferFirst(getIntent().getStringExtra("force_qid"));
         }
-        if (getIntent() != null && getIntent().hasExtra("render_format")) {
+        if (previewQuestions && getIntent() != null && getIntent().hasExtra("render_format")) {
             RenderFormat forced = RenderFormat.fromId(getIntent().getStringExtra("render_format"));
             if (forced != null) picker.preferFormat(forced);
-        } else if (trigger != null && trigger.startsWith("adb_")) {
+        } else if (previewQuestions && trigger != null && trigger.startsWith("adb_")) {
             // Digit-pad / MC e2e stays on equation entry UI.
             picker.preferFormat(RenderFormat.EQUATION);
         }
@@ -530,7 +529,7 @@ public class QuizActivity extends Activity {
                                  String qid, String formatId, String spoken, String display,
                                  String correctChoice, boolean statementTrue, long shownAt,
                                  String digits, String source) {
-        if (qid == null || qid.isEmpty() || catalog == null) return false;
+        if (play != playMode || qid == null || qid.isEmpty() || catalog == null) return false;
         Question q = catalog.byId(qid);
         if (q == null) return false;
         RenderFormat fmt = RenderFormat.fromId(formatId);
@@ -703,21 +702,23 @@ public class QuizActivity extends Activity {
             prefs.setMathEntryMode(intent.getStringExtra("math_entry"));
         }
         if (adbForce) {
-            catalog = CatalogLoader.get(this);
+            if (!loadEligibleQuestions()) return;
             picker = newPicker();
-            if (intent.hasExtra("force_qid")) {
+            if (previewQuestions && intent.hasExtra("force_qid")) {
                 picker.preferFirst(intent.getStringExtra("force_qid"));
             }
-            picker.preferFormat(RenderFormat.EQUATION);
+            if (previewQuestions) picker.preferFormat(RenderFormat.EQUATION);
             if (!playMode) HardGate.startSession(this);
             startRound(trigger);
             return;
         }
         if (LockLaunchPolicy.isLockTrigger(trigger)) {
-            startLockRound(trigger);
+            startLockRound(trigger, null);
             return;
         }
         if (TRIGGER_PLAY.equals(trigger) && (session == null || session.isEnded())) {
+            if (!loadEligibleQuestions()) return;
+            picker = newPicker();
             resetTimeEarnSession();
             startRound(TRIGGER_PLAY);
         }
@@ -739,29 +740,40 @@ public class QuizActivity extends Activity {
         if (PerformanceMode.allowReturnToApp(prefs)) {
             ForegroundApp.captureNow(this);
         }
-        HardGate.startSession(this);
         if (intent != null && intent.hasExtra("math_entry")) {
             prefs.setMathEntryMode(intent.getStringExtra("math_entry"));
         }
-        if (adbForce) {
-            catalog = CatalogLoader.get(this);
-            picker = newPicker();
-            if (intent.hasExtra("force_qid")) {
-                picker.preferFirst(intent.getStringExtra("force_qid"));
-            }
-            picker.preferFormat(RenderFormat.EQUATION);
-        }
-        startLockRound(trigger);
+        startLockRound(trigger, adbForce ? intent : null);
     }
 
-    private void startLockRound(String trigger) {
+    private void startLockRound(String trigger, Intent diagnostic) {
         playMode = false;
+        if (!loadEligibleQuestions()) return;
         HardGate.startSession(this);
         if (stats == null) stats = Diag.stats(this);
-        if (activePack == null) activePack = CurriculumStore.getActive(this);
-        if (catalog == null) catalog = CatalogLoader.get(this);
-        if (picker == null) picker = newPicker();
+        picker = newPicker();
+        if (diagnostic != null && previewQuestions) {
+            picker.preferFirst(diagnostic.getStringExtra("force_qid"));
+            picker.preferFormat(RenderFormat.EQUATION);
+        }
         startRound(trigger);
+    }
+
+    private boolean loadEligibleQuestions() {
+        CatalogLoader.Selection selection = CatalogLoader.select(this, !playMode);
+        if (selection == null) {
+            HardGate.clearSessionQuiet(this);
+            clearHeldAsk();
+            mediaGate.resumeAfterQuiz(this);
+            android.widget.Toast.makeText(this, R.string.curriculum_none_available, android.widget.Toast.LENGTH_LONG).show();
+            if (playMode) startActivity(new Intent(this, SetupActivity.class));
+            finish();
+            return false;
+        }
+        activePack = selection.pack;
+        catalog = selection.catalog;
+        previewQuestions = selection.preview;
+        return true;
     }
 
     private void persistPlaySessionForLockTakeover() {
@@ -1494,7 +1506,7 @@ public class QuizActivity extends Activity {
             return null;
         }
         if (!AskMedia.isRasterName(fileName)) return null;
-        java.io.File installed = CurriculumStore.installedMediaFile(this, packId, fileName);
+        java.io.File installed = previewQuestions ? CurriculumStore.installedMediaFile(this, packId, fileName) : null;
         if (installed != null) {
             Bitmap bmp = android.graphics.BitmapFactory.decodeFile(installed.getAbsolutePath());
             if (bmp != null) return bmp;
@@ -3108,6 +3120,12 @@ public class QuizActivity extends Activity {
         // Parent override: end hard session before leaving so Accessibility stops confining.
         if (HardGate.isHardLockActive(this)) {
             HardGate.endSession(this, "parent_override");
+            if (!playMode && !previewQuestions && session != null) {
+                String trigger = session.getTrigger();
+                if ("interval".equals(trigger) || "morning".equals(trigger) || "wake".equals(trigger)) {
+                    CurriculumAccess.noteRecovery(this);
+                }
+            }
         }
         Intent i = new Intent(this, SetupActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -3817,7 +3835,7 @@ public class QuizActivity extends Activity {
                 prefs.setAutoLevelUpDay(statsDay);
                 CatalogLoader.clearCache();
                 CurriculumStore.clearCache();
-                catalog = CatalogLoader.get(this);
+                if (!loadEligibleQuestions()) return;
                 picker = newPicker();
                 Log.i(AlarmScheduler.TAG, "auto_level_up " + before + "→" + after
                         + " right=" + day.answeredRight + " wrong=" + day.answeredWrong

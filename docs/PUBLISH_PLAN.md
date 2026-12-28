@@ -26,11 +26,11 @@ Do these before any Play upload. Everything else can follow.
    - Onboarding → grants one at a time → Arm → scheduled lock → unlock → no stacked second lock → screen-off pending → wake quiz.
    - Never Force stop (clears Accessibility on some Samsung One UI versions).
 
-4. **Age-18 topic catalog (content gate)**
-   - Play upload waits until the preliminary ages 1–18 ladder is in the repo: [`curricula/catalog.json`](../curricula/catalog.json) plus packs that cover every listed obvious school topic with at least one short ask.
+4. **Age-18 topic catalog (broader release gate)**
+   - A broader release waits until the preliminary ages 1–18 ladder is in the repo: [`curricula/catalog.json`](../curricula/catalog.json) plus packs that cover every listed obvious school topic with at least one short ask.
    - Packs stay recall checks for public-school competitiveness and standardized-test readiness. They are **testing · preliminary AI-generated templates**, not a finished curriculum.
    - Required before upload: catalog complete for the wide subject set, every listed topic has an ask, packs validate, AI-template labels live, pack media sync works, public browse updated, docs state the school/test-readiness goal without claiming a finished curriculum.
-   - Keep keystore / AAB / targetSdk work listed, but **do not upload to Play until this content gate is checked**. Internal sideload QA can continue.
+   - Keep keystore / AAB / targetSdk work listed, but apply the adult-only Internal Testing gates below for the initial pilot.
 
 Sideload from GitHub Actions can continue during this work. That is how we QA today.
 
@@ -125,7 +125,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 - [ ] https://admin.quizgate.app — current UI is acceptable for closed test; redesign is not a gate.
 - [ ] https://api.quizgate.app — OTP SMTP configured on pub1; MCP health public.
 
-### F. Curriculum content gate (blocks Play upload)
+### F. Curriculum content gate for learner access and broader release
 
 - [ ] Topic catalog complete for obvious school subjects through age 18 ([`curricula/catalog.json`](../curricula/catalog.json)).
 - [ ] Every listed topic has at least one short ask.
@@ -135,7 +135,22 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 - [ ] Public browse updated for the full ladder.
 - [ ] Docs state the school/test-readiness goal without claiming a finished curriculum.
 - [ ] Educator review, age-band suitability, platform and mode eligibility, and staged verification are recorded for the packs in this release. Follow the [curriculum audit plan](CURRICULUM_AUDIT_PLAN.md).
-- [ ] Do **not** upload to Play until this section is checked. Sideload QA may continue.
+- [ ] Complete this section before learner access or a broader rollout. The adult-only pilot uses the separate gate below.
+
+#### Adult-only Internal Testing gate
+
+- Review the exact First Access through Level 1 and Basic Math Level 0 mix selected for the pilot. Confirm the tablet’s pack versions, tiers, level caps, and mix before recording a decision.
+- Put an attributable human approval in `UnlockQuiz/assets/curriculum-approvals.json` for each approved bundled version. Record `id`, `version`, `contentSha256`, `tier`, `maxLevel`, `practice`, `scheduledUnlock`, `reviewKind: "human"`, `reviewer`, `reviewerRole`, `reviewedOn` (ISO date), and `scope`. Keep LLM verification and educator review separate. An empty registry grants no approval.
+- Build the tester APK with `QUIZGATE_INTERNAL_TEST=1 ./scripts/build_apk.sh`. For the signed Internal Testing AAB, include the generated `internal-curriculum-testing` asset in the base module. Production artifacts omit that asset.
+- Internal testers explicitly enable Preview on a dedicated test device. Verify parent recovery during an approved scheduled lock before using preview curricula for scheduled locks. Preview enrollment and its recovery check stay on that device. Normal mode loads approved bundled content only, including when a newer pack is cached. Distribute approved pack updates with a new app build.
+- Verify the normal chooser and optional age filter, preview choice and sync, and the actual scheduled-lock and parent recovery flow on a physical tablet. Record the signed candidate revision, bundle version, and test evidence before upload.
+
+#### Educator sign-off before learner access
+
+- Review the questions that testers can reach. The [review worksheet](curriculum-review.csv) includes the four bundled packs and the downloadable ladder. A downloadable pack needs the same review if testers can open it. Record which pack IDs and versions are included in the candidate.
+- For each source question, record the educator, decision, and evidence. Verify the answer and rationale, age and reading level, wording, distractors, safety, and agreement between the rendered prompt, answer controls, and media. Use a second reviewer for sensitive or disputed items.
+- Record eligibility separately for Android practice and scheduled unlock. Approve unlock only when the interaction is short, operable under time pressure, and has a tested parent recovery path. Leave questions needing supervision or more time in practice. Resolve or exclude withdrawn, unsafe, ambiguous, or incorrect questions from the candidate.
+- Record the pack-level decision by version and age band. A worksheet with approved rows and explicit pack/mode decisions is the sign-off. Automated curriculum checks support it.
 
 ---
 
@@ -152,10 +167,19 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 
 ### Phase 2 — Internal testing
 
-1. Create the Play app (name QuizGate, Education, Free).
-2. Fill store listing + App content **before** inviting anyone outside the team.
-3. Upload AAB to internal testing; install from Play on the lab tablet.
-4. Confirm update path (`versionCode` +1).
+1. Create the Play app (QuizGate, Education, Free).
+2. Use a lab device to test the release build before upload. On Android 12+, verify the parent can grant **Alarms & reminders**, arm QuizGate, complete a scheduled quiz, and re-arm. Repeat with access denied to check the inexact fallback and the setup status. Check screen-off and wake, parent recovery, and Accessibility recovery. Avoid force-stopping the app.
+3. Confirm the [adult-only curriculum gate](#adult-only-internal-testing-gate). Verify the final bundle is non-debuggable, uses the existing upload certificate, and declares `SCHEDULE_EXACT_ALARM` only. The [Play policy for exact alarms](https://support.google.com/googleplay/android-developer/answer/16558241?hl=en) restricts `USE_EXACT_ALARM`.
+4. When these checks pass, upload the signed AAB to **Test and release → Testing → Internal testing → Releases**. Review and roll out to the internal track. Install from Play on the lab tablet, then verify an update with a higher version code. Fill out the store listing and App content before inviting people outside the team.
+
+#### Add a tester
+
+1. Ask for the email address of the Google account they use in the Play Store on their Android device.
+2. In **Internal testing → Testers**, edit **QuizGate Internal**. Add the address, press Enter to commit it to the list, and save the list. Keep it selected for the internal track and save any track changes.
+3. After the internal release is available, copy the opt-in link under **How testers join your test** and share it with that person.
+4. The tester opens the link on Android, signs in with the same Google account, joins the test, and installs QuizGate from Google Play. They can report issues through [QuizGate support](https://quizgate.app/support).
+
+See [Google Play's Internal Testing instructions](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en).
 
 ### Phase 3 — Closed testing (the real “early families” period)
 
