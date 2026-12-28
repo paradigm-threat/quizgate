@@ -112,3 +112,41 @@ ssh root@pub1.relaygateway.net 'systemctl restart quizgate-intake && systemctl s
 ## Peer mesh (ops)
 
 `quizgate-users` is authorized via **relay-master** `catalog/repos/quizgate-users.json` (`e69a36b`, 2026-11-17) → `/api/config` `authorized_repos` / `catalog_repos`. Keep `domains: []` — do **not** put `api.quizgate.app` in `domains[]` (would park HTTP to gateway `:8080` instead of Intake Caddy → `:8791`).
+
+## Public curriculum review and Help chat
+
+- Install the Intake changes and the reviewed website's published `curricula/packs` data.
+  Set `QUIZGATE_REVIEW_CATALOG_DIR` to the installed directory containing the versioned
+  `*-asks.json` files. Keep archived versions available.
+- Set `QUIZGATE_REVIEW_DIR` to a durable private directory owned by the Intake service
+  account (mode 0700). Create a `requests` subdirectory with the same owner and mode.
+  Back up both directories with access limited to the service owner.
+- Provision a dedicated high-entropy `QUIZGATE_REVIEW_OWNER_TOKEN` through the existing
+  service secret configuration. Give it only to the site owner and keep it separate
+  from Parent Admin and Intake ops credentials.
+- Install `data-plane/scripts/reviewer-mail.py` and route the exact SMTP envelope
+  recipient `reviews@quizgate.app` to it before the existing catch-all. For OpenSMTPD,
+  adapt the service account and directories below to the actual host, then validate
+  the config with `smtpd -n` before a reload.
+
+  ```text
+  action "quizgate-review-requests" mda "/usr/bin/python3 /opt/quizgate/data-plane/scripts/reviewer-mail.py %{rcpt} /var/lib/quizgate/review/requests" user "quizgate"
+  match from any rcpt-to reviews@quizgate.app action "quizgate-review-requests"
+  ```
+
+  Confirm a synthetic message reaches the private owner queue and the existing
+  catch-all still works. Set `QUIZGATE_REVIEW_MAIL_READY=1` only after that test.
+  Verify an applicant's email privately before issuing a reviewer credential.
+  Send the one-time displayed credential through the owner-approved channel.
+- Provision `#quizgate-help` as a moderated Relay IRC room (`+m`) with a registered
+  bridge bot as channel operator. Keep public reading available. Configure
+  `QUIZGATE_HELP_IRC_HOST`, `QUIZGATE_HELP_IRC_PORT`, `QUIZGATE_HELP_IRC_NICK`,
+  `QUIZGATE_HELP_IRC_PASSWORD`, and `QUIZGATE_HELP_IRC_TLS=1` for the bridge.
+  Set `QUIZGATE_HELP_ENABLED=1` after checking the room modes and bot membership.
+  Verify unvoiced IRC users cannot post and approved web adults can. The website
+  retains up to 100 recent lines in Intake memory. Service restarts reset that view
+  and guest posting sessions. Report links use the existing public feedback form.
+- Verify anonymous browsing, owner-only grants, reviewer record creation and
+  revocation, and essential Parent Admin flows before publishing the website.
+  Curriculum content changes still go through GitLab review and merge. A public
+  sign-off is tied to an exact version and does not change app release eligibility.

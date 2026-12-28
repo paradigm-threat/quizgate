@@ -29,6 +29,11 @@
   field('question_id').value = questionFromLink;
   if (questionFromLink) field('area').value = 'question';
   else if (curriculumFromLink) field('area').value = 'curriculum';
+  var chatMessage = q.get('chat_message') || '';
+  if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(chatMessage)) {
+    field('area').value = 'site';
+    message.value = 'Report of QuizGate help message ' + chatMessage + '\n';
+  }
   function updateCount() { counter.textContent = message.value.length + ' / 1000'; }
   message.addEventListener('input', function () {
     message.setCustomValidity('');

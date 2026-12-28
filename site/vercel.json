@@ -16,6 +16,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/review", "destination": "/review/index.html" },
     {
       "source": "/curricula",
       "destination": "/curricula/index.html"

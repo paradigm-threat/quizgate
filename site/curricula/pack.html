@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/product.css">
   <link rel="stylesheet" href="/curricula/browse.css">
+  <script type="module" src="/js/quizgate-help.js"></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -35,6 +36,8 @@
     <h1 id="packTitle">Pack</h1>
     <p id="packLead" class="lead"></p>
     <p id="packMeta" class="muted small"></p>
+    <p id="packReviews" class="small" role="status"></p>
+    <p><a id="openPackReviews" href="/review">Review this curriculum</a> · <a href="#help" data-quizgate-help="review">Ask about this curriculum</a></p>
     <p class="small"><a id="suggestPack" href="/support#feedback">Suggest a change to this curriculum</a> &middot; anyone can, no account. Use a row&rsquo;s <em>Suggest</em> link for one question.</p>
 
     <div class="toolbar">
@@ -91,6 +94,7 @@
   </footer>
 
   <script type="module">
+    import { reviewApi, reviewSummary } from "/js/review-public.js";
     async function init() {
       function packIdFromLocation() {
         const params = new URLSearchParams(location.search);
@@ -201,7 +205,13 @@
       try {
         const index = await fetchJSON('/curricula/index.json');
         entry = (index.curricula || []).find((pack) => pack.id === packId);
-        if (entry?.asksUrl) {
+        const requested = new URLSearchParams(location.search).get("version");
+        if (entry && requested && /^\d{1,8}$/.test(requested) && Number(requested) !== entry.version) {
+          const older = await fetchJSON(`/curricula/packs/${encodeURIComponent(packId)}-v${requested}-asks.json`);
+          if (older.pack_id !== packId || older.pack_version !== Number(requested)) throw new Error("Wrong pack version");
+          entry = { ...entry, version: older.pack_version, description: "Archived curriculum version." };
+          asks = older.asks;
+        } else if (entry?.asksUrl) {
           const asksPath = entry.asksUrl.replace(/^https:\/\/quizgate\.app/, '');
           const doc = await fetchJSON(asksPath);
           if (!Array.isArray(doc.asks)) throw new Error('Invalid ask catalog');
@@ -220,6 +230,19 @@
       }
 
       document.getElementById('suggestPack').href = suggestHref();
+      const reviewQuery = new URLSearchParams({ pack: packId, version: entry.version });
+      document.getElementById("openPackReviews").href = "/review?" + reviewQuery;
+      reviewApi("history?" + reviewQuery).then(({ reviews, next }) => {
+        const line = document.getElementById("packReviews");
+        const superseded = new Set(reviews.map((review) => review.supersedes).filter(Boolean));
+        const signoffs = reviews.filter((review) => review.decision === "signed-off" && !superseded.has(review.id));
+        if (next != null) line.textContent = "See the review history for all sign-offs on this version.";
+        else line.textContent = signoffs.length
+          ? signoffs.map((review) => reviewSummary(review)).join(" | ")
+          : "No human sign-offs for this version yet.";
+      }).catch(() => {
+        document.getElementById("packReviews").textContent = "Review history is temporarily unavailable.";
+      });
       titleEl.textContent = entry.title;
       leadEl.textContent = entry.description || '';
       metaEl.textContent = 'v' + entry.version + ' · ages ' + entry.ageMin + '–' + entry.ageMax;
