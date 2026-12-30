@@ -14,7 +14,7 @@ The Android app is free forever, without ads or in-app purchases. QuizGate provi
 
 ## A future nonprofit
 
-We intend to establish a QuizGate Educational Foundation and pursue 501(c)(3) status. That is a future goal, not a claim that QuizGate is currently a recognized nonprofit or tax-exempt charity.
+Clevertree LLC operates QuizGate now. The goal is one umbrella nonprofit, working name Clevertree Foundation, that can later steward QuizGate and related public-benefit projects. That is a future goal, not a claim that QuizGate is currently a recognized nonprofit or tax-exempt charity. Contributions to the LLC are not offered as tax-deductible charitable gifts.
 
 ## What we want to sustain
 

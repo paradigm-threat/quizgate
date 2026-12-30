@@ -289,6 +289,25 @@ public final class AppPrefs {
         sp.edit().putBoolean("auto_level_up", v).apply();
     }
 
+    /**
+     * Optional tip override for the anti-mash lock. {@code 0} means use the
+     * loaded pack {@code wrongChoiceLockMs} (product default 1600).
+     */
+    public int getWrongChoiceLockMsOverride() {
+        int raw = sp.getInt("wrongChoiceLockMs", 0);
+        if (raw <= 0) return 0;
+        return (int) net.clevertree.quizgate.core.WrongChoiceLockPolicy.clampMs(raw);
+    }
+
+    public void setWrongChoiceLockMsOverride(int ms) {
+        if (ms <= 0) {
+            sp.edit().remove("wrongChoiceLockMs").apply();
+            return;
+        }
+        sp.edit().putInt("wrongChoiceLockMs",
+                (int) net.clevertree.quizgate.core.WrongChoiceLockPolicy.clampMs(ms)).apply();
+    }
+
     /** Idle MC hint mode: off / until_first_correct / always. */
     public String getHintMode() {
         return net.clevertree.quizgate.core.AnswerHintPolicy.normalizeMode(

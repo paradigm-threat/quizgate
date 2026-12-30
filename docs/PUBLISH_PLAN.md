@@ -41,8 +41,8 @@ Sideload from GitHub Actions can continue during this work. That is how we QA to
 |------|-----------------|
 | Parent Admin UI/UX redesign | Current admin works; redesign is a later release. Do not invent new admin features in the first store listing. |
 | MCP / BYO agent polish | Optional. Core lock works with sharing off and no agent. |
-| Apple / iOS | No production iOS QuizGate. Android is the market gap vs Pickles. |
-| Form 1023 / nonprofit filing | Explicitly deferred. Public copy stays “not a recognized 501(c)(3) yet.” |
+| iOS store build | Runs on its own track ([iOS early access](#ios-early-access-testflight)); it does not gate Android, and Android does not gate it. Start the Apple account + entitlement requests early because approval is slow. |
+| Form 1023 / nonprofit filing | Not a Play-store gate. Public copy stays incubating / not a recognized 501(c)(3). Filing itself waits on directors, complete facts, and explicit human authorization — not on store approval. See `docs/501C3_PLAN.md`. |
 | Open testing / public production launch | After internal + closed test, Accessibility review, and a clean policy pack. |
 
 ---
@@ -138,7 +138,7 @@ Use `SERIAL=<id> ./scripts/e2e_phone.sh` where it applies. Agents must **not** `
 
 #### Adult-only Internal Testing gate
 
-- Review the exact First Access through Level 1 and Basic Math Level 0 mix selected for the pilot. Confirm the tablet’s pack versions, tiers, level caps, and mix before recording a decision.
+- Review bundled First Access v10 through Level 1 and Basic Math v12 at Level 0. First Access keeps “Type this…” items on the answer pad. Basic Math changes the first three sets of distractors. Before recording a decision, confirm the tablet’s pack versions, content hashes, tiers, level caps, and mix against the candidate bundle.
 - Put an attributable human approval in `UnlockQuiz/assets/curriculum-approvals.json` for each approved bundled version. Record `id`, `version`, `contentSha256`, `tier`, `maxLevel`, `practice`, `scheduledUnlock`, `reviewKind: "human"`, `reviewer`, `reviewerRole`, `reviewedOn` (ISO date), and `scope`. Keep LLM verification and educator review separate. An empty registry grants no approval.
 - Build the tester APK with `QUIZGATE_INTERNAL_TEST=1 ./scripts/build_apk.sh`. For the signed Internal Testing AAB, include the generated `internal-curriculum-testing` asset in the base module. Production artifacts omit that asset.
 - Internal testers explicitly enable Preview on a dedicated test device. Verify parent recovery during an approved scheduled lock before using preview curricula for scheduled locks. Preview enrollment and its recovery check stay on that device. Normal mode loads approved bundled content only, including when a newer pack is cached. Distribute approved pack updates with a new app build.
@@ -200,8 +200,54 @@ See [Google Play's Internal Testing instructions](https://support.google.com/goo
 - Parent Admin v1.5 Chat is implemented on admin.quizgate.app; optional Nano helper download and WebMCP remain later.
 - Phone-first screenshot set if tablet-only frames are not enough.
 - Open testing if closed test is too small.
-- iOS / Family Controls.
+- iOS public App Store release (early access via TestFlight is **not** later; see [iOS early access](#ios-early-access-testflight)).
 - Nonprofit filing and Play publisher transfer (only after IP/board work).
+
+---
+
+## iOS early access (TestFlight)
+
+**Goal:** an invite-only iPad/iPhone early-access build through **TestFlight**, in parallel with the Android tracks. Public App Store release comes after the Family Controls entitlement is approved and a family has run it.
+
+**What exists:** `ios/QuizGateStub` (SwiftUI iPad app, curriculum loader, Parents) and `ios/QuizGateCore` (lock policy package), plus a Screen Time pilot (Device Activity monitor, shield configuration and action extensions). Built on a Mac, **never run on hardware**, not buildable on the Linux dev box. See [`ios/QuizGateStub/README.md`](../ios/QuizGateStub/README.md).
+
+**Links to start (human)**
+
+| Step | Link |
+|------|------|
+| Enroll in the Apple Developer Program (US$99/yr, pay at enrollment) | https://developer.apple.com/programs/enroll/ |
+| D-U-N-S number lookup (organization enrollment, Clevertree LLC) | https://developer.apple.com/enroll/duns-lookup/ |
+| Request the **Family Controls (Distribution)** entitlement (manual approval; sign in with the Developer account) | https://developer.apple.com/contact/request/family-controls-distribution |
+| App Store Connect (create the app, TestFlight, listing) | https://appstoreconnect.apple.com |
+| TestFlight overview | https://developer.apple.com/testflight/ |
+
+**Order of operations**
+
+1. **Enroll** as an **organization** under Clevertree LLC (needs a D-U-N-S number that matches the LLC legal name and address; Apple verifies by phone/email, which can take days to weeks). Individual enrollment is faster but puts the app under a personal seller name and is awkward to transfer later.
+2. **Request the Family Controls (Distribution) entitlement** for the app and each extension bundle id immediately after enrolling. Say it is a parent-configured educational quiz lock, no ads, no tracking, no child accounts. Without it TestFlight builds cannot shield other apps (development entitlement works only on registered devices).
+3. **Register bundle ids and the App Group** (`net.clevertree.quizgate`, its Monitor / ShieldConfiguration / ShieldAction extensions, `group.net.clevertree.quizgate`) and enable Family Controls on each.
+4. **Hardware pilot** on a spare iPad (development team): authorize, schedule, shield, correct answer clears the shield, recovery path. Record the actual Device Activity callback delay (README notes it can lag).
+5. **Replace owner-authentication recovery** with guardian-managed recovery before inviting families.
+6. **Create the App Store Connect record**; upload via Xcode / `xcodebuild` + `altool`/Transporter. Internal TestFlight first (up to 100 team members, no review).
+7. **External TestFlight** (public link or invited emails, up to 10,000). First build needs a light Beta App Review: test notes, no login, privacy URL, support URL, and a demo video of the shield flow.
+8. **iOS App Privacy answers** and Kids-category decision. Match the Android Data safety answers (optional UUID progress share, parent email hash, no ads SDKs). Sharing stays **off by default**.
+9. Public App Store release only after the entitlement is approved for distribution and at least one real family pilot is clean.
+
+**Checklist**
+
+- [ ] Apple Developer Program enrolled (organization) and paid.
+- [ ] D-U-N-S number matches Clevertree LLC.
+- [ ] Family Controls (Distribution) entitlement requested, then approved (app + 3 extensions).
+- [ ] Bundle ids, App Group and capabilities registered.
+- [ ] Spare-iPad hardware pilot passed; callback delay recorded.
+- [ ] Guardian-managed recovery implemented.
+- [ ] `xcodebuild test` and `swift test` green on a Mac (no iOS CI proof yet: macOS runner needed; see README `QUIZGATE_IOS_CI`).
+- [ ] App Store Connect app record + internal TestFlight build installed.
+- [ ] Beta App Review passed; external TestFlight link live.
+- [ ] Site and support copy mention TestFlight as early access (no public App Store claim yet).
+- [ ] Never commit certificates, provisioning profiles, API keys or the `.p8` key.
+
+**Owner mix:** humans own the Apple account, payment, D-U-N-S, entitlement request and a Mac with Xcode. Agents can do plan/doc/copy, Swift changes and listing text; the Mac agent owns the Xcode build and hardware pilot.
 
 ---
 
@@ -228,6 +274,6 @@ If review asks for a demo video, show: parent grants → Arm → scheduled quiz 
 | Share anonymous progress | Runtime opt-in; compile kill-switch still false |
 | Listing Data safety draft | Updated for optional UUID sharing |
 | Parent Admin | Live v1.1 at admin.quizgate.app |
-| iOS | Stub only |
+| iOS | iPad app + Screen Time pilot in repo (`ios/`); hardware-unverified; no Apple account / entitlement yet. Track: [iOS early access](#ios-early-access-testflight) |
 
 Update this table when Phase 1 lands.

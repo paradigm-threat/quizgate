@@ -23,6 +23,18 @@ import {
   readAnalysis,
 } from "../lib/userStore.mjs";
 import { listProfileHistory } from "../lib/profileHistory.mjs";
+import { readCurationPolicy } from "../lib/curationPolicy.mjs";
+import {
+  publicParentPolicy,
+  savePolicy,
+  recordSharingState,
+} from "../lib/policyStore.mjs";
+import {
+  issueAgentToken,
+  agentTokenStatus,
+  revokeAgentTokens,
+} from "../lib/agentToken.mjs";
+import { listParentProposals } from "../lib/volunteerWork.mjs";
 import { hashEmailForUuid, normalizeEmail } from "../lib/emailHash.mjs";
 import {
   requestOtp,
@@ -277,6 +289,7 @@ async function handleRequest(req, res, sendOtp, review, help) {
             ai_enabled: Boolean(profile.admin?.ai_enabled || profile.remote_ai),
             human_enabled: Boolean(profile.admin?.human_enabled),
             has_email: Boolean(profile.admin?.email_hash),
+            ...readCurationPolicy(uuid),
           },
           updated_at_ms: profile.updated_at_ms,
         },
@@ -323,11 +336,85 @@ async function handleRequest(req, res, sendOtp, review, help) {
           hint_strong_after_ms: body.hint_strong_after_ms,
           hint_blocks_after_ms: body.hint_blocks_after_ms,
           hint_blocks_enabled: body.hint_blocks_enabled,
+          wrongChoiceLockMs: body.wrongChoiceLockMs,
           content_hints: body.content_hints,
         },
       });
       return json(res, 202, { ok: true, queued: true, job_id: job.id });
     }
+  }
+
+  const curationRoute = path.match(
+    /^\/v1\/admin\/users\/([0-9a-fA-F-]{36})\/curation-policy$/,
+  );
+  if (curationRoute && isUuid(curationRoute[1])) {
+    const uuid = curationRoute[1];
+    const auth = requireSessionForUuid(req.headers.authorization, uuid);
+    if (!auth.ok) return json(res, auth.status, { error: auth.error });
+    if (req.method === "GET") {
+      return json(res, 200, publicParentPolicy(uuid));
+    }
+    if (req.method === "PATCH" || req.method === "PUT") {
+      const raw = await readBody(req);
+      let body;
+      try {
+        body = JSON.parse(raw.toString("utf8") || "{}");
+      } catch {
+        return json(res, 400, { error: "invalid_json" });
+      }
+      try {
+        savePolicy(
+          uuid,
+          {
+            community_open: body.community_open,
+            community_consent: body.community_consent,
+            rules: body.rules,
+          },
+          auth.session?.kind === "agent_token" ? "parent_agent" : "human_admin",
+        );
+      } catch (err) {
+        return json(res, 400, { error: String(err?.message || err) });
+      }
+      return json(res, 200, publicParentPolicy(uuid));
+    }
+  }
+
+  const agentTokenRoute = path.match(
+    /^\/v1\/admin\/users\/([0-9a-fA-F-]{36})\/agent-token$/,
+  );
+  if (agentTokenRoute && isUuid(agentTokenRoute[1])) {
+    const uuid = agentTokenRoute[1];
+    const auth = requireSessionForUuid(req.headers.authorization, uuid);
+    if (!auth.ok) return json(res, auth.status, { error: auth.error });
+    if (auth.session?.kind === "agent_token") {
+      return json(res, 403, { error: "session_required" });
+    }
+    if (req.method === "GET") {
+      return json(res, 200, agentTokenStatus(uuid));
+    }
+    if (req.method === "POST") {
+      const issued = issueAgentToken(uuid);
+      return json(res, 200, {
+        ok: true,
+        token: issued.token,
+        prefix: issued.prefix,
+        created_at_ms: issued.created_at_ms,
+        note: "Shown once. Store it in the connector settings, never in a chat message.",
+      });
+    }
+    if (req.method === "DELETE") {
+      return json(res, 200, { ok: true, revoked: revokeAgentTokens(uuid) });
+    }
+  }
+
+  const proposalRoute = path.match(
+    /^\/v1\/admin\/users\/([0-9a-fA-F-]{36})\/volunteer-proposals$/,
+  );
+  if (proposalRoute && isUuid(proposalRoute[1]) && req.method === "GET") {
+    const uuid = proposalRoute[1];
+    const auth = requireSessionForUuid(req.headers.authorization, uuid);
+    if (!auth.ok) return json(res, auth.status, { error: auth.error });
+    return json(res, 200, { proposals: listParentProposals(uuid) });
   }
 
   const u = uuidFromPath(path);
@@ -346,7 +433,8 @@ async function handleRequest(req, res, sendOtp, review, help) {
       const stored = loadProfile(u.uuid) || emptyProfile(u.uuid);
       // profile.readiness is retired; the gateway analyzer's proposal is users/<uuid>/analysis.json.
       const { readiness: _retired, ...standing } = stored;
-      const profile = { ...standing, analysis: readAnalysis(u.uuid) };
+      const { admin: _privateAdmin, ...deviceStanding } = standing;
+      const profile = { ...deviceStanding, analysis: readAnalysis(u.uuid) };
       cacheSet("get", cacheKey, profile);
       return json(res, 200, profile, { "x-quizgate-cache": "miss" });
     }
@@ -404,6 +492,11 @@ async function handleRequest(req, res, sendOtp, review, help) {
       // commit of email_hash. Never written to tip profile.json.
       notify_email: notifyEmail,
     });
+    try {
+      recordSharingState(u.uuid, ai, "tablet");
+    } catch {
+      /* policy dir may be unavailable; volunteer access fail-closes later */
+    }
     return json(res, 202, {
       ok: true,
       queued: true,

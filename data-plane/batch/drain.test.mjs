@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { enqueue } from "../lib/queue.mjs";
 import { loadProfile, emptyProfile, SERVICE_ID, SERVICE_EMAIL } from "../lib/userStore.mjs";
-import { drainOnce, scoreReadiness } from "./drain.mjs";
+import { drainOnce, drainOnceForUuid, scoreReadiness } from "./drain.mjs";
 
 describe("batch drain", () => {
   it("scoreReadiness score is accuracy_pct on accuracy_basis, never right/asked", () => {
@@ -233,6 +233,47 @@ describe("batch drain", () => {
     } finally {
       delete process.env.QUIZGATE_USERS_ROOT;
       delete process.env.QUIZGATE_QUEUE_DIR;
+      rmSync(users, { recursive: true, force: true });
+      rmSync(queue, { recursive: true, force: true });
+    }
+  });
+
+  it("fleet drain skips community jobs when the parent requires self-curation", async () => {
+    const users = mkdtempSync(join(tmpdir(), "qg-u-"));
+    const queue = mkdtempSync(join(tmpdir(), "qg-q-"));
+    process.env.QUIZGATE_USERS_ROOT = users;
+    process.env.QUIZGATE_QUEUE_DIR = queue;
+    const uuid = "2fa33c7a-0c45-436c-8a2a-bf5d48328c12";
+    try {
+      mkdirSync(join(users, "users", uuid), { recursive: true });
+      const seed = emptyProfile(uuid);
+      writeFileSync(
+        join(users, "users", uuid, "profile.json"),
+        JSON.stringify(seed, null, 2) + "\n",
+      );
+      const policyDir = mkdtempSync(join(tmpdir(), "qg-p-"));
+      process.env.QUIZGATE_POLICY_DIR = policyDir;
+      const { savePolicy } = await import("../lib/policyStore.mjs");
+      savePolicy(uuid, {
+        sharing_enabled: true,
+        community_consent: true,
+        community_open: false,
+      });
+      const job = enqueue({
+        type: "progress_sync",
+        user_uuid: uuid,
+        payload: { today: { asked: 4, right: 3, wrong: 1, skipped: 0 } },
+      });
+      const fleet = await drainOnce(8);
+      assert.equal(fleet.drained, 0);
+      assert.equal(existsSync(join(queue, "pending", `${job.id}.json`)), true);
+      const mine = await drainOnceForUuid(uuid, 8);
+      assert.equal(mine.drained, 1);
+      assert.equal(existsSync(join(queue, "pending", `${job.id}.json`)), false);
+    } finally {
+      delete process.env.QUIZGATE_USERS_ROOT;
+      delete process.env.QUIZGATE_QUEUE_DIR;
+      delete process.env.QUIZGATE_POLICY_DIR;
       rmSync(users, { recursive: true, force: true });
       rmSync(queue, { recursive: true, force: true });
     }

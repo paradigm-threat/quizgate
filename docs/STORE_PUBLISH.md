@@ -100,8 +100,9 @@ can be recruited; longer if waiting out the 14-day closed test on a new personal
 
 ### Product reality
 
-- **No production iOS QuizGate exists today** — CI builds an `ios/QuizGateStub`
-  shell only (not an App Store candidate)
+- **No production iOS QuizGate yet** — `ios/` has an iPad app + Screen Time pilot
+  (hardware-unverified). Early access path: TestFlight; see
+  [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md#ios-early-access-testflight)
 - True app locking like Pickles requires **Family Controls / Screen Time APIs** +
   Apple’s **Family Controls distribution entitlement** (manual approval) before
   TestFlight/App Store
