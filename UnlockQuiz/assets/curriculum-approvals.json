@@ -1,4 +1,33 @@
 {
   "schemaVersion": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "id": "first-access",
+      "version": 10,
+      "contentSha256": "34ebc2a64509d4a56a460a6a4433a8a67badecd5c52cd40cd714e144c1c3cb12",
+      "tier": "all",
+      "maxLevel": 1,
+      "practice": true,
+      "scheduledUnlock": true,
+      "reviewKind": "human",
+      "reviewer": "Ari Asulin",
+      "reviewerRole": "Project maintainer",
+      "reviewedOn": "2026-12-30",
+      "scope": "QuizGate early tester pilot"
+    },
+    {
+      "id": "basic-math",
+      "version": 12,
+      "contentSha256": "70d52cfb87a7c58dc29766d0a684957555cecc0ceaa29eda142bafe8cf76c7bd",
+      "tier": "all",
+      "maxLevel": 0,
+      "practice": true,
+      "scheduledUnlock": true,
+      "reviewKind": "human",
+      "reviewer": "Ari Asulin",
+      "reviewerRole": "Project maintainer",
+      "reviewedOn": "2026-12-30",
+      "scope": "QuizGate early tester pilot"
+    }
+  ]
 }
