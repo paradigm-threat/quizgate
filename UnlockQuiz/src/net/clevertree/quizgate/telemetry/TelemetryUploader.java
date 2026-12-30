@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Log;
 
 import net.clevertree.quizgate.AppPrefs;
+import net.clevertree.quizgate.Diag;
 import net.clevertree.quizgate.core.BuildFingerprint;
 import net.clevertree.quizgate.core.JsonUtil;
 import net.clevertree.quizgate.core.ScheduleHealthPolicy;
@@ -130,6 +131,8 @@ public final class TelemetryUploader {
         sb.append(",\"wrong_taps\":").append(d.answeredWrong);
         sb.append(",\"first_try\":").append(d.firstTry);
         sb.append(",\"missed\":").append(d.missed);
+        sb.append(",\"abandoned\":").append(d.abandoned);
+        sb.append(",\"still_open\":").append(d.stillOpen);
         sb.append('}');
         appendCountMap(sb, "by_question", byQuestion, 80);
         appendCountMap(sb, "by_format", byFormat, 8);
@@ -167,6 +170,13 @@ public final class TelemetryUploader {
                     .append(JsonUtil.esc(model))
                     .append("\"}");
         }
+        try {
+            String vn = Diag.versionName(ctx);
+            if (vn != null && !vn.isEmpty()) {
+                sb.append(",\"app_version\":\"").append(JsonUtil.esc(vn)).append('"');
+            }
+        } catch (Exception ignored) {
+        }
         sb.append('}');
         boolean queued = StatsGatewaySync.enqueue(ctx, day, sb.toString());
         Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch queued=" + queued + " day=" + day);
@@ -197,6 +207,7 @@ public final class TelemetryUploader {
             sb.append(",\"skipped\":").append(q.skipped);
             sb.append(",\"first_try\":").append(q.firstTry);
             sb.append(",\"missed\":").append(q.missed);
+            sb.append(",\"abandoned\":").append(q.abandoned);
             sb.append('}');
             n++;
         }

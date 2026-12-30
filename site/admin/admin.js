@@ -853,6 +853,59 @@ function setPill(el, text, kind) {
   el.className = "pill " + (kind || "unknown");
 }
 
+function fillCurationPolicy(policy) {
+  const state = $("curationState");
+  const box = $("curationCommunityOpen");
+  const consent = $("curationCommunityConsent");
+  const rules = $("curationRules");
+  if (!policy || policy.ok === false) {
+    if (state) state.textContent = "Curation preference could not be loaded. Community access stays closed until this succeeds.";
+    return;
+  }
+  if (box) box.checked = policy.community_open !== false;
+  if (consent) consent.checked = Boolean(policy.community_consent);
+  if (rules && document.activeElement !== rules) rules.value = policy.rules || "";
+  if (state) {
+    state.textContent = policy.volunteer_eligible
+      ? "Server state: sharing is on, community review is confirmed, and volunteers may see eligible requests."
+      : "Server state: volunteers cannot see this tablet’s progress until sharing is on, community review is confirmed, and the switch is on.";
+  }
+  syncSelfCurationNote();
+}
+
+async function loadCurationPolicy() {
+  const uuid = localStorage.getItem(UUID_KEY);
+  if (!uuid) return;
+  try {
+    const policy = await api("/v1/admin/users/" + uuid + "/curation-policy");
+    fillCurationPolicy(policy);
+  } catch (e) {
+    fillCurationPolicy({ ok: false });
+    msg($("curationSaveMsg"), String(e.message || e));
+  }
+}
+
+async function loadAgentTokenStatus() {
+  const uuid = localStorage.getItem(UUID_KEY);
+  const el = $("agentTokenStatus");
+  if (!uuid || !el) return;
+  try {
+    const st = await api("/v1/admin/users/" + uuid + "/agent-token");
+    el.textContent = st.active
+      ? "Agent token active (" + st.prefix + "…). Create again to rotate."
+      : "No agent token created yet.";
+  } catch (e) {
+    el.textContent = String(e.message || e);
+  }
+}
+
+function syncSelfCurationNote() {
+  const note = $("selfCurationNote");
+  const box = $("curationCommunityOpen");
+  if (!note || !box) return;
+  note.classList.toggle("hidden", box.checked);
+}
+
 function fillCurrentSummary(profile) {
   const s = profile?.settings || {};
   $("currCurriculum").textContent = profile?.curriculum_id || "—";
@@ -1338,6 +1391,8 @@ async function refreshStats() {
     renderDeviceCare(uuid, days);
     renderStatus(days, profile);
     fillCurrentSummary(profile);
+    loadCurationPolicy();
+    loadAgentTokenStatus();
     fillOverridePlaceholders(profile);
     renderQueueStatus(uuid, profile);
     renderUploadedDays(days);
@@ -1450,6 +1505,11 @@ function collectOverrides() {
   if (hintBlocks === "true" || hintBlocks === "false") {
     body.hint_blocks_enabled = hintBlocks === "true";
     labels.hint_blocks_enabled = "Block hints → " + (hintBlocks === "true" ? "on" : "off");
+  }
+  const wrongLock = $("wrongLockMs")?.value?.trim();
+  if (wrongLock) {
+    body.wrongChoiceLockMs = Number(wrongLock);
+    labels.wrongChoiceLockMs = "Wrong-choice lock → " + wrongLock + " ms";
   }
   const packMap = [
     ["packLevelTouch", "first-touch"],
@@ -1706,6 +1766,78 @@ function wire() {
     }
     showPage(parsePage());
   });
+
+  if ($("curationCommunityOpen")) {
+    $("curationCommunityOpen").onchange = () => syncSelfCurationNote();
+  }
+  if ($("btnSaveCuration")) {
+    $("btnSaveCuration").onclick = async () => {
+      const el = $("curationSaveMsg");
+      const uuid = localStorage.getItem(UUID_KEY);
+      const communityOpen = Boolean($("curationCommunityOpen")?.checked);
+      const communityConsent = Boolean($("curationCommunityConsent")?.checked);
+      const rules = String($("curationRules")?.value || "");
+      if (communityOpen && communityConsent) {
+        const ok = window.confirm(
+          "Community volunteers may review the shared learning information for this tablet and propose changes. They will not receive the family’s identity. Continue?",
+        );
+        if (!ok) return;
+      }
+      try {
+        const data = await api("/v1/admin/users/" + uuid + "/curation-policy", {
+          method: "PATCH",
+          body: JSON.stringify({
+            community_open: communityOpen,
+            community_consent: communityConsent,
+            rules,
+          }),
+        });
+        fillCurationPolicy(data);
+        msg(
+          el,
+          data.volunteer_eligible
+            ? "Saved. Community volunteers may review eligible shared progress for this tablet."
+            : "Saved. Volunteers cannot see this tablet’s progress with the current sharing, consent, and switch.",
+          true,
+        );
+      } catch (e) {
+        msg(el, String(e.message || e));
+        loadCurationPolicy();
+      }
+    };
+  }
+  if ($("btnCreateAgentToken")) {
+    $("btnCreateAgentToken").onclick = async () => {
+      const uuid = localStorage.getItem(UUID_KEY);
+      const once = $("agentTokenOnce");
+      try {
+        const data = await api("/v1/admin/users/" + uuid + "/agent-token", { method: "POST" });
+        if (once) {
+          once.classList.remove("hidden");
+          once.textContent = "Copy this token into the connector settings now. It will not be shown again: " + data.token;
+        }
+        loadAgentTokenStatus();
+      } catch (e) {
+        msg($("curationSaveMsg"), String(e.message || e));
+      }
+    };
+  }
+  if ($("btnRevokeAgentToken")) {
+    $("btnRevokeAgentToken").onclick = async () => {
+      const uuid = localStorage.getItem(UUID_KEY);
+      try {
+        await api("/v1/admin/users/" + uuid + "/agent-token", { method: "DELETE" });
+        const once = $("agentTokenOnce");
+        if (once) {
+          once.classList.add("hidden");
+          once.textContent = "";
+        }
+        loadAgentTokenStatus();
+      } catch (e) {
+        msg($("curationSaveMsg"), String(e.message || e));
+      }
+    };
+  }
 
   $("btnKeepSignedInAccount").onclick = () => $("btnKeepSignedIn").click();
   $("btnLogoutAccount").onclick = () => $("btnLogout").click();

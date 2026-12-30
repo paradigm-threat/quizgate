@@ -72,6 +72,10 @@ public class DaySnapshotTest {
         Assert.eq(1, snap.byTemplate.get("next_in_sequence").missed, "template missed");
         Assert.eq(1, snap.byFormat.get("equation").missed, "equation missed");
         Assert.eq(0, snap.byFormat.get("equation").correct, "equation never solved");
+        // Next shown in the same session closes the unanswered pad ask.
+        Assert.eq(1, snap.today.abandoned, "pad miss then next ask → abandoned");
+        Assert.eq(1, snap.byFormat.get("equation").abandoned, "equation abandoned");
+        Assert.eq(0, snap.today.stillOpen, "later asks closed the pad miss");
         Assert.eq(3, snap.latency.n, "latency counts correct answers with latency_ms");
 
         // Legacy days (no `attempt` on any event): the upload snapshot reconstructs first-try
@@ -102,8 +106,74 @@ public class DaySnapshotTest {
         Assert.eq(1, inferred.byQuestion.get("b").missed, "by_question missed counts once");
         Assert.eq(inferred.today.firstTry, inferred.byFormat.get("choice").firstTry, "by_format first_try");
         Assert.eq(inferred.today.questionsAsked, sumShown(inferred.byFormat), "shown invariant holds");
+        Assert.eq(1, inferred.today.abandoned, "unsolved c closed when d was shown");
+        Assert.eq(inferred.today.questionsAsked,
+                inferred.today.answeredRight + inferred.today.skipped + inferred.today.abandoned
+                        + inferred.today.stillOpen,
+                "solved + skipped + abandoned + still_open == asked");
+
+        skipAfterWrongIsExclusive();
+        closeOpenAskOnClosedDay();
+        unansweredShownStaysOpenToday();
 
         System.out.println("DaySnapshotTest OK");
+    }
+
+    /** Wrong first tap, then skip: terminal is skipped; missed and skipped stay exclusive. */
+    private static void skipAfterWrongIsExclusive() throws Exception {
+        File dir = Files.createTempDirectory("day-snap-skip").toFile();
+        StatsStore store = new StatsStore(dir);
+        store.setDayBarrierHour(0);
+        TimeZone utc = TimeZone.getTimeZone("UTC");
+        long t = System.currentTimeMillis();
+        store.appendEvent(ev(t, "shown", "fa9", 0, "choice", "first-access", "next_in_sequence", false), utc);
+        store.appendEvent(ev(t + 1, "wrong", "fa9", 1, "choice", "first-access", "next_in_sequence", false), utc);
+        store.appendEvent(ev(t + 2, "skipped", "fa9", 0, "choice", "first-access", "next_in_sequence", false), utc);
+        StatsStore.DaySnapshot snap = store.daySnapshot(StatsStore.dayKey(t, utc, 0), utc, true);
+        Assert.eq(1, snap.today.questionsAsked, "skip-after-wrong asked");
+        Assert.eq(1, snap.today.skipped, "skip-after-wrong skipped");
+        Assert.eq(0, snap.today.missed, "skip wins over missed");
+        Assert.eq(0, snap.today.firstTry, "skip-after-wrong not first_try");
+        Assert.eq(0, store.dayStats(t, utc).missed, "live rollup missed undone after skip");
+        Assert.eq(1, snap.today.questionsAsked,
+                snap.today.answeredRight + snap.today.skipped + snap.today.abandoned + snap.today.stillOpen,
+                "skip-after-wrong outcome sum");
+        Assert.isTrue(snap.today.firstTry + snap.today.missed <= snap.today.questionsAsked - snap.today.skipped,
+                "first_try + missed <= asked - skipped");
+    }
+
+    /** Process death / stale pending: closed-day snapshot counts the open ask once as abandoned. */
+    private static void closeOpenAskOnClosedDay() throws Exception {
+        File dir = Files.createTempDirectory("day-snap-abandon").toFile();
+        StatsStore store = new StatsStore(dir);
+        store.setDayBarrierHour(0);
+        TimeZone utc = TimeZone.getTimeZone("UTC");
+        long t = System.currentTimeMillis();
+        store.appendEvent(ev(t, "shown", "fa24", 0, "true_false", "first-access", "next_in_sequence", false), utc);
+        String day = StatsStore.dayKey(t, utc, 0);
+        StatsStore.DaySnapshot closed = store.daySnapshot(day, utc, true, true);
+        Assert.eq(1, closed.today.abandoned, "closed day abandons unanswered shown");
+        Assert.eq(0, closed.today.stillOpen, "closed day has no still_open");
+        Assert.eq(1, closed.today.questionsAsked,
+                closed.today.answeredRight + closed.today.skipped + closed.today.abandoned,
+                "closed day outcome sum");
+        // Relaunch: same events file, still one abandoned.
+        StatsStore again = new StatsStore(dir);
+        again.setDayBarrierHour(0);
+        StatsStore.DaySnapshot relaunch = again.daySnapshot(day, utc, true, true);
+        Assert.eq(1, relaunch.today.abandoned, "relaunch still one abandoned");
+    }
+
+    private static void unansweredShownStaysOpenToday() throws Exception {
+        File dir = Files.createTempDirectory("day-snap-open").toFile();
+        StatsStore store = new StatsStore(dir);
+        store.setDayBarrierHour(0);
+        TimeZone utc = TimeZone.getTimeZone("UTC");
+        long t = System.currentTimeMillis();
+        store.appendEvent(ev(t, "shown", "faOpen", 0, "choice", "first-access", "next_in_sequence", false), utc);
+        StatsStore.DaySnapshot today = store.daySnapshot(StatsStore.dayKey(t, utc, 0), utc, true, false);
+        Assert.eq(0, today.today.abandoned, "today does not abandon an in-progress ask");
+        Assert.eq(1, today.today.stillOpen, "today still_open");
     }
 
     private static int sumShown(Map<String, StatsStore.QuestionStats> m) {

@@ -70,6 +70,12 @@ public class FirstAccessPackTest {
             if ("Type this number.".equals(q.spoken)) sawTypeNumber = true;
             if ("Type this letter.".equals(q.spoken)) sawTypeLetter = true;
         }
+        for (Question q : pack.catalog.all()) {
+            if ("Type this number.".equals(q.spoken) || "Type this letter.".equals(q.spoken)) {
+                Assert.eq(java.util.List.of(RenderFormat.EQUATION), RenderFormat.allowedFor(q),
+                        "typed recall must use the pad id=" + q.id);
+            }
+        }
         Assert.isTrue(sawTypeNumber, "L0 has type-this-number echo");
         Assert.isTrue(sawTypeLetter, "L0 has type-this-letter echo");
         Assert.isTrue(pack.catalog.byId("fa.k.rc.name") != null, "name ask");

@@ -38,7 +38,7 @@ Built for families
 • Parents can review progress themselves or connect an optional AI/SI agent; parents keep every decision
 
 Our direction (not a recognized nonprofit yet)
-QuizGate is an educational technique: short age-fit practice unlocks screen time. Clevertree LLC ships the forever-free MVP today. If it succeeds, we intend a dedicated educational nonprofit (working name QuizGate Educational Foundation, Inc.) — separate from Clevertree LLC — to steward that program. Future gifts would fund curriculum and languages, education-oriented licenses, content guardrails, practical deployment, and modest access infrastructure — not a paywall or ads. Mission: https://quizgate.app/mission
+QuizGate is an educational technique: short age-fit practice unlocks screen time. Clevertree LLC ships the forever-free app today. The long-term goal is one umbrella nonprofit, working name Clevertree Foundation, that could later steward QuizGate and related public-benefit projects. That organization is not formed, and QuizGate is not a recognized 501(c)(3). Contributions to the LLC are not offered as tax-deductible charitable gifts. Mission: https://quizgate.app/mission
 
 Permissions (why we ask)
 • Notifications & exact alarms — scheduled quizzes on your ~40±10 minute window + morning

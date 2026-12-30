@@ -287,5 +287,12 @@ public final class RemoteSettingsPull {
             prefs.setHintBlocksEnabled(settings.optBoolean("hint_blocks_enabled",
                     prefs.isHintBlocksEnabled()));
         }
+        if (settings.has("wrongChoiceLockMs")) {
+            prefs.setWrongChoiceLockMsOverride(settings.optInt("wrongChoiceLockMs",
+                    prefs.getWrongChoiceLockMsOverride()));
+        } else {
+            // Tip omitted the override — fall back to pack / product default.
+            prefs.setWrongChoiceLockMsOverride(0);
+        }
     }
 }

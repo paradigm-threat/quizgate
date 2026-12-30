@@ -40,6 +40,10 @@ public final class StatsStore {
     private final File daysFile;
     private final File questionsFile;
     private final File questionsMarker;
+    /** Last shown ask, so a skip after a first-tap miss can undo the live missed count. */
+    private String openSid = "";
+    private String openQid = "";
+    private boolean openMissed;
     private final File contextMarker;
     private final BoundedJsonl eventsLog;
     private final BoundedJsonl sessionsLog;
@@ -119,6 +123,47 @@ public final class StatsStore {
             upsertDayFromEvent(e.ts, zone == null ? TimeZone.getDefault() : zone,
                     e.type, e.sessionType, e.attempt);
             upsertQuestionFromEvent(e.questionId, e.type);
+            noteOpenAsk(e, zone == null ? TimeZone.getDefault() : zone);
+        } else if ("consoling".equals(e.type) && !e.demo) {
+            openSid = "";
+            openQid = "";
+            openMissed = false;
+        }
+    }
+
+    /**
+     * Live day cards use {@link #applyEvent}, which counts a first-tap miss immediately.
+     * A later skip on that same ask must not also sit in {@code missed}.
+     */
+    private void noteOpenAsk(StatsEvent e, TimeZone zone) throws IOException {
+        String qid = TelemetryRedaction.safeToken(e.questionId == null ? "" : e.questionId);
+        String sid = e.sessionId == null ? "" : e.sessionId;
+        if ("shown".equals(e.type)) {
+            openSid = sid;
+            openQid = qid;
+            openMissed = false;
+            return;
+        }
+        if ("wrong".equals(e.type) && e.attempt == 1 && qid.equals(openQid)) {
+            openMissed = true;
+            return;
+        }
+        if ("skipped".equals(e.type) && openMissed && qid.equals(openQid)
+                && (openSid.isEmpty() || sid.equals(openSid))) {
+            String key = dayKeyFor(e.ts, zone);
+            Map<String, DayStats> map = loadDayRollups();
+            DayStats d = map.get(key);
+            if (d != null && d.missed > 0) {
+                d.missed--;
+                writeDayRollups(map);
+            }
+            openMissed = false;
+            openQid = "";
+            return;
+        }
+        if ("correct".equals(e.type) || "skipped".equals(e.type) || "abandoned".equals(e.type)) {
+            openMissed = false;
+            openQid = "";
         }
     }
 
@@ -312,6 +357,17 @@ public final class StatsStore {
      */
     public synchronized DaySnapshot daySnapshot(String dayKey, TimeZone zone, boolean inferAttempts)
             throws IOException {
+        return daySnapshot(dayKey, zone, inferAttempts, false);
+    }
+
+    /**
+     * @param closeOpenAsks when true (closed days), a shown ask with no
+     *        {@code correct}/{@code skipped}/{@code abandoned} is counted as abandoned.
+     *        Today leaves that ask in {@code stillOpen} so an in-progress quiz is not closed early.
+     */
+    public synchronized DaySnapshot daySnapshot(String dayKey, TimeZone zone, boolean inferAttempts,
+                                                boolean closeOpenAsks)
+            throws IOException {
         DaySnapshot snap = new DaySnapshot();
         Map<String, Integer> wrongSoFar = new HashMap<>();
         String day = canonicalDayKey(dayKey);
@@ -370,7 +426,150 @@ public final class StatsStore {
                 }
             }
         }
+        reconcileAskOutcomes(snap, day, z, inferAttempts, closeOpenAsks);
         return snap;
+    }
+
+    /**
+     * One shown ask gets one terminal outcome. A later {@code shown} in the same
+     * session closes the previous ask as abandoned (digit-pad advance after a miss).
+     * {@code skipped} wins over a prior first-tap miss so {@code missed} and
+     * {@code skipped} stay mutually exclusive. Legacy days with no terminal event
+     * are closed the same way when {@code closeOpenAsks} is true.
+     */
+    private void reconcileAskOutcomes(DaySnapshot snap, String day, TimeZone z,
+                                      boolean inferAttempts, boolean closeOpenAsks)
+            throws IOException {
+        List<AskTrack> asks = new ArrayList<>();
+        Map<String, AskTrack> openBySession = new HashMap<>();
+        Map<String, Integer> wrongSoFar = new HashMap<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(eventsFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.contains("\"demo\":true")) continue;
+                String type = JsonUtil.extract(line, "type");
+                if (!isDayCountedType(type) && !"consoling".equals(type)) continue;
+                long ts = JsonUtil.extractLong(line, "ts");
+                if (ts <= 0) continue;
+                if (!day.equals(dayKeyFor(ts, z))) continue;
+                String sid = JsonUtil.extract(line, "session_id");
+                if (sid == null) sid = "";
+                String qid = TelemetryRedaction.safeToken(JsonUtil.extract(line, "question_id"));
+                if ("shown".equals(type)) {
+                    AskTrack prev = openBySession.remove(sid);
+                    if (prev != null && prev.terminal == null) prev.terminal = "abandoned";
+                    AskTrack rec = new AskTrack();
+                    rec.sid = sid;
+                    rec.qid = qid;
+                    rec.fmt = formatKey(JsonUtil.extract(line, "render_format"));
+                    rec.pack = TelemetryRedaction.safeToken(JsonUtil.extract(line, "curriculum_id"));
+                    rec.template = TelemetryRedaction.safeToken(JsonUtil.extract(line, "template"));
+                    asks.add(rec);
+                    openBySession.put(sid, rec);
+                    continue;
+                }
+                if ("consoling".equals(type)) {
+                    AskTrack rec = openBySession.get(sid);
+                    if (rec != null && rec.terminal == null) rec.terminal = "abandoned";
+                    openBySession.remove(sid);
+                    continue;
+                }
+                AskTrack rec = openBySession.get(sid);
+                if (rec == null && !qid.isEmpty()) {
+                    for (int i = asks.size() - 1; i >= 0; i--) {
+                        AskTrack cand = asks.get(i);
+                        if (sid.equals(cand.sid) && qid.equals(cand.qid) && cand.terminal == null) {
+                            rec = cand;
+                            break;
+                        }
+                    }
+                }
+                if (rec == null) continue;
+                int attempt = attemptOf(line);
+                if (inferAttempts && attempt == 0 && !rec.qid.isEmpty()
+                        && ("wrong".equals(type) || "correct".equals(type))) {
+                    String key = sid + "|" + rec.qid;
+                    int prior = wrongSoFar.getOrDefault(key, 0);
+                    attempt = prior + 1;
+                    if ("wrong".equals(type)) wrongSoFar.put(key, attempt);
+                    else wrongSoFar.remove(key);
+                }
+                if ("wrong".equals(type)) {
+                    rec.wrong++;
+                    if (attempt == 1) rec.firstWrong = true;
+                } else if ("correct".equals(type)) {
+                    rec.terminal = "solved";
+                    if (attempt == 1) rec.firstCorrect = true;
+                    openBySession.remove(sid);
+                } else if ("skipped".equals(type)) {
+                    rec.terminal = "skipped";
+                    openBySession.remove(sid);
+                } else if ("abandoned".equals(type)) {
+                    rec.terminal = "abandoned";
+                    openBySession.remove(sid);
+                }
+            }
+        }
+        for (AskTrack rec : asks) {
+            if (rec.terminal == null) {
+                rec.terminal = closeOpenAsks ? "abandoned" : "still_open";
+            }
+        }
+        snap.today.firstTry = 0;
+        snap.today.missed = 0;
+        snap.today.abandoned = 0;
+        snap.today.stillOpen = 0;
+        clearOutcomeCounters(snap.byQuestion);
+        clearOutcomeCounters(snap.byFormat);
+        clearOutcomeCounters(snap.byCurriculum);
+        clearOutcomeCounters(snap.byTemplate);
+        for (AskTrack rec : asks) {
+            boolean skipped = "skipped".equals(rec.terminal);
+            if (!skipped && rec.firstCorrect) snap.today.firstTry++;
+            else if (!skipped && rec.firstWrong) snap.today.missed++;
+            if ("abandoned".equals(rec.terminal)) snap.today.abandoned++;
+            if ("still_open".equals(rec.terminal)) snap.today.stillOpen++;
+            bumpOutcome(snap.byQuestion, rec.qid, rec, skipped);
+            bumpOutcome(snap.byFormat, rec.fmt, rec, skipped);
+            bumpOutcome(snap.byCurriculum, rec.pack, rec, skipped);
+            bumpOutcome(snap.byTemplate, rec.template, rec, skipped);
+        }
+    }
+
+    private static String formatKey(String fmt) {
+        String f = TelemetryRedaction.safeToken(fmt);
+        if (f.isEmpty() || !isKnownRenderFormat(f)) return "unknown";
+        return f;
+    }
+
+    private static void clearOutcomeCounters(Map<String, QuestionStats> map) {
+        for (QuestionStats q : map.values()) {
+            q.firstTry = 0;
+            q.missed = 0;
+            q.abandoned = 0;
+        }
+    }
+
+    private static void bumpOutcome(Map<String, QuestionStats> map, String key, AskTrack rec,
+                                    boolean skipped) {
+        if (key == null || key.isEmpty()) return;
+        QuestionStats q = map.get(key);
+        if (q == null) return;
+        if (!skipped && rec.firstCorrect) q.firstTry++;
+        else if (!skipped && rec.firstWrong) q.missed++;
+        if ("abandoned".equals(rec.terminal)) q.abandoned++;
+    }
+
+    private static final class AskTrack {
+        String sid = "";
+        String qid = "";
+        String fmt = "";
+        String pack = "";
+        String template = "";
+        int wrong;
+        boolean firstWrong;
+        boolean firstCorrect;
+        String terminal;
     }
 
     /**
@@ -425,7 +624,8 @@ public final class StatsStore {
 
     private static boolean isDayCountedType(String type) {
         return "shown".equals(type) || "correct".equals(type)
-                || "wrong".equals(type) || "skipped".equals(type);
+                || "wrong".equals(type) || "skipped".equals(type)
+                || "abandoned".equals(type);
     }
 
     private void upsertQuestionFromEvent(String questionId, String type) throws IOException {
@@ -544,6 +744,7 @@ public final class StatsStore {
         else if ("correct".equals(type)) q.correct++;
         else if ("wrong".equals(type)) q.wrong++;
         else if ("skipped".equals(type)) q.skipped++;
+        else if ("abandoned".equals(type)) q.abandoned++;
     }
 
     private static QuestionStats copyQuestion(QuestionStats src) {
@@ -552,6 +753,9 @@ public final class StatsStore {
         q.correct = src.correct;
         q.wrong = src.wrong;
         q.skipped = src.skipped;
+        q.firstTry = src.firstTry;
+        q.missed = src.missed;
+        q.abandoned = src.abandoned;
         return q;
     }
 
@@ -647,6 +851,8 @@ public final class StatsStore {
                         (int) Math.max(0, JsonUtil.extractLong(line, "first_try")));
                 d.missed = Math.max(d.missed,
                         (int) Math.max(0, JsonUtil.extractLong(line, "missed")));
+                d.abandoned = Math.max(d.abandoned,
+                        (int) Math.max(0, JsonUtil.extractLong(line, "abandoned")));
                 map.put(day, d);
             }
         }
@@ -695,6 +901,8 @@ public final class StatsStore {
                 fw.write(Integer.toString(d.firstTry));
                 fw.write(",\"missed\":");
                 fw.write(Integer.toString(d.missed));
+                fw.write(",\"abandoned\":");
+                fw.write(Integer.toString(d.abandoned));
                 fw.write("}\n");
             }
         } finally {
@@ -733,6 +941,8 @@ public final class StatsStore {
         d.skippedPlay = src.skippedPlay;
         d.firstTry = src.firstTry;
         d.missed = src.missed;
+        d.abandoned = src.abandoned;
+        d.stillOpen = src.stillOpen;
         return d;
     }
 
@@ -762,6 +972,8 @@ public final class StatsStore {
             d.skipped++;
             if (SESSION_LOCK.equals(ctx)) d.skippedLock++;
             else if (SESSION_PLAY.equals(ctx)) d.skippedPlay++;
+        } else if ("abandoned".equals(type)) {
+            d.abandoned++;
         }
     }
 
@@ -841,6 +1053,8 @@ public final class StatsStore {
         public int firstTry;
         /** Asks that took at least one wrong tap (day maps only). */
         public int missed;
+        /** Asks left without a solve or skip (consoling, pad advance, stale pending). Screen-off keeps the hold. */
+        public int abandoned;
     }
 
     /**
@@ -858,7 +1072,7 @@ public final class StatsStore {
 
         public boolean hasEvents() {
             return today.questionsAsked + today.answeredRight + today.answeredWrong
-                    + today.skipped > 0;
+                    + today.skipped + today.abandoned > 0;
         }
     }
 
@@ -898,6 +1112,10 @@ public final class StatsStore {
         public int firstTry;
         /** Questions that needed at least one retry / were missed (0 for legacy days). */
         public int missed;
+        /** Shown asks that ended with no solve and no skip. */
+        public int abandoned;
+        /** Shown asks still waiting for an outcome (today's in-progress ask). */
+        public int stillOpen;
 
         /** True when this day carries per-question first-try counters. */
         public boolean hasQuestionCounters() { return firstTry + missed > 0; }

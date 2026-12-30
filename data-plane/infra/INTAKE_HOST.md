@@ -16,7 +16,7 @@ Always-on process for **`https://api.quizgate.app`**.
 
 Stats writes go to the Relay gateway (`/api/mcp/quizgate-users`, header `X-Relay-Branch: users`), not Intake. Env in `/etc/quizgate/smtp.env` (never commit values): `QUIZGATE_GATEWAY_URL`, `QUIZGATE_GATEWAY_ADMIN_TOKEN` (= gateway `RELAY_QUIZGATE_ADMIN_TOKEN`), `QUIZGATE_TIP_REMOTE=git://127.0.0.1:9418/quizgate-users.git` (read-replica refresh). The tablet uses the separate `RELAY_QUIZGATE_WRITE_TOKEN` (build stamp `QUIZGATE_STATS_WRITE_TOKEN`).
 
-Intake imports `../../site/admin/*.js` (ESM). Host Node is 18, so ship `site/admin/basicCuration.js`, `site/admin/levelUpPolicy.js`, and `site/admin/chatLogic.js` to `/opt/quizgate/site/admin/` and keep `/opt/quizgate/site/package.json` = `{"type":"module"}` (host-only file; do **not** add `site/package.json` to the repo — Vercel would treat it as a Node project). Copy the same release’s `site/curricula/index.json` to `/opt/quizgate/site/curricula/index.json` so MCP can follow the published subject ladders.
+Intake imports `../../site/admin/*.js` (ESM). Host Node is 18, so ship `site/admin/basicCuration.js`, `site/admin/levelUpPolicy.js`, and `site/admin/chatLogic.js` to `/opt/quizgate/site/admin/` and keep `/opt/quizgate/site/package.json` = `{"type":"module"}` (host-only file; do **not** add `site/package.json` to the repo — Vercel would treat it as a Node project). Copy the same release’s `site/curricula/index.json` to `/opt/quizgate/site/curricula/index.json` so MCP can follow the published subject ladders. Also copy `site/curricula/packs/*-asks.json` (and packs as needed) to `/opt/quizgate/site/curricula/packs/` so parent MCP `my_recent_questions` can join catalog prompt text.
 
 Deploy code: `rsync -a --no-owner --no-group --delete --exclude node_modules --exclude quizgate-users --exclude .data --exclude queue data-plane/ root@pub1.relaygateway.net:/opt/quizgate/data-plane/` then `systemctl restart quizgate-intake`.
 
@@ -26,7 +26,7 @@ Verify:
 curl -sS https://api.quizgate.app/health
 # {"ok":true,"service":"quizgate-intake",...,"tip_writer":"quizgate-batch"}
 curl -sS 'https://api.quizgate.app/mcp?health=1'
-# {"ok":true,"mcpEnabled":true,"toolCount":5,...}
+# {"ok":true,"mcpEnabled":true,"toolCount":6,...}
 ```
 
 ### Public feedback (IRC + ledger)
@@ -39,6 +39,7 @@ curl -sS 'https://api.quizgate.app/mcp?health=1'
 ### Parent MCP + ops lock
 
 - Parent MCP: `POST /mcp` with Parent Admin Bearer — see [`docs/MCP.md`](../../docs/MCP.md).
+- Volunteer MCP: set `QUIZGATE_VOLUNTEER_TOKEN` (never commit). `QUIZGATE_POLICY_DIR` defaults to local `.data/policy` and must stay off the tip and CDN. Without the volunteer token, volunteer tools stay hidden. Fleet drain skips UUIDs whose private policy turned community curation off or sharing off.
 - Fleet `GET /v1/queue/pending` is **fail-closed**: set `QUIZGATE_OPS_SECRET` (or `QUIZGATE_MCP_OPS_TOKEN`) in `/etc/quizgate/smtp.env` (or a sibling env file loaded by the unit). Without it, the route returns 401.
 - Never commit ops secrets or parent Bearers.
 

@@ -19,6 +19,7 @@ public class WrongChoiceLockPolicyTest {
         Assert.eq(200L, WrongChoiceLockPolicy.clampMs(50L), "below min");
         Assert.eq(10_000L, WrongChoiceLockPolicy.clampMs(99_000L), "above max");
         Assert.eq(1600L, WrongChoiceLockPolicy.clampMs(1600L), "exact default");
+        Assert.eq(2500L, WrongChoiceLockPolicy.clampMs(2500L), "custom 2.5s still valid");
 
         Assert.isTrue(WrongChoiceLockPolicy.isLocked(0L), "locked at start");
         Assert.isTrue(WrongChoiceLockPolicy.isLocked(1599L), "locked just before end");

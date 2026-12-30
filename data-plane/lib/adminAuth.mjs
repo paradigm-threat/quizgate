@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { generateOtp, sendTwoFactorEmail, smtpConfigured } from "./mail.mjs";
 import { emailMatchesHash, normalizeEmail } from "./emailHash.mjs";
 import { isUuid, loadProfile } from "./userStore.mjs";
+import { sessionFromAgentToken } from "./agentToken.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = process.env.QUIZGATE_AUTH_DIR || join(__dirname, "../.data/auth");
@@ -165,6 +166,8 @@ function sessionExpired(session) {
 
 export function sessionFromAuthHeader(header) {
   if (!header || !String(header).startsWith("Bearer ")) return null;
+  const agent = sessionFromAgentToken(header);
+  if (agent) return agent;
   const token = String(header).slice(7).trim();
   if (!token) return null;
   const fp = join(ensureDir("sessions"), `${token}.json`);

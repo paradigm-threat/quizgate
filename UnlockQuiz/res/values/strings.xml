@@ -4,10 +4,8 @@
     <string name="header">Please answer this question</string>
     <string name="quiz_prev_cd">Previous question</string>
     <string name="quiz_next_cd">Next question</string>
-    <string name="choice_true">True</string>
-    <string name="choice_false">False</string>
-    <string name="choice_true_mark">✓</string>
-    <string name="choice_false_mark">✗</string>
+    <string name="choice_true">Yes</string>
+    <string name="choice_false">No</string>
     <string name="consoling_title">Oh well, better luck next time!</string>
     <string name="consoling_sub">You can try again later.</string>
     <string name="retry_in">Retry in</string>
@@ -85,7 +83,7 @@
     <string name="setup_uuid_copied">Device UUID copied. Keep it private.</string>
     <string name="setup_privacy_bullets">Shared when enabled: Device UUID, email verification hash, daily right/wrong/skipped totals, curriculum settings, coarse device family, schedule flags.\n\nNever shared as progress: names, contacts, location, Wi‑Fi names, or question text. Student name and place stay on this tablet. Sharing does not guarantee absolute anonymity.</string>
     <string name="setup_remote_disable_title">Turn off Share anonymous progress?</string>
-    <string name="setup_remote_disable_body">New progress will stay on this tablet. Parent Admin may no longer be available for this tablet. Turning off sharing is not a promise that previously shared records are deleted. Local learning and schedule settings will not change.</string>
+    <string name="setup_remote_disable_body">New progress will stay on this tablet. QuizGate will tell the server to stop sharing. Parent Admin may no longer be available for this tablet. Turning off sharing is not a promise that previously shared records are deleted. Local learning and schedule settings will not change.</string>
     <string name="setup_remote_disable_confirm">Turn off sharing</string>
     <string name="setup_remote_disable_cancel">Keep sharing on</string>
     <string name="setup_remote_saving">Saving remote settings…</string>
@@ -138,7 +136,7 @@
     <string name="setup_minutes_label">Minutes jar</string>
     <string name="setup_sync_label">Auto-sync curricula (Wi‑Fi only)</string>
     <string name="setup_remote_label">Share anonymous progress</string>
-    <string name="setup_remote_help">Off by default. Share daily learning counts and limited QuizGate status and settings. No student names, emails or question text are included in shared progress. Sync happens only while a quiz or Parents is open, not in the background. QuizGate still works locally without web access. Parent email is used separately for Parent Admin sign-in and stored only as a hash. Sharing does not guarantee absolute anonymity.</string>
+    <string name="setup_remote_help">Off by default. Share daily learning counts and limited QuizGate status and settings. No student names, emails or question text are included in shared progress. Sync happens only while a quiz or Parents is open, not in the background. QuizGate still works locally without web access. Parent email is used separately for Parent Admin sign-in and stored only as a hash. Sharing does not grant community volunteers access until you confirm that separately in Parent Admin. Sharing does not guarantee absolute anonymity.</string>
     <string name="setup_parent_email_hint">Parent email</string>
     <string name="setup_parent_email_help">Optional for sharing. Required to sign in to Parent Admin. Use the same email on the web. Add a Parent email to sign in to Parent Admin.</string>
     <string name="setup_uuid_help">A private code for this device. Keep it private. Copy it and use it with your saved Parent email to sign in.</string>

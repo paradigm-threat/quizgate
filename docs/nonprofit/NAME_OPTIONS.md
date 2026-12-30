@@ -1,30 +1,30 @@
 # Candidate legal names (Georgia nonprofit)
 
-Pick one that clears Georgia Secretary of State name availability and does **not** imply Clevertree LLC converted.
+Pick one name that clears Georgia Secretary of State availability. Final choice only at filing.
 
-## Framing (locked for drafts)
+## Framing
 
-- **QuizGate** = the educational *technique* / program (practice → unlock screen time), not “everything Clevertree builds.”
-- Legal name should signal **education + nonprofit**, not a Clevertree echo (“Clever Treat,” etc.) and not a bare product Inc. that reads as a software company.
-- Clevertree LLC and the nonprofit may coexist; names must stay clearly distinct.
-- **Final name is chosen only when filing** (human Georgia SoS check). Until then use the preferred working name below in drafts.
-
-Preferred pattern: **QuizGate** + Educational / Learning + Foundation / Institute + **, Inc.**
+- **Working plan:** one umbrella organization, not a separate nonprofit for every app.
+- **Working name:** Clevertree Foundation. Human-facing brand spelling is **Clevertree**. The founder prompt used “CleverTree Foundation.”
+- Whether QuizGate keeps a named educational program inside the umbrella is an open decision.
+- The older preferred name **QuizGate Educational Foundation, Inc.** is no longer the working plan. It remains listed only as a rejected or historical option unless Ari later chooses a program-specific DBA or assumed name.
+- Clevertree LLC and the nonprofit may coexist. Names must stay distinguishable in legal filings even if the public brand is related.
+- **Final name is chosen only when filing.**
 
 | # | Working name | Notes |
 |---|--------------|--------|
-| 1 | **QuizGate Educational Foundation, Inc.** | **Preferred.** Technique link + “Foundation” signals nonprofit education. |
-| 2 | **QuizGate Learning Institute, Inc.** | Pedagogy-forward alternate if #1 unavailable. |
-| 3 | **Open Screen Learning Foundation, Inc.** | Less brand-tied if QuizGate mark stays with LLC under license only. |
+| 1 | **Clevertree Foundation** / **Clevertree Foundation, Inc.** | **Working plan.** Umbrella stewardship. Confirm exact corporate suffix and availability. |
+| 2 | **Clevertree Educational Foundation, Inc.** | Alternate if counsel wants a stronger education signal. |
+| 3 | **QuizGate Educational Foundation, Inc.** | Historical option from the 2026-11-19 plan. No longer preferred, because the working plan is one umbrella organization. |
 
-## Rejected / out of scope for the nonprofit legal name
+## Out of scope until a human decides
 
-| Idea | Why not |
-|------|---------|
-| Clever Treat / Clevertree-* | Sounds like the LLC; blurs separate-entity story. |
-| QuizGate, Inc. / Quizlock, Inc. (bare) | Reads as product company; weak education/nonprofit signal. |
-| Quizlock as *legal* name | Fine as speculative *app* rename later; “lock” is enforcement-first for donors/filing narrative. |
+| Idea | Why it waits |
+|------|----------------|
+| Bare product names such as QuizGate, Inc. | Reads as a software company rather than a public-benefit steward. |
+| Names that imply the LLC has already converted | Conversion has not been selected or filed. |
+| Separate app-by-app foundations | Conflicts with the settled umbrella plan. |
 
-**Decision needed from humans:** reserve/check preferred name on Georgia SoS business search, then use exactly that string in Articles. See [`HUMAN_NEXT_STEPS.md`](HUMAN_NEXT_STEPS.md).
+**Decision needed:** reserve or check the preferred name on Georgia SoS business search, then use exactly that string in Articles. See [`HUMAN_NEXT_STEPS.md`](HUMAN_NEXT_STEPS.md).
 
-Registered agent: Georgia resident or commercial registered agent (human to appoint).
+Registered agent: Georgia resident or commercial registered agent (human to appoint). Name reservation fees must be confirmed on the live SoS schedule at filing.

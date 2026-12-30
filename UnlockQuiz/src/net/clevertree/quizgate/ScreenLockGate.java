@@ -11,7 +11,9 @@ import android.util.Log;
 import net.clevertree.quizgate.core.DiagnosticsStore;
 import net.clevertree.quizgate.core.InteractiveMinutesStore;
 import net.clevertree.quizgate.core.ScreenLockPolicy;
+import net.clevertree.quizgate.core.CurriculumIds;
 import net.clevertree.quizgate.core.StatsDayPolicy;
+import net.clevertree.quizgate.core.StatsEvent;
 import net.clevertree.quizgate.core.StatsStore;
 
 import java.util.TimeZone;
@@ -245,6 +247,7 @@ public final class ScreenLockGate {
     /** Clear held/pending, end hard quietly via endSession, re-arm while interactive. */
     private static void clearPendingAndRearm(Context app, AppPrefs prefs, long now,
                                              TimeZone zone, String why, String kind) {
+        abandonHeldAsk(app, prefs, now);
         prefs.clearHeldAsk();
         HardGate.endSession(app, kind);
         if (isInteractive(app)) {
@@ -259,6 +262,23 @@ public final class ScreenLockGate {
                     null, kind + "_clear reason=" + why));
         } catch (Throwable t) {
             Log.w(AlarmScheduler.TAG, kind + " diag", t);
+        }
+    }
+
+    /** Stale/orphan pending drops the held ask; record that as abandoned, not a silent clear. */
+    private static void abandonHeldAsk(Context app, AppPrefs prefs, long now) {
+        if (prefs == null || !prefs.hasHeldAsk()) return;
+        try {
+            String qid = prefs.getHeldAskQid();
+            String sessionType = prefs.getHeldAskPlay()
+                    ? StatsStore.SESSION_PLAY : StatsStore.SESSION_LOCK;
+            Diag.stats(app).appendEvent(new StatsEvent(now, prefs.getHeldAskSessionId(),
+                    "abandoned", qid, "", prefs.getHeldAskMiss(), -1L,
+                    CurriculumIds.fromQuestionIdOr(qid, prefs.getActiveCurriculumId()),
+                    sessionType, false, prefs.getHeldAskFormat(), 0, ""),
+                    TimeZone.getDefault());
+        } catch (Exception e) {
+            Log.w(AlarmScheduler.TAG, "abandon held ask", e);
         }
     }
 
