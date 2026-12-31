@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "health-upper",
+  "pack_version": 1,
+  "pack_title": "Health: Upper elementary",
+  "content_sha256": "9853a278357c6d01660790f322757531c302c7508ef185d174448112e396a397",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"9391ab3f16005f6d","question_id":"health-upper.nutrition-label","level":3,"format":"choice","spoken":"Which part of a Nutrition Facts label tells you how much food counts as one serving?","display_symbolic":"","correct_choice":"Serving size","shown_token":"Serving size","choices":["Total sugars","Serving size","Calories","Sodium"]},
+    {"config_id":"9ae7351139c71c60","question_id":"health-upper.puberty-intro","level":1,"format":"choice","spoken":"What is a growth spurt during puberty?","display_symbolic":"","correct_choice":"A time when you grow taller quickly","shown_token":"A time when you grow taller quickly","choices":["A time when you feel hungrier","A time when you sleep longer","A time when you grow taller quickly","A time when you get faster at running"]},
+    {"config_id":"4a55bffa303b8838","question_id":"health-upper.first-aid","level":0,"format":"choice","spoken":"What can cover a small cut after it has been cleaned?","display_symbolic":"","correct_choice":"A clean bandage","shown_token":"A clean bandage","choices":["A clean bandage","A thermometer","A pair of tweezers","An ice pack"]},
+    {"config_id":"3962e8745faf6ed3","question_id":"health-upper.medicine-safety","level":2,"format":"choice","spoken":"You find a pill that looks like candy. What should you do?","display_symbolic":"","correct_choice":"Leave it alone and tell a trusted adult","shown_token":"Leave it alone and tell a trusted adult","choices":["Put it with your snacks","Offer it to a friend","Taste it to see what it is","Leave it alone and tell a trusted adult"]},
+    {"config_id":"2c97a508b7268eef","question_id":"health-upper.internet-safety","level":2,"format":"choice","spoken":"Which information should you keep private in a public game chat?","display_symbolic":"","correct_choice":"Your home address","shown_token":"Your home address","choices":["Your favorite color","Your home address","Your favorite animal","Your game score"]},
+    {"config_id":"52ab3d8aa98c9fe7","question_id":"health-upper.bullying","level":1,"format":"choice","spoken":"You see someone being bullied at recess. Who can you tell to get help?","display_symbolic":"","correct_choice":"A teacher you trust","shown_token":"A teacher you trust","choices":["The child doing the bullying","A stranger in an online game","A teacher you trust","Nobody until it happens to you"]},
+    {"config_id":"3bc34fc5c386db67","question_id":"health-upper.sun-safety","level":3,"format":"choice","spoken":"What kind of rays from the sun does sunscreen help block?","display_symbolic":"","correct_choice":"Ultraviolet rays","shown_token":"Ultraviolet rays","choices":["Radio waves","Ultraviolet rays","X-rays","Microwaves"]},
+    {"config_id":"646fff11ee69b2e4","question_id":"health-upper.water","level":0,"format":"choice","spoken":"Which drink rehydrates you after active play without added sugar or caffeine?","display_symbolic":"","correct_choice":"Plain water","shown_token":"Plain water","choices":["Regular cola","Sweetened iced tea","Fruit punch with added sugar","Plain water"]}
+  ]
+}

@@ -19,35 +19,27 @@ import java.util.Set;
 
 /** Loads bundled + installed curriculum packs; prefers the higher version. */
 public final class CurriculumStore {
-    private static CurriculumPack activeCached;
-    private static String activeCacheKey;
-
     private CurriculumStore() {}
 
     public static File installedDir(Context ctx) {
         return new File(ctx.getFilesDir(), "curricula");
     }
 
-    public static synchronized void clearCache() {
-        activeCached = null;
-        activeCacheKey = null;
+    public static void clearCache() {
         CatalogLoader.clearCache();
     }
 
-    public static CurriculumPack getActive(Context ctx) {
-        AppPrefs prefs = new AppPrefs(ctx);
-        String id = prefs.getActiveCurriculumId();
-        // Active pack object is rules/metadata (wrongBehavior, roundSize). Ask pool
-        // mixing lives in CatalogLoader and includes mix ids + per-pack levels.
-        String key = id + "|" + prefs.getActiveTier() + "|L" + prefs.getCurriculumLevel()
-                + "|mix=" + prefs.getMixCurriculumIdsCsv();
-        if (activeCached != null && key.equals(activeCacheKey)) return activeCached;
-        CurriculumPack pack = loadById(ctx, id);
-        if (pack == null) pack = loadBundled(ctx, "basic-math");
-        if (pack == null) throw new RuntimeException("No curriculum available");
-        activeCached = pack;
-        activeCacheKey = key;
-        return pack;
+    static String bundledContentSha(Context ctx, String id) {
+        try (InputStream input = ctx.getAssets().open("curricula/" + id + "/curriculum.json")) {
+            java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[8192];
+            for (int count; (count = input.read(buffer)) != -1;) digest.update(buffer, 0, count);
+            StringBuilder hex = new StringBuilder();
+            for (byte value : digest.digest()) hex.append(String.format(java.util.Locale.ROOT, "%02x", value));
+            return hex.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     /**
@@ -94,6 +86,25 @@ public final class CurriculumStore {
     public static String installedContentSha(Context ctx, String id) {
         CurriculumPack p = loadInstalledOnly(ctx, id);
         return p == null ? "" : (p.contentSha256 == null ? "" : p.contentSha256);
+    }
+
+    public static String installedMediaSha(Context ctx, String id) {
+        if (id == null || id.isEmpty()) return "";
+        File man = new File(new File(installedDir(ctx), id), "manifest.json");
+        if (!man.isFile()) return "";
+        try {
+            String json = readFile(man);
+            String needle = "\"mediaSha256\"";
+            int k = json.indexOf(needle);
+            if (k < 0) return "";
+            int q1 = json.indexOf('"', json.indexOf(':', k) + 1);
+            if (q1 < 0) return "";
+            int q2 = json.indexOf('"', q1 + 1);
+            if (q2 < 0) return "";
+            return json.substring(q1 + 1, q2);
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private static CurriculumPack loadInstalledOnly(Context ctx, String id) {
@@ -158,7 +169,14 @@ public final class CurriculumStore {
         return out;
     }
 
-    private static String readAsset(Context ctx, String path) throws Exception {
+    /** Installed pack media file, or {@code null} if missing. */
+    public static File installedMediaFile(Context ctx, String packId, String fileName) {
+        if (ctx == null || packId == null || fileName == null || fileName.isEmpty()) return null;
+        File f = new File(new File(installedDir(ctx), packId), "media/" + fileName);
+        return f.isFile() ? f : null;
+    }
+
+    static String readAsset(Context ctx, String path) throws Exception {
         InputStream in = ctx.getAssets().open(path);
         return readStream(in);
     }

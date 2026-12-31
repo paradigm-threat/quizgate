@@ -1,0 +1,17 @@
+{
+  "id": "social-middle",
+  "title": "Social studies and geography: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 46,
+  "next": "social-early-high",
+  "prev": "social-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Social studies and geography: Middle school.",
+  "contentSha256": "6f9feaf26adacbb05d18df66ea05f9cb4397e15dabf5e85a69430e18ebfd05c7",
+  "sizeBytes": 4684
+}

@@ -43,6 +43,9 @@ public class QuestionPickerTest {
         testSkipFormatBias();
         testSkipOpKindAndForcedFormat();
         testConsecutiveSkipsCanRepeatEasyFormat();
+        testRecentIdCooldown();
+        testTemplateDownweightKeepsPackShare();
+        testNoConsecutivePadForAccess();
         System.out.println("QuestionPickerTest OK add=" + add + " sub=" + sub);
     }
 
@@ -119,5 +122,91 @@ public class QuestionPickerTest {
     private static Question q(String id, int weight) {
         List<String> choices = Arrays.asList("1", "2", "3");
         return new Question(id, "math", "spoken " + id, "1+1", choices, "2", null, weight);
+    }
+
+    private static Question tq(String id, String template, int weight) {
+        return new Question(id, "picture", "spoken " + id, "",
+                Arrays.asList("a", "b", "c"), "a", null, weight, null, null, null, null, template);
+    }
+
+    private static void testRecentIdCooldown() {
+        java.util.ArrayList<Question> qs = new java.util.ArrayList<>();
+        for (int i = 0; i < 20; i++) qs.add(tq("vc-pack." + i, "t" + (i % 5), 1));
+        QuestionPicker picker = new QuestionPicker(new Catalog(qs), new Random(5L));
+        java.util.ArrayDeque<String> window = new java.util.ArrayDeque<>();
+        String prev = null;
+        for (int i = 0; i < 400; i++) {
+            PresentedQuestion p = prev == null ? picker.first() : picker.nextDifferent(prev);
+            Assert.isTrue(!window.contains(p.id()),
+                    "id repeated inside cooldown window: " + p.id() + " window=" + window);
+            window.addLast(p.id());
+            while (window.size() > 8) window.removeFirst();
+            prev = p.id();
+        }
+        // Small pool: cooldown must not empty it or loop forever.
+        java.util.ArrayList<Question> few = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) few.add(tq("few-pack." + i, "t", 1));
+        QuestionPicker small = new QuestionPicker(new Catalog(few), new Random(6L));
+        String last = small.first().id();
+        for (int i = 0; i < 50; i++) last = small.nextDifferent(last).id();
+        Assert.isTrue(last != null, "small pool keeps serving");
+    }
+
+    private static void testTemplateDownweightKeepsPackShare() {
+        // Pack A: 12 asks of one template; pack B: 12 asks of another. Equal pack mass
+        // must stay ~50/50 even though same-template repeats are down-weighted.
+        java.util.ArrayList<Question> qs = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) qs.add(tq("pack-a." + i, "alpha", 100));
+        for (int i = 0; i < 12; i++) qs.add(tq("pack-b." + i, "beta", 100));
+        QuestionPicker picker = new QuestionPicker(new Catalog(qs), new Random(21L));
+        int a = 0;
+        int n = 4000;
+        String prev = null;
+        for (int i = 0; i < n; i++) {
+            PresentedQuestion p = prev == null ? picker.first() : picker.nextDifferent(prev);
+            if (p.id().startsWith("pack-a.")) a++;
+            prev = p.id();
+        }
+        double share = a / (double) n;
+        Assert.isTrue(share > 0.44 && share < 0.56, "pack share preserved ~50% got " + share);
+
+        // Within one pack: a rare template mixed with a common one → repeats of the
+        // same template are reduced (but never forbidden).
+        java.util.ArrayList<Question> one = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) one.add(tq("solo-pack.c" + i, "common", 1));
+        for (int i = 0; i < 12; i++) one.add(tq("solo-pack.d" + i, "other", 1));
+        QuestionPicker solo = new QuestionPicker(new Catalog(one), new Random(22L));
+        int sameAsPrev = 0;
+        int total = 3000;
+        String prevT = null;
+        String prevId = null;
+        for (int i = 0; i < total; i++) {
+            PresentedQuestion p = prevId == null ? solo.first() : solo.nextDifferent(prevId);
+            String t = p.question.effectiveTemplate();
+            if (t.equals(prevT)) sameAsPrev++;
+            prevT = t;
+            prevId = p.id();
+        }
+        Assert.isTrue(sameAsPrev < total * 0.45,
+                "template repeats should be rarer than 50% got " + sameAsPrev / (double) total);
+        Assert.isTrue(sameAsPrev > 0, "template repeats still possible");
+    }
+
+    private static void testNoConsecutivePadForAccess() {
+        java.util.ArrayList<Question> qs = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            qs.add(new Question("fa.k." + i, "access", "next", "1, 2, _",
+                    Arrays.asList("3", "4", "5"), "3", null, 1));
+        }
+        QuestionPicker picker = new QuestionPicker(new Catalog(qs), new Random(31L));
+        RenderFormat prev = null;
+        String prevId = null;
+        for (int i = 0; i < 500; i++) {
+            PresentedQuestion p = prevId == null ? picker.first() : picker.nextDifferent(prevId);
+            Assert.isTrue(!(prev == RenderFormat.EQUATION && p.format == RenderFormat.EQUATION),
+                    "two digit-pad asks in a row at " + i);
+            prev = p.format;
+            prevId = p.id();
+        }
     }
 }

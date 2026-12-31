@@ -30,11 +30,24 @@ public final class CurriculumPackSelect {
     public static boolean needsInstall(int indexVersion, String indexSha,
                                        int localVersion, String localSha,
                                        String packUrl) {
+        return needsInstall(indexVersion, indexSha, localVersion, localSha, packUrl, "", "");
+    }
+
+    public static boolean needsInstall(int indexVersion, String indexSha,
+                                       int localVersion, String localSha,
+                                       String packUrl, String indexMediaSha,
+                                       String localMediaSha) {
         if (packUrl == null || packUrl.isEmpty()) return false;
         if (indexVersion > localVersion) return true;
         if (indexVersion < localVersion) return false;
-        if (indexSha == null || indexSha.isEmpty()) return false;
-        String ls = localSha == null ? "" : localSha;
-        return ls.isEmpty() || !indexSha.equalsIgnoreCase(ls);
+        if (indexSha != null && !indexSha.isEmpty()) {
+            String ls = localSha == null ? "" : localSha;
+            if (ls.isEmpty() || !indexSha.equalsIgnoreCase(ls)) return true;
+        }
+        if (indexMediaSha != null && !indexMediaSha.isEmpty()) {
+            String lm = localMediaSha == null ? "" : localMediaSha;
+            if (lm.isEmpty() || !indexMediaSha.equalsIgnoreCase(lm)) return true;
+        }
+        return false;
     }
 }

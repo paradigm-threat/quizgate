@@ -1,0 +1,437 @@
+{
+  "id": "size-space",
+  "title": "Size and Space",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Size and Space",
+      "ageMin": 3,
+      "ageMax": 5
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "size-space.size.bigger.apple",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which apple is bigger?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the smaller apple",
+        "the bigger apple"
+      ],
+      "choiceMedia": [
+        "media:size-apple-small.webp",
+        "media:size-apple-big.webp"
+      ],
+      "correct": "the bigger apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.smaller.ball",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which ball is smaller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the bigger ball",
+        "the smaller ball"
+      ],
+      "choiceMedia": [
+        "media:size-ball-big.webp",
+        "media:size-ball-small.webp"
+      ],
+      "correct": "the smaller ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.bigger.star",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which star is bigger?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the smaller star",
+        "the bigger star"
+      ],
+      "choiceMedia": [
+        "media:size-star-small.webp",
+        "media:size-star-big.webp"
+      ],
+      "correct": "the bigger star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.smaller.fish",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which fish is smaller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the bigger fish",
+        "the smaller fish"
+      ],
+      "choiceMedia": [
+        "media:size-fish-big.webp",
+        "media:size-fish-small.webp"
+      ],
+      "correct": "the smaller fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.bigger.ball",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which ball is bigger?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the smaller ball",
+        "the bigger ball"
+      ],
+      "choiceMedia": [
+        "media:size-ball-small.webp",
+        "media:size-ball-big.webp"
+      ],
+      "correct": "the bigger ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.smaller.apple",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which apple is smaller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the bigger apple",
+        "the smaller apple"
+      ],
+      "choiceMedia": [
+        "media:size-apple-big.webp",
+        "media:size-apple-small.webp"
+      ],
+      "correct": "the smaller apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.bigger.fish",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which fish is bigger?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the smaller fish",
+        "the bigger fish"
+      ],
+      "choiceMedia": [
+        "media:size-fish-small.webp",
+        "media:size-fish-big.webp"
+      ],
+      "correct": "the bigger fish",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.size.smaller.star",
+      "tier": "T",
+      "skills": [
+        "bigger-smaller"
+      ],
+      "type": "picture",
+      "spoken": "Which star is smaller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the bigger star",
+        "the smaller star"
+      ],
+      "choiceMedia": [
+        "media:size-star-big.webp",
+        "media:size-star-small.webp"
+      ],
+      "correct": "the smaller star",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.height.taller.tree",
+      "tier": "T",
+      "skills": [
+        "taller-shorter"
+      ],
+      "type": "picture",
+      "spoken": "Which tree is taller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the shorter tree",
+        "the taller tree"
+      ],
+      "choiceMedia": [
+        "media:short-tree.webp",
+        "media:tall-tree.webp"
+      ],
+      "correct": "the taller tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.height.shorter.tower",
+      "tier": "T",
+      "skills": [
+        "taller-shorter"
+      ],
+      "type": "picture",
+      "spoken": "Which tower is shorter?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the taller tower",
+        "the shorter tower"
+      ],
+      "choiceMedia": [
+        "media:tall-tower.webp",
+        "media:short-tower.webp"
+      ],
+      "correct": "the shorter tower",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.height.taller.tower",
+      "tier": "T",
+      "skills": [
+        "taller-shorter"
+      ],
+      "type": "picture",
+      "spoken": "Which tower is taller?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the shorter tower",
+        "the taller tower"
+      ],
+      "choiceMedia": [
+        "media:short-tower.webp",
+        "media:tall-tower.webp"
+      ],
+      "correct": "the taller tower",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.height.shorter.tree",
+      "tier": "T",
+      "skills": [
+        "taller-shorter"
+      ],
+      "type": "picture",
+      "spoken": "Which tree is shorter?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "the taller tree",
+        "the shorter tree"
+      ],
+      "choiceMedia": [
+        "media:tall-tree.webp",
+        "media:short-tree.webp"
+      ],
+      "correct": "the shorter tree",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0,
+      "template": "size_compare"
+    },
+    {
+      "id": "size-space.pos.inside",
+      "tier": "T",
+      "skills": [
+        "position"
+      ],
+      "type": "picture",
+      "spoken": "Which picture shows the ball inside the box?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "inside the box",
+        "outside the box"
+      ],
+      "choiceMedia": [
+        "media:ball-in-box.webp",
+        "media:ball-out-box.webp"
+      ],
+      "correct": "inside the box",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "spatial"
+    },
+    {
+      "id": "size-space.pos.outside",
+      "tier": "T",
+      "skills": [
+        "position"
+      ],
+      "type": "picture",
+      "spoken": "Which picture shows the ball outside the box?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "inside the box",
+        "outside the box"
+      ],
+      "choiceMedia": [
+        "media:ball-in-box.webp",
+        "media:ball-out-box.webp"
+      ],
+      "correct": "outside the box",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "spatial"
+    },
+    {
+      "id": "size-space.pos.on",
+      "tier": "T",
+      "skills": [
+        "position"
+      ],
+      "type": "picture",
+      "spoken": "Which picture shows the ball on the table?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "under the table",
+        "on the table"
+      ],
+      "choiceMedia": [
+        "media:ball-under-table.webp",
+        "media:ball-on-table.webp"
+      ],
+      "correct": "on the table",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "spatial"
+    },
+    {
+      "id": "size-space.pos.under",
+      "tier": "T",
+      "skills": [
+        "position"
+      ],
+      "type": "picture",
+      "spoken": "Which picture shows the ball under the table?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "under the table",
+        "on the table"
+      ],
+      "choiceMedia": [
+        "media:ball-under-table.webp",
+        "media:ball-on-table.webp"
+      ],
+      "correct": "under the table",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1,
+      "template": "spatial"
+    }
+  ]
+}

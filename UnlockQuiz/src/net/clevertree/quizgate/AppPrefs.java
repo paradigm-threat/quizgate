@@ -14,6 +14,14 @@ public final class AppPrefs {
         sp = ctx.getApplicationContext().getSharedPreferences(NAME, Context.MODE_PRIVATE);
     }
 
+    public String getCurriculumAgeRange() {
+        return sp.getString("curriculum_age_range", "");
+    }
+
+    public void setCurriculumAgeRange(String range) {
+        sp.edit().putString("curriculum_age_range", range).apply();
+    }
+
     public boolean isArmed() {
         return sp.getBoolean("armed", false);
     }
@@ -160,6 +168,44 @@ public final class AppPrefs {
      * (active pack gets the rest). Default 50 (equal with one mix pack).
      * Clamped to 1–99.
      */
+    /**
+     * Optional relative split of the mix share across mix packs, as
+     * {@code pack:weight,pack:weight} (empty = equal split).
+     */
+    public String getMixWeightsCsv() {
+        return net.clevertree.quizgate.core.CatalogMix.normalizeMixWeights(
+                sp.getString("mix_weights", ""));
+    }
+
+    public java.util.Map<String, Integer> getMixWeights() {
+        return net.clevertree.quizgate.core.CatalogMix.parseMixWeights(
+                sp.getString("mix_weights", ""));
+    }
+
+    public void setMixWeights(String csv) {
+        sp.edit().putString("mix_weights",
+                net.clevertree.quizgate.core.CatalogMix.normalizeMixWeights(csv)).apply();
+        CurriculumStore.clearCache();
+    }
+
+    /** Opaque {@link net.clevertree.quizgate.core.QuestionPicker} variety history. */
+    public String getPickerRecent() {
+        return sp.getString("picker_recent", "");
+    }
+
+    public void setPickerRecent(String state) {
+        sp.edit().putString("picker_recent", state == null ? "" : state).apply();
+    }
+
+    /** Stats day of the last device auto level-up (at most one bump per stats day). */
+    public String getAutoLevelUpDay() {
+        return sp.getString("auto_level_up_day", "");
+    }
+
+    public void setAutoLevelUpDay(String dayKey) {
+        sp.edit().putString("auto_level_up_day", dayKey == null ? "" : dayKey).apply();
+    }
+
     public int getMixAskPct() {
         return net.clevertree.quizgate.core.CatalogMix.clampMixAskPct(
                 sp.getInt("mix_ask_pct", 50));
@@ -241,6 +287,25 @@ public final class AppPrefs {
 
     public void setAutoLevelUpEnabled(boolean v) {
         sp.edit().putBoolean("auto_level_up", v).apply();
+    }
+
+    /**
+     * Optional tip override for the anti-mash lock. {@code 0} means use the
+     * loaded pack {@code wrongChoiceLockMs} (product default 1600).
+     */
+    public int getWrongChoiceLockMsOverride() {
+        int raw = sp.getInt("wrongChoiceLockMs", 0);
+        if (raw <= 0) return 0;
+        return (int) net.clevertree.quizgate.core.WrongChoiceLockPolicy.clampMs(raw);
+    }
+
+    public void setWrongChoiceLockMsOverride(int ms) {
+        if (ms <= 0) {
+            sp.edit().remove("wrongChoiceLockMs").apply();
+            return;
+        }
+        sp.edit().putInt("wrongChoiceLockMs",
+                (int) net.clevertree.quizgate.core.WrongChoiceLockPolicy.clampMs(ms)).apply();
     }
 
     /** Idle MC hint mode: off / until_first_correct / always. */
@@ -814,23 +879,6 @@ public final class AppPrefs {
             sp.edit().remove("today_batch_snapshot_day").apply();
         } else {
             sp.edit().putString("today_batch_snapshot_day", d).apply();
-        }
-    }
-
-    /**
-     * Local day key when the post-unlock play-choice offer was last shown.
-     * Empty until shown; once set to today, further Hard unlocks skip the lottery.
-     */
-    public String getPostUnlockPlayOfferDay() {
-        return sp.getString("post_unlock_play_offer_day", "");
-    }
-
-    public void setPostUnlockPlayOfferDay(String dayKey) {
-        String d = net.clevertree.quizgate.core.StatsStore.canonicalDayKey(dayKey);
-        if (d.isEmpty()) {
-            sp.edit().remove("post_unlock_play_offer_day").apply();
-        } else {
-            sp.edit().putString("post_unlock_play_offer_day", d).apply();
         }
     }
 

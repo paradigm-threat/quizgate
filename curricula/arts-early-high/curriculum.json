@@ -1,0 +1,205 @@
+{
+  "id": "arts-early-high",
+  "title": "Arts: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Arts: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "arts-early-high.elements",
+      "tier": "T",
+      "skills": [
+        "elements"
+      ],
+      "type": "world",
+      "spoken": "Which element of art describes how a surface feels or looks like it feels?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Color",
+        "Texture",
+        "Shape",
+        "Line"
+      ],
+      "correct": "Texture",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-early-high.principles",
+      "tier": "T",
+      "skills": [
+        "principles"
+      ],
+      "type": "world",
+      "spoken": "Which design principle describes how visual weight is distributed?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Balance",
+        "Contrast",
+        "Rhythm",
+        "Emphasis"
+      ],
+      "correct": "Balance",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-early-high.renaissance-art",
+      "tier": "T",
+      "skills": [
+        "renaissance-art"
+      ],
+      "type": "world",
+      "spoken": "Which artist painted the Mona Lisa during the Renaissance?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Claude Monet",
+        "Pablo Picasso",
+        "Vincent van Gogh",
+        "Leonardo da Vinci"
+      ],
+      "correct": "Leonardo da Vinci",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-early-high.impressionism",
+      "tier": "T",
+      "skills": [
+        "impressionism"
+      ],
+      "type": "world",
+      "spoken": "Which movement is known for loose brushwork that captures changing light?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Cubism",
+        "Surrealism",
+        "Impressionism",
+        "Pop Art"
+      ],
+      "correct": "Impressionism",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-early-high.photography",
+      "tier": "T",
+      "skills": [
+        "photography"
+      ],
+      "type": "world",
+      "spoken": "Which camera setting changes how long light reaches the sensor?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "White balance",
+        "Shutter speed",
+        "Aperture",
+        "Focus distance"
+      ],
+      "correct": "Shutter speed",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-early-high.graphic-design",
+      "tier": "T",
+      "skills": [
+        "graphic-design"
+      ],
+      "type": "world",
+      "spoken": "What is the term for choosing and arranging type so text is readable?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Typography",
+        "Cropping",
+        "Color grading",
+        "Perspective"
+      ],
+      "correct": "Typography",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-early-high.curate",
+      "tier": "T",
+      "skills": [
+        "curate"
+      ],
+      "type": "world",
+      "spoken": "What best shows that an art exhibit was curated around a theme?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Every frame is the same size",
+        "The works hang in order of height",
+        "The walls are all the same color",
+        "The selected works explore a shared idea"
+      ],
+      "correct": "The selected works explore a shared idea",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-early-high.copyright-art",
+      "tier": "T",
+      "skills": [
+        "copyright-art"
+      ],
+      "type": "world",
+      "spoken": "Which term names the protection that lets an artist control who makes copies of a work?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Trademark",
+        "Attribution",
+        "Copyright",
+        "Public domain"
+      ],
+      "correct": "Copyright",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

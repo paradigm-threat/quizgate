@@ -131,7 +131,7 @@
         "match_same"
       ],
       "type": "picture",
-      "spoken": "Which one is the same?",
+      "spoken": "Tap the picture that matches.",
       "symbolic": "",
       "promptMedia": "ft_red",
       "choices": [
@@ -156,7 +156,7 @@
         "match_same"
       ],
       "type": "picture",
-      "spoken": "Which one is the same?",
+      "spoken": "Tap the picture that matches.",
       "symbolic": "",
       "promptMedia": "ft_blue",
       "choices": [
@@ -181,7 +181,7 @@
         "match_same"
       ],
       "type": "picture",
-      "spoken": "Which one is the same?",
+      "spoken": "Tap the picture that matches.",
       "symbolic": "",
       "promptMedia": "ft_green",
       "choices": [
@@ -395,7 +395,7 @@
         "count_1_3"
       ],
       "type": "picture",
-      "spoken": "How many?",
+      "spoken": "Tap the picture with one dot.",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -422,7 +422,7 @@
         "count_1_3"
       ],
       "type": "picture",
-      "spoken": "How many?",
+      "spoken": "Tap the picture with two dots.",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -449,7 +449,7 @@
         "count_1_3"
       ],
       "type": "picture",
-      "spoken": "How many?",
+      "spoken": "Tap the picture with three dots.",
       "symbolic": "",
       "promptMedia": null,
       "choices": [
@@ -584,7 +584,7 @@
         "match_same"
       ],
       "type": "picture",
-      "spoken": "Which one is the same?",
+      "spoken": "Tap the picture that matches.",
       "symbolic": "",
       "promptMedia": "ft_yellow",
       "choices": [
@@ -667,9 +667,9 @@
         "count_1_3"
       ],
       "type": "picture",
-      "spoken": "How many dots?",
+      "spoken": "Tap the picture with the same number of dots.",
       "symbolic": "",
-      "promptMedia": null,
+      "promptMedia": "media:ft_two_vertical_dots.png",
       "choices": [
         "2",
         "1",
@@ -694,7 +694,7 @@
         "match_same"
       ],
       "type": "picture",
-      "spoken": "Which one is the same?",
+      "spoken": "Tap the picture that matches.",
       "symbolic": "",
       "promptMedia": "ft_purple",
       "choices": [

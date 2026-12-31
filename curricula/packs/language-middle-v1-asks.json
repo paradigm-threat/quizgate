@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "language-middle",
+  "pack_version": 1,
+  "pack_title": "World languages: Middle school",
+  "content_sha256": "4fbd4a903bcdf40733b0f91653a4ce9ff06c9ffd689fe2f30841ee475707c809",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"54951c4be015f515","question_id":"language-middle.present-regular","level":1,"format":"choice","spoken":"Which Spanish verb completes “Yo ___ español” to mean “I speak Spanish”?","display_symbolic":"","correct_choice":"hablo","shown_token":"hablo","choices":["hablas","hablamos","hablo","hablan"]},
+    {"config_id":"c5cd6f61be9f2a14","question_id":"language-middle.irregular-tener","level":1,"format":"choice","spoken":"What does “tengo” mean in Spanish?","display_symbolic":"","correct_choice":"I have","shown_token":"I have","choices":["I want","I have","I need","I know"]},
+    {"config_id":"c5166ac9a4de37d4","question_id":"language-middle.near-future","level":2,"format":"choice","spoken":"What does “Voy a estudiar” mean?","display_symbolic":"","correct_choice":"I am going to study","shown_token":"I am going to study","choices":["I studied","I am studying","I need to study","I am going to study"]},
+    {"config_id":"afd73932acdd6152","question_id":"language-middle.preterite-intro","level":3,"format":"choice","spoken":"Which Spanish sentence means “Yesterday I studied”?","display_symbolic":"","correct_choice":"Ayer estudié.","shown_token":"Ayer estudié.","choices":["Ayer estudié.","Hoy estudio.","Mañana voy a estudiar.","Ayer descansé."]},
+    {"config_id":"b228669347919192","question_id":"language-middle.adjectives-agree","level":2,"format":"choice","spoken":"Which Spanish phrase means “the red houses”?","display_symbolic":"","correct_choice":"las casas rojas","shown_token":"las casas rojas","choices":["las casas rojo","las casas rojas","las casas roja","las casas rojos"]},
+    {"config_id":"002918611a855431","question_id":"language-middle.comparatives","level":3,"format":"choice","spoken":"Which Spanish phrase means “bigger than”?","display_symbolic":"","correct_choice":"más grande que","shown_token":"más grande que","choices":["menos grande que","tan grande como","más grande que","el más grande"]},
+    {"config_id":"de536186fc740248","question_id":"language-middle.culture-geo","level":0,"format":"choice","spoken":"In which of these North American countries is Spanish the most widely spoken language?","display_symbolic":"","correct_choice":"Mexico","shown_token":"Mexico","choices":["Canada","Mexico","Jamaica","Haiti"]},
+    {"config_id":"e1dbd8ebe732c7f6","question_id":"language-middle.reading-cognates","level":0,"format":"choice","spoken":"Which English word is a cognate of the Spanish word “familia”?","display_symbolic":"","correct_choice":"family","shown_token":"family","choices":["famous","furniture","fabric","family"]}
+  ]
+}

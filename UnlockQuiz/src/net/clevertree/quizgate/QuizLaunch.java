@@ -50,6 +50,10 @@ public final class QuizLaunch {
             return;
         }
 
+        if (CatalogLoader.select(app, true) == null) {
+            new MediaGate().resumeAfterQuiz(app);
+            return;
+        }
         HardGate.startSession(app);
         ensureChannel(app);
         Intent quizDirect = quizIntent(app, trigger);

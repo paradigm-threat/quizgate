@@ -77,6 +77,10 @@ public final class RemoteSettingsPull {
                 conn.setConnectTimeout(12_000);
                 conn.setReadTimeout(20_000);
                 conn.setRequestMethod("GET");
+                if (FamilyPairing.isPaired(app)) {
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setRequestProperty("Authorization", "Bearer " + FamilyPairing.credential(app));
+                }
                 conn.setRequestProperty("Accept", "application/json");
                 int code = conn.getResponseCode();
                 if (code < 200 || code >= 300) {
@@ -209,6 +213,9 @@ public final class RemoteSettingsPull {
             prefs.setMixCurriculumIds(settings.optString("mix_curriculum_ids",
                     prefs.getMixCurriculumIdsCsv()));
         }
+        if (settings.has("mix_weights")) {
+            prefs.setMixWeights(settings.optString("mix_weights", prefs.getMixWeightsCsv()));
+        }
         if (settings.has("mix_ask_pct")) {
             prefs.setMixAskPct(settings.optInt("mix_ask_pct", prefs.getMixAskPct()));
         }
@@ -283,6 +290,13 @@ public final class RemoteSettingsPull {
         if (settings.has("hint_blocks_enabled")) {
             prefs.setHintBlocksEnabled(settings.optBoolean("hint_blocks_enabled",
                     prefs.isHintBlocksEnabled()));
+        }
+        if (settings.has("wrongChoiceLockMs")) {
+            prefs.setWrongChoiceLockMsOverride(settings.optInt("wrongChoiceLockMs",
+                    prefs.getWrongChoiceLockMsOverride()));
+        } else {
+            // Tip omitted the override — fall back to pack / product default.
+            prefs.setWrongChoiceLockMsOverride(0);
         }
     }
 }

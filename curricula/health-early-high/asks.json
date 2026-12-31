@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "health-early-high",
+  "pack_version": 1,
+  "pack_title": "Health: Early high school",
+  "content_sha256": "0559aa927c6eac70de9f8bf204dbc03803fd2d5eb2f81c6d4432781326040e44",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"49fb0bd6b000b919","question_id":"health-early-high.nutrition-macros","level":0,"format":"choice","spoken":"Which list contains the three main energy-providing macronutrients?","display_symbolic":"","correct_choice":"Carbohydrates, fats, and proteins","shown_token":"Carbohydrates, fats, and proteins","choices":["Carbohydrates, fats, and proteins","Iron, calcium, and potassium","Vitamins A, C, and D","Water, fiber, and sodium"]},
+    {"config_id":"dd11260b9c715404","question_id":"health-early-high.injury-prevent","level":0,"format":"choice","spoken":"What injury is a bicycle helmet designed to help prevent?","display_symbolic":"","correct_choice":"Head injury","shown_token":"Head injury","choices":["Wrist injury","Head injury","Shoulder injury","Knee injury"]},
+    {"config_id":"40b283c81248e926","question_id":"health-early-high.sti-aware","level":1,"format":"choice","spoken":"Which condition is an example of an infectious disease?","display_symbolic":"","correct_choice":"Strep throat","shown_token":"Strep throat","choices":["Asthma","Seasonal allergies","Strep throat","Type 1 diabetes"]},
+    {"config_id":"81662955ebe98e47","question_id":"health-early-high.relationships","level":1,"format":"choice","spoken":"A friend says they need some time alone. What shows respect for their boundary?","display_symbolic":"","correct_choice":"Give them space","shown_token":"Give them space","choices":["Give them space","Ask them to prove why","Keep sending messages","Ask someone else to pressure them"]},
+    {"config_id":"788ddc294a7d99f7","question_id":"health-early-high.stress","level":2,"format":"choice","spoken":"Which habit can help you manage stress before a big test?","display_symbolic":"","correct_choice":"Break study time into short sessions","shown_token":"Break study time into short sessions","choices":["Stay up all night studying","Break study time into short sessions","Keep checking the clock","Skip breaks until the test"]},
+    {"config_id":"5e9ef5905688f992","question_id":"health-early-high.cpr-steps","level":2,"format":"choice","spoken":"What is the main purpose of CPR during cardiac arrest?","display_symbolic":"","correct_choice":"Keep blood circulating","shown_token":"Keep blood circulating","choices":["Clear a blocked airway","Check blood pressure","Stop external bleeding","Keep blood circulating"]},
+    {"config_id":"de2b5700c99ca646","question_id":"health-early-high.media-literacy-health","level":3,"format":"choice","spoken":"A video claims a supplement boosts memory. What best helps you judge the claim?","display_symbolic":"","correct_choice":"Check for independent research","shown_token":"Check for independent research","choices":["Count how many times it was shared","Read the seller's customer reviews","Check for independent research","See how many creators repeat it"]},
+    {"config_id":"a3fa22edea344d54","question_id":"health-early-high.vaccines","level":3,"format":"choice","spoken":"How can a vaccine prepare your immune system for a future infection?","display_symbolic":"","correct_choice":"By helping immune cells recognize a specific germ","shown_token":"By helping immune cells recognize a specific germ","choices":["By filtering germs out of the blood","By making red blood cells carry more oxygen","By replacing immune cells","By helping immune cells recognize a specific germ"]}
+  ]
+}

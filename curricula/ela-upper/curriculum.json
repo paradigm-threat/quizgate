@@ -1,0 +1,297 @@
+{
+  "id": "ela-upper",
+  "title": "Reading and language: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Reading and language: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "ela-upper.prefixes",
+      "tier": "T",
+      "skills": [
+        "prefixes"
+      ],
+      "type": "world",
+      "spoken": "What does the prefix re- mean in repaint?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "before",
+        "again",
+        "too much",
+        "not"
+      ],
+      "correct": "again",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-upper.cause-effect",
+      "tier": "T",
+      "skills": [
+        "cause-effect"
+      ],
+      "type": "world",
+      "spoken": "Wind knocked over a trash can. What caused the can to fall?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The can's lid",
+        "A passing truck",
+        "The wind",
+        "The trash inside"
+      ],
+      "correct": "The wind",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-upper.homophones",
+      "tier": "T",
+      "skills": [
+        "homophones"
+      ],
+      "type": "world",
+      "spoken": "Which spelling names the number after one?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "two",
+        "too",
+        "to",
+        "tow"
+      ],
+      "correct": "two",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-upper.suffix-less",
+      "tier": "T",
+      "skills": [
+        "prefixes"
+      ],
+      "type": "world",
+      "spoken": "What does the suffix -less mean in sleepless?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "full of",
+        "before",
+        "able to",
+        "without"
+      ],
+      "correct": "without",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-upper.fact-opinion",
+      "tier": "T",
+      "skills": [
+        "fact-opinion"
+      ],
+      "type": "world",
+      "spoken": "Which sentence states a fact?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Music is the best subject.",
+        "A triangle has three sides.",
+        "Three is the luckiest number.",
+        "Winter is more fun than summer."
+      ],
+      "correct": "A triangle has three sides.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-upper.dictionary",
+      "tier": "T",
+      "skills": [
+        "dictionary"
+      ],
+      "type": "world",
+      "spoken": "Which word would come first in a dictionary?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "shape",
+        "ship",
+        "shade",
+        "shore"
+      ],
+      "correct": "shade",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-upper.effect",
+      "tier": "T",
+      "skills": [
+        "cause-effect"
+      ],
+      "type": "world",
+      "spoken": "Mia left ice cubes in the sun, and they melted. What was the effect?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The ice cubes melted.",
+        "Mia set out ice cubes.",
+        "The ice cubes were in the sun.",
+        "Mia had ice cubes to start with."
+      ],
+      "correct": "The ice cubes melted.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-upper.opinion",
+      "tier": "T",
+      "skills": [
+        "fact-opinion"
+      ],
+      "type": "world",
+      "spoken": "Which sentence gives an opinion about apples?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Some apples have red skin.",
+        "Apples grow on trees.",
+        "Apples contain seeds.",
+        "Apples taste better than pears."
+      ],
+      "correct": "Apples taste better than pears.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-upper.paragraph",
+      "tier": "T",
+      "skills": [
+        "paragraph"
+      ],
+      "type": "world",
+      "spoken": "Which topic sentence fits a paragraph about how claws and tails help squirrels climb?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Squirrels eat nuts and seeds.",
+        "Squirrels have features that help them climb.",
+        "Some squirrels live in city parks.",
+        "Squirrels bury food for later."
+      ],
+      "correct": "Squirrels have features that help them climb.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-upper.theme",
+      "tier": "T",
+      "skills": [
+        "theme"
+      ],
+      "type": "world",
+      "spoken": "A fox refuses help, then escapes a trap when friends arrive. What lesson fits the story?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Friends always agree.",
+        "Never take a chance.",
+        "Accepting help can make a difference.",
+        "Problems go away if you ignore them."
+      ],
+      "correct": "Accepting help can make a difference.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-upper.guide-words",
+      "tier": "T",
+      "skills": [
+        "dictionary"
+      ],
+      "type": "world",
+      "spoken": "A dictionary page has the guide words paste and peach. Which word belongs on that page?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "pasta",
+        "paw",
+        "pear",
+        "pet"
+      ],
+      "correct": "paw",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-upper.summarize",
+      "tier": "T",
+      "skills": [
+        "summarize"
+      ],
+      "type": "world",
+      "spoken": "Ben missed the bus and walked to school in the rain. Which sentence best sums up what happened?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Ben likes rainy walks.",
+        "Ben missed the bus and went home.",
+        "Ben waited for the rain to stop.",
+        "Ben walked to school in the rain after missing the bus."
+      ],
+      "correct": "Ben walked to school in the rain after missing the bus.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

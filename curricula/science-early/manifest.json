@@ -1,0 +1,19 @@
+{
+  "id": "science-early",
+  "title": "Science: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 39,
+  "next": "science-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 2,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 5\u20138.",
+  "contentSha256": "2c62e38f2c671b78f89539664d9f6e29ab2880441d9e2abbd0e43de2313e2f3d",
+  "sizeBytes": 9827,
+  "mediaSha256": "89bc9a2ff23f2034b616ef3eeb97e1addfa6a443212c955458ab75c5018502a4",
+  "mediaSizeBytes": 24425
+}

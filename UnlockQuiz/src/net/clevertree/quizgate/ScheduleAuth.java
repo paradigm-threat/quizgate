@@ -117,12 +117,9 @@ public final class ScheduleAuth {
          */
         public Gap firstCriticalGap() {
             GatePolicy.CriticalGap g = GatePolicy.firstCriticalGap(
-                    hardMode, exactAlarm, notifications, alarmChannelOk,
-                    batteryUnrestricted, accessibility, overlay);
+                    notifications, alarmChannelOk, accessibility);
             switch (g) {
-                case EXACT_ALARM: return Gap.EXACT_ALARM;
                 case NOTIFICATIONS: return Gap.NOTIFICATIONS;
-                case BATTERY: return Gap.BATTERY;
                 case ACCESSIBILITY: return Gap.ACCESSIBILITY;
                 case OVERLAY: return Gap.OVERLAY;
                 default: return Gap.NONE;
@@ -184,13 +181,13 @@ public final class ScheduleAuth {
         }
     }
 
+    static boolean canScheduleExactAlarms(AlarmManager manager) {
+        return manager != null && (Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms());
+    }
+
     public static Snapshot snapshot(Context ctx) {
         long ts = new SystemClock().nowMillis();
-        boolean exact = true;
-        if (Build.VERSION.SDK_INT >= 31) {
-            AlarmManager am = ctx.getSystemService(AlarmManager.class);
-            exact = am != null && am.canScheduleExactAlarms();
-        }
+        boolean exact = canScheduleExactAlarms(ctx.getSystemService(AlarmManager.class));
         boolean batt = true;
         if (Build.VERSION.SDK_INT >= 23) {
             PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
@@ -273,7 +270,7 @@ public final class ScheduleAuth {
 
         switch (gap) {
             case EXACT_ALARM:
-                toast(activity, "Allow exact alarms so quizzes fire on time");
+                toast(activity, activity.getString(R.string.setup_req_exact_toast));
                 openExactAlarmSettings(activity);
                 break;
             case NOTIFICATIONS:
@@ -308,7 +305,7 @@ public final class ScheduleAuth {
     public static void appendStatus(StringBuilder sb, Context ctx) {
         Snapshot s = snapshot(ctx);
         if (Build.VERSION.SDK_INT >= 31) {
-            sb.append("\nExact alarms: ").append(s.exactAlarm ? "yes" : "NO — tap row");
+            sb.append("\nExact alarms: ").append(s.exactAlarm ? "on" : "off — quizzes may start later");
         }
         if (Build.VERSION.SDK_INT >= 23) {
             sb.append("\nBattery unrestricted: ").append(s.batteryUnrestricted ? "yes" : "NO — tap row");
@@ -338,7 +335,7 @@ public final class ScheduleAuth {
         Snapshot s = snapshot(ctx);
         java.util.ArrayList<CheckItem> items = new java.util.ArrayList<>();
         if (Build.VERSION.SDK_INT >= 31) {
-            items.add(new CheckItem(Gap.EXACT_ALARM, true, s.exactAlarm,
+            items.add(new CheckItem(Gap.EXACT_ALARM, false, s.exactAlarm,
                     R.string.setup_req_exact_title, R.string.setup_req_exact_detail));
         }
         if (Build.VERSION.SDK_INT >= 24) {
@@ -347,7 +344,7 @@ public final class ScheduleAuth {
                     R.string.setup_req_notif_title, R.string.setup_req_notif_detail));
         }
         if (Build.VERSION.SDK_INT >= 23) {
-            items.add(new CheckItem(Gap.BATTERY, true, s.batteryUnrestricted,
+            items.add(new CheckItem(Gap.BATTERY, false, s.batteryUnrestricted,
                     R.string.setup_req_battery_title, R.string.setup_req_battery_detail));
         }
         items.add(new CheckItem(Gap.ACCESSIBILITY, true, s.accessibility,
@@ -384,7 +381,7 @@ public final class ScheduleAuth {
     public static int onboardBodyRes(Gap gap) {
         if (gap == null) return 0;
         switch (gap) {
-            case EXACT_ALARM: return R.string.onboard_perm_exact_body;
+            case EXACT_ALARM: return R.string.setup_req_exact_detail;
             case NOTIFICATIONS: return R.string.onboard_perm_notif_body;
             case BATTERY: return R.string.onboard_perm_battery_body;
             case FULL_SCREEN_INTENT: return R.string.onboard_perm_fsi_body;
@@ -407,10 +404,7 @@ public final class ScheduleAuth {
     }
 
     public static boolean isCritical(Context ctx, Gap gap) {
-        if (gap == Gap.EXACT_ALARM || gap == Gap.NOTIFICATIONS || gap == Gap.BATTERY) return true;
-        if (gap == Gap.ACCESSIBILITY) return true;
-        // Overlay / FSI / usage: recommended for launch / return-to-app, not Arm-critical.
-        return false;
+        return gap == Gap.NOTIFICATIONS || gap == Gap.ACCESSIBILITY;
     }
 
     /**

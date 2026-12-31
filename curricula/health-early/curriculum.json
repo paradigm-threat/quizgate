@@ -1,0 +1,200 @@
+{
+  "id": "health-early",
+  "title": "Health: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Health: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "health-early.hygiene",
+      "tier": "T",
+      "skills": [
+        "hygiene"
+      ],
+      "type": "world",
+      "spoken": "What should you use to wash your hands?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Soap and water",
+        "Water and a dry towel",
+        "A dry towel and a comb"
+      ],
+      "correct": "Soap and water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-early.food-groups",
+      "tier": "T",
+      "skills": [
+        "food-groups"
+      ],
+      "type": "world",
+      "spoken": "Which food belongs in the grains group?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Carrots",
+        "Yogurt",
+        "Oatmeal",
+        "Grapes"
+      ],
+      "correct": "Oatmeal",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-early.exercise",
+      "tier": "T",
+      "skills": [
+        "exercise"
+      ],
+      "type": "world",
+      "spoken": "Which activity gets your whole body moving?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Putting together a puzzle",
+        "Dancing to a song",
+        "Reading a book",
+        "Coloring a picture"
+      ],
+      "correct": "Dancing to a song",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-early.sleep",
+      "tier": "T",
+      "skills": [
+        "sleep"
+      ],
+      "type": "world",
+      "spoken": "Which habit helps you get enough sleep on school nights?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Staying up to play",
+        "Starting a movie at bedtime",
+        "Going to bed at the same time each night"
+      ],
+      "correct": "Going to bed at the same time each night",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-early.germs",
+      "tier": "T",
+      "skills": [
+        "germs"
+      ],
+      "type": "world",
+      "spoken": "What can spread germs when you have a cold?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Sharing a cup",
+        "Waving across the room",
+        "Reading your own book"
+      ],
+      "correct": "Sharing a cup",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-early.safety-stranger",
+      "tier": "T",
+      "skills": [
+        "safety-stranger"
+      ],
+      "type": "world",
+      "spoken": "Who is a trusted adult you can ask for help in class?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A classmate",
+        "Your teacher",
+        "A younger student"
+      ],
+      "correct": "Your teacher",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-early.teeth",
+      "tier": "T",
+      "skills": [
+        "teeth"
+      ],
+      "type": "world",
+      "spoken": "Which habit helps prevent cavities?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Brushing only when a tooth hurts",
+        "Brushing only on weekends",
+        "Brushing twice a day"
+      ],
+      "correct": "Brushing twice a day",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-early.feelings",
+      "tier": "T",
+      "skills": [
+        "feelings"
+      ],
+      "type": "world",
+      "spoken": "Which word means you feel good about something you worked hard to do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Worried",
+        "Lonely",
+        "Proud",
+        "Bored"
+      ],
+      "correct": "Proud",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

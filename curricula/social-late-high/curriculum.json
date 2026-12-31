@@ -1,0 +1,205 @@
+{
+  "id": "social-late-high",
+  "title": "Social studies and geography: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Social studies and geography: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "social-late-high.imperialism",
+      "tier": "T",
+      "skills": [
+        "imperialism"
+      ],
+      "type": "world",
+      "spoken": "What is it called when a powerful state extends control over other territories?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Federalism",
+        "Imperialism",
+        "Isolationism",
+        "Nationalism"
+      ],
+      "correct": "Imperialism",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-late-high.decolonization",
+      "tier": "T",
+      "skills": [
+        "decolonization"
+      ],
+      "type": "world",
+      "spoken": "Which event is an example of decolonization?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Germany reunifies after the Cold War",
+        "Japan adopts a new constitution",
+        "India gains independence from Britain",
+        "France and Germany help form the European Union"
+      ],
+      "correct": "India gains independence from Britain",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-late-high.globalization",
+      "tier": "T",
+      "skills": [
+        "globalization"
+      ],
+      "type": "world",
+      "spoken": "Which trend best illustrates economic globalization?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Companies source parts from several countries",
+        "Governments raise barriers to imports",
+        "Retailers replace imported goods with domestic goods",
+        "Manufacturers move all production to one country"
+      ],
+      "correct": "Companies source parts from several countries",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-late-high.human-rights",
+      "tier": "T",
+      "skills": [
+        "human-rights"
+      ],
+      "type": "world",
+      "spoken": "Who is entitled to the rights in the Universal Declaration of Human Rights?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Citizens of United Nations member states",
+        "People with legal residency",
+        "People who have reached voting age",
+        "Everyone"
+      ],
+      "correct": "Everyone",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-late-high.genocide-aware",
+      "tier": "T",
+      "skills": [
+        "genocide-aware"
+      ],
+      "type": "world",
+      "spoken": "What is the name for Nazi Germany\u2019s systematic murder of six million European Jews?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The Armenian genocide",
+        "The Holocaust",
+        "The Cambodian genocide",
+        "The Rwandan genocide"
+      ],
+      "correct": "The Holocaust",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-late-high.un",
+      "tier": "T",
+      "skills": [
+        "un"
+      ],
+      "type": "world",
+      "spoken": "Which organization replaced the League of Nations after World War II?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "International Monetary Fund",
+        "World Trade Organization",
+        "United Nations",
+        "North Atlantic Treaty Organization"
+      ],
+      "correct": "United Nations",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-late-high.geo-econ",
+      "tier": "T",
+      "skills": [
+        "geo-econ"
+      ],
+      "type": "world",
+      "spoken": "Which canal lets oil tankers travel between the Red Sea and the Mediterranean Sea?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Suez Canal",
+        "Panama Canal",
+        "Kiel Canal",
+        "Corinth Canal"
+      ],
+      "correct": "Suez Canal",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-late-high.historiography",
+      "tier": "T",
+      "skills": [
+        "historiography"
+      ],
+      "type": "world",
+      "spoken": "What do historians study when they do historiography?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How laws are written and enforced",
+        "How borders change over time",
+        "How artifacts are dated",
+        "How accounts of the past are written and interpreted"
+      ],
+      "correct": "How accounts of the past are written and interpreted",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

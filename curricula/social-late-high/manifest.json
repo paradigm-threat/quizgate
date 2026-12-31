@@ -1,0 +1,17 @@
+{
+  "id": "social-late-high",
+  "title": "Social studies and geography: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 48,
+  "next": null,
+  "prev": "social-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Social studies and geography: Late high school.",
+  "contentSha256": "3654227152d64bd2e8e40dc36e21d06ee6a48cf7b14c334177a6ff3284dd453c",
+  "sizeBytes": 5160
+}

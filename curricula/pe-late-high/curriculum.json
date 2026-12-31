@@ -1,0 +1,205 @@
+{
+  "id": "pe-late-high",
+  "title": "PE and safety: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "PE and safety: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pe-late-high.periodization",
+      "tier": "T",
+      "skills": [
+        "periodization"
+      ],
+      "type": "world",
+      "spoken": "What is periodization in a training plan?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tracking results after each workout",
+        "Organizing training into planned phases",
+        "Choosing exercises for a single workout",
+        "Testing fitness at the start of a season"
+      ],
+      "correct": "Organizing training into planned phases",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-late-high.vo2",
+      "tier": "T",
+      "skills": [
+        "vo2"
+      ],
+      "type": "world",
+      "spoken": "What does VO2 max measure?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Highest heart rate during exercise",
+        "Amount of air in one full breath",
+        "Highest rate the body can use oxygen during exercise",
+        "Time for heart rate to return to resting level"
+      ],
+      "correct": "Highest rate the body can use oxygen during exercise",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-late-high.biomechanics",
+      "tier": "T",
+      "skills": [
+        "biomechanics"
+      ],
+      "type": "world",
+      "spoken": "Which force helps a runner's shoe grip the track?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Gravity",
+        "Air resistance",
+        "Buoyancy",
+        "Friction"
+      ],
+      "correct": "Friction",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-late-high.ethics-sport",
+      "tier": "T",
+      "skills": [
+        "ethics-sport"
+      ],
+      "type": "world",
+      "spoken": "A player knows they touched the ball last, but the official missed it. Which response shows fair play?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Tell the official what happened",
+        "Claim the other team touched it",
+        "Blame a teammate for the call",
+        "Ask teammates to hide what they saw"
+      ],
+      "correct": "Tell the official what happened",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-late-high.leadership",
+      "tier": "T",
+      "skills": [
+        "leadership"
+      ],
+      "type": "world",
+      "spoken": "A team captain is dividing warm-up duties. Which approach is an example of delegation?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Do every duty personally",
+        "Assign each duty to a teammate",
+        "Ask everyone to wait for direction",
+        "Review the warm-up after it ends"
+      ],
+      "correct": "Assign each duty to a teammate",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-late-high.risk-assess",
+      "tier": "T",
+      "skills": [
+        "risk-assess"
+      ],
+      "type": "world",
+      "spoken": "Which two factors are used to rate the risk from a hazard?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "How old and expensive the equipment is",
+        "How long and popular the activity is",
+        "How likely harm is and how serious it could be",
+        "How large and experienced the group is"
+      ],
+      "correct": "How likely harm is and how serious it could be",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-late-high.career-pe",
+      "tier": "T",
+      "skills": [
+        "career-pe"
+      ],
+      "type": "world",
+      "spoken": "Which fitness professional typically designs and leads one-on-one exercise sessions?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Sports official",
+        "Recreation facility manager",
+        "Sports dietitian",
+        "Personal trainer"
+      ],
+      "correct": "Personal trainer",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-late-high.community-health",
+      "tier": "T",
+      "skills": [
+        "community-health"
+      ],
+      "type": "world",
+      "spoken": "Which community project most directly improves access to places to walk or cycle?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Linking neighborhoods to parks with shared-use paths",
+        "Adding more seats to a sports arena",
+        "Publishing scores from local leagues",
+        "Renovating the lobby of a recreation center"
+      ],
+      "correct": "Linking neighborhoods to parks with shared-use paths",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

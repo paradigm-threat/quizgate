@@ -1,0 +1,17 @@
+{
+  "id": "music-middle",
+  "title": "Music: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 66,
+  "next": "music-early-high",
+  "prev": "music-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum.",
+  "contentSha256": "aafdc2e39fc6e8ccccbe35d72cd83ad0d59c211344ab206068bc467fc65cde34",
+  "sizeBytes": 4357
+}

@@ -41,9 +41,20 @@ public class AnswerHintPolicyTest {
         Assert.eq(AnswerHintPolicy.DEFAULT_DELAY_MS,
                 AnswerHintPolicy.clampMs(-1, AnswerHintPolicy.DEFAULT_DELAY_MS), "clamp");
 
+        AnswerHintPolicy.Config early = AnswerHintPolicy.resolve(
+                AnswerHintPolicy.MODE_ALWAYS, 0, true, 0, 500, 3000, 100, 100, true);
+        Assert.eq(1000, early.delayMs, "first hint cannot be immediate");
+        Assert.eq(1500, early.strongAfterMs, "strong hint waits until after the first pulse");
+        Assert.eq(1000, early.blocksAfterMs, "count blocks cannot give away the answer early");
+
+        AnswerHintPolicy.Config late = AnswerHintPolicy.resolve(
+                AnswerHintPolicy.MODE_ALWAYS, 0, true, 5000, 500, 3000, 0, 0, true);
+        Assert.eq(3000, late.delayMs, "first hint cannot wait past three seconds");
+        Assert.isTrue(!late.strongEnabled && !late.blocksEnabled, "zero still disables later hints");
+
         java.util.Random rng = new java.util.Random(42L);
-        int lo = AnswerHintPolicy.DEFAULT_DELAY_MIN_MS;
-        int hi = AnswerHintPolicy.DEFAULT_DELAY_MAX_MS;
+        int lo = 1000;
+        int hi = 3000;
         int minSeen = Integer.MAX_VALUE;
         int maxSeen = Integer.MIN_VALUE;
         for (int i = 0; i < 200; i++) {
@@ -52,7 +63,7 @@ public class AnswerHintPolicyTest {
             if (d < minSeen) minSeen = d;
             if (d > maxSeen) maxSeen = d;
         }
-        Assert.isTrue(maxSeen > minSeen, "1–5s delay varies across asks");
+        Assert.isTrue(maxSeen > minSeen, "1–3s delay varies across asks");
         Assert.eq(lo, AnswerHintPolicy.sampleDelayMs(null), "null rng → min");
         System.out.println("AnswerHintPolicyTest OK minSeen=" + minSeen + " maxSeen=" + maxSeen);
     }

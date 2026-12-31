@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "math-late-high",
+  "pack_version": 1,
+  "pack_title": "Math: Late high school",
+  "content_sha256": "cab178014b5df03590fdb0c3912830a860bd5b259dacbbf6d43a436484e216be",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"b60a4d100b4cd596","question_id":"math-late-high.quadratics","level":2,"format":"choice","spoken":"Which pair gives both solutions of x squared minus five x plus six equals zero?","display_symbolic":"","correct_choice":"2 and 3","shown_token":"2 and 3","choices":["−2 and −3","2 and 3","1 and 6","−1 and −6"]},
+    {"config_id":"db412737a2efbc9e","question_id":"math-late-high.trig-ratios","level":0,"format":"choice","spoken":"In a right triangle, which ratio gives the tangent of an acute angle?","display_symbolic":"","correct_choice":"opposite ÷ adjacent","shown_token":"opposite ÷ adjacent","choices":["opposite ÷ hypotenuse","adjacent ÷ hypotenuse","opposite ÷ adjacent","adjacent ÷ opposite"]},
+    {"config_id":"ae85327dcebbe69f","question_id":"math-late-high.probability","level":0,"format":"choice","spoken":"What is the probability of rolling greater than four on a fair six-sided die?","display_symbolic":"","correct_choice":"1/3","shown_token":"1/3","choices":["1/6","1/2","2/3","1/3"]},
+    {"config_id":"c4b9d66eff6fd2d5","question_id":"math-late-high.exp-growth","level":2,"format":"choice","spoken":"A population grows by twenty percent each year. What is the yearly multiplier?","display_symbolic":"","correct_choice":"1.2","shown_token":"1.2","choices":["1.2","0.2","0.8","2"]},
+    {"config_id":"52c05c57eacd5af1","question_id":"math-late-high.sequences","level":1,"format":"choice","spoken":"What is the common difference in the arithmetic sequence twelve, eight, four, zero?","display_symbolic":"","correct_choice":"−4","shown_token":"−4","choices":["4","−4","−8","0"]},
+    {"config_id":"1bdce8590442f117","question_id":"math-late-high.log-intro","level":3,"format":"choice","spoken":"What is the base-two logarithm of thirty-two?","display_symbolic":"","correct_choice":"5","shown_token":"5","choices":["4","8","5","16"]},
+    {"config_id":"7cc0c897200f9ac2","question_id":"math-late-high.circles","level":1,"format":"choice","spoken":"A circle has radius three. What is its area in square units?","display_symbolic":"","correct_choice":"9π","shown_token":"9π","choices":["3π","6π","12π","9π"]},
+    {"config_id":"8a1ec37b104e8587","question_id":"math-late-high.stats-spread","level":3,"format":"choice","spoken":"Which data set has the smallest standard deviation?","display_symbolic":"","correct_choice":"5, 5, 5","shown_token":"5, 5, 5","choices":["4, 5, 6","5, 5, 5","1, 5, 9","3, 5, 7"]}
+  ]
+}

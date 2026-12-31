@@ -2,7 +2,7 @@ package net.clevertree.quizgate.core;
 
 /**
  * Pure helpers for applying minutes-jar bonus onto an already-scheduled next
- * interval alarm (post-unlock continue / earn path).
+ * interval alarm (practice earn path).
  */
 public final class JarSchedulePolicy {
     /** Cap jar payout at 3 hours (matches {@code AppPrefs.takeMinutesBonusMs}). */

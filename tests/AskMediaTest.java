@@ -11,7 +11,12 @@ public class AskMediaTest {
         Assert.eq("ft_blue", AskMedia.drawableName("ft_blue"), "bare");
         Assert.eq("", AskMedia.drawableName(null), "null");
         Assert.eq("", AskMedia.drawableName("null"), "null str");
+        Assert.eq("", AskMedia.drawableName("media:topic.webp"), "pack not drawable");
+        Assert.eq("topic.webp", AskMedia.packFileName("media:topic.webp"), "pack file");
+        Assert.eq("", AskMedia.packFileName("media:../x.webp"), "no parent path");
+        Assert.eq("topic.webp", AskMedia.rasterFileName("topic.svg"), "svg raster");
         Assert.isTrue(AskMedia.hasName("ft_red"), "has");
+        Assert.isTrue(AskMedia.hasName("media:topic.webp"), "has pack");
         Assert.isTrue(!AskMedia.hasName(""), "empty");
 
         Question pic = new Question(

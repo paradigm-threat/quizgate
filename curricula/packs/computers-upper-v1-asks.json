@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "computers-upper",
+  "pack_version": 1,
+  "pack_title": "Computer basics: Upper elementary",
+  "content_sha256": "eddbe6ce539d0f50a409ca41daca17ba14d4078fb466486d92435b3453dc7caa",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"c55fae064cb41f5f","question_id":"computers-upper.files-folders","level":0,"format":"choice","spoken":"What can you use to keep related files together?","display_symbolic":"","correct_choice":"A folder","shown_token":"A folder","choices":["A folder","A file extension","A browser tab","A desktop wallpaper"]},
+    {"config_id":"2349ef39378dff03","question_id":"computers-upper.search","level":0,"format":"choice","spoken":"Which search words would help you find out what rabbits eat?","display_symbolic":"","correct_choice":"Food for rabbits","shown_token":"Food for rabbits","choices":["Rabbits as pets","Food for rabbits","Rabbit breeds","Pictures of rabbits"]},
+    {"config_id":"9d20c94b077c2094","question_id":"computers-upper.browser","level":1,"format":"choice","spoken":"What kind of app do you use to open and view web pages?","display_symbolic":"","correct_choice":"A web browser","shown_token":"A web browser","choices":["A calculator","A word processor","A web browser","A file manager"]},
+    {"config_id":"c8508164e66907ed","question_id":"computers-upper.email","level":1,"format":"choice","spoken":"Which part of an email tells the reader what the message is about at a glance?","display_symbolic":"","correct_choice":"The subject line","shown_token":"The subject line","choices":["The sender address","The date","The attachment","The subject line"]},
+    {"config_id":"96157d4dd4697aa8","question_id":"computers-upper.digital-citizenship","level":2,"format":"choice","spoken":"A classmate posts an idea you disagree with. Which reply is respectful?","display_symbolic":"","correct_choice":"I see it differently.","shown_token":"I see it differently.","choices":["That idea is silly.","I see it differently.","Nobody should listen to you.","Delete your post already."]},
+    {"config_id":"88ce267272b14040","question_id":"computers-upper.input-output","level":2,"format":"choice","spoken":"Which device sends input to a computer when you type?","display_symbolic":"","correct_choice":"A keyboard","shown_token":"A keyboard","choices":["A speaker","A printer","A keyboard","A projector"]},
+    {"config_id":"55784757f633bdbd","question_id":"computers-upper.url","level":3,"format":"choice","spoken":"Where in a web browser can you see the current page's URL?","display_symbolic":"","correct_choice":"The address bar","shown_token":"The address bar","choices":["The address bar","The bookmarks menu","The Downloads list","The scroll bar"]},
+    {"config_id":"20192888dd6e3764","question_id":"computers-upper.copyright","level":3,"format":"choice","spoken":"What should you check before putting someone else's drawing on a public website?","display_symbolic":"","correct_choice":"Whether you have permission to share it","shown_token":"Whether you have permission to share it","choices":["Whether you can change the file name","Whether the picture fits on your screen","Whether you can print the picture","Whether you have permission to share it"]}
+  ]
+}

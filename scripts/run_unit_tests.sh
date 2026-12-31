@@ -18,12 +18,16 @@ echo "== CatalogTest =="
 java -cp "$OUT" CatalogTest "$JSON"
 echo "== QuizSessionTest =="
 java -cp "$OUT" QuizSessionTest "$JSON"
+echo "== ExactAlarmPolicyTest =="
+java -cp "$OUT" ExactAlarmPolicyTest
 echo "== SchedulerTest =="
 java -cp "$OUT" SchedulerTest
 echo "== StatsDayPolicyTest =="
 java -cp "$OUT" StatsDayPolicyTest
 echo "== StatsStoreTest =="
 java -cp "$OUT" StatsStoreTest "$JSON"
+echo "== DaySnapshotTest =="
+java -cp "$OUT" DaySnapshotTest
 echo "== BoundedJsonlTest =="
 java -cp "$OUT" BoundedJsonlTest
 echo "== DiagnosticsStoreTest =="
@@ -41,6 +45,8 @@ echo "== QuestionPickerTest =="
 java -cp "$OUT" QuestionPickerTest
 echo "== CatalogMixTest =="
 java -cp "$OUT" CatalogMixTest
+echo "== PickerVarietyTest =="
+java -cp "$OUT" PickerVarietyTest
 echo "== MathPresentationTest =="
 java -cp "$OUT" MathPresentationTest
 echo "== AccessPadTest =="
@@ -57,6 +63,8 @@ echo "== WrongChoiceLockPolicyTest =="
 java -cp "$OUT" WrongChoiceLockPolicyTest
 echo "== CurriculumParserTest =="
 java -cp "$OUT" CurriculumParserTest "$ROOT/UnlockQuiz/assets/curricula/basic-math"
+echo "== CurriculumApprovalTest =="
+java -cp "$OUT" CurriculumApprovalTest "$ROOT/UnlockQuiz/assets/curricula"
 echo "== FirstAccessPackTest =="
 java -cp "$OUT" FirstAccessPackTest "$ROOT/UnlockQuiz/assets/curricula/first-access"
 echo "== EarlyReadyPackTest =="
@@ -77,8 +85,10 @@ echo "== AskClarityTest =="
 java -cp "$OUT" AskClarityTest "$ROOT"
 echo "== TimeEarnTest =="
 java -cp "$OUT" TimeEarnTest
-echo "== PostUnlockPlayOfferTest =="
-java -cp "$OUT" PostUnlockPlayOfferTest
+echo "== JarSchedulePolicyTest =="
+java -cp "$OUT" JarSchedulePolicyTest
+echo "== LockLaunchPolicyTest =="
+java -cp "$OUT" LockLaunchPolicyTest
 echo "== QuizLayoutPolicyTest =="
 java -cp "$OUT" QuizLayoutPolicyTest
 echo "== AskPagerPolicyTest =="
@@ -89,6 +99,8 @@ echo "== DayBatchSyncPolicyTest =="
 java -cp "$OUT" DayBatchSyncPolicyTest
 echo "== ScheduleHealthPolicyTest =="
 java -cp "$OUT" ScheduleHealthPolicyTest
+echo "== StatsUploadQueueTest =="
+java -cp "$OUT" StatsUploadQueueTest
 echo "== LevelUpPolicyTest =="
 java -cp "$OUT" LevelUpPolicyTest
 echo "== AutoLevelUpTest =="

@@ -1,0 +1,17 @@
+{
+  "id": "computers-middle",
+  "title": "Computer basics: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 56,
+  "next": "computers-early-high",
+  "prev": "computers-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short questions on computing, digital tools, and online safety for ages 10\u201313.",
+  "contentSha256": "be6d35c302fee1473efda8824739a6567847eea63e80d9efe5e3ecccad417c2a",
+  "sizeBytes": 4622
+}

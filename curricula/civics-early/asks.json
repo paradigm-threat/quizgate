@@ -1,0 +1,19 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "civics-early",
+  "pack_version": 1,
+  "pack_title": "Civics and economics: Early grades",
+  "content_sha256": "7876745280a5bf8aca3702957fabf94ba0c1f623aa198a8c538e8d2eabedfe03",
+  "ask_count": 9,
+  "asks": [
+    {"config_id":"69a7f570f005155f","question_id":"civics-early.rules","level":0,"format":"choice","spoken":"Which classroom rule helps everyone hear the speaker?","display_symbolic":"","correct_choice":"Raise your hand before speaking","shown_token":"Raise your hand before speaking","choices":["Raise your hand before speaking","Talk over the speaker","Call out your answer"]},
+    {"config_id":"1c74da1e65d02809","question_id":"civics-early.vote-intro","level":0,"format":"choice","spoken":"Your class votes on which book to read. What does each vote show?","display_symbolic":"","correct_choice":"Which book someone picks","shown_token":"Which book someone picks","choices":["Who brought the books","Which book someone picks","How long the book is"]},
+    {"config_id":"71d26346513a3a76","question_id":"civics-early.symbols","level":1,"format":"choice","spoken":"What do the stars on the United States flag stand for?","display_symbolic":"","correct_choice":"The states","shown_token":"The states","choices":["The months","The seasons","The states"]},
+    {"config_id":"d7a6c538229dc43a","question_id":"civics-early.leaders","level":1,"format":"choice","spoken":"Which leader often helps run a city?","display_symbolic":"","correct_choice":"A mayor","shown_token":"A mayor","choices":["A mayor","A principal","A team captain"]},
+    {"config_id":"fb4a12a6702824c6","question_id":"civics-early.tax-intro","level":2,"format":"choice","spoken":"What can a town pay for with tax money?","display_symbolic":"","correct_choice":"Books for the public library","shown_token":"Books for the public library","choices":["A family's birthday cake","Books for the public library","A child's new sneakers"]},
+    {"config_id":"3524c8b83dc4800b","question_id":"civics-early.volunteer","level":2,"format":"choice","spoken":"You choose to help clean up a park without pay. What is that called?","display_symbolic":"","correct_choice":"Volunteering","shown_token":"Volunteering","choices":["Voting","Shopping","Volunteering"]},
+    {"config_id":"932b7a3ce171ec74","question_id":"civics-early.fairness","level":3,"format":"choice","spoken":"Which is a fair rule for taking turns on one swing?","display_symbolic":"","correct_choice":"Everyone gets a turn in line order","shown_token":"Everyone gets a turn in line order","choices":["Friends always go first","Everyone gets a turn in line order","The loudest person goes next"]},
+    {"config_id":"f012c6e501651b63","question_id":"civics-early.jobs-money","level":3,"format":"choice","spoken":"Mia walks a dog and gets paid. What did she do?","display_symbolic":"","correct_choice":"Earned money","shown_token":"Earned money","choices":["Spent money","Borrowed money","Earned money"]},
+    {"config_id":"249c1a4e7d0913e9","question_id":"civics-early.jobs-money-spending","level":3,"format":"choice","spoken":"Mia uses her money to buy a pencil. What did she do?","display_symbolic":"","correct_choice":"Spent money","shown_token":"Spent money","choices":["Spent money","Earned money","Borrowed money"]}
+  ]
+}

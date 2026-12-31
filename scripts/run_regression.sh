@@ -5,17 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-echo "== Validate curriculum packs =="
-python3 curricula/scripts/validate_packs.py
-
-echo "== Ask catalog golden =="
-python3 curricula/scripts/check_asks_golden.py
-
-echo "== Ask clarity (no opaque sequences) =="
-python3 curricula/scripts/check_ask_clarity.py
-
-echo "== SI batch review (heuristic) =="
-python3 curricula/scripts/si_batch_review.py
+bash "$ROOT/scripts/run_curriculum_checks.sh"
 
 echo "== Unit tests =="
 ./scripts/run_unit_tests.sh
@@ -29,7 +19,7 @@ echo "== Data-plane JS tests =="
   else
     npm install --omit=dev
   fi
-  node --test batch/adminJobs.test.mjs batch/drain.test.mjs lib/levelUpPolicy.test.mjs lib/publicCurriculumStats.test.mjs
+  npm test
 )
 
 # Optional device gates (install -r + process kill; never force-stop).
@@ -45,11 +35,6 @@ run_device_smokes() {
 }
 if [[ -n "${SERIAL:-}" ]]; then
   run_device_smokes "$SERIAL"
-elif command -v adb >/dev/null 2>&1; then
-  DEV=$(adb devices 2>/dev/null | awk '/\tdevice$/{print $1; exit}')
-  if [[ -n "${DEV:-}" ]]; then
-    run_device_smokes "$DEV"
-  fi
 fi
 
 echo "REGRESSION OK"

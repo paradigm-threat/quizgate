@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "computers-early-high",
+  "pack_version": 1,
+  "pack_title": "Computer basics: Early high school",
+  "content_sha256": "e6a9c075b3f4413f2d3af8c9363e2c99224fc21f3bfd7c28c8a557ee42cbbbe8",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"3612adb990a6e0a1","question_id":"computers-early-high.programming-intro","level":0,"format":"choice","spoken":"What is a programming language used to write?","display_symbolic":"","correct_choice":"Instructions a computer can run","shown_token":"Instructions a computer can run","choices":["Instructions a computer can run","Labels printed on hardware","Records of which files are open","Measurements of network speed"]},
+    {"config_id":"9a050c5e3a30901e","question_id":"computers-early-high.variable","level":0,"format":"choice","spoken":"What can a program use to store the current score under a name?","display_symbolic":"","correct_choice":"A variable","shown_token":"A variable","choices":["A comment","A variable","A loop","A condition"]},
+    {"config_id":"e29f22e9f6f5e195","question_id":"computers-early-high.loop","level":1,"format":"choice","spoken":"Which programming construct repeats a set of instructions?","display_symbolic":"","correct_choice":"A loop","shown_token":"A loop","choices":["A variable","A comment","A loop","An assignment"]},
+    {"config_id":"c5f645d90462c07d","question_id":"computers-early-high.conditional","level":1,"format":"choice","spoken":"An if statement checks whether a score is above 10. What decides if its body runs?","display_symbolic":"","correct_choice":"Whether the condition is true","shown_token":"Whether the condition is true","choices":["Whether the score was entered by a user","Whether the score changes later","Whether the score is shown on screen","Whether the condition is true"]},
+    {"config_id":"bbafccabf7969e08","question_id":"computers-early-high.html-intro","level":2,"format":"choice","spoken":"Which language marks up headings and paragraphs on a web page?","display_symbolic":"","correct_choice":"HTML","shown_token":"HTML","choices":["HTML","CSS","SQL","Python"]},
+    {"config_id":"944e4e1b2f829c7c","question_id":"computers-early-high.data-privacy","level":2,"format":"choice","spoken":"A form only needs your first name. Which choice limits the personal data you share?","display_symbolic":"","correct_choice":"Enter just your first name","shown_token":"Enter just your first name","choices":["Fill in every optional field","Enter just your first name","Add your home address","Upload a photo of your ID"]},
+    {"config_id":"d9c2f7a41526a652","question_id":"computers-early-high.debug","level":3,"format":"choice","spoken":"What is the process of finding and fixing the cause of a program error?","display_symbolic":"","correct_choice":"Debugging","shown_token":"Debugging","choices":["Formatting","Installing","Debugging","Documenting"]},
+    {"config_id":"da3065135bfdd034","question_id":"computers-early-high.ai-aware","level":3,"format":"choice","spoken":"An AI answer gives a date for a historical event. How can you check the date?","display_symbolic":"","correct_choice":"Compare it with a reliable reference","shown_token":"Compare it with a reliable reference","choices":["Look for confident wording","Count how often the answer repeats it","Ask the AI to put it in bold","Compare it with a reliable reference"]}
+  ]
+}

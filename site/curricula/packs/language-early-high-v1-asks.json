@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "language-early-high",
+  "pack_version": 1,
+  "pack_title": "World languages: Early high school",
+  "content_sha256": "8c0ad99ed84299ecf2943240d27094d5a681d043ee562f50479f65df6b23722d",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"5868ab184ac6961b","question_id":"language-early-high.imperfect","level":1,"format":"choice","spoken":"Which form of «hablar» is the imperfect for «yo»?","display_symbolic":"","correct_choice":"hablaba","shown_token":"hablaba","choices":["hablé","hablaré","hablaba","hablaría"]},
+    {"config_id":"dd72e3f8517bb645","question_id":"language-early-high.preterite-imperfect","level":3,"format":"choice","spoken":"In «Leía cuando sonó el teléfono», which verb is in the preterite?","display_symbolic":"","correct_choice":"sonó","shown_token":"sonó","choices":["sonó","leía","Both verbs","Neither verb"]},
+    {"config_id":"7f766daeed052a1b","question_id":"language-early-high.direct-object","level":2,"format":"choice","spoken":"Which direct object pronoun can replace «las llaves» in «Busco las llaves»?","display_symbolic":"","correct_choice":"las","shown_token":"las","choices":["la","lo","los","las"]},
+    {"config_id":"bdc1d2976c26500e","question_id":"language-early-high.reflexive","level":1,"format":"choice","spoken":"Which pronoun completes «Ella ___ lava las manos»?","display_symbolic":"","correct_choice":"se","shown_token":"se","choices":["me","se","nos","te"]},
+    {"config_id":"1b5f80550bc28935","question_id":"language-early-high.commands","level":2,"format":"choice","spoken":"Which is the affirmative «tú» command for «hablar»?","display_symbolic":"","correct_choice":"habla","shown_token":"habla","choices":["hablas","hablar","habla","hablen"]},
+    {"config_id":"0a188e904f143e3e","question_id":"language-early-high.subjunctive-intro","level":3,"format":"choice","spoken":"Which form completes «Espero que tú ___ pronto» in the present subjunctive?","display_symbolic":"","correct_choice":"llegues","shown_token":"llegues","choices":["llegues","llegas","llegaste","llegarás"]},
+    {"config_id":"dccdd9ff3941b275","question_id":"language-early-high.reading-short","level":0,"format":"choice","spoken":"What does the sign «Solo para empleados» mean?","display_symbolic":"","correct_choice":"Employees only","shown_token":"Employees only","choices":["Employees only","No deliveries","Use the other door","Open to the public"]},
+    {"config_id":"6fa2eb7755e7a720","question_id":"language-early-high.culture-fest","level":0,"format":"choice","spoken":"Which Mexican celebration honors deceased loved ones with ofrendas?","display_symbolic":"","correct_choice":"Día de Muertos","shown_token":"Día de Muertos","choices":["Cinco de Mayo","Día de Muertos","Las Posadas","Día de la Independencia"]}
+  ]
+}

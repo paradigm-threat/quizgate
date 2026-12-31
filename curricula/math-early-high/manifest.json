@@ -1,0 +1,17 @@
+{
+  "id": "math-early-high",
+  "title": "Math: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 32,
+  "next": "math-late-high",
+  "prev": "math-middle",
+  "locale": "en",
+  "version": 2,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. Math: Early high school.",
+  "contentSha256": "8cc1a4436f1d215e89e71dac3e0b8a1bcc6c2b03ea4c07532b09a38fb1660695",
+  "sizeBytes": 7973
+}

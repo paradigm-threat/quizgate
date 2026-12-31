@@ -1,0 +1,205 @@
+{
+  "id": "science-late-high",
+  "title": "Science: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Science: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "science-late-high.astronomy",
+      "tier": "T",
+      "skills": [
+        "astronomy"
+      ],
+      "type": "world",
+      "spoken": "Between which two planets is the main asteroid belt?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Earth and Mars",
+        "Jupiter and Saturn",
+        "Venus and Earth",
+        "Mars and Jupiter"
+      ],
+      "correct": "Mars and Jupiter",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-late-high.lab-safety",
+      "tier": "T",
+      "skills": [
+        "lab-safety"
+      ],
+      "type": "world",
+      "spoken": "Which piece of lab equipment is designed to protect eyes from chemical splashes?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Face mask",
+        "Lab apron",
+        "Splash goggles",
+        "Heat-resistant gloves"
+      ],
+      "correct": "Splash goggles",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "science-late-high.homeostasis",
+      "tier": "T",
+      "skills": [
+        "homeostasis"
+      ],
+      "type": "world",
+      "spoken": "Which response helps restore body temperature when it rises?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Shivering",
+        "Sweating",
+        "Digesting food",
+        "Producing saliva"
+      ],
+      "correct": "Sweating",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-late-high.electricity",
+      "tier": "T",
+      "skills": [
+        "electricity"
+      ],
+      "type": "world",
+      "spoken": "Two bulbs share a single path in a series circuit. What happens if one bulb is removed?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The other bulb goes out",
+        "The other bulb gets brighter",
+        "The other bulb stays as bright",
+        "The other bulb starts blinking"
+      ],
+      "correct": "The other bulb goes out",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "science-late-high.stoich-intro",
+      "tier": "T",
+      "skills": [
+        "stoich-intro"
+      ],
+      "type": "world",
+      "spoken": "What coefficient goes before O\u2082 to balance this equation?",
+      "symbolic": "2 H\u2082 + _ O\u2082 \u2192 2 H\u2082O",
+      "promptMedia": null,
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": "1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-late-high.evolution",
+      "tier": "T",
+      "skills": [
+        "evolution"
+      ],
+      "type": "world",
+      "spoken": "Which change in a population is an example of natural selection?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A storm randomly kills some beetles",
+        "Beetles move into a new area",
+        "Inherited camouflage helps beetles leave more offspring",
+        "Beetles grow larger as they age"
+      ],
+      "correct": "Inherited camouflage helps beetles leave more offspring",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "science-late-high.genetics-punnett",
+      "tier": "T",
+      "skills": [
+        "genetics-punnett"
+      ],
+      "type": "world",
+      "spoken": "In a Punnett square for Aa crossed with Aa, what fraction of the boxes contain aa?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "1/2",
+        "3/4",
+        "1/4",
+        "1/8"
+      ],
+      "correct": "1/4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "science-late-high.scientific-notation",
+      "tier": "T",
+      "skills": [
+        "scientific-notation"
+      ],
+      "type": "world",
+      "spoken": "How is 0.00056 written in scientific notation?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5.6 \u00d7 10\u207b\u00b3",
+        "5.6 \u00d7 10\u207b\u2074",
+        "5.6 \u00d7 10\u2074",
+        "5.6 \u00d7 10\u207b\u2075"
+      ],
+      "correct": "5.6 \u00d7 10\u207b\u2074",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

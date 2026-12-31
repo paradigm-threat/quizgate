@@ -1,0 +1,205 @@
+{
+  "id": "computers-upper",
+  "title": "Computer basics: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Computer basics: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "computers-upper.files-folders",
+      "tier": "T",
+      "skills": [
+        "files-folders"
+      ],
+      "type": "world",
+      "spoken": "What can you use to keep related files together?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A folder",
+        "A file extension",
+        "A browser tab",
+        "A desktop wallpaper"
+      ],
+      "correct": "A folder",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-upper.search",
+      "tier": "T",
+      "skills": [
+        "search"
+      ],
+      "type": "world",
+      "spoken": "Which search words would help you find out what rabbits eat?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Rabbits as pets",
+        "Food for rabbits",
+        "Rabbit breeds",
+        "Pictures of rabbits"
+      ],
+      "correct": "Food for rabbits",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-upper.browser",
+      "tier": "T",
+      "skills": [
+        "browser"
+      ],
+      "type": "world",
+      "spoken": "What kind of app do you use to open and view web pages?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A calculator",
+        "A word processor",
+        "A web browser",
+        "A file manager"
+      ],
+      "correct": "A web browser",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-upper.email",
+      "tier": "T",
+      "skills": [
+        "email"
+      ],
+      "type": "world",
+      "spoken": "Which part of an email tells the reader what the message is about at a glance?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The sender address",
+        "The date",
+        "The attachment",
+        "The subject line"
+      ],
+      "correct": "The subject line",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-upper.digital-citizenship",
+      "tier": "T",
+      "skills": [
+        "digital-citizenship"
+      ],
+      "type": "world",
+      "spoken": "A classmate posts an idea you disagree with. Which reply is respectful?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "That idea is silly.",
+        "I see it differently.",
+        "Nobody should listen to you.",
+        "Delete your post already."
+      ],
+      "correct": "I see it differently.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-upper.input-output",
+      "tier": "T",
+      "skills": [
+        "input-output"
+      ],
+      "type": "world",
+      "spoken": "Which device sends input to a computer when you type?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A speaker",
+        "A printer",
+        "A keyboard",
+        "A projector"
+      ],
+      "correct": "A keyboard",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-upper.url",
+      "tier": "T",
+      "skills": [
+        "url"
+      ],
+      "type": "world",
+      "spoken": "Where in a web browser can you see the current page's URL?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The address bar",
+        "The bookmarks menu",
+        "The Downloads list",
+        "The scroll bar"
+      ],
+      "correct": "The address bar",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-upper.copyright",
+      "tier": "T",
+      "skills": [
+        "copyright"
+      ],
+      "type": "world",
+      "spoken": "What should you check before putting someone else's drawing on a public website?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Whether you can change the file name",
+        "Whether the picture fits on your screen",
+        "Whether you can print the picture",
+        "Whether you have permission to share it"
+      ],
+      "correct": "Whether you have permission to share it",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

@@ -52,6 +52,14 @@ public final class A11yArm {
      * interactive / not-pending gate allows it.
      */
     public static void reconcile(Context ctx, String reason) {
+        reconcile(ctx, reason, false);
+    }
+
+    static void restoreAfterProcessStart(Context ctx) {
+        reconcile(ctx, "app_start", true);
+    }
+
+    private static void reconcile(Context ctx, String reason, boolean restoreAlarms) {
         if (ctx == null) return;
         Context app = ctx.getApplicationContext();
         AppPrefs prefs = new AppPrefs(app);
@@ -78,7 +86,11 @@ public final class A11yArm {
             pending = prefs.isPendingScreenLock();
         }
         if (A11yArmPolicy.shouldRearmAfterA11yRestored(armed, a11y, interactive, pending)) {
-            AlarmScheduler.armWhileInteractive(app, reason == null ? "a11y_restored" : reason);
+            if (restoreAlarms) {
+                AlarmScheduler.restoreArmedWindows(app, reason);
+            } else {
+                AlarmScheduler.armWhileInteractive(app, reason == null ? "a11y_restored" : reason);
+            }
         }
     }
 

@@ -34,6 +34,20 @@ public class FirstTouchPackTest {
         }
         Assert.isTrue(sawMedia, "media items");
         Assert.isTrue(sawMatch, "match-same with promptMedia");
+        String[] quantities = {"one dot", "two dots", "three dots"};
+        for (int i = 0; i < quantities.length; i++) {
+            String quantity = Integer.toString(i + 1);
+            Question count = l0.byId("ft.t.ct." + quantity);
+            Assert.isTrue(count.spoken.contains(quantities[i]), "spoken prompt names " + quantity);
+            Assert.eq(quantity, count.correct, "named quantity is the answer");
+            Assert.eq("ft_count_" + quantity, count.choiceMedia.get(count.choices.indexOf(count.correct)),
+                    "correct tile depicts the named quantity");
+        }
+        Question transfer = pack.catalog.byId("ft.t.ct2.2");
+        Assert.eq("media:ft_two_vertical_dots.png", transfer.promptMedia, "existing clients can load the target set from the pack");
+        Assert.isTrue(!transfer.choiceMedia.contains(transfer.promptMedia),
+                "same cardinality is shown in a different arrangement");
+
 
         System.out.println("FirstTouchPackTest OK items=" + pack.catalog.size()
                 + " L0=" + l0.size());

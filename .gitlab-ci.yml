@@ -1,7 +1,8 @@
-# Mirror of GitHub Actions CI for clevertree/quizgate.
+# GitLab test and sideload build jobs for QuizGate.
 # Device e2e (scripts/e2e_phone.sh) stays manual — needs a physical SERIAL.
 #
-# CI DISABLED (quota): workflow never runs. Jobs below kept for history.
+# Default pipelines remain disabled for quota. Start a manual web pipeline with
+# QUIZGATE_CURRICULUM_CI=1, QUIZGATE_ANDROID_CI=1, or QUIZGATE_IOS_CI=1.
 # Re-enable: replace the `when: never` rule with the previous triggers:
 #   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -9,6 +10,7 @@
 
 workflow:
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && ($QUIZGATE_CURRICULUM_CI == "1" || $QUIZGATE_ANDROID_CI == "1" || $QUIZGATE_IOS_CI == "1")'
     - when: never
 
 stages:
@@ -19,18 +21,35 @@ variables:
   ANDROID_SDK_ROOT: "$CI_PROJECT_DIR/.android-sdk"
   ANDROID_HOME: "$CI_PROJECT_DIR/.android-sdk"
 
-regression:
+curriculum:
   stage: test
   image: eclipse-temurin:17-jdk
+  rules:
+    - if: '$QUIZGATE_CURRICULUM_CI == "1"'
   before_script:
     - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 > /dev/null
-    - java -version
-    - python3 --version
-    - chmod +x scripts/*.sh
   script:
-    - ./scripts/run_regression.sh
+    - bash scripts/run_curriculum_checks.sh
+    - mkdir -p build
+    - python3 curricula/scripts/audit_inventory.py > build/curriculum-review.csv
+  artifacts:
+    paths:
+      - build/curriculum-review.csv
+    expire_in: 14 days
+
+regression:
+  rules:
+    - if: '$QUIZGATE_ANDROID_CI == "1"'
+  stage: test
+  image: node:22-bookworm
+  before_script:
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 openjdk-17-jdk-headless > /dev/null
+  script:
+    - env -u SERIAL ./scripts/run_regression.sh
 
 android-apk:
+  rules:
+    - if: '$QUIZGATE_ANDROID_CI == "1"'
   stage: build
   image: eclipse-temurin:17-jdk
   needs: [regression]
@@ -50,11 +69,11 @@ android-apk:
       cd "$CI_PROJECT_DIR"
     - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
     - yes | sdkmanager --licenses >/dev/null || true
-    - sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+    - sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
     - cd "$CI_PROJECT_DIR"
   script:
     - cd "$CI_PROJECT_DIR"
-    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/build-tools/34.0.0:$PATH"
+    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/build-tools/36.0.0:$PATH"
     - chmod +x scripts/*.sh
     - ./scripts/build_apk.sh
   artifacts:
@@ -63,6 +82,23 @@ android-apk:
       - build/apk/QuizGate.apk
     expire_in: 14 days
   cache:
-    key: android-sdk-34
+    key: android-sdk-36
     paths:
       - .android-sdk/
+
+ios-ipad:
+  stage: test
+  tags: [saas-macos-medium-m1]
+  image: macos-26-xcode-26
+  rules:
+    - if: '$QUIZGATE_IOS_CI == "1"'
+  script:
+    - swift test --package-path ios/QuizGateCore --scratch-path build/swift-core
+    - |
+      destination="$(xcrun simctl list devices available -j | python3 -c 'import json, sys; data = json.load(sys.stdin); print(next((d["udid"] for devices in data["devices"].values() for d in devices if d["name"].startswith("iPad Pro 11-inch")), ""))')"
+      test -n "$destination" || { echo 'No eligible iPad Pro 11-inch simulator' >&2; exit 1; }
+      xcodebuild -project ios/QuizGateStub/QuizGateStub.xcodeproj -scheme QuizGate         -destination "platform=iOS Simulator,id=$destination" -parallel-testing-enabled NO         -derivedDataPath build/ios -resultBundlePath build/quizgate-ipad.xcresult         CODE_SIGNING_ALLOWED=NO test
+  artifacts:
+    when: always
+    paths: [build/quizgate-ipad.xcresult]
+    expire_in: 14 days

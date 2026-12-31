@@ -1,0 +1,17 @@
+{
+  "id": "arts-middle",
+  "title": "Arts: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 61,
+  "next": "arts-early-high",
+  "prev": "arts-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Arts: Middle school.",
+  "contentSha256": "1ad9b8478d6f47fd72781a88c7c0bf48581f8c47926485732f97031376ac2af8",
+  "sizeBytes": 4687
+}

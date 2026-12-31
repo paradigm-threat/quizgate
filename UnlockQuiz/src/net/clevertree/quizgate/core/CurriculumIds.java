@@ -21,6 +21,12 @@ public final class CurriculumIds {
         if (questionId.startsWith("bm.")) return BASIC_MATH;
         if (questionId.startsWith("er.")) return EARLY_READY;
         if (questionId.startsWith("ft.")) return FIRST_TOUCH;
+        // Generated subject packs use "{packId}.{topic}".
+        int dot = questionId.indexOf('.');
+        if (dot > 0) {
+            String pack = questionId.substring(0, dot);
+            if (pack.indexOf('-') > 0) return pack;
+        }
         // basic-math legacy catalog ids: a01, s12, m03, d01, …
         char c = questionId.charAt(0);
         if ((c == 'a' || c == 's' || c == 'm' || c == 'd') && isLegacySuffix(questionId)) {
@@ -46,6 +52,7 @@ public final class CurriculumIds {
 
     /** True when this ask is a real math item (not first-access sequence). */
     public static boolean isMathQuestionId(String questionId) {
-        return BASIC_MATH.equals(fromQuestionId(questionId));
+        String pack = fromQuestionId(questionId);
+        return BASIC_MATH.equals(pack) || (pack != null && pack.startsWith("math-"));
     }
 }

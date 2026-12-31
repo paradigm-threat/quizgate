@@ -58,7 +58,7 @@ Relay ops doc: [`MAIL_INBOUND.md`](https://gitlab.com/clevertree/relay-gateway/-
 
 QuizGate 2FA and transactional mail send **as** Gmail via SMTP (`smtp.gmail.com:587`), not as `@clevertree.net` / `@quizgate.app` (SPF is `-all` on those receive domains).
 
-**One secret required:** a Google **App Password** for `clevertreellc@gmail.com`. Place it only in the env files below (never git). Without it, Intake returns `smtp_not_configured` for OTP.
+**One secret required:** a Google **App Password** for `clevertreellc@gmail.com`. Place it only in the env files below (never git). Without it, Intake returns `smtp_not_configured` for OTP. If SMTP delivery fails, Intake returns HTTP 502 (`otp_delivery_failed`) and the parent can request a fresh code.
 
 Ops note: local `~/.config/quizgate/smtp.env` and pub1 `/etc/quizgate/smtp.env` must stay in sync (including `QUIZGATE_EMAIL_PEPPER` — email hashes are peppered).
 

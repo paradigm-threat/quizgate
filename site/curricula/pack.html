@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/product.css">
   <link rel="stylesheet" href="/curricula/browse.css">
+  <script type="module" src="/js/quizgate-help.js"></script>
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -35,6 +36,9 @@
     <h1 id="packTitle">Pack</h1>
     <p id="packLead" class="lead"></p>
     <p id="packMeta" class="muted small"></p>
+    <p id="packReviews" class="small" role="status"></p>
+    <p><a id="openPackReviews" href="/review">Review this curriculum</a> · <a href="#help" data-quizgate-help="review">Ask about this curriculum</a></p>
+    <p class="small"><a id="suggestPack" href="/support#feedback">Suggest a change to this curriculum</a> &middot; anyone can, no account. Use a row&rsquo;s <em>Suggest</em> link for one question.</p>
 
     <div class="toolbar">
       <label class="sr-only" for="q">Search asks</label>
@@ -56,7 +60,7 @@
       </label>
     </div>
 
-    <p id="countLine" class="muted small"></p>
+    <p id="countLine" class="muted small" role="status"></p>
     <div class="table-wrap">
       <table class="asks-table" id="asksTable">
         <thead>
@@ -66,20 +70,22 @@
             <th>Spoken</th>
             <th>Display</th>
             <th>Correct</th>
-            <th>Public stats</th>
+            <th>Details</th>
+            <th>Feedback</th>
           </tr>
         </thead>
         <tbody id="asksBody">
-          <tr><td colspan="6">Loading…</td></tr>
+          <tr><td colspan="7">Loading…</td></tr>
         </tbody>
       </table>
     </div>
 
-    <aside id="askDetail" class="ask-detail" hidden>
-      <h2>Ask detail</h2>
-      <pre id="askDetailPre"></pre>
-      <button type="button" id="closeDetail" class="btn btn-outline">Close</button>
-    </aside>
+    <dialog id="askDetail" class="ask-detail" aria-labelledby="detailTitle">
+      <h2 id="detailTitle" tabindex="-1">Question details</h2>
+      <pre id="askDetailPre" tabindex="0" aria-label="Question configuration"></pre>
+      <p><a id="askDetailSuggest" href="/support#feedback">Suggest a change to this question</a></p>
+      <form method="dialog"><button class="btn btn-outline">Close</button></form>
+    </dialog>
   </main>
 
   <footer class="footer container">
@@ -88,150 +94,230 @@
   </footer>
 
   <script type="module">
-    function packIdFromLocation() {
-      const params = new URLSearchParams(location.search);
-      if (params.get('id')) return params.get('id');
-      const parts = location.pathname.replace(/\/+$/, '').split('/');
-      const i = parts.indexOf('curricula');
-      if (i >= 0 && parts[i + 1] && parts[i + 1] !== 'pack.html' && parts[i + 1] !== 'index.html') {
-        return decodeURIComponent(parts[i + 1]);
+    import { reviewApi, reviewSummary } from "/js/review-public.js";
+    async function init() {
+      function packIdFromLocation() {
+        const params = new URLSearchParams(location.search);
+        if (params.get('id')) return params.get('id');
+        const parts = location.pathname.replace(/\/+$/, '').split('/');
+        const i = parts.indexOf('curricula');
+        if (i >= 0 && parts[i + 1] && parts[i + 1] !== 'pack.html' && parts[i + 1] !== 'index.html') {
+          return decodeURIComponent(parts[i + 1]);
+        }
+        return '';
       }
-      return '';
-    }
 
-    function escapeHtml(s) {
-      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
+      function suggestHref(ask) {
+        const params = new URLSearchParams({
+          kind: ask ? 'content_error' : 'suggestion',
+          curriculum: packId,
+          version: entry.version
+        });
+        if (ask) {
+          params.set('question', ask.question_id);
+          params.set('config', ask.config_id);
+        }
+        return '/support?' + params.toString() + '#feedback';
+      }
 
-    function fmtStats(block) {
-      if (!block) return '—';
-      const shown = block.shown || 0;
-      if (!shown) return '—';
-      return `${block.correct || 0}/${shown} right · ${block.wrong || 0} wrong · ${block.skipped || 0} skip`;
-    }
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
 
-    const packId = packIdFromLocation();
-    const titleEl = document.getElementById('packTitle');
-    const leadEl = document.getElementById('packLead');
-    const metaEl = document.getElementById('packMeta');
-    const body = document.getElementById('asksBody');
-    const levelSel = document.getElementById('level');
-    const formatSel = document.getElementById('format');
-    const qInput = document.getElementById('q');
-    const countLine = document.getElementById('countLine');
-    const detail = document.getElementById('askDetail');
-    const detailPre = document.getElementById('askDetailPre');
+      function mediaFile(ref) {
+        const packFile = /^media:([\w.-]+\.(?:webp|svg|png|jpe?g))$/i.exec(ref);
+        if (packFile) return packFile[1];
+        const drawable = /^(?:drawable:)?(ft_[a-z0-9_]+)$/.exec(ref);
+        return packId === 'first-touch' && drawable ? drawable[1] + '.png' : '';
+      }
 
-    if (!packId) {
-      titleEl.textContent = 'Missing pack';
-      body.innerHTML = '<tr><td colspan="6">Open a pack from <a href="/curricula">/curricula</a>.</td></tr>';
-      throw new Error('no pack id');
-    }
+      function describeMedia(file) {
+        return file.replace(/\.[^.]+$/, '').replace(/^ft_(?:shape_|animal_)?/, '')
+          .replace(/^count_([123])$/, (_, count) => count + (count === '1' ? ' dot' : ' dots'))
+          .replace(/^size_(big|little)$/, '$1 circle')
+          .replace(/[-_]+/g, ' ');
+      }
 
-    // Paint id immediately so navigations are not stuck on the placeholder "Pack".
-    titleEl.textContent = packId;
-    countLine.textContent = 'Loading ask catalog…';
-    document.title = `${packId} — Curricula — QuizGate`;
-    document.querySelector('link[rel="canonical"]')?.remove();
-    const canon = document.createElement('link');
-    canon.rel = 'canonical';
-    canon.href = `https://quizgate.app/curricula/${encodeURIComponent(packId)}`;
-    document.head.appendChild(canon);
+      function mediaImg(ref, cls, alt) {
+        const file = mediaFile(ref);
+        if (!file) return '<span>Image unavailable</span>';
+        const webp = file.toLowerCase().endsWith('.svg') ? file.slice(0, -4) + '.webp' : file;
+        const svg = /\.webp$/i.test(webp) ? webp.slice(0, -5) + '.svg' : '';
+        const base = '/curricula/media/' + encodeURIComponent(packId) + '/';
+        const fallback = svg ? ' data-fallback="' + base + encodeURIComponent(svg) + '"' : '';
+        return '<img class="' + cls + '" src="' + base + encodeURIComponent(webp) +
+          '" alt="' + escapeHtml(alt || describeMedia(file)) + '"' + fallback + '>';
+      }
 
-    const index = await fetch('/curricula/index.json', { cache: 'no-cache' }).then((r) => r.json());
-    const entry = (index.curricula || []).find((p) => p.id === packId);
-    titleEl.textContent = entry?.title || packId;
-    leadEl.textContent = entry?.description || '';
-    metaEl.textContent = entry
-      ? `v${entry.version} · ages ${entry.ageMin}–${entry.ageMax} · ${entry.asksUrl ? 'asks catalog' : 'no asksUrl'}`
-      : packId;
+      function promptImg(a) {
+        return a.prompt_media ? mediaImg(a.prompt_media, 'ask-prompt') + ' ' : '';
+      }
 
-    const asksUrl = entry?.asksUrl
-      || `/curricula/packs/${packId}-v${entry?.version || 1}-asks.json`;
-    const asksPath = asksUrl.replace(/^https:\/\/quizgate\.app/, '');
+      /** Picture-tile asks: show every option as its image, correct one outlined. */
+      function choiceImgs(a) {
+        const refs = Array.isArray(a.choice_media) ? a.choice_media : [];
+        if (!refs.length || refs.length !== (a.choices || []).length) return '';
+        return '<div class="ask-choices">' + refs.map((ref, i) => {
+          const label = a.choices[i];
+          const cls = 'ask-choice' + (label === a.correct_choice ? ' correct' : '');
+          return mediaImg(ref, cls, label);
+        }).join('') + '</div>';
+      }
 
-    const [asksDoc, statsDoc] = await Promise.all([
-      fetch(asksPath, { cache: 'no-cache' }).then((r) => {
-        if (!r.ok) throw new Error('asks ' + r.status);
-        return r.json();
-      }),
-      fetch(`/curricula/stats/${encodeURIComponent(packId)}.json`, { cache: 'no-cache' })
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ]);
+      const packId = packIdFromLocation();
+      const titleEl = document.getElementById('packTitle');
+      const leadEl = document.getElementById('packLead');
+      const metaEl = document.getElementById('packMeta');
+      const body = document.getElementById('asksBody');
+      const levelSel = document.getElementById('level');
+      const formatSel = document.getElementById('format');
+      const qInput = document.getElementById('q');
+      const countLine = document.getElementById('countLine');
+      const detail = document.getElementById('askDetail');
+      const detailPre = document.getElementById('askDetailPre');
 
-    const asks = Array.isArray(asksDoc.asks) ? asksDoc.asks : [];
-    const byQ = statsDoc?.by_question || {};
-    const byFmt = statsDoc?.by_format || {};
-    const byCfg = statsDoc?.by_config || {};
-
-    const levels = [...new Set(asks.map((a) => a.level))].sort((a, b) => a - b);
-    for (const lv of levels) {
-      const opt = document.createElement('option');
-      opt.value = String(lv);
-      opt.textContent = String(lv);
-      levelSel.appendChild(opt);
-    }
-
-    function render() {
-      const q = qInput.value.trim().toLowerCase();
-      const lv = levelSel.value;
-      const fmt = formatSel.value;
-      const rows = asks.filter((a) => {
-        if (lv !== '' && String(a.level) !== lv) return false;
-        if (fmt && a.format !== fmt) return false;
-        if (!q) return true;
-        const hay = [a.question_id, a.spoken, a.display_symbolic, a.correct_choice, a.config_id]
-          .join(' ').toLowerCase();
-        return hay.includes(q);
-      });
-      countLine.textContent = `Showing ${rows.length} of ${asks.length} configurations`
-        + (statsDoc?.updated_at ? ` · public stats ${statsDoc.updated_at}` : ' · no public stats yet');
-      if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="6">No asks match.</td></tr>';
+      if (!packId) {
+        titleEl.textContent = 'Missing pack';
+        body.innerHTML = '<tr><td colspan="6">Open a pack from <a href="/curricula">/curricula</a>.</td></tr>';
         return;
       }
-      body.innerHTML = rows.map((a) => {
-        const qStats = byQ[a.question_id];
-        const cStats = byCfg[a.config_id];
-        const fStats = byFmt[a.format];
-        const statsCell = cStats
-          ? fmtStats(cStats)
-          : (qStats ? fmtStats(qStats) + (fStats ? ` · ${a.format}` : '') : '—');
-        return `<tr data-config="${escapeHtml(a.config_id)}" tabindex="0">
-          <td>${a.level}</td>
-          <td><code>${escapeHtml(a.format)}</code></td>
-          <td>${escapeHtml(a.spoken)}</td>
-          <td><code class="sym">${escapeHtml(a.display_symbolic)}</code></td>
-          <td><strong>${escapeHtml(a.correct_choice)}</strong></td>
-          <td class="stats">${escapeHtml(statsCell)}</td>
-        </tr>`;
-      }).join('');
-    }
 
-    body.addEventListener('click', (ev) => {
-      const tr = ev.target.closest('tr[data-config]');
-      if (!tr) return;
-      const cfg = asks.find((a) => a.config_id === tr.dataset.config);
-      if (!cfg) return;
-      detail.hidden = false;
-      detailPre.textContent = JSON.stringify({
-        ...cfg,
-        question_stats: byQ[cfg.question_id] || null,
-        format_stats: byFmt[cfg.format] || null,
-        config_stats: byCfg[cfg.config_id] || null,
-      }, null, 2);
-      detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-    document.getElementById('closeDetail').addEventListener('click', () => {
-      detail.hidden = true;
-    });
-    qInput.addEventListener('input', render);
-    levelSel.addEventListener('change', render);
-    formatSel.addEventListener('change', render);
-    render();
+      // Paint id immediately so navigations are not stuck on the placeholder "Pack".
+      titleEl.textContent = packId;
+      countLine.textContent = 'Loading ask catalog…';
+      document.title = `${packId} — Curricula — QuizGate`;
+      document.querySelector('link[rel="canonical"]')?.remove();
+      const canon = document.createElement('link');
+      canon.rel = 'canonical';
+      canon.href = `https://quizgate.app/curricula/${encodeURIComponent(packId)}`;
+      document.head.appendChild(canon);
+
+      async function fetchJSON(path) {
+        const response = await fetch(path, { cache: 'no-cache' });
+        if (!response.ok) throw new Error('Curriculum request failed');
+        return response.json();
+      }
+
+      let entry;
+      let asks;
+      try {
+        const index = await fetchJSON('/curricula/index.json');
+        entry = (index.curricula || []).find((pack) => pack.id === packId);
+        const requested = new URLSearchParams(location.search).get("version");
+        if (entry && requested && /^\d{1,8}$/.test(requested) && Number(requested) !== entry.version) {
+          const older = await fetchJSON(`/curricula/packs/${encodeURIComponent(packId)}-v${requested}-asks.json`);
+          if (older.pack_id !== packId || older.pack_version !== Number(requested)) throw new Error("Wrong pack version");
+          entry = { ...entry, version: older.pack_version, description: "Archived curriculum version." };
+          asks = older.asks;
+        } else if (entry?.asksUrl) {
+          const asksPath = entry.asksUrl.replace(/^https:\/\/quizgate\.app/, '');
+          const doc = await fetchJSON(asksPath);
+          if (!Array.isArray(doc.asks)) throw new Error('Invalid ask catalog');
+          asks = doc.asks;
+        }
+      } catch {
+        countLine.textContent = 'Could not load questions. Reload the page to try again.';
+        body.replaceChildren();
+        return;
+      }
+      if (!asks) {
+        titleEl.textContent = 'Pack unavailable';
+        countLine.textContent = 'Choose an available pack from All curricula.';
+        body.replaceChildren();
+        return;
+      }
+
+      document.getElementById('suggestPack').href = suggestHref();
+      const reviewQuery = new URLSearchParams({ pack: packId, version: entry.version });
+      document.getElementById("openPackReviews").href = "/review?" + reviewQuery;
+      reviewApi("history?" + reviewQuery).then(({ reviews, next }) => {
+        const line = document.getElementById("packReviews");
+        const superseded = new Set(reviews.map((review) => review.supersedes).filter(Boolean));
+        const signoffs = reviews.filter((review) => review.decision === "signed-off" && !superseded.has(review.id));
+        if (next != null) line.textContent = "See the review history for all sign-offs on this version.";
+        else line.textContent = signoffs.length
+          ? signoffs.map((review) => reviewSummary(review)).join(" | ")
+          : "No human sign-offs for this version yet.";
+      }).catch(() => {
+        document.getElementById("packReviews").textContent = "Review history is temporarily unavailable.";
+      });
+      titleEl.textContent = entry.title;
+      leadEl.textContent = entry.description || '';
+      metaEl.textContent = 'v' + entry.version + ' · ages ' + entry.ageMin + '–' + entry.ageMax;
+
+      const levels = [...new Set(asks.map((a) => a.level))].sort((a, b) => a - b);
+      for (const lv of levels) {
+        const opt = document.createElement('option');
+        opt.value = String(lv);
+        opt.textContent = String(lv);
+        levelSel.appendChild(opt);
+      }
+
+      function render() {
+        const q = qInput.value.trim().toLowerCase();
+        const lv = levelSel.value;
+        const fmt = formatSel.value;
+        const rows = asks.filter((a) => {
+          if (lv !== '' && String(a.level) !== lv) return false;
+          if (fmt && a.format !== fmt) return false;
+          if (!q) return true;
+          const hay = [a.question_id, a.spoken, a.display_symbolic, a.correct_choice, a.config_id]
+            .join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+        countLine.textContent = `Showing ${rows.length} of ${asks.length} configurations`;
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="7">No asks match.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map((a) => {
+          return `<tr>
+            <td>${a.level}</td>
+            <td><code>${escapeHtml(a.format)}</code></td>
+            <td>${promptImg(a)}${escapeHtml(a.spoken)}${choiceImgs(a)}</td>
+            <td><code class="sym">${escapeHtml(a.display_symbolic)}</code></td>
+            <td><strong>${escapeHtml(a.correct_choice)}</strong></td>
+            <td><button type="button" class="ask-detail-button" data-config="${escapeHtml(a.config_id)}" aria-label="Details for ${escapeHtml(a.spoken)}">Details</button></td>
+            <td><a class="ask-suggest" href="${escapeHtml(suggestHref(a))}" aria-label="Suggest a change to question ${escapeHtml(a.question_id)}">Suggest</a></td>
+          </tr>`;
+        }).join('');
+      }
+
+      let detailTrigger;
+      body.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-config]');
+        const cfg = button && asks.find((ask) => ask.config_id === button.dataset.config);
+        if (!cfg) return;
+        detailTrigger = button;
+        detailPre.textContent = JSON.stringify(cfg, null, 2);
+        document.getElementById('askDetailSuggest').href = suggestHref(cfg);
+        detail.showModal();
+        document.getElementById('detailTitle').focus();
+      });
+      detail.addEventListener('close', () => {
+        if (detailTrigger?.isConnected) detailTrigger.focus();
+        else qInput.focus();
+      });
+      body.addEventListener('error', (event) => {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement)) return;
+        if (img.dataset.fallback) {
+          img.src = img.dataset.fallback;
+          delete img.dataset.fallback;
+        } else {
+          const label = document.createElement('span');
+          label.textContent = 'Image unavailable: ' + img.alt;
+          img.replaceWith(label);
+        }
+      }, true);
+      qInput.addEventListener('input', render);
+      levelSel.addEventListener('change', render);
+      formatSel.addEventListener('change', render);
+      render();
+    }
+    await init();
   </script>
 </body>
 </html>

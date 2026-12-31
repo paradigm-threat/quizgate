@@ -1,0 +1,17 @@
+{
+  "id": "music-early-high",
+  "title": "Music: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 67,
+  "next": "music-late-high",
+  "prev": "music-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum.",
+  "contentSha256": "50cb9368b1ee686f30d3866439a43318d6346637d730a216670f6fa3af4b9f4d",
+  "sizeBytes": 4366
+}

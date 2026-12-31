@@ -15,6 +15,8 @@ import { fileURLToPath } from "node:url";
 import { generateOtp, sendTwoFactorEmail, smtpConfigured } from "./mail.mjs";
 import { emailMatchesHash, normalizeEmail } from "./emailHash.mjs";
 import { isUuid, loadProfile } from "./userStore.mjs";
+import { familyStore } from "./familyStore.mjs";
+import { sessionFromAgentToken } from "./agentToken.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = process.env.QUIZGATE_AUTH_DIR || join(__dirname, "../.data/auth");
@@ -45,8 +47,7 @@ function safeEqualHex(a, b) {
 }
 
 export function getAdminEmailHash(uuid) {
-  const profile = loadProfile(uuid);
-  return profile?.admin?.email_hash || null;
+  return familyStore()?.install(String(uuid || "").toLowerCase())?.email_hash || loadProfile(uuid)?.admin?.email_hash || null;
 }
 
 export function isHumanAdminEnabled(uuid) {
@@ -63,7 +64,7 @@ export function isAiRemoteEnabled(uuid) {
 /**
  * Start 2FA: UUID + email must match tip hash. Sends email if SMTP configured.
  */
-export async function requestOtp(uuid, email) {
+export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail, otpId = randomBytes(16).toString("hex")) {
   if (!isUuid(uuid)) return { ok: false, error: "invalid_uuid", status: 400 };
   const norm = normalizeEmail(email);
   if (!norm.includes("@")) return { ok: false, error: "invalid_email", status: 400 };
@@ -81,7 +82,12 @@ export async function requestOtp(uuid, email) {
   }
 
   const code = generateOtp();
-  const id = randomBytes(16).toString("hex");
+  try {
+    await sendOtp(norm, code, { uuidHint: uuid });
+  } catch {
+    return { ok: false, error: "otp_delivery_failed", status: 502 };
+  }
+  const id = otpId;
   const rec = {
     id,
     uuid: uuid.toLowerCase(),
@@ -89,22 +95,9 @@ export async function requestOtp(uuid, email) {
     code_hash: hashOtp(code),
     expires_at_ms: Date.now() + OTP_TTL_MS,
     created_at_ms: Date.now(),
+    attempts: 0,
   };
   writeFileSync(join(ensureDir("otp"), `${id}.json`), JSON.stringify(rec));
-  // Test-only: plaintext last OTP for ops/browser verification (never enable in public docs as default).
-  if (process.env.QUIZGATE_OTP_DEBUG === "1") {
-    writeFileSync(
-      join(ensureDir("otp"), `_last_debug.json`),
-      JSON.stringify({
-        otp_id: id,
-        uuid: rec.uuid,
-        code,
-        expires_at_ms: rec.expires_at_ms,
-        created_at_ms: rec.created_at_ms,
-      }),
-    );
-  }
-  await sendTwoFactorEmail(norm, code, { uuidHint: uuid });
   return { ok: true, otp_id: id, expires_in_s: Math.floor(OTP_TTL_MS / 1000) };
 }
 
@@ -114,6 +107,9 @@ export async function requestOtp(uuid, email) {
  * @param {{ remember?: boolean }} [opts] remember=true → no expiry (trusted computer)
  */
 export function verifyOtp(otpId, code, opts = {}) {
+  if (typeof otpId !== "string" || !/^[a-f0-9]{32}$/.test(otpId)) {
+    return { ok: false, error: "auth_failed", status: 401 };
+  }
   const fp = join(ensureDir("otp"), `${otpId}.json`);
   if (!existsSync(fp)) return { ok: false, error: "auth_failed", status: 401 };
   const rec = JSON.parse(readFileSync(fp, "utf8"));
@@ -125,7 +121,10 @@ export function verifyOtp(otpId, code, opts = {}) {
     }
     return { ok: false, error: "otp_expired", status: 401 };
   }
+  if ((rec.attempts || 0) >= 5) return { ok: false, error: "auth_failed", status: 401 };
   if (!safeEqualHex(rec.code_hash, hashOtp(code))) {
+    rec.attempts = (rec.attempts || 0) + 1;
+    writeFileSync(fp, JSON.stringify(rec));
     return { ok: false, error: "auth_failed", status: 401 };
   }
   try {
@@ -171,8 +170,10 @@ function sessionExpired(session) {
 
 export function sessionFromAuthHeader(header) {
   if (!header || !String(header).startsWith("Bearer ")) return null;
+  const agent = sessionFromAgentToken(header);
+  if (agent) return agent;
   const token = String(header).slice(7).trim();
-  if (!token) return null;
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
   const fp = join(ensureDir("sessions"), `${token}.json`);
   if (!existsSync(fp)) return null;
   try {
@@ -221,7 +222,7 @@ export function revokeSession(header) {
     return { ok: true };
   }
   const token = String(header).slice(7).trim();
-  if (!token) return { ok: true };
+  if (!/^[a-f0-9]{64}$/.test(token)) return { ok: true };
   const fp = join(ensureDir("sessions"), `${token}.json`);
   try {
     if (existsSync(fp)) unlinkSync(fp);

@@ -1,0 +1,17 @@
+{
+  "id": "civics-early-high",
+  "title": "Civics and economics: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 82,
+  "next": "civics-late-high",
+  "prev": "civics-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall questions on U.S. civics and introductory economics for ages 13\u201315.",
+  "contentSha256": "f49b44e9cd0b217ed0d41a544c80c1a1f7eb5d0d0223b2d9f400ddbcced5affa",
+  "sizeBytes": 5287
+}

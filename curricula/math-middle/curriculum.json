@@ -1,0 +1,391 @@
+{
+  "id": "math-middle",
+  "title": "Math: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Math: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "math-middle.integers",
+      "tier": "T",
+      "skills": [
+        "integers"
+      ],
+      "type": "world",
+      "spoken": "What is the absolute value of negative nine?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "9",
+        "-9",
+        "0",
+        "1"
+      ],
+      "correct": "9",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-middle.integers.compare",
+      "tier": "T",
+      "skills": [
+        "integers"
+      ],
+      "type": "world",
+      "spoken": "Which integer is less than negative three?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "-5",
+        "-2",
+        "0",
+        "3"
+      ],
+      "correct": "-5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-middle.coordinate",
+      "tier": "T",
+      "skills": [
+        "coordinate"
+      ],
+      "type": "world",
+      "spoken": "Which axis is horizontal on the coordinate plane?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "x-axis",
+        "y-axis",
+        "origin",
+        "quadrant"
+      ],
+      "correct": "x-axis",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-middle.coordinate.read-point",
+      "tier": "T",
+      "skills": [
+        "coordinate"
+      ],
+      "type": "world",
+      "spoken": "What is the y-coordinate of the point (3, -2)?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "-2",
+        "3",
+        "2",
+        "-3"
+      ],
+      "correct": "-2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "math-middle.ratios",
+      "tier": "T",
+      "skills": [
+        "ratios"
+      ],
+      "type": "world",
+      "spoken": "Two pencils cost 50 cents. What does one pencil cost at that rate?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "25 cents",
+        "50 cents",
+        "10 cents",
+        "100 cents"
+      ],
+      "correct": "25 cents",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-middle.ratios.simplify",
+      "tier": "T",
+      "skills": [
+        "ratios"
+      ],
+      "type": "world",
+      "spoken": "There are 6 red tiles and 4 blue tiles. What is the ratio of red to blue in simplest form?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3 to 2",
+        "2 to 3",
+        "3 to 5",
+        "2 to 5"
+      ],
+      "correct": "3 to 2",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-middle.percents",
+      "tier": "T",
+      "skills": [
+        "percents"
+      ],
+      "type": "world",
+      "spoken": "What is 25% of 80?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "20",
+        "25",
+        "40",
+        "16"
+      ],
+      "correct": "20",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-middle.percents.convert",
+      "tier": "T",
+      "skills": [
+        "percents"
+      ],
+      "type": "world",
+      "spoken": "What percent is equal to three fourths?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "75%",
+        "34%",
+        "25%",
+        "60%"
+      ],
+      "correct": "75%",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "math-middle.expressions",
+      "tier": "T",
+      "skills": [
+        "expressions"
+      ],
+      "type": "world",
+      "spoken": "What is 3x + 2 when x is 4?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "14",
+        "9",
+        "12",
+        "24"
+      ],
+      "correct": "14",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-middle.expressions.combine",
+      "tier": "T",
+      "skills": [
+        "expressions"
+      ],
+      "type": "world",
+      "spoken": "What is 5x minus 2x?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "3x",
+        "7x",
+        "3",
+        "3x\u00b2"
+      ],
+      "correct": "3x",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-middle.one-step-eq",
+      "tier": "T",
+      "skills": [
+        "one-step-eq"
+      ],
+      "type": "math",
+      "spoken": "What number plus five equals twelve?",
+      "symbolic": "_ + 5 = 12",
+      "promptMedia": null,
+      "choices": [
+        "7",
+        "17",
+        "5",
+        "12"
+      ],
+      "correct": "7",
+      "formats": [
+        "choice",
+        "true_false",
+        "equation"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-middle.one-step-eq.multiply",
+      "tier": "T",
+      "skills": [
+        "one-step-eq"
+      ],
+      "type": "math",
+      "spoken": "Four times x equals twenty. What is x?",
+      "symbolic": "4 \u00d7 _ = 20",
+      "promptMedia": null,
+      "choices": [
+        "5",
+        "16",
+        "24",
+        "80"
+      ],
+      "correct": "5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "math-middle.mean-median",
+      "tier": "T",
+      "skills": [
+        "mean-median"
+      ],
+      "type": "world",
+      "spoken": "What is the mean of 2, 3, and 7?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "4",
+        "3",
+        "7",
+        "12"
+      ],
+      "correct": "4",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-middle.mean-median.median",
+      "tier": "T",
+      "skills": [
+        "mean-median"
+      ],
+      "type": "world",
+      "spoken": "What is the median of 9, 3, 8, and 2?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "5.5",
+        "3",
+        "8",
+        "6"
+      ],
+      "correct": "5.5",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-middle.volume-prism",
+      "tier": "T",
+      "skills": [
+        "volume-prism"
+      ],
+      "type": "world",
+      "spoken": "A box measures 2 by 3 by 4 centimeters. What is its volume in cubic centimeters?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "24",
+        "9",
+        "12",
+        "18"
+      ],
+      "correct": "24",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "math-middle.volume-prism.base-area",
+      "tier": "T",
+      "skills": [
+        "volume-prism"
+      ],
+      "type": "world",
+      "spoken": "A rectangular prism has a base area of 12 square centimeters and a height of 5 centimeters. What is its volume in cubic centimeters?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "60",
+        "17",
+        "34",
+        "120"
+      ],
+      "correct": "60",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

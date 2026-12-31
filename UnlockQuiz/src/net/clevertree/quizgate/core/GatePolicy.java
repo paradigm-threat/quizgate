@@ -20,9 +20,7 @@ public final class GatePolicy {
     /** Arm-blocking gaps that must be fixed before quizzes can open / hold. */
     public enum CriticalGap {
         NONE,
-        EXACT_ALARM,
         NOTIFICATIONS,
-        BATTERY,
         ACCESSIBILITY,
         /** @deprecated Soft-only; never returned by {@link #firstCriticalGap}. */
         @Deprecated
@@ -55,23 +53,10 @@ public final class GatePolicy {
         return true;
     }
 
-    /**
-     * First Arm hard-block gap: exact → notif → battery → Accessibility.
-     * Overlay is never critical (launch helper only).
-     *
-     * @param hardMode ignored (always Hard); kept for call-site compatibility
-     */
+    /** Timing and battery settings are advisory. Hard locks need notifications and Accessibility. */
     public static CriticalGap firstCriticalGap(
-            boolean hardMode,
-            boolean exactAlarm,
-            boolean notifications,
-            boolean alarmChannelOk,
-            boolean batteryUnrestricted,
-            boolean accessibility,
-            boolean overlay) {
-        if (!exactAlarm) return CriticalGap.EXACT_ALARM;
+            boolean notifications, boolean alarmChannelOk, boolean accessibility) {
         if (!notifications || !alarmChannelOk) return CriticalGap.NOTIFICATIONS;
-        if (!batteryUnrestricted) return CriticalGap.BATTERY;
         if (!accessibility) return CriticalGap.ACCESSIBILITY;
         return CriticalGap.NONE;
     }

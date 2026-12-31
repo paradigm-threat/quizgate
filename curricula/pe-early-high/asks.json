@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "pe-early-high",
+  "pack_version": 1,
+  "pack_title": "PE and safety: Early high school",
+  "content_sha256": "2ac512426f9af042c5a4c1d865607d598553aba4287522f90e24caa515c09f4d",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"685838d5b1ac2611","question_id":"pe-early-high.overload","level":0,"format":"choice","spoken":"Which change is an example of progressive overload in strength training?","display_symbolic":"","correct_choice":"Gradually increase resistance","shown_token":"Gradually increase resistance","choices":["Use the same resistance each week","Gradually increase resistance","Switch exercises after every set","Take longer breaks between sets"]},
+    {"config_id":"b1b6fd6a110cfa3c","question_id":"pe-early-high.anaerobic","level":0,"format":"choice","spoken":"Which activity relies most on anaerobic energy?","display_symbolic":"","correct_choice":"An all-out 10-second sprint","shown_token":"An all-out 10-second sprint","choices":["A steady 20-minute jog","A brisk walk around the field","An all-out 10-second sprint","An easy 20-minute bike ride"]},
+    {"config_id":"d156f887e5435032","question_id":"pe-early-high.tactics","level":1,"format":"choice","spoken":"In soccer, how can a teammate give the player with the ball a clear passing option?","display_symbolic":"","correct_choice":"Move into open space","shown_token":"Move into open space","choices":["Move into open space","Stand behind a defender","Move next to the ball carrier","Run past the touchline"]},
+    {"config_id":"e325d5880fa165c2","question_id":"pe-early-high.officiating","level":1,"format":"choice","spoken":"In basketball, who decides whether contact during play is a foul?","display_symbolic":"","correct_choice":"The referee","shown_token":"The referee","choices":["The scorer","The team captain","The timekeeper","The referee"]},
+    {"config_id":"a5c8dc419b0a41e1","question_id":"pe-early-high.nutrition-sport","level":2,"format":"choice","spoken":"Which nutrient in foods like oats and bananas provides fuel for exercise?","display_symbolic":"","correct_choice":"Carbohydrates","shown_token":"Carbohydrates","choices":["Iron","Carbohydrates","Vitamin C","Calcium"]},
+    {"config_id":"4c886c17569b3742","question_id":"pe-early-high.recovery","level":2,"format":"choice","spoken":"Which part of recovery gives muscles time to repair after a hard workout?","display_symbolic":"","correct_choice":"Rest between hard sessions","shown_token":"Rest between hard sessions","choices":["A longer warm-up next time","A change of exercise order","Rest between hard sessions","More repetitions each set"]},
+    {"config_id":"d61ae63c58971ccd","question_id":"pe-early-high.inclusion","level":3,"format":"choice","spoken":"A classmate has trouble catching a small, fast ball. Which change helps them join the passing game?","display_symbolic":"","correct_choice":"Use a larger, softer ball","shown_token":"Use a larger, softer ball","choices":["Make the passing distance longer","Add a defender to each pair","Count only one-handed catches","Use a larger, softer ball"]},
+    {"config_id":"c8be81db1b7ea952","question_id":"pe-early-high.emergency-pe","level":3,"format":"choice","spoken":"Which document lists staff roles and ambulance access for a sports field?","display_symbolic":"","correct_choice":"The emergency action plan","shown_token":"The emergency action plan","choices":["The emergency action plan","The officials' rulebook","The facility booking calendar","The team attendance sheet"]}
+  ]
+}

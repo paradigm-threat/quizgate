@@ -1,0 +1,17 @@
+{
+  "id": "ela-early",
+  "title": "Reading and language: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 34,
+  "next": "ela-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Ages 5\u20138. Short practice in phonics, sight words, punctuation, grammar, and reading comprehension.",
+  "contentSha256": "cca1816722ce722e2269209c977a51767b0d75905977ff5bb05d2c2f9e89ca0d",
+  "sizeBytes": 6016
+}

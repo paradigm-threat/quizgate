@@ -1,0 +1,205 @@
+{
+  "id": "pe-early-high",
+  "title": "PE and safety: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "PE and safety: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pe-early-high.overload",
+      "tier": "T",
+      "skills": [
+        "overload"
+      ],
+      "type": "world",
+      "spoken": "Which change is an example of progressive overload in strength training?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Use the same resistance each week",
+        "Gradually increase resistance",
+        "Switch exercises after every set",
+        "Take longer breaks between sets"
+      ],
+      "correct": "Gradually increase resistance",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-early-high.anaerobic",
+      "tier": "T",
+      "skills": [
+        "anaerobic"
+      ],
+      "type": "world",
+      "spoken": "Which activity relies most on anaerobic energy?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A steady 20-minute jog",
+        "A brisk walk around the field",
+        "An all-out 10-second sprint",
+        "An easy 20-minute bike ride"
+      ],
+      "correct": "An all-out 10-second sprint",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-early-high.tactics",
+      "tier": "T",
+      "skills": [
+        "tactics"
+      ],
+      "type": "world",
+      "spoken": "In soccer, how can a teammate give the player with the ball a clear passing option?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Move into open space",
+        "Stand behind a defender",
+        "Move next to the ball carrier",
+        "Run past the touchline"
+      ],
+      "correct": "Move into open space",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-early-high.officiating",
+      "tier": "T",
+      "skills": [
+        "officiating"
+      ],
+      "type": "world",
+      "spoken": "In basketball, who decides whether contact during play is a foul?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The scorer",
+        "The team captain",
+        "The timekeeper",
+        "The referee"
+      ],
+      "correct": "The referee",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-early-high.nutrition-sport",
+      "tier": "T",
+      "skills": [
+        "nutrition-sport"
+      ],
+      "type": "world",
+      "spoken": "Which nutrient in foods like oats and bananas provides fuel for exercise?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Iron",
+        "Carbohydrates",
+        "Vitamin C",
+        "Calcium"
+      ],
+      "correct": "Carbohydrates",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-early-high.recovery",
+      "tier": "T",
+      "skills": [
+        "recovery"
+      ],
+      "type": "world",
+      "spoken": "Which part of recovery gives muscles time to repair after a hard workout?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A longer warm-up next time",
+        "A change of exercise order",
+        "Rest between hard sessions",
+        "More repetitions each set"
+      ],
+      "correct": "Rest between hard sessions",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-early-high.inclusion",
+      "tier": "T",
+      "skills": [
+        "inclusion"
+      ],
+      "type": "world",
+      "spoken": "A classmate has trouble catching a small, fast ball. Which change helps them join the passing game?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Make the passing distance longer",
+        "Add a defender to each pair",
+        "Count only one-handed catches",
+        "Use a larger, softer ball"
+      ],
+      "correct": "Use a larger, softer ball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-early-high.emergency-pe",
+      "tier": "T",
+      "skills": [
+        "emergency-pe"
+      ],
+      "type": "world",
+      "spoken": "Which document lists staff roles and ambulance access for a sports field?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The emergency action plan",
+        "The officials' rulebook",
+        "The facility booking calendar",
+        "The team attendance sheet"
+      ],
+      "correct": "The emergency action plan",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

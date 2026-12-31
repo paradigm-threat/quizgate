@@ -1,0 +1,296 @@
+{
+  "id": "ela-middle",
+  "title": "Reading and language: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Reading and language: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "ela-middle.inference",
+      "tier": "T",
+      "skills": [
+        "inference"
+      ],
+      "type": "world",
+      "spoken": "Ari stepped inside and shook water off his umbrella. What can you infer?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It had been raining.",
+        "The umbrella had broken.",
+        "Ari had lost his coat.",
+        "It was sunny outside."
+      ],
+      "correct": "It had been raining.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-middle.figurative",
+      "tier": "T",
+      "skills": [
+        "figurative"
+      ],
+      "type": "world",
+      "spoken": "'The pond was as smooth as glass' is an example of what?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Metaphor",
+        "Simile",
+        "Personification",
+        "Idiom"
+      ],
+      "correct": "Simile",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-middle.figurative-metaphor",
+      "tier": "T",
+      "skills": [
+        "figurative"
+      ],
+      "type": "world",
+      "spoken": "'The classroom was a zoo' is an example of what?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Simile",
+        "Alliteration",
+        "Metaphor",
+        "Onomatopoeia"
+      ],
+      "correct": "Metaphor",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "ela-middle.point-of-view",
+      "tier": "T",
+      "skills": [
+        "point-of-view"
+      ],
+      "type": "world",
+      "spoken": "The narrator says, 'I tucked the note into my pocket.' What is the point of view?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Third person",
+        "Second person",
+        "First person"
+      ],
+      "correct": "First person",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-middle.text-structure",
+      "tier": "T",
+      "skills": [
+        "text-structure"
+      ],
+      "type": "world",
+      "spoken": "A passage explains how heavy rain made a river overflow. What text structure does it use?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Compare and contrast",
+        "Cause and effect",
+        "Problem and solution",
+        "Sequence of steps"
+      ],
+      "correct": "Cause and effect",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-middle.text-structure-comparison",
+      "tier": "T",
+      "skills": [
+        "text-structure"
+      ],
+      "type": "world",
+      "spoken": "A passage explains how frogs and toads are alike and different. What text structure does it use?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Problem and solution",
+        "Cause and effect",
+        "Sequence of steps",
+        "Compare and contrast"
+      ],
+      "correct": "Compare and contrast",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "ela-middle.evidence",
+      "tier": "T",
+      "skills": [
+        "evidence"
+      ],
+      "type": "world",
+      "spoken": "Which sentence best supports the idea that Mina practiced for the concert?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Mina arrived early at the concert hall.",
+        "Mina wore a blue shirt onstage.",
+        "Mina's family sat in the front row.",
+        "Mina rehearsed each evening for a week."
+      ],
+      "correct": "Mina rehearsed each evening for a week.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-middle.greek-latin",
+      "tier": "T",
+      "skills": [
+        "greek-latin"
+      ],
+      "type": "world",
+      "spoken": "What does the Greek root 'bio' mean in 'biology'?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Life",
+        "Earth",
+        "Sound",
+        "Water"
+      ],
+      "correct": "Life",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-middle.greek-latin-port",
+      "tier": "T",
+      "skills": [
+        "greek-latin"
+      ],
+      "type": "world",
+      "spoken": "What does the Latin root 'port' mean in 'transport'?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Write",
+        "Build",
+        "Carry",
+        "Speak"
+      ],
+      "correct": "Carry",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "ela-middle.claims",
+      "tier": "T",
+      "skills": [
+        "claims"
+      ],
+      "type": "world",
+      "spoken": "Which detail best supports the claim that the new bus route is faster?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The buses use a different stop.",
+        "The buses on the route are newer.",
+        "The route takes ten fewer minutes.",
+        "The route has a new name."
+      ],
+      "correct": "The route takes ten fewer minutes.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-middle.tone",
+      "tier": "T",
+      "skills": [
+        "tone"
+      ],
+      "type": "world",
+      "spoken": "'Of course the printer jammed again, right when I needed it.' What tone does the writer convey?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Grateful",
+        "Annoyed",
+        "Hopeful",
+        "Proud"
+      ],
+      "correct": "Annoyed",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "ela-middle.evidence-citation",
+      "tier": "T",
+      "skills": [
+        "evidence"
+      ],
+      "type": "world",
+      "spoken": "You copied 'the bridge swayed' from page 12. Which note quotes and cites it?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "'The bridge swayed' (p. 12)",
+        "'The bridge swayed' (p. 21)",
+        "'The bridge shook' (p. 12)",
+        "'The bridge swayed'"
+      ],
+      "correct": "'The bridge swayed' (p. 12)",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}
