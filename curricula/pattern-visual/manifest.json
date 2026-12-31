@@ -1,0 +1,19 @@
+{
+  "id": "pattern-visual",
+  "title": "Picture Patterns",
+  "ageMin": 3,
+  "ageMax": 5,
+  "difficultyRank": 9,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Picture Patterns: short picture checks, offered as a mix pack.",
+  "contentSha256": "34c4d226a7463fd9bc5c6ac9b23aafa435c22a3eef40727b99f349cd6186fd09",
+  "sizeBytes": 6628,
+  "mediaSha256": "370f40407489b1a38692ee5e6100ab3364c38db082127e7ab5b4e0a536652967",
+  "mediaSizeBytes": 89876
+}

@@ -1,0 +1,389 @@
+{
+  "id": "social-early-high",
+  "title": "Social studies and geography: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Social studies and geography: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "social-early-high.industrial.britain",
+      "tier": "T",
+      "skills": [
+        "industrial"
+      ],
+      "type": "world",
+      "spoken": "Where did the Industrial Revolution begin?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Great Britain",
+        "France",
+        "Germany",
+        "United States"
+      ],
+      "correct": "Great Britain",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early-high.industrial.steam-power",
+      "tier": "T",
+      "skills": [
+        "industrial"
+      ],
+      "type": "world",
+      "spoken": "Which fuel was commonly burned to power steam locomotives during the Industrial Revolution?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Batteries",
+        "Coal",
+        "Gasoline",
+        "Solar panels"
+      ],
+      "correct": "Coal",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-early-high.ww1.trench-warfare",
+      "tier": "T",
+      "skills": [
+        "ww1"
+      ],
+      "type": "world",
+      "spoken": "What kind of warfare marked much of World War I on the Western Front?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Amphibious warfare",
+        "Submarine warfare",
+        "Trench warfare",
+        "Guerrilla warfare"
+      ],
+      "correct": "Trench warfare",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early-high.ww1.armistice",
+      "tier": "T",
+      "skills": [
+        "ww1"
+      ],
+      "type": "world",
+      "spoken": "What was the agreement that stopped the fighting on the Western Front in November 1918?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A trade pact",
+        "A declaration of war",
+        "A military alliance",
+        "An armistice"
+      ],
+      "correct": "An armistice",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-early-high.ww2.poland-invasion",
+      "tier": "T",
+      "skills": [
+        "ww2"
+      ],
+      "type": "world",
+      "spoken": "Which country did Germany invade in 1939, beginning World War II in Europe?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Poland",
+        "France",
+        "Belgium",
+        "Greece"
+      ],
+      "correct": "Poland",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early-high.ww2.allied-powers",
+      "tier": "T",
+      "skills": [
+        "ww2"
+      ],
+      "type": "world",
+      "spoken": "Which of these countries fought on the Allied side in World War II?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Italy",
+        "United Kingdom",
+        "Germany",
+        "Japan"
+      ],
+      "correct": "United Kingdom",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-early-high.cold-war.space-race",
+      "tier": "T",
+      "skills": [
+        "cold-war"
+      ],
+      "type": "world",
+      "spoken": "What was the Cold War competition to achieve milestones in spaceflight called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Berlin Airlift",
+        "Marshall Plan",
+        "Space Race",
+        "Nuclear arms race"
+      ],
+      "correct": "Space Race",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early-high.cold-war.nato",
+      "tier": "T",
+      "skills": [
+        "cold-war"
+      ],
+      "type": "world",
+      "spoken": "Which Cold War military alliance included the United States, Canada, and much of Western Europe?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Warsaw Pact",
+        "League of Nations",
+        "European Economic Community",
+        "NATO"
+      ],
+      "correct": "NATO",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-early-high.civil-rights.montgomery-boycott",
+      "tier": "T",
+      "skills": [
+        "civil-rights"
+      ],
+      "type": "world",
+      "spoken": "The Montgomery bus boycott protested segregation on what?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "City buses",
+        "Passenger trains",
+        "Airplanes",
+        "Ferries"
+      ],
+      "correct": "City buses",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early-high.civil-rights.voting-rights-act",
+      "tier": "T",
+      "skills": [
+        "civil-rights"
+      ],
+      "type": "world",
+      "spoken": "Which 1965 U.S. law targeted racial discrimination in voting?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Social Security Act",
+        "Voting Rights Act",
+        "Fair Housing Act",
+        "Equal Pay Act"
+      ],
+      "correct": "Voting Rights Act",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-early-high.geo-regions.southeast-asia",
+      "tier": "T",
+      "skills": [
+        "geo-regions"
+      ],
+      "type": "world",
+      "spoken": "Which world region includes Vietnam, Thailand, and Malaysia?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "East Asia",
+        "Central Asia",
+        "Southeast Asia",
+        "South Asia"
+      ],
+      "correct": "Southeast Asia",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-early-high.geo-regions.sahel",
+      "tier": "T",
+      "skills": [
+        "geo-regions"
+      ],
+      "type": "world",
+      "spoken": "Which African region lies along the southern edge of the Sahara?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Congo Basin",
+        "Horn of Africa",
+        "Nile Delta",
+        "Sahel"
+      ],
+      "correct": "Sahel",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-early-high.migration.internal",
+      "tier": "T",
+      "skills": [
+        "migration"
+      ],
+      "type": "world",
+      "spoken": "What is migration from one part of a country to another called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Internal migration",
+        "International migration",
+        "Immigration",
+        "Emigration"
+      ],
+      "correct": "Internal migration",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early-high.migration.push-factor",
+      "tier": "T",
+      "skills": [
+        "migration"
+      ],
+      "type": "world",
+      "spoken": "Which of these is a push factor that can cause people to leave their home region?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Better schools elsewhere",
+        "Crop failure at home",
+        "More jobs elsewhere",
+        "Lower rent elsewhere"
+      ],
+      "correct": "Crop failure at home",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-early-high.primary-source.eyewitness-letter",
+      "tier": "T",
+      "skills": [
+        "primary-source"
+      ],
+      "type": "world",
+      "spoken": "Which is a primary source for studying a historical event?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A historical novel",
+        "A historian\u2019s review of a book",
+        "A letter written by an eyewitness",
+        "A modern textbook chapter"
+      ],
+      "correct": "A letter written by an eyewitness",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-early-high.primary-source.historic-population",
+      "tier": "T",
+      "skills": [
+        "primary-source"
+      ],
+      "type": "world",
+      "spoken": "Which is a primary source for studying a town\u2019s population in 1900?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A recent article about the town",
+        "A current travel guide",
+        "A novel set in the town in 1900",
+        "The town\u2019s 1900 census records"
+      ],
+      "correct": "The town\u2019s 1900 census records",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    }
+  ]
+}

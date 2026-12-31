@@ -3,6 +3,7 @@
 QuizGate is **not** submitted to Google Play or the Apple App Store in the current pass.
 This document captures what it takes, plus an honest competitor snapshot.
 
+**Publish plan (what to do first, tracks, checks):** [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md)  
 **Play Console walkthrough + listing copy + upload assets:**
 [`docs/PLAY_STORE.md`](PLAY_STORE.md) · [`store/play/`](../store/play/)
 
@@ -99,8 +100,9 @@ can be recruited; longer if waiting out the 14-day closed test on a new personal
 
 ### Product reality
 
-- **No production iOS QuizGate exists today** — CI builds an `ios/QuizGateStub`
-  shell only (not an App Store candidate)
+- **No production iOS QuizGate yet** — `ios/` has an iPad app + Screen Time pilot
+  (hardware-unverified). Early access path: TestFlight; see
+  [`PUBLISH_PLAN.md`](PUBLISH_PLAN.md#ios-early-access-testflight)
 - True app locking like Pickles requires **Family Controls / Screen Time APIs** +
   Apple’s **Family Controls distribution entitlement** (manual approval) before
   TestFlight/App Store

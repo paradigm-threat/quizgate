@@ -1,0 +1,205 @@
+{
+  "id": "social-middle",
+  "title": "Social studies and geography: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Social studies and geography: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "social-middle.ancient-civ",
+      "tier": "T",
+      "skills": [
+        "ancient-civ"
+      ],
+      "type": "world",
+      "spoken": "Along which river did ancient Egyptian civilization develop?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Euphrates",
+        "Nile",
+        "Indus",
+        "Tigris"
+      ],
+      "correct": "Nile",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "social-middle.middle-ages",
+      "tier": "T",
+      "skills": [
+        "middle-ages"
+      ],
+      "type": "world",
+      "spoken": "Why were many castles built in medieval Europe?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "To protect people from attacks",
+        "To store books for scholars",
+        "To train sailors for ocean voyages",
+        "To hold markets for traveling merchants"
+      ],
+      "correct": "To protect people from attacks",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-middle.renaissance",
+      "tier": "T",
+      "skills": [
+        "renaissance"
+      ],
+      "type": "world",
+      "spoken": "Which Renaissance artist painted the Mona Lisa?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Michelangelo",
+        "Raphael",
+        "Leonardo da Vinci",
+        "Sandro Botticelli"
+      ],
+      "correct": "Leonardo da Vinci",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "social-middle.exploration",
+      "tier": "T",
+      "skills": [
+        "exploration"
+      ],
+      "type": "world",
+      "spoken": "In 1492, Columbus sailed west from Europe hoping to reach which part of the world?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Southern Africa",
+        "South America",
+        "Eastern Europe",
+        "Asia"
+      ],
+      "correct": "Asia",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-middle.revolution",
+      "tier": "T",
+      "skills": [
+        "revolution"
+      ],
+      "type": "world",
+      "spoken": "From which country did the thirteen colonies win independence?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "France",
+        "Great Britain",
+        "Spain",
+        "Portugal"
+      ],
+      "correct": "Great Britain",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "social-middle.constitution",
+      "tier": "T",
+      "skills": [
+        "constitution"
+      ],
+      "type": "world",
+      "spoken": "Which earlier framework for the U.S. government did the Constitution replace?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The Mayflower Compact",
+        "The Declaration of Independence",
+        "The Articles of Confederation",
+        "The Bill of Rights"
+      ],
+      "correct": "The Articles of Confederation",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-middle.civil-war",
+      "tier": "T",
+      "skills": [
+        "civil-war"
+      ],
+      "type": "world",
+      "spoken": "What institution did Southern states seek to preserve when they seceded from the Union?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Public schooling",
+        "National banking",
+        "Free trade",
+        "Slavery"
+      ],
+      "correct": "Slavery",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "social-middle.world-geo",
+      "tier": "T",
+      "skills": [
+        "world-geo"
+      ],
+      "type": "world",
+      "spoken": "Which ocean lies between the west coast of North America and eastern Asia?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Southern Ocean"
+      ],
+      "correct": "Pacific Ocean",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    }
+  ]
+}

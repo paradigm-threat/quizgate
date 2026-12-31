@@ -1,0 +1,19 @@
+{
+  "id": "shape-color",
+  "title": "Shapes and Colors",
+  "ageMin": 3,
+  "ageMax": 5,
+  "difficultyRank": 5,
+  "next": null,
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 3\u20135. Shapes and Colors: short picture checks, offered as a mix pack.",
+  "contentSha256": "e3f38372678a83f5c5dc10e8441b72757a9ee5e4ef325510abc59e0c66a2db90",
+  "sizeBytes": 13401,
+  "mediaSha256": "dc03559b1a6cc32e0e2cb334932bf850652813a6c9ddac0ba9562a625f9ce065",
+  "mediaSizeBytes": 36018
+}

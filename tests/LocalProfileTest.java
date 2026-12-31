@@ -48,6 +48,21 @@ public class LocalProfileTest {
         Assert.eq("Phoenix", mLive.displayLabel(1), "city distractor");
         Assert.eq("On the Moon", mLive.displayLabel(2), "funny place");
 
+        Question localMatch = new LocalProfile("Alena", "  PHOENIX  ").materialize(live);
+        Assert.eq(3, localMatch.choices.size(), "remove the distractor matching the local place");
+        Assert.eq("PHOENIX", localMatch.displayLabel(0), "keep the local answer label");
+        Assert.eq("{home_place}", localMatch.correct, "keep the original answer token");
+        Assert.isTrue(!localMatch.choices.contains("Phoenix"), "drop the duplicate literal value");
+        Assert.eq("On the Moon", localMatch.displayLabel(1), "remaining labels stay aligned");
+
+        Assert.isTrue(empty.materialize(new Catalog(Arrays.asList(name, live))) == null,
+                "all gated questions must leave no playable catalog");
+        Question threeChoiceMath = new Question("local.math", "math", "Pick the value.", "1 + 1 = _",
+                Arrays.asList("{learner_name}", "2", "3"), "{learner_name}", null, 1,
+                Collections.singletonList(RenderFormat.CHOICE), Collections.singletonList("learner_name"));
+        Assert.isTrue(new LocalProfile("2", "").materialize(threeChoiceMath) == null,
+                "skip a question when personalization leaves fewer than the format minimum");
+
         Catalog cat = new Catalog(Arrays.asList(name, live, access));
         Catalog gated = empty.materialize(cat);
         Assert.eq(1, gated.size(), "empty profile keeps only access");

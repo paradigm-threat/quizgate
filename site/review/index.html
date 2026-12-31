@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curriculum reviews | QuizGate</title>
+  <meta name="description" content="Browse QuizGate curriculum reviews, suggest changes, or apply to review curricula.">
+  <link rel="canonical" href="https://quizgate.app/review">
+  <meta name="theme-color" content="#175A91">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/marketing/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/marketing.css">
+  <link rel="stylesheet" href="/css/review.css">
+  <script src="/js/quizgate-help.js" type="module"></script>
+  <script src="/js/curriculum-review.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/marketing/mark.svg" width="36" height="36" alt=""><span>QuizGate</span></a>
+    <nav aria-label="Primary">
+      <a href="/curricula">Curricula</a>
+      <a href="/support#feedback">Feedback</a>
+      <a href="#help" data-quizgate-help>Help chat</a>
+    </nav>
+  </div>
+  </header>
+  <main id="main" class="wrap review-page" tabindex="-1">
+    <h1>Curriculum reviews</h1>
+    <p class="intro">Browse sign-offs and requests for changes by curriculum version.</p>
+    <div class="link-list"><a href="/curricula">Browse all curricula</a><a href="/support#feedback">Suggest a change</a></div>
+    <section class="review-card" aria-labelledby="review-history-title">
+      <h2 id="review-history-title">Review history</h2>
+      <form id="review-catalog" class="review-fields">
+        <label>Curriculum<select id="review-pack"><option value="">All curricula</option></select></label>
+        <label>Version<select id="review-version"><option value="">All versions</option></select></label>
+      </form>
+      <p><a id="review-open-pack" href="/curricula">Open curriculum catalog</a></p>
+      <p id="review-history-status" role="status"></p>
+      <ol id="review-history" class="review-list"></ol>
+      <button type="button" id="review-more" hidden>Show more reviews</button>
+    </section>
+    <section class="review-card" aria-labelledby="review-session-title">
+      <h2 id="review-session-title">Reviewer and owner access</h2>
+      <form id="review-login" class="review-fields">
+        <label>Access key<input id="review-key" type="password" autocomplete="off" required></label>
+        <button class="button" type="submit">Open workspace</button>
+      </form>
+      <button id="review-logout" type="button" hidden>Close workspace</button>
+      <p id="review-session-status" role="status" tabindex="-1"></p>
+      <form id="review-record" class="review-fields" hidden>
+        <p>Choose a curriculum and version above before recording a human review.</p>
+        <label>Decision<select name="decision">
+          <option value="signed-off">Sign off</option><option value="changes-requested">Request changes</option><option value="withdrawn">Withdraw earlier review</option>
+        </select></label>
+        <label>Use<select name="scope">
+          <option value="practice">Practice</option><option value="scheduled-unlock">Scheduled unlock</option><option value="practice-and-unlock">Practice and scheduled unlock</option>
+        </select></label>
+        <label>Highest level reviewed (optional)<input name="level" type="number" min="0" max="100" step="1"></label>
+        <label>Question or variant ID (optional)<input name="question" maxlength="100"></label>
+        <label>Earlier review ID (optional)<input name="supersedes" maxlength="36"></label>
+        <p>To describe a proposed correction, use <a href="/support#feedback">Suggest a change</a>. A full admin merges changes.</p>
+        <button class="button" type="submit">Record review</button>
+      </form>
+      <section id="review-owner" hidden aria-labelledby="review-owner-title">
+        <h3 id="review-owner-title">Private application queue</h3>
+        <button id="review-reload" type="button">Refresh applications</button>
+        <p id="review-queue-status" role="status"></p>
+        <div id="review-queue"></div>
+        <div id="review-issued" hidden>
+          <label>New reviewer access key<input id="review-issued-key" readonly autocomplete="off"></label>
+          <p>Share this key privately with the applicant after verifying their identity. It is shown once.</p>
+        </div>
+      </section>
+    </section>
+    <section class="review-card" aria-labelledby="review-apply-title">
+      <h2 id="review-apply-title">Become a reviewer</h2>
+      <p id="review-application">Checking whether applications are open…</p>
+      <p id="review-email" hidden>Tell us what you’d like to review and your relevant experience. The owner replies privately.</p>
+    </section>
+  </main>
+</body>
+</html>

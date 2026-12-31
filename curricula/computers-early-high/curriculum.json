@@ -1,0 +1,205 @@
+{
+  "id": "computers-early-high",
+  "title": "Computer basics: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Computer basics: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "computers-early-high.programming-intro",
+      "tier": "T",
+      "skills": [
+        "programming-intro"
+      ],
+      "type": "world",
+      "spoken": "What is a programming language used to write?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Instructions a computer can run",
+        "Labels printed on hardware",
+        "Records of which files are open",
+        "Measurements of network speed"
+      ],
+      "correct": "Instructions a computer can run",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early-high.variable",
+      "tier": "T",
+      "skills": [
+        "variable"
+      ],
+      "type": "world",
+      "spoken": "What can a program use to store the current score under a name?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A comment",
+        "A variable",
+        "A loop",
+        "A condition"
+      ],
+      "correct": "A variable",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-early-high.loop",
+      "tier": "T",
+      "skills": [
+        "loop"
+      ],
+      "type": "world",
+      "spoken": "Which programming construct repeats a set of instructions?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A variable",
+        "A comment",
+        "A loop",
+        "An assignment"
+      ],
+      "correct": "A loop",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early-high.conditional",
+      "tier": "T",
+      "skills": [
+        "conditional"
+      ],
+      "type": "world",
+      "spoken": "An if statement checks whether a score is above 10. What decides if its body runs?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Whether the score was entered by a user",
+        "Whether the score changes later",
+        "Whether the score is shown on screen",
+        "Whether the condition is true"
+      ],
+      "correct": "Whether the condition is true",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-early-high.html-intro",
+      "tier": "T",
+      "skills": [
+        "html-intro"
+      ],
+      "type": "world",
+      "spoken": "Which language marks up headings and paragraphs on a web page?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "HTML",
+        "CSS",
+        "SQL",
+        "Python"
+      ],
+      "correct": "HTML",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early-high.data-privacy",
+      "tier": "T",
+      "skills": [
+        "data-privacy"
+      ],
+      "type": "world",
+      "spoken": "A form only needs your first name. Which choice limits the personal data you share?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Fill in every optional field",
+        "Enter just your first name",
+        "Add your home address",
+        "Upload a photo of your ID"
+      ],
+      "correct": "Enter just your first name",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-early-high.debug",
+      "tier": "T",
+      "skills": [
+        "debug"
+      ],
+      "type": "world",
+      "spoken": "What is the process of finding and fixing the cause of a program error?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Formatting",
+        "Installing",
+        "Debugging",
+        "Documenting"
+      ],
+      "correct": "Debugging",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-early-high.ai-aware",
+      "tier": "T",
+      "skills": [
+        "ai-aware"
+      ],
+      "type": "world",
+      "spoken": "An AI answer gives a date for a historical event. How can you check the date?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Look for confident wording",
+        "Count how often the answer repeats it",
+        "Ask the AI to put it in bold",
+        "Compare it with a reliable reference"
+      ],
+      "correct": "Compare it with a reliable reference",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

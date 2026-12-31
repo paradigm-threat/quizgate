@@ -53,6 +53,12 @@ public class FirstAccessPackTest {
             if ("access".equals(q.type)) {
                 Assert.isTrue(!looksReverseStem(q.symbolic),
                         "L1 must not include reverse stem id=" + q.id + " " + q.symbolic);
+                if (l0.byId(q.id) == null) {
+                    for (Question intro : l0.all()) {
+                        Assert.isTrue(!q.symbolic.equals(intro.symbolic),
+                                "L1 adds a new sequence rather than an L0 repeat id=" + q.id);
+                    }
+                }
             }
         }
         Assert.isTrue(sawAccess, "access items");
@@ -63,6 +69,12 @@ public class FirstAccessPackTest {
         for (Question q : l0.all()) {
             if ("Type this number.".equals(q.spoken)) sawTypeNumber = true;
             if ("Type this letter.".equals(q.spoken)) sawTypeLetter = true;
+        }
+        for (Question q : pack.catalog.all()) {
+            if ("Type this number.".equals(q.spoken) || "Type this letter.".equals(q.spoken)) {
+                Assert.eq(java.util.List.of(RenderFormat.EQUATION), RenderFormat.allowedFor(q),
+                        "typed recall must use the pad id=" + q.id);
+            }
         }
         Assert.isTrue(sawTypeNumber, "L0 has type-this-number echo");
         Assert.isTrue(sawTypeLetter, "L0 has type-this-letter echo");

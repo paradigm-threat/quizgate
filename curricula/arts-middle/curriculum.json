@@ -1,0 +1,205 @@
+{
+  "id": "arts-middle",
+  "title": "Arts: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Arts: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "arts-middle.value",
+      "tier": "T",
+      "skills": [
+        "value"
+      ],
+      "type": "world",
+      "spoken": "Which element of art describes how light or dark a color is?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Hue",
+        "Value",
+        "Texture",
+        "Shape"
+      ],
+      "correct": "Value",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-middle.perspective",
+      "tier": "T",
+      "skills": [
+        "perspective"
+      ],
+      "type": "world",
+      "spoken": "In one-point perspective, where do parallel edges that recede into the distance appear to meet?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Focal point",
+        "Midpoint",
+        "Vanishing point",
+        "Center of the page"
+      ],
+      "correct": "Vanishing point",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "arts-middle.proportion",
+      "tier": "T",
+      "skills": [
+        "proportion"
+      ],
+      "type": "world",
+      "spoken": "An artist adjusts the size of a figure's head compared with its body. What is the artist changing?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Texture",
+        "Proportion",
+        "Color contrast",
+        "Shading"
+      ],
+      "correct": "Proportion",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-middle.media",
+      "tier": "T",
+      "skills": [
+        "media"
+      ],
+      "type": "world",
+      "spoken": "Which art medium comes in sticks made from charred wood?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Oil paint",
+        "Watercolor",
+        "Modeling clay",
+        "Charcoal"
+      ],
+      "correct": "Charcoal",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "arts-middle.art-criticism",
+      "tier": "T",
+      "skills": [
+        "art-criticism"
+      ],
+      "type": "world",
+      "spoken": "Which comment describes only what is visible in a painting?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Two figures stand beside a window.",
+        "The figures seem lonely.",
+        "The artist wanted to show grief.",
+        "The painting would look better in blue."
+      ],
+      "correct": "Two figures stand beside a window.",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-middle.printmaking",
+      "tier": "T",
+      "skills": [
+        "printmaking"
+      ],
+      "type": "world",
+      "spoken": "In relief printmaking, which parts of a carved block transfer ink to the paper?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The carved grooves",
+        "The raised surface",
+        "The back of the block",
+        "The sides of the block"
+      ],
+      "correct": "The raised surface",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "arts-middle.architecture",
+      "tier": "T",
+      "skills": [
+        "architecture"
+      ],
+      "type": "world",
+      "spoken": "Which architectural drawing shows the layout of rooms as if viewed from above?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Front elevation",
+        "Perspective sketch",
+        "Floor plan",
+        "Door detail"
+      ],
+      "correct": "Floor plan",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "arts-middle.culture-art",
+      "tier": "T",
+      "skills": [
+        "culture-art"
+      ],
+      "type": "world",
+      "spoken": "A mural shows a town's annual harvest festival. What aspect of local culture does it document?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Building materials",
+        "Painting tools",
+        "Road boundaries",
+        "A community tradition"
+      ],
+      "correct": "A community tradition",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

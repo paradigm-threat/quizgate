@@ -1,0 +1,199 @@
+{
+  "id": "health-late-high",
+  "title": "Health: Late high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Health: Late high school",
+      "ageMin": 15,
+      "ageMax": 18
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "health-late-high.calories-balance",
+      "tier": "T",
+      "skills": [
+        "calories-balance"
+      ],
+      "type": "world",
+      "spoken": "When is energy intake in balance with energy use?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "When intake exceeds use",
+        "When intake equals use",
+        "When intake falls below use"
+      ],
+      "correct": "When intake equals use",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-late-high.chronic-disease",
+      "tier": "T",
+      "skills": [
+        "chronic-disease"
+      ],
+      "type": "world",
+      "spoken": "Which is an example of a chronic disease?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Seasonal flu",
+        "Strep throat",
+        "Type 2 diabetes",
+        "A common cold"
+      ],
+      "correct": "Type 2 diabetes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-late-high.healthcare-system",
+      "tier": "T",
+      "skills": [
+        "healthcare-system"
+      ],
+      "type": "world",
+      "spoken": "Which healthcare service provides routine checkups and ongoing general care?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Primary care",
+        "Emergency care",
+        "Urgent care"
+      ],
+      "correct": "Primary care",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-late-high.addiction",
+      "tier": "T",
+      "skills": [
+        "addiction"
+      ],
+      "type": "world",
+      "spoken": "Which pattern is a hallmark of drug addiction?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Taking a medicine as prescribed",
+        "Trying a substance once",
+        "Using a drug compulsively despite harm"
+      ],
+      "correct": "Using a drug compulsively despite harm",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-late-high.first-aid-advanced",
+      "tier": "T",
+      "skills": [
+        "first-aid-advanced"
+      ],
+      "type": "world",
+      "spoken": "Which device checks heart rhythm and can deliver a shock during cardiac arrest?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Blood pressure cuff",
+        "Automated external defibrillator",
+        "Pulse oximeter",
+        "Blood glucose meter"
+      ],
+      "correct": "Automated external defibrillator",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-late-high.public-health",
+      "tier": "T",
+      "skills": [
+        "public-health"
+      ],
+      "type": "world",
+      "spoken": "Which is an example of a public health measure?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Fitting one patient for glasses",
+        "Taking an X-ray of a broken wrist",
+        "Monitoring a city's drinking water"
+      ],
+      "correct": "Monitoring a city's drinking water",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-late-high.decision-making",
+      "tier": "T",
+      "skills": [
+        "decision-making"
+      ],
+      "type": "world",
+      "spoken": "A post claims a supplement improves concentration. What best helps you judge the claim?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Check evidence from an independent health source",
+        "Count the likes on the post",
+        "Read reviews chosen by the seller"
+      ],
+      "correct": "Check evidence from an independent health source",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-late-high.wellness-plan",
+      "tier": "T",
+      "skills": [
+        "wellness-plan"
+      ],
+      "type": "world",
+      "spoken": "Which wellness goal is specific and measurable?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Be more active",
+        "Walk for 20 minutes after school three days a week",
+        "Try to spend more time outdoors"
+      ],
+      "correct": "Walk for 20 minutes after school three days a week",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

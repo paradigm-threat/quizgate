@@ -22,15 +22,18 @@ We say **SI** (Super Intelligence, i.e. AI) for the software that files, summari
 
 A zip containing:
 
-- `manifest.json` — id, title, ageMin/ageMax, difficultyRank, version, contentSha256, …
+- `manifest.json` — id, title, ageMin/ageMax, difficultyRank, version, contentSha256, optional `mediaSha256`, …
 - `curriculum.json` — tiers, round rules, earn rules, items[]
 - `SIGNATURE` — `UNSIGNED-BUNDLED` for APK assets; ed25519 over sha256 for published packs (Phase 1 accepts bundled + sha match)
+- optional `media/` — pack-hosted WebP/SVG (and raster fallbacks). Device loads WebP/PNG/JPEG from `files/curricula/{id}/media/` or APK assets; SVG is for web browse. first-touch still uses APK `drawable:` refs.
+
+Machine-readable topic inventory: [`curricula/catalog.json`](../curricula/catalog.json). Coverage means **at least one short ask per listed topic**, not a textbook. If a topic’s school status is unclear, it stays out.
 
 Index: `https://quizgate.app/curricula/index.json`
 
 Public browser (no login): [`https://quizgate.app/curricula`](https://quizgate.app/curricula) — pack list + every ask configuration (spoken / symbolic / correct / format) from the same Java presentation library the APK uses.
 
-Browse pages are **thin shells** only (`site/curricula/index.html`, `pack.html`). Pack metadata and asks load at runtime from `index.json` + `asksUrl` (never bake pack lists or ask rows into HTML). Vercel rewrites `/curricula/:id` → `pack.html`. `sync_pack_hashes.py` refreshes JSON/packs/stats — it must **not** copy per-pack HTML.
+Browse pages are **thin shells** only (`site/curricula/index.html`, `pack.html`). Pack metadata and asks load at runtime from `index.json` + `asksUrl` (never bake pack lists or ask rows into HTML). Vercel rewrites `/curricula/:id` → `pack.html`. `sync_pack_hashes.py` refreshes JSON/packs — it must **not** copy per-pack HTML. (It has no `--help`: any invocation runs the full sync.)
 
 Source tree in this repo: [`curricula/`](../curricula/). Bundled copies: `UnlockQuiz/assets/curricula/{id}/`.
 
@@ -43,33 +46,27 @@ Java SoT: [`MathPresentation`](../UnlockQuiz/src/net/clevertree/quizgate/core/Ma
 - CI golden: `python3 curricula/scripts/check_asks_golden.py` (via `./scripts/run_regression.sh`) fails if the committed file drifts from a fresh enumeration.
 - Schema `quizgate.asks.v1`: one row per pack × question × format × true/false claim variant (`config_id` = stable hash). No randomness in the file.
 
-### Public aggregate stats (no UUIDs)
+### No user stats in curricula
 
-Private Intake day batches (`by_question` / `by_format` per uuid) stay on the cache PVC. Batch SI rolls them up with:
-
-```bash
-QUIZGATE_BATCH_DIR=/var/quizgate/cache/batches \
-  node data-plane/batch/aggregatePublicStats.mjs --out site/curricula/stats
-# or on drain: QUIZGATE_PUBLIC_STATS_OUT=/path/to/site/curricula/stats
-```
-
-Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, optional `by_config`) — served next to asks on the public browse UI. Tip / UUID profiles remain private (admin only).
+User stats are never stored under `curricula/` or `site/` (the old `site/curricula/stats/*.json` and its aggregator were removed). Day stats live in the `quizgate-users` tip behind the Relay gateway — see [`DATA_PLANE.md`](DATA_PLANE.md).
 
 ### Shared pack sync (all users) + offline
 
 1. Edit pack under `curricula/` → `python3 curricula/scripts/sync_pack_hashes.py` refreshes sha, `.qgpack`, **asks catalog**, and **index** (`version`, `packUrl`, `asksUrl`, `description`, `updatedAt`).
-2. Deploy site (`./scripts/deploy_site.sh --prod`) so `quizgate.app` serves the same pack to everyone.
+2. Commit the site and pack changes on GitLab, then deploy from the checkout linked to the QuizGate Vercel project with `./scripts/deploy_site.sh --prod`. The script uploads the committed site directory and verifies the live index and pack downloads.
 3. Devices with **curriculum sync** enabled (default on) pull the index on Setup / Sync now, and throttled (**≤1×/day**) on app open (`Diag.syncDayBatchesOnOpen` → `CurriculumIndexClient`). Any network is fine. `bundled: true` means “also in APK”, **not** “skip updates”.
 4. Sync installs when the index version/sha is newer than the **installed** dir (or none yet), so every device gets `files/curricula/{id}/` for offline use even when the APK already ships the same pack — never re-downloads an unchanged sha. `CurriculumStore` loads the **higher version** of installed vs APK assets.
 5. **Admin tip profile** (active pack id, levels, mix) pulls separately and more often — unlock / Setup / fresh quiz start — with curriculum keys deferred while an ask is held ([`TELEMETRY.md`](TELEMETRY.md) · [`REMOTE_ADMIN.md`](REMOTE_ADMIN.md)).
 
-**Ladder (difficultyRank):** `first-touch` (1) → `early-ready` (3) → `first-access` (10) → `basic-math` (20).
+**Early on-ramp (difficultyRank):** `first-touch` (1) → `early-ready` (3) → `first-access` (10) → `basic-math` (20). After that, **subject ladders** continue independently (math: `basic-math` → `math-upper` → `math-middle` → `math-early-high` → `math-late-high`). Other subjects start at ages 5–8 starters and advance 8–10 / 10–13 / 13–15 / 15–18. New packs are `bundled: false` and sync from quizgate.app. Existing devices keep their active pack until a parent changes it (Alena stays `first-access` + `basic-math` mix).
 
-**first-touch v1** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match-same, colors, shapes, animals, count 1–3, big/little. Choice-only; no pad.
+**Goal:** cover obvious, generally taught modern school topics through age 18 so regular practice can help a learner stay competitive with public school and work toward standardized-test readiness. Packs are short recall checks. Teaching bulk content is out of scope. Current packs, including the original four, are **testing · preliminary AI-generated templates**.
 
-**early-ready v1** (ages 3–5): `type: "world"` / `read`, text-safe MC — count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local profile reads. Choice-only; no pad.
+**First Touch v5** (ages 1–3): `type: "picture"` with `choiceMedia` / optional `promptMedia` drawable refs; large picture tiles in quiz UI. Match pictures, find a named color, shape, or animal, identify groups of one to three dots, and match two groups with the same count. Picture choices only.
 
-**first-access v4** (ages 5–8, pre-math): `type: "access"` sequences (~75% numbers / ~25% letters) plus optional `type: "read"` self/place asks. Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
+**Early Ready v4** (ages 3–5): `type: "world"` / `read`, text-safe MC — count up to four, compare two displayed numbers, choose opposites, answer yes/no, and identify a numeral; optional local profile reads. Choice-only; no pad.
+
+**First Access v10** (ages 5–8, pre-math): `type: "access"` sequences (~75% numbers / ~25% letters) plus optional `type: "read"` self/place asks. Equation asks use a shared digit/letter pad (single-key; wrong keys disable in place). Prefer this pack before basic-math so kids learn the UI without mash-to-unlock.
 
 **Local-only student profile** (Parents → Learning): `learner_name` and `home_place` (free-text “I live in …”, e.g. Savannah) live in app prefs only — **never** tip / Bunny / Intake. Curriculum items may set `"requires": ["learner_name", …]` and use `{learner_name}` / `{home_place}` tokens. Unset required fields → those asks are **dropped** from the pick pool. Choice *values* keep unresolved tokens so day-batch `choice` cannot leak the typed name/place; UI labels show the resolved text. Distractors for place asks are hardcoded (cities + funny places) in the item.
 
@@ -80,16 +77,27 @@ Output: `site/curricula/stats/{packId}.json` (`by_question`, `by_format`, option
 | **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **all** answer controls stay locked for `wrongChoiceLockMs` (default **1600**, clamped 200–10000) with a pulse on the remaining options, then only unselected controls re-enable — prevents mashing every choice. **Same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3, with the same lock between tries) then submits one wrong outcome. |
 | `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
 
-Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`.
+Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`. The tablet uses a tip/Parent Admin **`wrongChoiceLockMs`** override when present (clamp 200–10000); otherwise it reads the **loaded pack** value (newer bundled vs installed SHA). Parent Admin blank / omitted tip key keeps the pack default (1600).
+
+### Detecting mash and raising the lock
+
+Mash on the same MC / true-false / access-pad grid is repeated wrong taps before the ask is solved or skipped. The app already greys the wrong control and locks every answer control for `wrongChoiceLockMs`. Parent-visible signals (day batch / MCP `my_stats`, not live `recent_n`):
+
+- **`wrong_taps` ≫ `missed`** on `choice` (or true-false). `missed` counts questions not first-try correct; `wrong_taps` counts every wrong tap. A careful miss is about **1** wrong tap per missed ask; **~1.8** (this tablet’s recent choice format) means extra taps after the first miss — typical mash.
+- Several greys on one 4-option ask, consoling unlocks (`maxWrong`), and short tap latencies on the same qid.
+- High `wrong_taps` with chance-level first-try, especially when `equation` / pad share is low.
+
+When mash is clear, a **later, separate** raise of `wrongChoiceLockMs` (for example 1600 → 2500–4000, still within 200–10000) is possible after observing more days, together with a Parent Admin review of **`hint_mode`**, **mix**, and **level** (and pack `maxWrong`). Do **not** stack that raise on the same day as a product-default or other lock-duration change. Before changing `wrongChoiceLockMs` or other standing knobs, check whether a lock/default change already landed the same day, check pending admin jobs, and compare tip vs device prefs. Incremental: one knob, then wait. Do that as an explicit parent/admin pack or settings change — do **not** silently rewrite a live device. Parent Admin can set a tip **`wrongChoiceLockMs`** override so parents can raise the mash lock without a pack rebuild; blank keeps the pack default (1600). See [`PEDAGOGY.md`](PEDAGOGY.md) and [`MCP.md`](MCP.md).
 
 ### first-access levels
 
 | Level | Contents |
 |------:|----------|
-| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; `choice`+`equation` only (no opaque T/F); optional read asks when local profile fields are set; **"Type this number/letter." echo** asks (v6+). **No reverse.** |
-| **1** | Harder forward numbers + forward letters A–I; `choice`+`equation` only. **No reverse.** |
-| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2); equation letter pad = **answer-centered contiguous 9-letter window** (no shuffle) |
-| **3** | Same skills with **randomized / non-adjacent pad** (readiness for chaos before basic-math) |
+| **0** | Forward count-on (answers 0–9) + forward letter next within **A–I**; sequence asks prefer **choice**; optional read asks when local profile fields are set; **"Type this number/letter." echo** asks stay pad-only. **No reverse.** **No true/false.** |
+| **1** | Harder forward numbers + forward letters A–I; choice-first sequences. **No reverse.** **No true/false.** |
+| **2** | Reverse number/letter sequences (incl. DCB-style) + patterns (alternate / pairs / skip-by-2). A few reverse/confusing items are gated at **L4** until ready. |
+| **3** | Same remaining skills, choice-first; echo stays pad. |
+| **4** | Held reverse / skip-count items (`l1nr987`, `l1nr765`, `l1nr321`, `l2lrPON`, `l3skip246`) until a later parent review. |
 
 **basic-math v9:** items carry a progression **`level`** (integer ≥0). Device pref `curriculum_level` (default **0**) includes items with `item.level <=` that value.
 
@@ -132,6 +140,12 @@ Per-pack depth / mix rate:
 | `pack_level_{id}` | Level for a mix pack (default **0**) |
 | `mix_ask_pct` | Combined % of asks from mix packs (1–99, default **50**). Active gets the rest. |
 
+| `mix_weights` | Optional `pack:weight` CSV (weights 1–100) that splits the mix share across mix packs (e.g. `basic-math:8,visual-count:7`). Unlisted packs weigh 1; empty = equal split. `mix_ask_pct` still sets the combined mix share. Tip setting, deferred while an ask is held. |
+
+**Variety packs (testing, mix-only):** `visual-count`, `shape-color`, `odd-one-out`, `size-space`, `sound-rhyme`, `pattern-visual` (ages ~3–6, `next`/`prev` null, not bundled). Generated by `curricula/scripts/variety_packs.py` (flat icons via `pack_media.ICONS`, wide pattern strips via `ICON_DIMS`), then `sync_pack_hashes.py`. Offer them to a learner by adding ids to `mix_curriculum_ids` (curator/admin) only after checking current mix, tip, and pending jobs. When first-try accuracy is low (below the level-up gate, e.g. under **75%**, or the learner is clearly struggling), **simplify**: one active pack plus at most the standing `basic-math` mix — do **not** add variety packs. Mixed templates hide where the learner is weak, so you cannot tell what to change or when to bump. Incremental: one standing change at a time when possible. Items may carry an optional `template` (`visual_count`, `more_less`, `yes_no_picture`, `shape_match`, `color_find`, `odd_one_out`, `size_compare`, `spatial`, `letter_sound`, `rhyme`, `letter_case`, `pattern_visual`) that telemetry rolls up as `by_template`; without one the engine uses a type default.
+
+**Anti-repetition (`QuestionPicker`):** pack shares are decided first (mix %/weights unchanged); inside a pack, ids seen in the last 8 picks are skipped, repeats of the last two templates are down-weighted (1/4, 1/2), pools of 8 or fewer are untouched, the pool is never emptied, and first-access never shows two digit-pad (equation) asks in a row. A held ask is never re-picked.
+
 Example (Alena): active `first-access` at **L1** (auto level-up on); `mix_curriculum_ids=basic-math`, `mix_ask_pct≈15`, `pack_level_basic-math=0`; L1+ hints after random **1–5s** (`until_first_correct`).
 
 ## Level-up eligibility (soft gates)
@@ -140,7 +154,7 @@ Before SI / batch suggests the **next curriculum level**, repo defaults require 
 
 | Gate | Default | Setting key |
 |------|--------:|-------------|
-| Accuracy of **answered** items (`right / (right+wrong)`) | **≥ 75%** | `level_up_min_accuracy_pct` |
+| **First-try** accuracy per question (`first_try / (first_try + missed)`; legacy clients: `right / (right+wrong)` taps) | **≥ 75%** | `level_up_min_accuracy_pct` |
 | Absolute correct count | **≥ 5** | `level_up_min_correct` |
 | Skips vs answered | **`skipped ≤ right + wrong`** (more skips than rights+wrongs → block) | omit = this rule; optional `level_up_max_skip_pct` = max `skipped/asked` % instead |
 
@@ -161,10 +175,20 @@ Catalog items stay **one logical question** (operands + op + correct result). Th
 | `read` / `world` / `picture` | `choice` |
 | other | `equation` |
 
-Picture asks set `choiceMedia` (and optional `promptMedia`) to drawable names (`ft_red`, or `drawable:ft_red`). Quiz UI renders large picture tiles.
+Picture asks set `choiceMedia` (and optional `promptMedia`) to drawable names (`ft_red`, or `drawable:ft_red`) or pack files (`media:topic.webp`). Quiz UI renders large picture tiles and can show a prompt image on text multiple-choice. Images are optional and used when the topic is visual. Current picture asks (`science-early`, `arts-early`, `social-early`) come from the reusable icon set in `curricula/scripts/pack_media.py`; other packs stay text-only.
+
+**Shipped lock formats:** `choice` (default for new subject packs), `true_false` only with an explicit claim, `equation` / pad for math or sequences. Odd-one-out and one-blank cloze are ordinary MC. Not in the lock UI this pass: matching boards, drag-order, multi-select, free-text essays, long audio.
+
+**Later formats:** missing-addend blank, short prompt video, prompt audio. Animation later may consider animated WebP, animated SVG / AnimatedVectorDrawable, and Lottie — not SWF/Flash. Slim / reduced-motion stays still-image first. AVIF is optional later; `minSdk` 26 cannot assume AVIF decode.
+
+Regenerate one pack from the locked catalog:
+
+```bash
+./curricula/scripts/codex_generate_pack.sh math-middle
+```
 
 - **`equation`** — show blank prompt (`1 + 2 = _` or `4, 5, 6, _`); math uses digit pad or MC per `math_entry`; **access always uses the pad** (rush blocker). Access pad: single-key submit, up to 3 tries → one logged outcome; wrong keys disable immediately. Access sequences use ASCII blank `_` (not □ — reads as a broken glyph on some devices).
-- **`true_false`** — child taps ✓ / ✗. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
+- **`true_false`** — child taps a large green **Yes** or red **No**. **Math:** full equation (`1 + 1 = 2` or mutated RHS) + spoken “Is this correct?”. **Access:** never fill the blank into an opaque finished list (`6, 7, 8, 11` + “Is this correct?”). Show an explicit claim `6, 7, 8 → 11` and spoken `Does 11 come next?`. False tokens come from finite offset / letter-neighbor rules (`MathPresentation.allFalseNumericTokens` / `AccessPad.allFalseLetterTokens`).
 - **`choice`** — same blank prompt as equation (access: `_`); always show shuffled catalog `choices` (one correct). Ignores digit-pad pref for that ask.
 
 ### Ask clarity checklist (agents + CI)
@@ -185,15 +209,17 @@ Optional per-item `formats` overrides the type defaults (basic-math L0 uses `["c
 
 ### Roadmap (not implemented)
 
-- **Missing addend / algebra blank** — e.g. `□ + 2 = 3` or `x + 2 = 3` (Pickles-style “fill the blank” on an addend). Same catalog row; new `RenderFormat` + presentation only. Biggest teach win before new subjects.
+- **Missing addend / algebra blank** — e.g. `□ + 2 = 3` or `x + 2 = 3` (Pickles-style “fill the blank” on an addend). Same catalog row; new `RenderFormat` + presentation only.
+- **Short prompt video** and **prompt audio**.
 - Compare / inequality cards and other Pickles templates as additional formats when the template engine grows.
 - **first-touch audio** — animal sounds / richer spoken-only stems beyond TTS.
+- Animated pack media (animated WebP, animated SVG / AnimatedVectorDrawable, Lottie).
 
 ## Sync
 
 - Pref `sync_enabled` (default on, Wi‑Fi-only downloads)
 - Pref `active_curriculum_id`, `active_tier`
-- Offline: bundled first-touch, early-ready, first-access, and basic-math always available
+- Offline: bundled first-touch, early-ready, first-access, and basic-math always available; older-band packs install from the shared index into `files/curricula/{id}/`
 
 ## SI batch
 

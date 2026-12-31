@@ -1,0 +1,17 @@
+{
+  "id": "science-early-high",
+  "title": "Science: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 42,
+  "next": "science-late-high",
+  "prev": "science-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 13\u201315. Science: Early high school.",
+  "contentSha256": "c1946883c0a1ed8e4ffe2cf4831ce3e7d60c63318f950a356616a7f56954db00",
+  "sizeBytes": 4973
+}

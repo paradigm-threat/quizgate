@@ -1,0 +1,17 @@
+{
+  "id": "health-middle",
+  "title": "Health: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 51,
+  "next": "health-early-high",
+  "prev": "health-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Health: Middle school.",
+  "contentSha256": "b8c1858e325aa1a34be35287e74b14831c312beee9e7769f971856ff86d53512",
+  "sizeBytes": 6647
+}

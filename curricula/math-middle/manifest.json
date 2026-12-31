@@ -1,0 +1,17 @@
+{
+  "id": "math-middle",
+  "title": "Math: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 31,
+  "next": "math-early-high",
+  "prev": "math-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Math: Middle school.",
+  "contentSha256": "d7f38d6ca27328fea4fc34563857c2296446d76fa1387baedf8821357bd51df7",
+  "sizeBytes": 7710
+}

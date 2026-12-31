@@ -66,6 +66,17 @@ public class CurriculumParserTest {
         Assert.isTrue(l0.byId("m21") == null, "L0 excludes subtract");
         Assert.isTrue(l0.byId("m16") == null, "L0 excludes 1+0");
         Assert.isTrue(l0.byId("m36") == null, "L0 excludes multiply");
+        Catalog wrongTier = pack.catalogFiltered("tier-from-another-pack", 0);
+        Assert.eq(l0.size(), wrongTier.size(), "unknown tier uses this pack's Level 0 pool");
+        Assert.isTrue(wrongTier.byId("m36") == null, "unknown tier cannot introduce advanced questions");
+
+        CurriculumPack higherOnly = new CurriculumPack("higher", "Higher", 5, 8, 20, 1, "", 1, 1,
+                "disable", true, 3, java.util.List.of(new CurriculumPack.Tier("K", "K", 5, 8)),
+                new Catalog(java.util.List.of(pack.catalog.byId("m36"))),
+                java.util.List.of(new CurriculumPack.ItemMeta("K", null, 3)));
+        Assert.isTrue(higherOnly.catalogFiltered("K", 0) == null, "empty level never falls back to harder items");
+        Assert.eq(1, higherOnly.catalogFiltered("K", 3).size(), "the question is eligible at its declared level");
+
         Catalog l1 = pack.catalogFiltered("all", 1);
         Assert.isTrue(l1.byId("m01") != null, "L1 has add-within-10");
         Assert.isTrue(l1.byId("a06") != null, "L1 has harder under-8 add");

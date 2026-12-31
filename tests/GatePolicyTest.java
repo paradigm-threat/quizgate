@@ -25,31 +25,14 @@ public class GatePolicyTest {
         Assert.isTrue(GatePolicy.isAccessibilityCritical(true), "a11y always critical");
         Assert.isTrue(GatePolicy.isAccessibilityCritical(false), "a11y critical even if flag false");
 
-        // Hard-only: Accessibility off blocks; overlay off does not.
-        Assert.eq(CriticalGap.ACCESSIBILITY, GatePolicy.firstCriticalGap(
-                true, true, true, true, true, false, false),
-                "a11y missing is critical");
-        Assert.eq(CriticalGap.ACCESSIBILITY, GatePolicy.firstCriticalGap(
-                false, true, true, true, true, false, true),
-                "a11y missing critical regardless of hardMode flag");
-        Assert.eq(CriticalGap.NONE, GatePolicy.firstCriticalGap(
-                true, true, true, true, true, true, false),
-                "overlay not required for Arm critical");
-
-        // Shared schedule reliability gaps come first.
-        Assert.eq(CriticalGap.EXACT_ALARM, GatePolicy.firstCriticalGap(
-                true, false, true, true, true, true, true),
-                "exact first");
-        Assert.eq(CriticalGap.NOTIFICATIONS, GatePolicy.firstCriticalGap(
-                true, true, false, true, true, true, true),
-                "notif when runtime missing");
-        Assert.eq(CriticalGap.NOTIFICATIONS, GatePolicy.firstCriticalGap(
-                true, true, true, false, true, true, true),
-                "notif when channel demoted");
-        Assert.eq(CriticalGap.BATTERY, GatePolicy.firstCriticalGap(
-                true, true, true, true, false, true, true),
-                "battery before a11y");
-
+        Assert.eq(CriticalGap.ACCESSIBILITY, GatePolicy.firstCriticalGap(true, true, false),
+                "Accessibility is required for Hard locks");
+        Assert.eq(CriticalGap.NONE, GatePolicy.firstCriticalGap(true, true, true),
+                "notification access and Accessibility are enough to arm");
+        Assert.eq(CriticalGap.NOTIFICATIONS, GatePolicy.firstCriticalGap(false, true, true),
+                "missing notification permission is critical");
+        Assert.eq(CriticalGap.NOTIFICATIONS, GatePolicy.firstCriticalGap(true, false, true),
+                "demoted quiz notification channel is critical");
         System.out.println("GatePolicyTest OK");
     }
 }

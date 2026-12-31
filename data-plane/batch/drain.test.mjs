@@ -6,9 +6,78 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { enqueue } from "../lib/queue.mjs";
 import { loadProfile, emptyProfile, SERVICE_ID, SERVICE_EMAIL } from "../lib/userStore.mjs";
-import { drainOnce } from "./drain.mjs";
+import { drainOnce, drainOnceForUuid, scoreReadiness } from "./drain.mjs";
 
 describe("batch drain", () => {
+  it("scoreReadiness score is accuracy_pct on accuracy_basis, never right/asked", () => {
+    // Live device 2fa33c7a: 159 asked, 78 solved, 142 wrong taps, no per-question counters.
+    const taps = scoreReadiness(
+      { asked: 159, right: 78, wrong: 142, skipped: 10 },
+      null,
+      {},
+      {},
+    );
+    assert.equal(taps.accuracy_basis, "right_over_taps");
+    assert.equal(taps.level_up.observed.accuracy_pct, 35);
+    assert.equal(taps.accuracy_pct, 35);
+    assert.equal(taps.score, 0.35);
+    assert.notEqual(taps.score, 78 / 159);
+    // Per-question basis: score follows first_try / (first_try + missed).
+    const perQ = scoreReadiness(
+      { asked: 40, right: 36, wrong: 30, skipped: 0, first_try: 30, missed: 10 },
+      null,
+      {},
+      {},
+    );
+    assert.equal(perQ.accuracy_basis, "first_try_per_question");
+    assert.equal(perQ.score, 0.75);
+    assert.equal(perQ.score_basis, "first_try_per_question");
+  });
+
+  it("scoreReadiness uses pack connections and never invents a removed pack", () => {
+    const missing = scoreReadiness(
+      { asked: 40, right: 40, wrong: 0, skipped: 0 },
+      [],
+      { curriculum_level: 1, mix_curriculum_ids: "" },
+      { curriculum_id: "first-access" },
+    );
+    assert.equal(missing.pack_mastery, "unknown");
+    assert.equal(missing.mix_add, null);
+    assert.equal(missing.next_curriculum_id, null);
+    assert.notEqual(missing.next_curriculum_id, "basic-math-advanced");
+
+    const add = scoreReadiness(
+      { asked: 20, right: 19, wrong: 1, skipped: 0 },
+      [],
+      { curriculum_level: 1, mix_curriculum_ids: "" },
+      {
+        curriculum_id: "first-access",
+        by_curriculum: {
+          "first-access": { shown: 20, correct: 19, wrong: 1, skipped: 0 },
+        },
+      },
+    );
+    assert.equal(add.mix_add, "basic-math");
+    assert.equal(add.next_curriculum_id, "basic-math");
+
+    const only = scoreReadiness(
+      { asked: 20, right: 20, wrong: 0, skipped: 0 },
+      [],
+      { curriculum_level: 3, mix_curriculum_ids: "" },
+      {
+        curriculum_id: "basic-math",
+        by_curriculum: {
+          "basic-math": { shown: 20, correct: 20, wrong: 0, skipped: 0 },
+        },
+      },
+    );
+    assert.equal(only.mix_add, "math-upper");
+    assert.equal(only.next_curriculum_id, "math-upper");
+    assert.notEqual(only.next_curriculum_id, "basic-math-advanced");
+    assert.deepEqual(only.mix_remove, []);
+    assert.equal(only.next_level, null);
+  });
+
   it("progress_sync proposes readiness without tip commit (Bunny gather path)", async () => {
     const users = mkdtempSync(join(tmpdir(), "qg-u-"));
     const queue = mkdtempSync(join(tmpdir(), "qg-q-"));
@@ -164,6 +233,47 @@ describe("batch drain", () => {
     } finally {
       delete process.env.QUIZGATE_USERS_ROOT;
       delete process.env.QUIZGATE_QUEUE_DIR;
+      rmSync(users, { recursive: true, force: true });
+      rmSync(queue, { recursive: true, force: true });
+    }
+  });
+
+  it("fleet drain skips community jobs when the parent requires self-curation", async () => {
+    const users = mkdtempSync(join(tmpdir(), "qg-u-"));
+    const queue = mkdtempSync(join(tmpdir(), "qg-q-"));
+    process.env.QUIZGATE_USERS_ROOT = users;
+    process.env.QUIZGATE_QUEUE_DIR = queue;
+    const uuid = "2fa33c7a-0c45-436c-8a2a-bf5d48328c12";
+    try {
+      mkdirSync(join(users, "users", uuid), { recursive: true });
+      const seed = emptyProfile(uuid);
+      writeFileSync(
+        join(users, "users", uuid, "profile.json"),
+        JSON.stringify(seed, null, 2) + "\n",
+      );
+      const policyDir = mkdtempSync(join(tmpdir(), "qg-p-"));
+      process.env.QUIZGATE_POLICY_DIR = policyDir;
+      const { savePolicy } = await import("../lib/policyStore.mjs");
+      savePolicy(uuid, {
+        sharing_enabled: true,
+        community_consent: true,
+        community_open: false,
+      });
+      const job = enqueue({
+        type: "progress_sync",
+        user_uuid: uuid,
+        payload: { today: { asked: 4, right: 3, wrong: 1, skipped: 0 } },
+      });
+      const fleet = await drainOnce(8);
+      assert.equal(fleet.drained, 0);
+      assert.equal(existsSync(join(queue, "pending", `${job.id}.json`)), true);
+      const mine = await drainOnceForUuid(uuid, 8);
+      assert.equal(mine.drained, 1);
+      assert.equal(existsSync(join(queue, "pending", `${job.id}.json`)), false);
+    } finally {
+      delete process.env.QUIZGATE_USERS_ROOT;
+      delete process.env.QUIZGATE_QUEUE_DIR;
+      delete process.env.QUIZGATE_POLICY_DIR;
       rmSync(users, { recursive: true, force: true });
       rmSync(queue, { recursive: true, force: true });
     }

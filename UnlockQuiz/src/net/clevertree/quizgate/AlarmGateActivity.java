@@ -70,6 +70,10 @@ public class AlarmGateActivity extends Activity {
             net.clevertree.quizgate.core.Scheduler sched = AlarmScheduler.scheduler(this);
             AlarmScheduler.scheduleMorning(this, sched.nextMorningAlarm(now));
         }
+        if (CatalogLoader.select(this, true) == null) {
+            finish();
+            return;
+        }
         ForegroundApp.captureNow(this);
         final String trig = trigger;
         final AppPrefs p = prefs;

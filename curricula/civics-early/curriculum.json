@@ -1,0 +1,219 @@
+{
+  "id": "civics-early",
+  "title": "Civics and economics: Early grades",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Civics and economics: Early grades",
+      "ageMin": 5,
+      "ageMax": 8
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "civics-early.rules",
+      "tier": "T",
+      "skills": [
+        "rules"
+      ],
+      "type": "world",
+      "spoken": "Which classroom rule helps everyone hear the speaker?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Raise your hand before speaking",
+        "Talk over the speaker",
+        "Call out your answer"
+      ],
+      "correct": "Raise your hand before speaking",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-early.vote-intro",
+      "tier": "T",
+      "skills": [
+        "vote-intro"
+      ],
+      "type": "world",
+      "spoken": "Your class votes on which book to read. What does each vote show?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Who brought the books",
+        "Which book someone picks",
+        "How long the book is"
+      ],
+      "correct": "Which book someone picks",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "civics-early.symbols",
+      "tier": "T",
+      "skills": [
+        "symbols"
+      ],
+      "type": "world",
+      "spoken": "What do the stars on the United States flag stand for?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The months",
+        "The seasons",
+        "The states"
+      ],
+      "correct": "The states",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-early.leaders",
+      "tier": "T",
+      "skills": [
+        "leaders"
+      ],
+      "type": "world",
+      "spoken": "Which leader often helps run a city?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A mayor",
+        "A principal",
+        "A team captain"
+      ],
+      "correct": "A mayor",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "civics-early.tax-intro",
+      "tier": "T",
+      "skills": [
+        "tax-intro"
+      ],
+      "type": "world",
+      "spoken": "What can a town pay for with tax money?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A family's birthday cake",
+        "Books for the public library",
+        "A child's new sneakers"
+      ],
+      "correct": "Books for the public library",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-early.volunteer",
+      "tier": "T",
+      "skills": [
+        "volunteer"
+      ],
+      "type": "world",
+      "spoken": "You choose to help clean up a park without pay. What is that called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Voting",
+        "Shopping",
+        "Volunteering"
+      ],
+      "correct": "Volunteering",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "civics-early.fairness",
+      "tier": "T",
+      "skills": [
+        "fairness"
+      ],
+      "type": "world",
+      "spoken": "Which is a fair rule for taking turns on one swing?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Friends always go first",
+        "Everyone gets a turn in line order",
+        "The loudest person goes next"
+      ],
+      "correct": "Everyone gets a turn in line order",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-early.jobs-money",
+      "tier": "T",
+      "skills": [
+        "jobs-money"
+      ],
+      "type": "world",
+      "spoken": "Mia walks a dog and gets paid. What did she do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Spent money",
+        "Borrowed money",
+        "Earned money"
+      ],
+      "correct": "Earned money",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "civics-early.jobs-money-spending",
+      "tier": "T",
+      "skills": [
+        "jobs-money"
+      ],
+      "type": "world",
+      "spoken": "Mia uses her money to buy a pencil. What did she do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Spent money",
+        "Earned money",
+        "Borrowed money"
+      ],
+      "correct": "Spent money",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

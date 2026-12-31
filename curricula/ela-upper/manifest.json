@@ -1,0 +1,17 @@
+{
+  "id": "ela-upper",
+  "title": "Reading and language: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 35,
+  "next": "ela-middle",
+  "prev": "ela-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Reading and language: Upper elementary.",
+  "contentSha256": "b6868fd21058a46f94e377c2d37e78b402040912932ccc277c0700802431fbee",
+  "sizeBytes": 6849
+}

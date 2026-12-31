@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
 const authDir = mkdtempSync(join(tmpdir(), "qg-auth-"));
 process.env.QUIZGATE_AUTH_DIR = authDir;
@@ -17,7 +17,7 @@ const {
 } = await import("./adminAuth.mjs");
 
 function seedOtp(code = "123456") {
-  const id = "otp_test_" + Date.now();
+  const id = randomBytes(16).toString("hex");
   mkdirSync(join(authDir, "otp"), { recursive: true });
   writeFileSync(
     join(authDir, "otp", `${id}.json`),

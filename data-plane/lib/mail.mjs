@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 /**
  * Outbound mail via Gmail SMTP (clevertreellc@gmail.com + App Password).
  * Secrets from env — never commit. See docs/EMAIL.md.
@@ -81,11 +82,20 @@ export async function sendMail(msg) {
 
 /** 6-digit code for 2FA — caller stores hash + expiry, not this plaintext. */
 export function generateOtp() {
-  const n = Math.floor(100000 + Math.random() * 900000);
-  return String(n);
+  return String(randomInt(100000, 1000000));
 }
 
-export async function sendTwoFactorEmail(to, code, { uuidHint } = {}) {
+export async function sendTwoFactorEmail(to, code, { uuidHint, purpose, previousLabel, newLabel, learnerNumber } = {}) {
+  if (purpose === "device_transfer") {
+    const action = previousLabel ? `Replace ${previousLabel} with ${newLabel}` : `Add ${newLabel}`;
+    const learner = learnerNumber ? `Learner ${learnerNumber}` : "a new learner";
+    return sendMail({ to, subject: "Confirm a QuizGate device change",
+      text: `${action} for ${learner}.
+
+Confirmation code: ${code}
+
+This code expires within 10 minutes. If you did not request this change, ignore this email.` });
+  }
   const short = uuidHint
     ? ` for device …${String(uuidHint).slice(-4)}`
     : "";
@@ -107,11 +117,11 @@ export async function sendTwoFactorEmail(to, code, { uuidHint } = {}) {
  * Sent once parent email is registered (after tip commit of email_hash).
  * Includes UUID + admin URL so parents can finish web sign-in easily.
  */
-export async function sendParentRegisteredEmail(to, { uuid } = {}) {
+export async function sendParentRegisteredEmail(to, { uuid, transfer } = {}) {
   const adminUrl = "https://admin.quizgate.app";
   const id = String(uuid || "").toLowerCase();
   const text = [
-    "QuizGate parent admin is ready for this tablet.",
+    transfer ? "A new QuizGate installation was confirmed for your account." : "QuizGate parent admin is ready for this tablet.",
     "",
     "You (or someone using this email) enabled remote management in the QuizGate app.",
     "",

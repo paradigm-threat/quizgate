@@ -1,0 +1,204 @@
+{
+  "id": "pe-middle",
+  "title": "PE and safety: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "PE and safety: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "pe-middle.fitt",
+      "tier": "T",
+      "skills": [
+        "fitt"
+      ],
+      "type": "world",
+      "spoken": "In the FITT principle, which part tells you how often you exercise?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Intensity",
+        "Frequency",
+        "Time",
+        "Type"
+      ],
+      "correct": "Frequency",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-middle.invasion",
+      "tier": "T",
+      "skills": [
+        "invasion"
+      ],
+      "type": "world",
+      "spoken": "What do teams try to do in invasion games such as soccer?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Hit a ball over a net",
+        "Hit a stationary target",
+        "Move into the other team's area to score",
+        "Strike a ball and run the bases"
+      ],
+      "correct": "Move into the other team's area to score",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-middle.striking",
+      "tier": "T",
+      "skills": [
+        "striking"
+      ],
+      "type": "world",
+      "spoken": "Which is a striking and fielding game?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Basketball",
+        "Volleyball",
+        "Bowling",
+        "Softball"
+      ],
+      "correct": "Softball",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "pe-middle.training-zones",
+      "tier": "T",
+      "skills": [
+        "training-zones"
+      ],
+      "type": "world",
+      "spoken": "Which talk-test result usually matches moderate effort?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Talking is possible, and singing is difficult",
+        "Speaking more than a few words requires a breath",
+        "Talking and singing both feel easy"
+      ],
+      "correct": "Talking is possible, and singing is difficult",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-middle.injury-rice",
+      "tier": "T",
+      "skills": [
+        "injury-rice"
+      ],
+      "type": "world",
+      "spoken": "What does the C in the first-aid acronym RICE stand for?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Circulation",
+        "Compression",
+        "Coordination",
+        "Concentration"
+      ],
+      "correct": "Compression",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "pe-middle.concussion",
+      "tier": "T",
+      "skills": [
+        "concussion"
+      ],
+      "type": "world",
+      "spoken": "Which organ is injured in a concussion?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Heart",
+        "Lung",
+        "Brain",
+        "Stomach"
+      ],
+      "correct": "Brain",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "pe-middle.fair-play",
+      "tier": "T",
+      "skills": [
+        "fair-play"
+      ],
+      "type": "world",
+      "spoken": "You touched the ball last before it went out. What shows fair play when the referee asks?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Say it came off the other team",
+        "Wait for a teammate to answer for you",
+        "Ask the referee to restart play",
+        "Say you touched it last"
+      ],
+      "correct": "Say you touched it last",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "pe-middle.lifelong",
+      "tier": "T",
+      "skills": [
+        "lifelong"
+      ],
+      "type": "world",
+      "spoken": "Which activity can you do regularly for fitness without a team or sports equipment?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Brisk walking",
+        "Playing doubles tennis",
+        "Joining a softball league",
+        "Playing in a volleyball match"
+      ],
+      "correct": "Brisk walking",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

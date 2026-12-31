@@ -1,0 +1,205 @@
+{
+  "id": "health-early-high",
+  "title": "Health: Early high school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Health: Early high school",
+      "ageMin": 13,
+      "ageMax": 15
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "health-early-high.nutrition-macros",
+      "tier": "T",
+      "skills": [
+        "nutrition-macros"
+      ],
+      "type": "world",
+      "spoken": "Which list contains the three main energy-providing macronutrients?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Carbohydrates, fats, and proteins",
+        "Iron, calcium, and potassium",
+        "Vitamins A, C, and D",
+        "Water, fiber, and sodium"
+      ],
+      "correct": "Carbohydrates, fats, and proteins",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-early-high.injury-prevent",
+      "tier": "T",
+      "skills": [
+        "injury-prevent"
+      ],
+      "type": "world",
+      "spoken": "What injury is a bicycle helmet designed to help prevent?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Wrist injury",
+        "Head injury",
+        "Shoulder injury",
+        "Knee injury"
+      ],
+      "correct": "Head injury",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "health-early-high.sti-aware",
+      "tier": "T",
+      "skills": [
+        "sti-aware"
+      ],
+      "type": "world",
+      "spoken": "Which condition is an example of an infectious disease?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Asthma",
+        "Seasonal allergies",
+        "Strep throat",
+        "Type 1 diabetes"
+      ],
+      "correct": "Strep throat",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-early-high.relationships",
+      "tier": "T",
+      "skills": [
+        "relationships"
+      ],
+      "type": "world",
+      "spoken": "A friend says they need some time alone. What shows respect for their boundary?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Give them space",
+        "Ask them to prove why",
+        "Keep sending messages",
+        "Ask someone else to pressure them"
+      ],
+      "correct": "Give them space",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "health-early-high.stress",
+      "tier": "T",
+      "skills": [
+        "stress"
+      ],
+      "type": "world",
+      "spoken": "Which habit can help you manage stress before a big test?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Stay up all night studying",
+        "Break study time into short sessions",
+        "Keep checking the clock",
+        "Skip breaks until the test"
+      ],
+      "correct": "Break study time into short sessions",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-early-high.cpr-steps",
+      "tier": "T",
+      "skills": [
+        "cpr-steps"
+      ],
+      "type": "world",
+      "spoken": "What is the main purpose of CPR during cardiac arrest?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Clear a blocked airway",
+        "Check blood pressure",
+        "Stop external bleeding",
+        "Keep blood circulating"
+      ],
+      "correct": "Keep blood circulating",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "health-early-high.media-literacy-health",
+      "tier": "T",
+      "skills": [
+        "media-literacy-health"
+      ],
+      "type": "world",
+      "spoken": "A video claims a supplement boosts memory. What best helps you judge the claim?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Count how many times it was shared",
+        "Read the seller's customer reviews",
+        "Check for independent research",
+        "See how many creators repeat it"
+      ],
+      "correct": "Check for independent research",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "health-early-high.vaccines",
+      "tier": "T",
+      "skills": [
+        "vaccines"
+      ],
+      "type": "world",
+      "spoken": "How can a vaccine prepare your immune system for a future infection?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "By filtering germs out of the blood",
+        "By making red blood cells carry more oxygen",
+        "By replacing immune cells",
+        "By helping immune cells recognize a specific germ"
+      ],
+      "correct": "By helping immune cells recognize a specific germ",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

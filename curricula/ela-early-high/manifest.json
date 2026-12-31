@@ -1,0 +1,17 @@
+{
+  "id": "ela-early-high",
+  "title": "Reading and language: Early high school",
+  "ageMin": 13,
+  "ageMax": 15,
+  "difficultyRank": 37,
+  "next": "ela-late-high",
+  "prev": "ela-middle",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum.",
+  "contentSha256": "33989ccf84b522609823148a4b7f95a5f26717f4a500839a91ee8a39deb4b89a",
+  "sizeBytes": 7597
+}

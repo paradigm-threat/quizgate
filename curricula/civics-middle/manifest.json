@@ -1,0 +1,17 @@
+{
+  "id": "civics-middle",
+  "title": "Civics and economics: Middle school",
+  "ageMin": 10,
+  "ageMax": 13,
+  "difficultyRank": 81,
+  "next": "civics-early-high",
+  "prev": "civics-upper",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 10\u201313. Civics and economics: Middle school.",
+  "contentSha256": "bc1f03b1b21ebc543e1fe90a2234626f72b0f97d800919c1defd7971f97c5b59",
+  "sizeBytes": 4916
+}

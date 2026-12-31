@@ -14,7 +14,7 @@ The Android app is free forever, without ads or in-app purchases. QuizGate provi
 
 ## A future nonprofit
 
-We intend to establish a QuizGate Educational Foundation and pursue 501(c)(3) status. That is a future goal, not a claim that QuizGate is currently a recognized nonprofit or tax-exempt charity.
+Clevertree LLC operates QuizGate now. The goal is one umbrella nonprofit, working name Clevertree Foundation, that can later steward QuizGate and related public-benefit projects. That is a future goal, not a claim that QuizGate is currently a recognized nonprofit or tax-exempt charity. Contributions to the LLC are not offered as tax-deductible charitable gifts.
 
 ## What we want to sustain
 
@@ -52,7 +52,7 @@ Editorial note: never hardcode curriculum version numbers, question counts, age 
 
 **Suggested introductory summary (not a substitute for the legal policy):**
 
-QuizGate is local-first. The Android quiz lock can be used without connecting an AI agent. Optional curriculum sync and optional progress sync are separate from the basic quiz-lock experience. Progress sync uses a UUID capability token and the QuizGate service at api.quizgate.app. If you connect your own AI agent through the MCP endpoint, your chosen AI provider may process the information that you authorize it to access under that provider's own terms and settings. Treat the capability token as a secret. The Android app has no ads or in-app purchases.
+QuizGate is local-first. The Android quiz lock can be used without connecting an AI agent. Optional pack downloads and optional Share anonymous progress are separate from the basic quiz-lock experience. Progress sharing uses a Device UUID and anonymized quiz rollups at api.quizgate.app for curriculum / lock review only — not Android device remote control. If you connect your own AI agent through the MCP endpoint, your chosen AI provider may process the information that you authorize it to access under that provider's own terms and settings. Treat the UUID as a secret. The Android app has no ads or in-app purchases.
 
 **Required edits to the existing legal text (verify with the actual implementation before publishing):**
 

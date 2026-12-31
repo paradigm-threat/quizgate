@@ -1,0 +1,205 @@
+{
+  "id": "computers-middle",
+  "title": "Computer basics: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Computer basics: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "computers-middle.binary-intro",
+      "tier": "T",
+      "skills": [
+        "binary-intro"
+      ],
+      "type": "world",
+      "spoken": "Which two digits does binary use?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "0 and 1",
+        "0 and 2",
+        "1 and 2",
+        "1 and 9"
+      ],
+      "correct": "0 and 1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-middle.algorithm",
+      "tier": "T",
+      "skills": [
+        "algorithm"
+      ],
+      "type": "world",
+      "spoken": "What do we call a set of steps for solving a problem?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A folder",
+        "An algorithm",
+        "A keyword",
+        "A file type"
+      ],
+      "correct": "An algorithm",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "computers-middle.spreadsheet",
+      "tier": "T",
+      "skills": [
+        "spreadsheet"
+      ],
+      "type": "world",
+      "spoken": "What is the box where a row and a column meet in a spreadsheet?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A tab",
+        "A sheet",
+        "A cell",
+        "A formula"
+      ],
+      "correct": "A cell",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-middle.presentation",
+      "tier": "T",
+      "skills": [
+        "presentation"
+      ],
+      "type": "world",
+      "spoken": "What do we call one page in a slideshow?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A cell",
+        "A chart",
+        "A row",
+        "A slide"
+      ],
+      "correct": "A slide",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "computers-middle.cyberbullying",
+      "tier": "T",
+      "skills": [
+        "cyberbullying"
+      ],
+      "type": "world",
+      "spoken": "What should you do if someone repeatedly sends you hurtful messages online?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Send hurtful messages back",
+        "Tell a trusted adult",
+        "Share their messages to embarrass them",
+        "Ask friends to message them back"
+      ],
+      "correct": "Tell a trusted adult",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-middle.malware",
+      "tier": "T",
+      "skills": [
+        "malware"
+      ],
+      "type": "world",
+      "spoken": "What is software made to harm a device or steal information called?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "A web browser",
+        "An update",
+        "Malware",
+        "A backup"
+      ],
+      "correct": "Malware",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "computers-middle.networks",
+      "tier": "T",
+      "skills": [
+        "networks"
+      ],
+      "type": "world",
+      "spoken": "Which statement best describes a computer network?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "It gives every file a name",
+        "It stores every file on one device",
+        "It supplies power to every device",
+        "It lets connected devices exchange data"
+      ],
+      "correct": "It lets connected devices exchange data",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "computers-middle.cloud",
+      "tier": "T",
+      "skills": [
+        "cloud"
+      ],
+      "type": "world",
+      "spoken": "Where are files saved when you upload them to a cloud storage service?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "On the service's servers",
+        "In your device's recycle bin",
+        "On a drive plugged into your device",
+        "In your browser's history"
+      ],
+      "correct": "On the service's servers",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

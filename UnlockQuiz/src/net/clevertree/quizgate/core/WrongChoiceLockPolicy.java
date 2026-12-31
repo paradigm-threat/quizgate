@@ -12,7 +12,8 @@ import java.util.Set;
  * briefly so the child cannot mash the remaining options to find the right one.
  * The wrong control stays grey; the others re-enable when the lock ends.
  *
- * Duration comes from curriculum.json {@code wrongChoiceLockMs} (default
+ * Duration comes from a tip {@code wrongChoiceLockMs} override when set,
+ * otherwise curriculum.json {@code wrongChoiceLockMs} (default
  * {@link #DEFAULT_LOCK_MS}).
  */
 public final class WrongChoiceLockPolicy {

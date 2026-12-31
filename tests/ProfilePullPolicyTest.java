@@ -28,6 +28,7 @@ public class ProfilePullPolicyTest {
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("curriculum_level"), "level");
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("mix_curriculum_ids"), "mix ids");
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("mix_ask_pct"), "mix pct");
+        Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("mix_weights"), "mix weights");
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("pack_levels"), "pack levels");
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("auto_level_up"), "auto");
         Assert.isTrue(ProfilePullPolicy.isCurriculumSettingsKey("level_up_min_correct"), "gate");

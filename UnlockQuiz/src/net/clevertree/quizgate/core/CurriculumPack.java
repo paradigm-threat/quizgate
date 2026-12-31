@@ -65,10 +65,12 @@ public final class CurriculumPack {
 
     /**
      * Filter by age tier (optional) and curriculum level: include items with
-     * {@code item.level <= maxLevel}. Level 0 = getting-started pool.
+     * {@code item.level <= maxLevel}. A tier from a different pack is ignored.
+     * Returns {@code null} if the selected tier and level have no questions.
      */
     public Catalog catalogFiltered(String tierId, int maxLevel) {
-        boolean filterTier = tierId != null && !tierId.isEmpty() && !"all".equals(tierId);
+        boolean filterTier = !"all".equals(tierId)
+                && tiers.stream().anyMatch(tier -> tier.id.equals(tierId));
         int cap = Math.max(0, maxLevel);
         List<Question> filtered = new ArrayList<>();
         for (int i = 0; i < catalog.size(); i++) {
@@ -78,7 +80,7 @@ public final class CurriculumPack {
             if (filterTier && !tierId.equals(m.tier)) continue;
             filtered.add(q);
         }
-        if (filtered.isEmpty()) return catalog;
+        if (filtered.isEmpty()) return null;
         return new Catalog(filtered);
     }
 

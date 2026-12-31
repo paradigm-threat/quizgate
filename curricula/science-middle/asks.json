@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "science-middle",
+  "pack_version": 1,
+  "pack_title": "Science: Middle school",
+  "content_sha256": "803276df507c0c0046b19601168cc540c6ab1ddacd8f82ff8289997ccf1fecaa",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"60d4a4ce6d0c0fd1","question_id":"science-middle.cells","level":0,"format":"choice","spoken":"Which structure do plant cells have that animal cells lack?","display_symbolic":"","correct_choice":"cell wall","shown_token":"cell wall","choices":["cell membrane","cell wall","nucleus","mitochondrion"]},
+    {"config_id":"d411228d9f37fe91","question_id":"science-middle.photosynthesis","level":0,"format":"choice","spoken":"Which gas do plants take in to make sugars during photosynthesis?","display_symbolic":"","correct_choice":"carbon dioxide","shown_token":"carbon dioxide","choices":["oxygen","nitrogen","carbon dioxide","helium"]},
+    {"config_id":"f22db2a512611399","question_id":"science-middle.atoms","level":1,"format":"choice","spoken":"What determines which element an atom belongs to?","display_symbolic":"","correct_choice":"its number of protons","shown_token":"its number of protons","choices":["its number of protons","its number of neutrons","its temperature","its electric charge"]},
+    {"config_id":"711ea5aa304733f0","question_id":"science-middle.newton","level":1,"format":"choice","spoken":"What can make a resting object start moving?","display_symbolic":"","correct_choice":"an unbalanced force","shown_token":"an unbalanced force","choices":["balanced forces","more time at rest","zero net force","an unbalanced force"]},
+    {"config_id":"5ce6e3b88329693d","question_id":"science-middle.energy-forms","level":2,"format":"choice","spoken":"What kind of energy does a skateboard have because it is moving?","display_symbolic":"","correct_choice":"kinetic energy","shown_token":"kinetic energy","choices":["chemical energy","kinetic energy","thermal energy","electrical energy"]},
+    {"config_id":"4e9c3efac9bf8e4a","question_id":"science-middle.plate-tectonics","level":2,"format":"choice","spoken":"What do tectonic plates do at a divergent boundary?","display_symbolic":"","correct_choice":"move away from each other","shown_token":"move away from each other","choices":["slide past each other","collide head-on","move away from each other"]},
+    {"config_id":"5abbd9e82b880551","question_id":"science-middle.weather-climate","level":3,"format":"choice","spoken":"Which statement describes climate?","display_symbolic":"","correct_choice":"Summers here have been usually dry for decades.","shown_token":"Summers here have been usually dry for decades.","choices":["It rained here yesterday.","It will be windy tomorrow.","A storm is passing through now.","Summers here have been usually dry for decades."]},
+    {"config_id":"fbea3539c8809818","question_id":"science-middle.heredity-intro","level":3,"format":"choice","spoken":"Which trait is passed from parents to children through genes?","display_symbolic":"","correct_choice":"natural eye color","shown_token":"natural eye color","choices":["natural eye color","preferred music","skill at spelling","handwriting style"]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "computers-early",
+  "title": "Computer basics: Early grades",
+  "ageMin": 5,
+  "ageMax": 8,
+  "difficultyRank": 54,
+  "next": "computers-upper",
+  "prev": null,
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall questions about computer parts, apps, saving work, and using devices. Ages 5\u20138.",
+  "contentSha256": "79e9175715b0d00ff432d5e5591896a1659eb3b13fe35581ba6facc2b2e9e043",
+  "sizeBytes": 8190
+}

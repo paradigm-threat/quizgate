@@ -30,10 +30,20 @@ public final class AskCatalog {
         public final List<String> choices;
         public final Boolean statementTrue;
         public final String shownToken;
+        public final String promptMedia;
+        public final List<String> choiceMedia;
 
         AskConfig(String configId, String packId, int packVersion, String questionId, int level,
                   String format, String spoken, String displaySymbolic, String correctChoice,
                   List<String> choices, Boolean statementTrue, String shownToken) {
+            this(configId, packId, packVersion, questionId, level, format, spoken, displaySymbolic,
+                    correctChoice, choices, statementTrue, shownToken, "", null);
+        }
+
+        AskConfig(String configId, String packId, int packVersion, String questionId, int level,
+                  String format, String spoken, String displaySymbolic, String correctChoice,
+                  List<String> choices, Boolean statementTrue, String shownToken,
+                  String promptMedia, List<String> choiceMedia) {
             this.configId = configId;
             this.packId = packId;
             this.packVersion = packVersion;
@@ -48,6 +58,10 @@ public final class AskCatalog {
                     : Collections.unmodifiableList(new ArrayList<>(choices));
             this.statementTrue = statementTrue;
             this.shownToken = shownToken == null ? "" : shownToken;
+            this.promptMedia = promptMedia == null ? "" : promptMedia;
+            this.choiceMedia = choiceMedia == null
+                    ? Collections.emptyList()
+                    : Collections.unmodifiableList(new ArrayList<>(choiceMedia));
         }
     }
 
@@ -127,7 +141,8 @@ public final class AskCatalog {
                 p.correctChoice, st, shown);
         return new AskConfig(
                 configId, pack.id, pack.version, q.id, level, p.format.id,
-                p.spoken, p.displaySymbolic, p.correctChoice, choices, st, shown);
+                p.spoken, p.displaySymbolic, p.correctChoice, choices, st, shown,
+                q.promptMedia, q.choiceMedia);
     }
 
     private static String extractShownToken(PresentedQuestion p) {
@@ -185,7 +200,19 @@ public final class AskCatalog {
                 if (c > 0) sb.append(',');
                 sb.append(jsonStr(a.choices.get(c)));
             }
-            sb.append("]}");
+            sb.append(']');
+            if (a.promptMedia != null && !a.promptMedia.isEmpty()) {
+                sb.append(",\"prompt_media\":").append(jsonStr(a.promptMedia));
+            }
+            if (a.choiceMedia != null && !a.choiceMedia.isEmpty()) {
+                sb.append(",\"choice_media\":[");
+                for (int c = 0; c < a.choiceMedia.size(); c++) {
+                    if (c > 0) sb.append(',');
+                    sb.append(jsonStr(a.choiceMedia.get(c)));
+                }
+                sb.append(']');
+            }
+            sb.append('}');
         }
         sb.append("\n  ]\n}\n");
         return sb.toString();

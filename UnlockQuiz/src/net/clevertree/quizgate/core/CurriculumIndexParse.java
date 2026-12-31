@@ -17,9 +17,17 @@ public final class CurriculumIndexParse {
         public final String packUrl;
         public final String contentSha256;
         public final boolean bundled;
+        public final String mediaSha256;
 
         public Entry(String id, String title, int ageMin, int ageMax, int difficultyRank,
                      int version, String packUrl, String contentSha256, boolean bundled) {
+            this(id, title, ageMin, ageMax, difficultyRank, version, packUrl, contentSha256,
+                    bundled, "");
+        }
+
+        public Entry(String id, String title, int ageMin, int ageMax, int difficultyRank,
+                     int version, String packUrl, String contentSha256, boolean bundled,
+                     String mediaSha256) {
             this.id = id;
             this.title = title;
             this.ageMin = ageMin;
@@ -29,6 +37,7 @@ public final class CurriculumIndexParse {
             this.packUrl = packUrl;
             this.contentSha256 = contentSha256;
             this.bundled = bundled;
+            this.mediaSha256 = mediaSha256 == null ? "" : mediaSha256;
         }
     }
 
@@ -64,7 +73,8 @@ public final class CurriculumIndexParse {
                     intOpt(obj, "version", 1),
                     strOpt(obj, "packUrl", ""),
                     strOpt(obj, "contentSha256", ""),
-                    boolOpt(obj, "bundled", false)));
+                    boolOpt(obj, "bundled", false),
+                    strOpt(obj, "mediaSha256", "")));
         }
         out.sort((a, b) -> Integer.compare(a.difficultyRank, b.difficultyRank));
         return out;

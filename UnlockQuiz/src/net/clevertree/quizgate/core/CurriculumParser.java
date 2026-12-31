@@ -76,8 +76,9 @@ public final class CurriculumParser {
                     choiceMedia = null;
                 }
             }
+            String template = strOpt(obj, "template", "");
             questions.add(new Question(catalogId, type, spoken, symbolic, choices, correct, labels,
-                    weight, formats, requires, promptMedia, choiceMedia));
+                    weight, formats, requires, promptMedia, choiceMedia, template));
             meta.add(new CurriculumPack.ItemMeta(strOpt(obj, "tier", ""), legacy, level));
         }
     }

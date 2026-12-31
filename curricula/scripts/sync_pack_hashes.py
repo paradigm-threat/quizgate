@@ -49,6 +49,10 @@ def patch_index(
     asks_url: str = "",
     asks_sha256: str = "",
     asks_size_bytes: int = 0,
+    next_id: str | None = None,
+    prev_id: str | None = None,
+    media_sha256: str = "",
+    status: str = "",
 ) -> None:
     text = path.read_text()
     data = json.loads(text)
@@ -71,6 +75,14 @@ def patch_index(
         obj["sizeBytes"] = size
         obj["packUrl"] = pack_url
         obj["bundled"] = bundled
+        obj["next"] = next_id
+        obj["prev"] = prev_id
+        if media_sha256:
+            obj["mediaSha256"] = media_sha256
+        else:
+            obj.pop("mediaSha256", None)
+        if status:
+            obj["status"] = status
         if asks_url:
             obj["asksUrl"] = asks_url
             obj["asksSha256"] = asks_sha256
@@ -80,7 +92,8 @@ def patch_index(
     def walk(obj):
         if isinstance(obj, dict):
             oid = obj.get("id") or obj.get("packId") or ""
-            if oid == pack_id or (isinstance(oid, str) and oid.startswith(pack_id)):
+            # Exact id only: "science-early" must not rewrite "science-early-high".
+            if oid == pack_id:
                 apply_fields(obj)
             for v in obj.values():
                 walk(v)
@@ -102,9 +115,40 @@ def patch_index(
     print(f"updated {path.relative_to(ROOT)} → v{version} {pack_url}")
 
 
+def media_files(pack_dir: Path) -> list[Path]:
+    media = pack_dir / "media"
+    if not media.is_dir():
+        return []
+    return sorted(p for p in media.rglob("*") if p.is_file())
+
+
+def media_sha_and_size(pack_dir: Path) -> tuple[str, int]:
+    files = media_files(pack_dir)
+    if not files:
+        return "", 0
+    h = hashlib.sha256()
+    size = 0
+    for path in files:
+        rel = path.relative_to(pack_dir).as_posix().encode()
+        raw = path.read_bytes()
+        h.update(rel)
+        h.update(b"\0")
+        h.update(raw)
+        size += len(raw)
+    return h.hexdigest(), size
+
+
+def copy_media_tree(src: Path, dest: Path) -> None:
+    if dest.exists():
+        shutil.rmtree(dest)
+    if src.is_dir():
+        shutil.copytree(src, dest)
+
+
 def rebuild_qgpack(pack_dir: Path, version: int) -> None:
     name = f"{pack_dir.name}-v{version}.qgpack"
     out_dirs = [CURRICULA / "packs", SITE / "packs"]
+    extras = media_files(pack_dir)
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)
         out = d / name
@@ -113,6 +157,8 @@ def rebuild_qgpack(pack_dir: Path, version: int) -> None:
         with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for fn in ("SIGNATURE", "manifest.json", "curriculum.json"):
                 zf.write(pack_dir / fn, arcname=fn)
+            for path in extras:
+                zf.write(path, arcname=path.relative_to(pack_dir).as_posix())
         print(f"wrote {out.relative_to(ROOT)}")
 
 
@@ -181,11 +227,18 @@ def sync_pack(pack_dir: Path) -> None:
     if not curriculum.is_file() or not manifest.is_file():
         raise SystemExit(f"incomplete pack: {pack_dir}")
     sha, size = sha_and_size(curriculum)
+    media_sha, media_size = media_sha_and_size(pack_dir)
     man = json.loads(manifest.read_text())
     pack_id = man.get("id") or pack_dir.name
     version = int(man.get("version") or 3)
     man["contentSha256"] = sha
     man["sizeBytes"] = size
+    if media_sha:
+        man["mediaSha256"] = media_sha
+        man["mediaSizeBytes"] = media_size
+    elif "mediaSha256" in man:
+        man.pop("mediaSha256", None)
+        man.pop("mediaSizeBytes", None)
     manifest.write_text(json.dumps(man, indent=2) + "\n")
     print(f"updated {manifest.relative_to(ROOT)} sha={sha[:12]} size={size}")
 
@@ -193,7 +246,15 @@ def sync_pack(pack_dir: Path) -> None:
     if asset_dir.is_dir():
         shutil.copy2(curriculum, asset_dir / "curriculum.json")
         shutil.copy2(manifest, asset_dir / "manifest.json")
+        media_src = pack_dir / "media"
+        if media_src.is_dir():
+            copy_media_tree(media_src, asset_dir / "media")
         print(f"synced assets {asset_dir.relative_to(ROOT)}")
+
+    site_media = SITE / "media" / pack_id
+    if (pack_dir / "media").is_dir():
+        copy_media_tree(pack_dir / "media", site_media)
+        print(f"synced site media {site_media.relative_to(ROOT)}")
 
     asks_sha, asks_size = generate_asks_catalog(pack_dir, pack_id, version)
     asks_url = f"{PACK_BASE_URL}/{pack_id}-v{version}-asks.json"
@@ -202,22 +263,7 @@ def sync_pack(pack_dir: Path) -> None:
     # /curricula/:id → pack.html, which fetches index.json + asksUrl. Do not copy
     # per-pack HTML — it goes stale the moment pack.html changes.
 
-    stats_dir = SITE / "stats"
-    stats_dir.mkdir(parents=True, exist_ok=True)
-    stats_path = stats_dir / f"{pack_id}.json"
-    if not stats_path.is_file():
-        seed = {
-            "schema": "quizgate.public_curriculum_stats.v1",
-            "pack_id": pack_id,
-            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "days_included": [],
-            "batch_files": 0,
-            "by_question": {},
-            "by_format": {},
-            "by_config": {},
-        }
-        stats_path.write_text(json.dumps(seed, indent=2) + "\n")
-        print(f"seeded empty stats {stats_path.relative_to(ROOT)}")
+    # User stats never live under curricula/ or site/ (they go to the Relay quizgate-users tip).
 
     for index in (CURRICULA / "index.json", SITE / "index.json"):
         if index.is_file():
@@ -234,10 +280,14 @@ def sync_pack(pack_dir: Path) -> None:
                 difficulty_rank=int(man.get("difficultyRank") or 10),
                 locale=str(man.get("locale") or "en"),
                 min_app_version=int(man.get("minAppVersion") or 1),
-                bundled=True,
+                bundled=bool(man.get("bundled", True)),
                 asks_url=asks_url,
                 asks_sha256=asks_sha,
                 asks_size_bytes=asks_size,
+                next_id=man.get("next"),
+                prev_id=man.get("prev"),
+                media_sha256=str(man.get("mediaSha256") or ""),
+                status=str(man.get("status") or ""),
             )
 
     rebuild_qgpack(pack_dir, version)
@@ -249,6 +299,11 @@ def main() -> None:
         raise SystemExit("no packs under curricula/")
     for p in sorted(packs):
         sync_pack(p)
+    catalog = CURRICULA / "catalog.json"
+    if catalog.is_file():
+        SITE.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(catalog, SITE / "catalog.json")
+        print(f"copied {catalog.relative_to(ROOT)} → site/curricula/catalog.json")
     # Re-validate
     subprocess.check_call([sys.executable, str(CURRICULA / "scripts" / "validate_packs.py")])
 

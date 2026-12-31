@@ -1,0 +1,17 @@
+{
+  "id": "civics-upper",
+  "title": "Civics and economics: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 80,
+  "next": "civics-middle",
+  "prev": "civics-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. Civics and economics: Upper elementary.",
+  "contentSha256": "6087a6b69949d6ee6d20602e3c357fed31a19776539e80e2ae41338668c4c00b",
+  "sizeBytes": 4374
+}

@@ -6,17 +6,29 @@
 QuizGate replaces stretches of idle tablet time with short, age-fit practice. Learning is the gate to more screen time — not an afterthought bolted onto a surveillance suite. Parents keep every final decision: schedule, curriculum pack, sync on/off, and Hard lock permissions.
 
 ## Learners and age bands
-| Pack (current) | Age band | Rank | Focus |
+QuizGate’s curriculum goal is serious topic coverage of **obvious, generally taught** modern school subjects through **age 18**, so regular practice can help a learner stay competitive with public school and work toward standardized-test readiness. Packs stay short recall checks. They do **not** contain every lesson, worksheet, or fact. If a topic’s school status is unclear, it is left out.
+
+Every current pack, including the original four, is a **testing · preliminary AI-generated template**. Parents should treat them as revisable practice, not a finished curriculum.
+
+| Pack (on-ramp) | Age band | Rank | Focus |
 |----------------|----------|-----:|--------|
-| **first-touch** v1 | about **1–3** | 1 | Picture taps: match-same, colors, shapes, animals, count 1–3, big/little — no reading gate |
-| **early-ready** v1 | about **3–5** | 3 | Text-safe readiness: count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local name/place reads |
-| **first-access** v4 | about **5–8** | 10 | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences; pad rush-blockers; L0–L3 progression |
-| **basic-math** v9 | about **5–8** | 20 | Progression **levels**: L0 easiest add (sums ≤5) MC grid → L3 light multiply + ×0/×1 |
+| **first-touch** | about **1–3** | 1 | Picture taps: match-same, colors, shapes, animals, count 1–3, big/little — no reading gate |
+| **early-ready** | about **3–5** | 3 | Text-safe readiness: count 1–3, opposites, silly yes/no, more/less, find-numeral; optional local name/place reads |
+| **first-access** | about **5–8** | 10 | Pre-math **UI / thinking readiness**: what-comes-next number + letter sequences; pad rush-blockers; L0–L3 progression |
+| **basic-math** | about **5–8** | 20 | Progression **levels**: L0 easiest add (sums ≤5) MC grid → L3 light multiply + ×0/×1 |
+
+After the on-ramp, subject packs cover math, reading/language, science, social studies/geography, health, computer basics, arts, music, PE/safety, world-language intros, and civics/economics for ages 5–8 starters and bands **8–10, 10–13, 13–15, 15–18**. See [quizgate.app/curricula](https://quizgate.app/curricula) and [`curricula/catalog.json`](../curricula/catalog.json).
 
 **Start younger kids on first-touch or early-ready**; move to **first-access** (then mix basic-math) once they can sit with choice + pad without mashing. Do not silently flip existing device active packs. **Levels** gate depth (default **0**); age tiers remain optional. Sequence asks always show a blank (“what comes next?”)—never an opaque filled list + “Is this correct?”. Agents must keep revalidating this on **random** presentation paths and on the public catalog ([quizgate.app/curricula](https://quizgate.app/curricula)); see **Ask clarity** in [`AGENTS.md`](../AGENTS.md) and the checklist in [`CURRICULUM.md`](CURRICULUM.md).
 
 ### Anti-outcome: rush / mash-to-unlock
 A day with **high asked**, **~chance-level rights**, **choice-only** (or almost no `equation`), many **fast** latencies, and/or frequent **consoling** unlocks usually means the child is pressing every tile until the three-wrong consoling path opens — not learning. Prefer packs and formats that require composing an answer on the pad, teach format literacy first, and review day-batch **latency bands** + `by_format` remotely. On-device `events.jsonl` already has `latency_ms`; uploads use bands only.
+
+**Detect mash on MC / T/F / grid.** Anti-mash already greys the wrong control and holds all answer tiles for `wrongChoiceLockMs` (product default **1600** ms). Look at **`wrong_taps` vs `missed`**: one wrong tap per missed ask is a single error; **many wrong taps per missed ask** (this tablet’s choice format recently sat near **1.8**) means the learner kept tapping after the first miss. Pair that with consoling unlocks and fast retries on the same ask.
+
+**When mash is clear, a later lock raise is possible.** Raising `wrongChoiceLockMs` above the 1600 ms default can wait until more days are observed — not the same day as a product-default change. Review it with Parent Admin knobs that also shape rushing: **`hint_mode`**, **mix**, and **level** (pack `maxWrong` still caps consoling). Parents confirm those changes in Parent Admin / on the tablet; agents must not silently rewrite a live device’s tip, prefs, or curriculum. Before changing `wrongChoiceLockMs` or other standing knobs, check whether a lock/default change already landed the same day, check pending admin jobs / tip vs device prefs, and do not stack a second duration change. Incremental: one knob, then wait. Parent Admin can set a tip **`wrongChoiceLockMs`** override (clamp 200–10000) without rebuilding the pack. Details: [`CURRICULUM.md`](CURRICULUM.md).
+
+**When first-try accuracy is low, simplify the mix.** If accuracy sits below the level-up gate (under **75%**, or the learner is clearly struggling), keep one active pack plus at most the standing `basic-math` mix. Do **not** add variety packs. Mixed templates hide where the learner is weak, so you cannot tell what to change or when to bump. Check current mix, tip, and pending jobs before adding packs. One standing change at a time when possible.
 
 **Level-up bar (default):** at least **75%** correct among answered questions, at least **5** correct, and **not more skips than answered** (`skipped ≤ right + wrong`). Admin may override per device (including an optional skip-%-of-asked cap). SI uses these as soft gates (may exception with a reason). See [`CURRICULUM.md`](CURRICULUM.md).
 
@@ -48,7 +60,7 @@ By working through scheduled Hard quizzes and optional practice, a child practic
 5. **Light multiplication within 10 (level 3)** — early facts plus **×0 / ×1** identity.
 6. **Multiple representations** — from level 1 up, the same fact can appear as equation blank, true/false, or multiple choice.
 
-Division and broader grade bands are deferred to later packs. Colors / shapes / match live in **first-touch** (picture tiles), not inside basic-math.
+Colors / shapes / match live in **first-touch** (picture tiles), not inside basic-math. Broader grade-band math continues in the `math-*` subject packs.
 
 ## How a session teaches
 - **Hard lock (scheduled):** one correct answer unlocks (round size 1). The goal is a short, successful practice burst — not a multi-question jail.
@@ -66,12 +78,12 @@ Minutes in the jar **add free time on top of** the normal schedule window (defau
 | Latency bands (fast / thinking / slow) with a **floor** for slow-but-correct | Faster recall can earn more, but a tired correct answer still counts — no punishment spiral |
 | Session cap (default **120 minutes**, admin-tunable) | Prevents grinding endless quizzes for unbounded free time |
 | Earn UI only when remaining schedule time is under the cap | Earning matters before the next lock; no bait when it cannot help |
-| Occasional post-unlock continue/quit offer (~40%, once per local day) | Invites voluntary extra practice after the lock duty is done |
+| Ask another / Earn more time only in user-opened practice | Hard lock stays a short duty: success message, then auto-exit |
 
 Details: [`docs/TIME_EARN.md`](TIME_EARN.md).
 
 ## Curriculum quality and guardrails
-Packs are **signed / versioned** content, not an open generative feed on the child’s device. SI (batch tooling) may suggest curation; **parents decide** what runs. Expansion toward many languages and subjects is intentional and slow: real research, educators, education-oriented licenses, and ongoing human guardrails so material stays age-fit and education-worthy — not controversial topics out of context.
+Packs are **signed / versioned** content, not an open generative feed on the child’s device. SI (batch tooling) may suggest curation; **parents decide** what runs. The ladder aims at obvious school topics and standardized-test domains; it is still preliminary AI-generated and in testing. Expansion toward many languages and subjects stays under human guardrails so material remains age-fit — not controversial topics out of context. Other products can teach a topic in depth; the lock only checks recall.
 
 Mission and nonprofit intent: [https://quizgate.app/mission](https://quizgate.app/mission).
 
@@ -83,4 +95,4 @@ Mission and nonprofit intent: [https://quizgate.app/mission](https://quizgate.ap
 ## Related docs
 - [`docs/CURRICULUM.md`](CURRICULUM.md) — pack format, sync, SI batch  
 - [`docs/TIME_EARN.md`](TIME_EARN.md) — earn bands and caps  
-- [`docs/501C3_PLAN.md`](501C3_PLAN.md) — educational nonprofit direction  
+- [`docs/501C3_PLAN.md`](501C3_PLAN.md) — umbrella nonprofit roadmap; status incubating

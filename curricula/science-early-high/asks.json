@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "science-early-high",
+  "pack_version": 1,
+  "pack_title": "Science: Early high school",
+  "content_sha256": "c1946883c0a1ed8e4ffe2cf4831ce3e7d60c63318f950a356616a7f56954db00",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"75f7d2aee3713df6","question_id":"science-early-high.scientific-method","level":0,"format":"choice","spoken":"What is a testable explanation for an observation called?","display_symbolic":"","correct_choice":"Hypothesis","shown_token":"Hypothesis","choices":["Hypothesis","Conclusion","Procedure","Measurement"]},
+    {"config_id":"6ea9ed2e4a0ff168","question_id":"science-early-high.periodic-table","level":0,"format":"choice","spoken":"What does an element’s atomic number tell you?","display_symbolic":"","correct_choice":"Number of protons","shown_token":"Number of protons","choices":["Number of protons","Number of neutrons","Number of electron shells","Number of stable isotopes"]},
+    {"config_id":"29cdfa6b44ec5a99","question_id":"science-early-high.chemical-physical","level":1,"format":"choice","spoken":"Which example is a chemical change?","display_symbolic":"","correct_choice":"Iron rusting","shown_token":"Iron rusting","choices":["Iron rusting","Ice melting","Glass breaking","Paper folding"]},
+    {"config_id":"f9a76f0022774e68","question_id":"science-early-high.cell-division","level":1,"format":"choice","spoken":"How does the chromosome number in each nucleus after mitosis compare with the original nucleus?","display_symbolic":"","correct_choice":"It stays the same","shown_token":"It stays the same","choices":["It stays the same","It doubles","It is cut in half","It drops to zero"]},
+    {"config_id":"0676c86a2f2652c6","question_id":"science-early-high.dna-intro","level":2,"format":"choice","spoken":"What does the order of bases in DNA encode?","display_symbolic":"","correct_choice":"Genetic information","shown_token":"Genetic information","choices":["Genetic information","A cell’s temperature","A cell’s shape","The amount of water in a cell"]},
+    {"config_id":"eefd779434341d01","question_id":"science-early-high.waves","level":2,"format":"choice","spoken":"What do we call the number of wave cycles that pass a point each second?","display_symbolic":"","correct_choice":"Frequency","shown_token":"Frequency","choices":["Frequency","Wavelength","Amplitude","Wave speed"]},
+    {"config_id":"71e6ca37651ebb5e","question_id":"science-early-high.ecology-energy","level":3,"format":"choice","spoken":"Why does only a fraction of the energy in prey pass to predators?","display_symbolic":"","correct_choice":"Prey use much of it for life processes","shown_token":"Prey use much of it for life processes","choices":["Prey use much of it for life processes","Prey store most of it in their bodies","Producers absorb most of it back from prey","Predators can only use energy from sunlight"]},
+    {"config_id":"d2b307289138f391","question_id":"science-early-high.climate-human","level":3,"format":"choice","spoken":"How does carbon dioxide released by burning fossil fuels contribute to warming?","display_symbolic":"","correct_choice":"It absorbs some infrared radiation emitted by Earth","shown_token":"It absorbs some infrared radiation emitted by Earth","choices":["It absorbs some infrared radiation emitted by Earth","It makes the Sun emit more energy","It makes Earth’s surface reflect more sunlight","It blocks sunlight before it reaches the atmosphere"]}
+  ]
+}

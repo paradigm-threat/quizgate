@@ -1,0 +1,17 @@
+{
+  "id": "language-late-high",
+  "title": "World languages: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 78,
+  "next": null,
+  "prev": "language-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. World languages: Late high school.",
+  "contentSha256": "cc0f2be3ca079369bc024662fdac44676f914a0ebab53afa76df436efdf77205",
+  "sizeBytes": 5020
+}

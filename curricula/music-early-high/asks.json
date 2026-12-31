@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "music-early-high",
+  "pack_version": 1,
+  "pack_title": "Music: Early high school",
+  "content_sha256": "50cb9368b1ee686f30d3866439a43318d6346637d730a216670f6fa3af4b9f4d",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"80fe78e290273228","question_id":"music-early-high.chords","level":0,"format":"choice","spoken":"How many notes are in a triad?","display_symbolic":"","correct_choice":"Three","shown_token":"Three","choices":["Two","Three","Four","Five"]},
+    {"config_id":"0a034c68f180ee94","question_id":"music-early-high.harmony-prog","level":0,"format":"choice","spoken":"What is an ordered series of chords called?","display_symbolic":"","correct_choice":"A chord progression","shown_token":"A chord progression","choices":["A rhythmic pattern","A chord inversion","A chord progression","A key signature"]},
+    {"config_id":"b8185ddd4d80fec1","question_id":"music-early-high.timbre","level":1,"format":"choice","spoken":"A flute and a violin play the same pitch at the same loudness. What distinguishes their tone quality?","display_symbolic":"","correct_choice":"Timbre","shown_token":"Timbre","choices":["Tempo","Meter","Duration","Timbre"]},
+    {"config_id":"dc87176e9f384596","question_id":"music-early-high.meter","level":1,"format":"choice","spoken":"In three-four time, how many quarter-note beats are in a full measure?","display_symbolic":"","correct_choice":"Three","shown_token":"Three","choices":["Three","Two","Four","Six"]},
+    {"config_id":"3141118080ca722a","question_id":"music-early-high.genre","level":2,"format":"choice","spoken":"Blues, jazz, and rock are examples of what?","display_symbolic":"","correct_choice":"Music genres","shown_token":"Music genres","choices":["Time signatures","Music genres","Vocal ranges","Instrument families"]},
+    {"config_id":"4c6c8b80203c5179","question_id":"music-early-high.improvisation","level":2,"format":"choice","spoken":"A musician invents a solo while performing it. What is this called?","display_symbolic":"","correct_choice":"Improvising","shown_token":"Improvising","choices":["Transcribing","Arranging","Sight-reading","Improvising"]},
+    {"config_id":"c5ba5a485afcd0c0","question_id":"music-early-high.acoustics","level":3,"format":"choice","spoken":"Which property of a sound wave determines the pitch of a pure tone?","display_symbolic":"","correct_choice":"Frequency","shown_token":"Frequency","choices":["Amplitude","Duration","Frequency","Speed through air"]},
+    {"config_id":"7c48ec1c9a8bea8c","question_id":"music-early-high.music-history","level":3,"format":"choice","spoken":"Which musical period is Johann Sebastian Bach associated with?","display_symbolic":"","correct_choice":"Baroque","shown_token":"Baroque","choices":["Baroque","Classical","Romantic","Renaissance"]}
+  ]
+}

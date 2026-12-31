@@ -29,20 +29,20 @@
         "seq_forward"
       ],
       "type": "access",
-      "spoken": "What comes next?",
+      "spoken": "Count. What comes next?",
       "symbolic": "1, 2, 3, _",
       "promptMedia": null,
       "choices": [
         "4",
-        "3",
-        "5",
-        "2"
+        "6",
+        "8",
+        "1"
       ],
       "correct": "4",
       "formats": [
         "choice"
       ],
-      "weight": 4,
+      "weight": 1,
       "level": 0
     },
     {
@@ -63,8 +63,7 @@
       ],
       "correct": "5",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 4,
       "level": 0
@@ -76,20 +75,20 @@
         "seq_forward"
       ],
       "type": "access",
-      "spoken": "What comes next?",
+      "spoken": "Count. What comes next?",
       "symbolic": "3, 4, 5, _",
       "promptMedia": null,
       "choices": [
         "6",
-        "5",
-        "7",
-        "4"
+        "8",
+        "3",
+        "9"
       ],
       "correct": "6",
       "formats": [
         "choice"
       ],
-      "weight": 4,
+      "weight": 2,
       "level": 0
     },
     {
@@ -99,21 +98,20 @@
         "seq_forward"
       ],
       "type": "access",
-      "spoken": "What comes next?",
+      "spoken": "Count. What comes next?",
       "symbolic": "4, 5, 6, _",
       "promptMedia": null,
       "choices": [
         "7",
-        "6",
-        "8",
-        "5"
+        "9",
+        "4",
+        "1"
       ],
       "correct": "7",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
-      "weight": 4,
+      "weight": 2,
       "level": 0
     },
     {
@@ -123,20 +121,20 @@
         "seq_forward"
       ],
       "type": "access",
-      "spoken": "What comes next?",
+      "spoken": "Count. What comes next?",
       "symbolic": "5, 6, 7, _",
       "promptMedia": null,
       "choices": [
         "8",
-        "7",
-        "9",
-        "6"
+        "4",
+        "10",
+        "1"
       ],
       "correct": "8",
       "formats": [
         "choice"
       ],
-      "weight": 4,
+      "weight": 2,
       "level": 0
     },
     {
@@ -146,21 +144,20 @@
         "seq_forward"
       ],
       "type": "access",
-      "spoken": "What comes next?",
+      "spoken": "Count. What comes next?",
       "symbolic": "6, 7, 8, _",
       "promptMedia": null,
       "choices": [
         "9",
-        "8",
-        "7",
-        "6"
+        "4",
+        "10",
+        "2"
       ],
       "correct": "9",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
-      "weight": 4,
+      "weight": 2,
       "level": 0
     },
     {
@@ -181,8 +178,7 @@
       ],
       "correct": "0",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 1,
       "level": 2
@@ -205,8 +201,7 @@
       ],
       "correct": "1",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 1,
       "level": 2
@@ -229,8 +224,7 @@
       ],
       "correct": "2",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 1,
       "level": 2
@@ -253,8 +247,7 @@
       ],
       "correct": "3",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 1,
       "level": 2
@@ -277,8 +270,7 @@
       ],
       "correct": "D",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 0
@@ -324,8 +316,7 @@
       ],
       "correct": "F",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 0
@@ -371,8 +362,7 @@
       ],
       "correct": "H",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 0
@@ -448,11 +438,10 @@
       ],
       "correct": "6",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
-      "level": 2
+      "level": 4
     },
     {
       "id": "fa.k.l1nr876",
@@ -472,8 +461,7 @@
       ],
       "correct": "5",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
       "level": 2
@@ -496,11 +484,10 @@
       ],
       "correct": "4",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
-      "level": 2
+      "level": 4
     },
     {
       "id": "fa.k.l1nr654",
@@ -520,8 +507,7 @@
       ],
       "correct": "3",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
       "level": 2
@@ -544,8 +530,7 @@
       ],
       "correct": "2",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
       "level": 2
@@ -568,8 +553,7 @@
       ],
       "correct": "1",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
       "level": 2
@@ -592,11 +576,10 @@
       ],
       "correct": "0",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 3,
-      "level": 2
+      "level": 4
     },
     {
       "id": "fa.k.l1nf123",
@@ -606,7 +589,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "1, 2, 3, _",
+      "symbolic": "0, 1, 2, 3, _",
       "promptMedia": null,
       "choices": [
         "4",
@@ -629,7 +612,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "4, 5, 6, _",
+      "symbolic": "3, 4, 5, 6, _",
       "promptMedia": null,
       "choices": [
         "7",
@@ -652,7 +635,7 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "6, 7, 8, _",
+      "symbolic": "5, 6, 7, 8, _",
       "promptMedia": null,
       "choices": [
         "9",
@@ -685,8 +668,7 @@
       ],
       "correct": "C",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 2
@@ -709,8 +691,7 @@
       ],
       "correct": "B",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 2
@@ -733,8 +714,7 @@
       ],
       "correct": "A",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 2
@@ -757,8 +737,7 @@
       ],
       "correct": "D",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 2
@@ -781,8 +760,7 @@
       ],
       "correct": "E",
       "formats": [
-        "choice",
-        "equation"
+        "choice"
       ],
       "weight": 2,
       "level": 2
@@ -795,15 +773,15 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "A, B, C, _",
+      "symbolic": "A, B, C, D, _",
       "promptMedia": null,
       "choices": [
-        "D",
-        "C",
         "E",
-        "B"
+        "D",
+        "F",
+        "C"
       ],
-      "correct": "D",
+      "correct": "E",
       "formats": [
         "choice"
       ],
@@ -818,15 +796,15 @@
       ],
       "type": "access",
       "spoken": "What comes next?",
-      "symbolic": "C, D, E, _",
+      "symbolic": "F, G, H, _",
       "promptMedia": null,
       "choices": [
+        "I",
         "F",
-        "E",
         "G",
-        "D"
+        "H"
       ],
-      "correct": "F",
+      "correct": "I",
       "formats": [
         "choice"
       ],
@@ -852,8 +830,7 @@
       "correct": "1",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -877,8 +854,7 @@
       "correct": "2",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -890,8 +866,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "2, 2, 3, 3, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "2, 2, 3, 3, 2, 2, 3, 3, _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -902,8 +878,7 @@
       "correct": "2",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -915,8 +890,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "3, 3, 4, 4, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "3, 3, 4, 4, 3, 3, 4, 4, _",
       "promptMedia": null,
       "choices": [
         "3",
@@ -927,8 +902,7 @@
       "correct": "3",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -952,8 +926,7 @@
       "correct": "8",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -977,8 +950,7 @@
       "correct": "7",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -1001,8 +973,7 @@
       ],
       "correct": "7",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 0
@@ -1025,8 +996,7 @@
       ],
       "correct": "3",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 0
@@ -1049,8 +1019,7 @@
       ],
       "correct": "B",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 0
@@ -1073,8 +1042,7 @@
       ],
       "correct": "E",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 0
@@ -1098,8 +1066,7 @@
       "correct": "L",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 3,
       "level": 2
@@ -1123,8 +1090,7 @@
       "correct": "K",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 3,
       "level": 2
@@ -1148,11 +1114,10 @@
       "correct": "M",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 3,
-      "level": 2
+      "level": 4
     },
     {
       "id": "fa.k.l2lrMLK",
@@ -1173,8 +1138,7 @@
       "correct": "J",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 3,
       "level": 2
@@ -1198,8 +1162,7 @@
       "correct": "6",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -1223,8 +1186,7 @@
       "correct": "5",
       "formats": [
         "choice",
-        "true_false",
-        "equation"
+        "true_false"
       ],
       "weight": 2,
       "level": 2
@@ -1247,7 +1209,6 @@
       ],
       "correct": "1",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
@@ -1271,7 +1232,6 @@
       ],
       "correct": "2",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
@@ -1284,8 +1244,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "2, 2, 3, 3, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "2, 2, 3, 3, 2, 2, 3, 3, _",
       "promptMedia": null,
       "choices": [
         "2",
@@ -1295,7 +1255,6 @@
       ],
       "correct": "2",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
@@ -1308,8 +1267,8 @@
         "pattern_pairs"
       ],
       "type": "access",
-      "spoken": "What comes next?",
-      "symbolic": "3, 3, 4, 4, _",
+      "spoken": "Keep repeating the pattern. What comes next?",
+      "symbolic": "3, 3, 4, 4, 3, 3, 4, 4, _",
       "promptMedia": null,
       "choices": [
         "3",
@@ -1319,7 +1278,6 @@
       ],
       "correct": "3",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
@@ -1343,11 +1301,10 @@
       ],
       "correct": "8",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
-      "level": 3
+      "level": 4
     },
     {
       "id": "fa.k.l3skip135",
@@ -1367,7 +1324,6 @@
       ],
       "correct": "7",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 2,
@@ -1391,8 +1347,7 @@
       ],
       "correct": "7",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 3
@@ -1415,8 +1370,7 @@
       ],
       "correct": "3",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 3
@@ -1439,8 +1393,7 @@
       ],
       "correct": "B",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 3
@@ -1463,8 +1416,7 @@
       ],
       "correct": "E",
       "formats": [
-        "equation",
-        "choice"
+        "equation"
       ],
       "weight": 2,
       "level": 3
@@ -1487,7 +1439,6 @@
       ],
       "correct": "L",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 3,
@@ -1511,7 +1462,6 @@
       ],
       "correct": "K",
       "formats": [
-        "equation",
         "choice"
       ],
       "weight": 3,

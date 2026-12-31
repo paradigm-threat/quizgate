@@ -1,0 +1,21 @@
+{
+  "id": "language-upper",
+  "title": "World languages: Upper elementary",
+  "ageMin": 8,
+  "ageMax": 10,
+  "difficultyRank": 75,
+  "next": "language-middle",
+  "prev": "language-early",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 8\u201310. World languages: Upper elementary.",
+  "contentSha256": "206d2524a65883098e8edb4f78ee2128daa78e53f0eee31fbacf46c46b076bd3",
+  "sizeBytes": 4319,
+  "formats": [
+    "choice",
+    "true_false"
+  ]
+}

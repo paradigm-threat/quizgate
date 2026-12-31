@@ -1,0 +1,17 @@
+{
+  "id": "science-late-high",
+  "title": "Science: Late high school",
+  "ageMin": 15,
+  "ageMax": 18,
+  "difficultyRank": 43,
+  "next": null,
+  "prev": "science-early-high",
+  "locale": "en",
+  "version": 1,
+  "minAppVersion": 1,
+  "bundled": false,
+  "status": "testing",
+  "description": "Testing \u00b7 preliminary AI-generated template. Short recall of obvious school topics; not a finished curriculum. Ages 15\u201318. Science: Late high school.",
+  "contentSha256": "3ef92ea641e59fbb684ccc8fcaf519f36317c41f5c3bfd7ca97d0b4e935e25c7",
+  "sizeBytes": 4821
+}

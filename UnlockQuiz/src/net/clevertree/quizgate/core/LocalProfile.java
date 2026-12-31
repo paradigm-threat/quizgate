@@ -1,5 +1,6 @@
 package net.clevertree.quizgate.core;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -62,7 +63,8 @@ public final class LocalProfile {
     /**
      * Drop asks whose {@link Question#requires} are unset; substitute tokens in
      * spoken/symbolic/labels. Choice tokens that are profile placeholders stay
-     * as {@code {key}} so uploads never carry the typed name/place.
+     * as {@code {key}} so uploads never carry the typed name/place. Returns
+     * {@code null} if the catalog has no eligible questions.
      */
     public Catalog materialize(Catalog catalog) {
         if (catalog == null) return null;
@@ -71,7 +73,7 @@ public final class LocalProfile {
             Question m = materialize(q);
             if (m != null) out.add(m);
         }
-        if (out.isEmpty()) return catalog;
+        if (out.isEmpty()) return null;
         return new Catalog(out);
     }
 
@@ -88,14 +90,28 @@ public final class LocalProfile {
         String spoken = substitute(q.spoken);
         String symbolic = substitute(q.symbolic);
         String correct = q.correct; // keep token when it is a placeholder
-        List<String> choices = q.choices;
-        List<String> labels = new ArrayList<>(choices.size());
-        for (String c : choices) {
-            labels.add(substitute(c));
+        List<String> choices = new ArrayList<>(q.choices.size());
+        List<String> labels = new ArrayList<>(q.choices.size());
+        List<String> choiceMedia = q.hasChoiceMedia() ? new ArrayList<>(q.choices.size()) : null;
+        Set<String> displayKeys = new LinkedHashSet<>();
+        String correctKey = labelKey(substitute(correct));
+        for (int i = 0; i < q.choices.size(); i++) {
+            String choice = q.choices.get(i);
+            String label = substitute(choice);
+            String key = labelKey(label);
+            if (!choice.equals(correct) && key.equals(correctKey)) continue;
+            if (!displayKeys.add(key)) continue;
+            choices.add(choice);
+            labels.add(label);
+            if (choiceMedia != null) choiceMedia.add(q.choiceMedia.get(i));
         }
-        // If correct is a bare token, leave it; if someone authored a literal, keep literal.
+        if (choices.size() < q.minimumChoices()) return null;
         return new Question(q.id, q.type, spoken, symbolic, choices, correct, labels,
-                q.weight, q.formats, q.requires, q.promptMedia, q.choiceMedia);
+                q.weight, q.formats, q.requires, q.promptMedia, choiceMedia, q.template);
+    }
+
+    private static String labelKey(String label) {
+        return normalize(Normalizer.normalize(label, Normalizer.Form.NFKC)).toLowerCase(Locale.ROOT);
     }
 
     /** Explicit {@code requires} plus any tokens found in spoken/symbolic/choices/correct. */

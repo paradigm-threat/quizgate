@@ -40,6 +40,7 @@ public final class CurriculumIndexClient {
         public final String packUrl;
         public final String contentSha256;
         public final boolean bundled;
+        public final String mediaSha256;
 
         public IndexEntry(CurriculumIndexParse.Entry e) {
             this.id = e.id;
@@ -51,6 +52,7 @@ public final class CurriculumIndexClient {
             this.packUrl = e.packUrl;
             this.contentSha256 = e.contentSha256;
             this.bundled = e.bundled;
+            this.mediaSha256 = e.mediaSha256;
         }
     }
 
@@ -67,6 +69,7 @@ public final class CurriculumIndexClient {
     }
 
     /** @deprecated Use {@link #hasNetwork}. */
+    @Deprecated
     public static boolean isWifi(Context ctx) {
         return hasNetwork(ctx);
     }
@@ -78,16 +81,20 @@ public final class CurriculumIndexClient {
         conn.setConnectTimeout(12000);
         conn.setReadTimeout(20000);
         conn.setRequestMethod("GET");
-        int code = conn.getResponseCode();
-        if (code != 200) throw new IllegalStateException("index HTTP " + code);
-        java.io.BufferedReader br = new java.io.BufferedReader(
-                new java.io.InputStreamReader(conn.getInputStream(), java.nio.charset.StandardCharsets.UTF_8));
-        StringBuilder sb = new StringBuilder();
-        String line;
-        while ((line = br.readLine()) != null) sb.append(line).append('\n');
-        br.close();
-        conn.disconnect();
-        return parseIndex(sb.toString());
+        conn.setUseCaches(false);
+        try {
+            int code = conn.getResponseCode();
+            if (code != 200) throw new IllegalStateException("index HTTP " + code);
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(conn.getInputStream(), java.nio.charset.StandardCharsets.UTF_8))) {
+                StringBuilder json = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) json.append(line).append('\n');
+                return parseIndex(json.toString());
+            }
+        } finally {
+            conn.disconnect();
+        }
     }
 
     public static List<IndexEntry> parseIndex(String json) {
@@ -106,7 +113,7 @@ public final class CurriculumIndexClient {
                 e.version, e.contentSha256,
                 CurriculumStore.installedVersion(ctx, e.id),
                 CurriculumStore.installedContentSha(ctx, e.id),
-                e.packUrl);
+                e.packUrl, e.mediaSha256, CurriculumStore.installedMediaSha(ctx, e.id));
     }
 
     /** Setup / Sync now: ignore throttle. */
@@ -122,7 +129,7 @@ public final class CurriculumIndexClient {
         if (ctx == null) return;
         final Context app = ctx.getApplicationContext();
         AppPrefs prefs = new AppPrefs(app);
-        if (!prefs.isSyncEnabled()) {
+        if (!CurriculumAccess.preview(app, false) || !prefs.isSyncEnabled()) {
             Log.i(TAG, "sync disabled");
             return;
         }
@@ -156,6 +163,7 @@ public final class CurriculumIndexClient {
             List<IndexEntry> entries = fetchIndex(app, prefs.getCurriculumIndexUrl());
             int installed = 0;
             for (IndexEntry e : entries) {
+                if (!CurriculumAccess.preview(app, false)) break;
                 // bundled:true = also in APK; still update when packUrl is newer.
                 if (!needsInstall(app, e)) {
                     Log.i(TAG, "up-to-date id=" + e.id + " v=" + e.version);

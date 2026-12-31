@@ -29,15 +29,13 @@ Written by human admin PATCH → queue → `quizgate-batch`; applied on device b
 
 ## UI scope
 
-Standalone / practice: success overlay offers **Earn more time** / Ask another / **Quit** (Quit is the largest button).
-
-**Post-unlock offer (Hard):** After a scheduled lock unlock, teardown (grace + `scheduleAfterSessionEnd`) still runs at the same moment as before. Separately, a once-per-local-day **40%** lottery (`PostUnlockPlayOfferPolicy` / pref `post_unlock_play_offer_day`) may show the same play-choice chrome instead of auto-finishing. Quit uses the normal lock restore/finish path. Choosing Earn / Ask another continues as play; new jar minutes call `AlarmScheduler.applyJarBonusToNextAlarm` so they extend the already-armed next lock (up to the session cap, default two hours remaining-visibility rule unchanged). If the offer is shown once, later Hard unlocks that day skip it.
+Standalone / practice: success overlay offers **Earn more time** / Ask another / **Quit** (Quit is the largest button). Hard lock success shows the success message, then auto-finishes — Ask another is available only when the child opened the app (widget / Setup practice).
 
 ## Files
 
 - `UnlockQuiz/.../core/TimeEarnPolicy.java` — bands, rewards, cap, visibility, format map, session counters
-- `UnlockQuiz/.../core/PostUnlockPlayOfferPolicy.java` — once/day + 40% lottery
+- `UnlockQuiz/.../core/LockLaunchPolicy.java` — lock vs practice takeover
 - `UnlockQuiz/.../core/JarSchedulePolicy.java` — extend next-alarm math
-- `UnlockQuiz/.../AppPrefs.java` — `get/setTimeEarnCapMinutes`, `post_unlock_play_offer_day`
-- `tests/TimeEarnTest.java`, `tests/PostUnlockPlayOfferTest.java` — regression via `scripts/run_unit_tests.sh`
+- `UnlockQuiz/.../AppPrefs.java` — `get/setTimeEarnCapMinutes`
+- `tests/TimeEarnTest.java`, `tests/JarSchedulePolicyTest.java`, `tests/LockLaunchPolicyTest.java` — regression via `scripts/run_unit_tests.sh`
 - Tip schema: `data-plane/quizgate-users/schema/profile.v1.json`

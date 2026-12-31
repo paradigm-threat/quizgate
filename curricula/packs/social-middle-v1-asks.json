@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "social-middle",
+  "pack_version": 1,
+  "pack_title": "Social studies and geography: Middle school",
+  "content_sha256": "6f9feaf26adacbb05d18df66ea05f9cb4397e15dabf5e85a69430e18ebfd05c7",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"150597c7c97962ec","question_id":"social-middle.ancient-civ","level":0,"format":"choice","spoken":"Along which river did ancient Egyptian civilization develop?","display_symbolic":"","correct_choice":"Nile","shown_token":"Nile","choices":["Euphrates","Nile","Indus","Tigris"]},
+    {"config_id":"1e94a194ebefa61b","question_id":"social-middle.middle-ages","level":1,"format":"choice","spoken":"Why were many castles built in medieval Europe?","display_symbolic":"","correct_choice":"To protect people from attacks","shown_token":"To protect people from attacks","choices":["To protect people from attacks","To store books for scholars","To train sailors for ocean voyages","To hold markets for traveling merchants"]},
+    {"config_id":"604081a029d236ef","question_id":"social-middle.renaissance","level":1,"format":"choice","spoken":"Which Renaissance artist painted the Mona Lisa?","display_symbolic":"","correct_choice":"Leonardo da Vinci","shown_token":"Leonardo da Vinci","choices":["Michelangelo","Raphael","Leonardo da Vinci","Sandro Botticelli"]},
+    {"config_id":"fb6acfc6e475b3f6","question_id":"social-middle.exploration","level":2,"format":"choice","spoken":"In 1492, Columbus sailed west from Europe hoping to reach which part of the world?","display_symbolic":"","correct_choice":"Asia","shown_token":"Asia","choices":["Southern Africa","South America","Eastern Europe","Asia"]},
+    {"config_id":"04d421f81e0601ad","question_id":"social-middle.revolution","level":2,"format":"choice","spoken":"From which country did the thirteen colonies win independence?","display_symbolic":"","correct_choice":"Great Britain","shown_token":"Great Britain","choices":["France","Great Britain","Spain","Portugal"]},
+    {"config_id":"a662b82a06ec1c29","question_id":"social-middle.constitution","level":3,"format":"choice","spoken":"Which earlier framework for the U.S. government did the Constitution replace?","display_symbolic":"","correct_choice":"The Articles of Confederation","shown_token":"The Articles of Confederation","choices":["The Mayflower Compact","The Declaration of Independence","The Articles of Confederation","The Bill of Rights"]},
+    {"config_id":"26cc74720aa120a4","question_id":"social-middle.civil-war","level":3,"format":"choice","spoken":"What institution did Southern states seek to preserve when they seceded from the Union?","display_symbolic":"","correct_choice":"Slavery","shown_token":"Slavery","choices":["Public schooling","National banking","Free trade","Slavery"]},
+    {"config_id":"cf49c5b4dd2cea11","question_id":"social-middle.world-geo","level":0,"format":"choice","spoken":"Which ocean lies between the west coast of North America and eastern Asia?","display_symbolic":"","correct_choice":"Pacific Ocean","shown_token":"Pacific Ocean","choices":["Pacific Ocean","Atlantic Ocean","Indian Ocean","Southern Ocean"]}
+  ]
+}

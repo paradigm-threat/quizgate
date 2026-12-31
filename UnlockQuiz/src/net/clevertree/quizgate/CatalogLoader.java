@@ -5,13 +5,26 @@ import android.content.Context;
 import net.clevertree.quizgate.core.Catalog;
 import net.clevertree.quizgate.core.CatalogMix;
 import net.clevertree.quizgate.core.CurriculumPack;
+import net.clevertree.quizgate.core.CurriculumApproval;
 import net.clevertree.quizgate.core.LocalProfile;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public final class CatalogLoader {
-    private static Catalog cached;
+    static final class Selection {
+        final CurriculumPack pack;
+        final Catalog catalog;
+        final boolean preview;
+
+        Selection(CurriculumPack pack, Catalog catalog, boolean preview) {
+            this.pack = pack;
+            this.catalog = catalog;
+            this.preview = preview;
+        }
+    }
+
+    private static Selection cached;
     private static String cacheKey;
 
     private CatalogLoader() {}
@@ -21,31 +34,80 @@ public final class CatalogLoader {
         cacheKey = null;
     }
 
-    public static synchronized Catalog get(Context ctx) {
-        AppPrefs prefs = new AppPrefs(ctx);
-        String key = cacheKeyFor(prefs);
-        if (cached != null && key.equals(cacheKey)) return cached;
-        CurriculumPack active = CurriculumStore.getActive(ctx);
+    static synchronized Selection select(Context context, boolean scheduled) {
+        AppPrefs prefs = new AppPrefs(context);
+        boolean preview = CurriculumAccess.preview(context, scheduled);
+        String key = scheduled + "|" + preview + "|" + cacheKeyFor(prefs);
+        if (key.equals(cacheKey)) return cached;
         String tier = prefs.getActiveTier();
-        List<Catalog> packs = new ArrayList<>();
-        packs.add(active.catalogFiltered(tier, prefs.getPackCurriculumLevel(active.id)));
-        for (String mixId : prefs.getMixCurriculumIds()) {
-            if (mixId.equals(active.id)) continue;
-            CurriculumPack mix = CurriculumStore.loadById(ctx, mixId);
-            if (mix == null) continue;
-            packs.add(mix.catalogFiltered(tier, prefs.getPackCurriculumLevel(mixId)));
-        }
-        if (packs.size() == 1) {
-            cached = packs.get(0);
-        } else {
-            cached = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct());
-        }
-        // Gate + resolve local-only learner tokens (name / place). Unset → drop ask.
         LocalProfile local = prefs.localProfile();
-        cached = local.materialize(cached);
+        CurriculumPack active = load(context, prefs.getActiveCurriculumId(), preview);
+        Catalog primary = active == null ? null : local.materialize(
+                eligible(context, active, tier, prefs.getPackCurriculumLevel(active.id), scheduled, preview));
+        if (primary == null) {
+            for (String id : CurriculumAccess.approvals(context).keySet()) {
+                CurriculumPack candidate = load(context, id, false);
+                if (candidate == null) continue;
+                Catalog fallback = local.materialize(eligible(context, candidate, "all",
+                        prefs.getPackCurriculumLevel(id), scheduled, false));
+                if (fallback != null) {
+                    active = candidate;
+                    primary = fallback;
+                    break;
+                }
+            }
+        }
+        if (primary == null) {
+            cached = null;
+            cacheKey = key;
+            return null;
+        }
+
+        List<Catalog> packs = new ArrayList<>();
+        List<String> loadedMixIds = new ArrayList<>();
+        packs.add(primary);
+        for (String id : prefs.getMixCurriculumIds()) {
+            if (active.id.equals(id)) continue;
+            CurriculumPack mix = load(context, id, preview);
+            if (mix == null) continue;
+            Catalog eligible = local.materialize(
+                    eligible(context, mix, tier, prefs.getPackCurriculumLevel(id), scheduled, preview));
+            if (eligible == null) continue;
+            packs.add(eligible);
+            loadedMixIds.add(id);
+        }
+        int[] weights = CatalogMix.weightsFor(loadedMixIds, prefs.getMixWeights());
+        Catalog catalog = CatalogMix.mergeActiveWithMixPct(packs, prefs.getMixAskPct(), weights);
+        cached = new Selection(active, catalog, preview);
         cacheKey = key;
-        logMixComposition(prefs, packs.size(), cached);
+        logMixComposition(prefs, packs.size(), catalog);
         return cached;
+    }
+
+    static List<CurriculumPack> available(Context context) {
+        if (CurriculumAccess.preview(context, false)) return CurriculumStore.listInstalledAndBundled(context);
+        List<CurriculumPack> packs = new ArrayList<>();
+        for (String id : CurriculumAccess.approvals(context).keySet()) {
+            CurriculumPack pack = load(context, id, false);
+            if (pack != null && (eligible(context, pack, "all", Integer.MAX_VALUE, false, false) != null
+                    || eligible(context, pack, "all", Integer.MAX_VALUE, true, false) != null)) packs.add(pack);
+        }
+        packs.sort((a, b) -> Integer.compare(a.difficultyRank, b.difficultyRank));
+        return packs;
+    }
+
+    private static CurriculumPack load(Context context, String id, boolean preview) {
+        if (preview) return CurriculumStore.loadById(context, id);
+        return CurriculumAccess.approvals(context).containsKey(id) ? CurriculumStore.loadBundled(context, id) : null;
+    }
+
+    private static Catalog eligible(Context context, CurriculumPack pack, String tier, int level,
+                                    boolean scheduled, boolean preview) {
+        if (preview) return pack.catalogFiltered(tier, level);
+        CurriculumApproval approval = CurriculumAccess.approvals(context).get(pack.id);
+        if (approval == null || !pack.contentSha256.equals(approval.contentSha)) return null;
+        return approval.eligibleQuestions(pack, CurriculumStore.bundledContentSha(context, pack.id),
+                tier, level, scheduled);
     }
 
     /** Log how many access vs math asks landed in the merged pool (logcat). */
@@ -83,6 +145,7 @@ public final class CatalogLoader {
                 .append("L").append(prefs.getCurriculumLevel()).append('|')
                 .append("mix=").append(prefs.getMixCurriculumIdsCsv()).append('|')
                 .append("mixPct=").append(prefs.getMixAskPct()).append('|')
+                .append("mixW=").append(prefs.getMixWeightsCsv()).append('|')
                 .append("local=").append(prefs.localProfile().fingerprint());
         for (String mixId : prefs.getMixCurriculumIds()) {
             if (mixId.equals(prefs.getActiveCurriculumId())) continue;

@@ -71,8 +71,9 @@ describe("admin jobs", () => {
           level_up_min_correct: 8,
           level_up_max_skip_pct: 20,
           curriculum_level: 0,
-          mix_curriculum_ids: "basic-math",
+          mix_curriculum_ids: "basic-math,visual-count",
           mix_ask_pct: 15,
+          mix_weights: "basic-math:8, visual-count:7,bad,x:500",
           auto_level_up: true,
           pack_levels: { "basic-math": 0 },
           hint_mode: "always",
@@ -82,6 +83,7 @@ describe("admin jobs", () => {
           hint_strong_after_ms: 10000,
           hint_blocks_after_ms: 15000,
           hint_blocks_enabled: false,
+          wrongChoiceLockMs: 50,
         },
       });
       await drainOnce(4);
@@ -90,8 +92,9 @@ describe("admin jobs", () => {
       assert.equal(p.settings.level_up_min_correct, 8);
       assert.equal(p.settings.level_up_max_skip_pct, 20);
       assert.equal(p.settings.curriculum_level, 0);
-      assert.equal(p.settings.mix_curriculum_ids, "basic-math");
+      assert.equal(p.settings.mix_curriculum_ids, "basic-math,visual-count");
       assert.equal(p.settings.mix_ask_pct, 15);
+      assert.equal(p.settings.mix_weights, "basic-math:8,visual-count:7,x:100");
       assert.equal(p.settings.auto_level_up, true);
       assert.equal(p.settings.pack_levels["basic-math"], 0);
       assert.equal(p.settings.hint_mode, "always");
@@ -101,6 +104,7 @@ describe("admin jobs", () => {
       assert.equal(p.settings.hint_strong_after_ms, 10000);
       assert.equal(p.settings.hint_blocks_after_ms, 15000);
       assert.equal(p.settings.hint_blocks_enabled, false);
+      assert.equal(p.settings.wrongChoiceLockMs, 200);
 
       // Blank / omitted fields must not wipe prior overrides or invent defaults on tip.
       enqueue({
@@ -113,6 +117,8 @@ describe("admin jobs", () => {
       p = loadProfile(uuid);
       assert.equal(p.settings.time_earn_cap_minutes, 90);
       assert.equal(p.settings.stats_day_barrier_hour, 6);
+
+      assert.equal(p.settings.time_earn_cap_minutes, 90);
     } finally {
       delete process.env.QUIZGATE_USERS_ROOT;
       delete process.env.QUIZGATE_QUEUE_DIR;

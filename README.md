@@ -8,15 +8,18 @@ Clevertree quiz lock for young kids: about every **40 min (±10m → next fire
 
 Package: `net.clevertree.quizgate`
 
+**License:** software [MPL-2.0](LICENSE); original curriculum [CC BY-SA 4.0](curricula/LICENSE). See [`NOTICE`](NOTICE).
+
+**Stewardship:** Clevertree LLC operates QuizGate today. The long-term goal is one umbrella nonprofit, working name Clevertree Foundation. That organization is not formed, and QuizGate is not a recognized 501(c)(3). Plan: [`docs/501C3_PLAN.md`](docs/501C3_PLAN.md).
+
 - Site: https://quizgate.app  
 - Privacy: https://quizgate.app/privacy  
-- GitLab (**primary**): https://gitlab.com/clevertree/quizgate  
-- GitHub (secondary / Actions CI): https://github.com/paradigm-threat/quizgate  
+- GitLab: https://gitlab.com/clevertree/quizgate
 - Clevertree thank-you: https://clevertree.net/thankyou  
 - Vercel team: **clevertrees-projects** · project **quizgate** · root directory `site` · production branch `main` · domain `quizgate.app`
 - Site deploy: `./scripts/deploy_site.sh` (must run from repo root; `cd site && vercel` breaks rootDirectory)
 
-**Team note — remotes:** push/pull **GitLab** first. Site deploys historically expect GitHub → Vercel; if GitHub is unavailable, treat GitLab as source of truth for the app and sync site separately.
+GitLab hosts the source. The Vercel site release uses the committed GitLab checkout with the deploy script above.
 
 Photos are loaded from the device gallery at runtime (MediaStore). No personal photos are bundled in the APK or repo.
 
@@ -24,12 +27,12 @@ Photos are loaded from the device gallery at runtime (MediaStore). No personal p
 
 ```bash
 ./scripts/run_regression.sh   # packs + SI heuristics + unit tests
-./scripts/build_apk.sh
+./scripts/build_apk.sh                 # targetSdk 36, not debuggable
+DEBUGGABLE=1 ./scripts/build_apk.sh   # lab sideload; enables run-as dumps
 ```
 
 **CI/CD**
-- **GitLab CI**: **disabled** (compute quota). `.gitlab-ci.yml` has `workflow: rules: - when: never`. Re-enable notes are in that file / `AGENTS.md`.
-- **GitHub Actions** (current CI): `regression` → `android-apk` (uploads `QuizGate.apk`) + `ios-stub` on `main` / PRs
+- **GitLab CI** runs on demand. Start a web pipeline with `QUIZGATE_CURRICULUM_CI=1`, `QUIZGATE_ANDROID_CI=1`, or `QUIZGATE_IOS_CI=1`. See `.gitlab-ci.yml` for runner requirements.
 - Device e2e (`SERIAL=<id> ./scripts/e2e_phone.sh`) stays **manual**
 - Play **AAB + release keystore** are still human steps — CI ships sideload APK only
 
@@ -49,6 +52,7 @@ Production deploy (from monorepo root — required because Vercel rootDirectory 
 ./scripts/deploy_site.sh
 ```
 
+Publish plan (gates, tracks, first focus): [`docs/PUBLISH_PLAN.md`](docs/PUBLISH_PLAN.md).  
 Play Store setup + listing copy: [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`store/play/`](store/play/).  
 Store publish notes + competitor table: [`docs/STORE_PUBLISH.md`](docs/STORE_PUBLISH.md).  
 Performance Auto / Performance / Slim: [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).  
@@ -58,6 +62,12 @@ Remote admin (`admin.quizgate.app`): [`docs/REMOTE_ADMIN.md`](docs/REMOTE_ADMIN.
 Rapid-fire time earn: [`docs/TIME_EARN.md`](docs/TIME_EARN.md).  
 Email (outbound Gmail 2FA + inbound `batch@quizgate.app` Maildir): [`docs/EMAIL.md`](docs/EMAIL.md).  
 Agent orientation: [`AGENTS.md`](AGENTS.md).
+
+## Feedback and curriculum review
+
+Open [Send feedback](https://quizgate.app/support#feedback), use **Suggest** next to a question on the [curriculum browser](https://quizgate.app/curricula), or choose **Send feedback** in Android Setup. The question links include the pack version and exact configuration for the curator. A receipt gives you the feedback ID.
+
+Reviewers can use the [audit plan](docs/CURRICULUM_AUDIT_PLAN.md) and [review worksheet](docs/curriculum-review.csv). The [MCP contract and triage workflow](docs/MCP.md#public-feedback-no-auth-irc-channel) and [Intake runbook](data-plane/infra/INTAKE_HOST.md#public-feedback-irc--ledger) cover operation and deployment.
 
 ## Install / test
 
@@ -121,10 +131,10 @@ Logcat triage tag: **`QuizGateDiag`**. Network upload of diagnostics stays **OFF
 - Schedule: default **40±10 min** (fire window 30–50) while interactive; morning alarm; minutes jar adds free time on top of that window (never shrinks it); screen-off cancels alarms + pending lock; wake opens Hard quiz; unlock grace blocks stacked wake locks and restores the schedule if screen-off cancelled alarms; re-arm after unlock / boot / app update / time change / grace wake-skip only while interactive. **Accessibility off** cancels those alarms, keeps the arm intent, and shows a persistent Schedule paused notification plus Parents status (not a silent `boot_skip`). Turning Accessibility back on re-arms while interactive and not pending
 - **Time earn** (standalone only): success overlay shows **Earn More Time**; fast answers (<3s) earn 5 min, thinking (3–10s) 2 min, slow (>10s) the floor (1 min); per-session cap default 120 min, admin-tunable; feature hidden when ≥cap remains on schedule; daily stats log band + question format per attempt, never raw latency — see [`docs/TIME_EARN.md`](docs/TIME_EARN.md)
 - Header: "Please answer this question"
-- Curriculum: bundled **basic-math v4** — addition under 10, expanded subtraction, light multiplication; math asks as fill-in (`equation`), Pickles-style **True/False**, or multi-answer **choice** (same catalog rows — see [`docs/CURRICULUM.md`](docs/CURRICULUM.md))
+- Curriculum: bundled on-ramp **first-touch → early-ready → first-access → basic-math**, plus optional sync of ages 5–18 subject packs from [`curricula/catalog.json`](curricula/catalog.json). Packs are short recall of obvious school topics (testing · preliminary AI templates), not textbooks — see [`docs/CURRICULUM.md`](docs/CURRICULUM.md)
 - Math: spoken + `2 + 5 = _` (digit pad by default)
 - **Ask carousel** — swipe left/right (or chevrons) between questions; back restores the same ask; skip counts once per question only after a committed forward settle (50% page width); soft bias toward yes/no or multiple-choice on newly generated asks
-- Wrong → fade + "Retry in" countdown → new question
+- Wrong (default pack `wrongBehavior: disable`): MC / true-false greys the wrong control and locks the grid for `wrongChoiceLockMs` (default **1600** ms; Parent Admin can override); same ask stays until correct, swipe, or consoling. Fill-in pads still advance after error chrome. Mash shows up as `wrong_taps` well above `missed` on choice — a later, separate raise is possible after observing more days; see [`docs/CURRICULUM.md`](docs/CURRICULUM.md).
 - 3 wrong → fail overlay + 6s countdown → unlock
 - Leave without answering → bypass (no reopen), logged as skipped
 - YouTube / music: soft-pause **before** the quiz is brought to the foreground (exclusive audio focus + media-pause burst + short settle so auto-PiP is less likely); resume after unlock (best-effort). On API 31+ the quiz window uses `setHideOverlayWindows` for foreign `TYPE_APPLICATION_OVERLAY` windows. Critical quiz controls are **centered** in the usable band (stats bar at the bottom) — fixed, not draggable. Overlay/PiP clearance is MediaGate + OverlayGate + Accessibility confine. Expanding PiP leaves the quiz and counts as bypass. **Usage access** required to return to the prior app after the session

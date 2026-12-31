@@ -1,0 +1,204 @@
+{
+  "id": "music-middle",
+  "title": "Music: Middle school",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "Music: Middle school",
+      "ageMin": 10,
+      "ageMax": 13
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "music-middle.scales",
+      "tier": "T",
+      "skills": [
+        "scales"
+      ],
+      "type": "world",
+      "spoken": "How many different notes are in a major scale before the first note repeats?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Five",
+        "Six",
+        "Seven",
+        "Eight"
+      ],
+      "correct": "Seven",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-middle.intervals",
+      "tier": "T",
+      "skills": [
+        "intervals"
+      ],
+      "type": "world",
+      "spoken": "What is the musical term for the distance between two pitches?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Interval",
+        "Tempo",
+        "Dynamic",
+        "Beat"
+      ],
+      "correct": "Interval",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "music-middle.keys",
+      "tier": "T",
+      "skills": [
+        "keys"
+      ],
+      "type": "world",
+      "spoken": "What does a key signature tell you to play sharp or flat by default?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Certain notes",
+        "Certain rhythms",
+        "Certain rests",
+        "Certain accents"
+      ],
+      "correct": "Certain notes",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-middle.form",
+      "tier": "T",
+      "skills": [
+        "form"
+      ],
+      "type": "world",
+      "spoken": "In A-B-A form, which section do you hear again after the contrasting section?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "The opening section",
+        "The contrasting section",
+        "A new third section"
+      ],
+      "correct": "The opening section",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "music-middle.dynamics",
+      "tier": "T",
+      "skills": [
+        "dynamics"
+      ],
+      "type": "world",
+      "spoken": "What does a crescendo tell a musician to do?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Get louder",
+        "Get softer",
+        "Speed up",
+        "Slow down"
+      ],
+      "correct": "Get louder",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-middle.conductor",
+      "tier": "T",
+      "skills": [
+        "conductor"
+      ],
+      "type": "world",
+      "spoken": "What does a conductor signal with a cutoff gesture?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "End the sound together",
+        "Enter together",
+        "Gradually speed up",
+        "Gradually get louder"
+      ],
+      "correct": "End the sound together",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "music-middle.world-music",
+      "tier": "T",
+      "skills": [
+        "world-music"
+      ],
+      "type": "world",
+      "spoken": "Which string instrument is traditionally used in North Indian classical music?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Banjo",
+        "Mandolin",
+        "Sitar",
+        "Ukulele"
+      ],
+      "correct": "Sitar",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "music-middle.notation-rhythm",
+      "tier": "T",
+      "skills": [
+        "notation-rhythm"
+      ],
+      "type": "world",
+      "spoken": "In four-four time, how many beats does a dotted half note last?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "correct": "Three",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}

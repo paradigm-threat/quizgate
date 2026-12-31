@@ -14,9 +14,11 @@ sync when `packUrl` is set. Sync compares the index to the **installed** dir
 ## Commands
 
 ```bash
-python3 curricula/scripts/sync_pack_hashes.py   # sha + qgpack + index version/packUrl
+python3 curricula/scripts/sync_pack_hashes.py   # sha + media + qgpack + index version/packUrl
 python3 curricula/scripts/validate_packs.py
+python3 curricula/scripts/validate_catalog.py
 python3 curricula/scripts/si_batch_review.py
+./curricula/scripts/codex_generate_pack.sh <pack-id>   # regenerate one catalog pack
 ./scripts/deploy_site.sh --prod                 # publish index + packs
 ```
 

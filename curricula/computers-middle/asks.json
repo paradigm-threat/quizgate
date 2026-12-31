@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "computers-middle",
+  "pack_version": 1,
+  "pack_title": "Computer basics: Middle school",
+  "content_sha256": "be6d35c302fee1473efda8824739a6567847eea63e80d9efe5e3ecccad417c2a",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"e285c79a4c082dc0","question_id":"computers-middle.binary-intro","level":0,"format":"choice","spoken":"Which two digits does binary use?","display_symbolic":"","correct_choice":"0 and 1","shown_token":"0 and 1","choices":["0 and 1","0 and 2","1 and 2","1 and 9"]},
+    {"config_id":"1a5ee793dca157cb","question_id":"computers-middle.algorithm","level":0,"format":"choice","spoken":"What do we call a set of steps for solving a problem?","display_symbolic":"","correct_choice":"An algorithm","shown_token":"An algorithm","choices":["A folder","An algorithm","A keyword","A file type"]},
+    {"config_id":"e2cfe93385178d03","question_id":"computers-middle.spreadsheet","level":1,"format":"choice","spoken":"What is the box where a row and a column meet in a spreadsheet?","display_symbolic":"","correct_choice":"A cell","shown_token":"A cell","choices":["A tab","A sheet","A cell","A formula"]},
+    {"config_id":"a8918d0941909f80","question_id":"computers-middle.presentation","level":1,"format":"choice","spoken":"What do we call one page in a slideshow?","display_symbolic":"","correct_choice":"A slide","shown_token":"A slide","choices":["A cell","A chart","A row","A slide"]},
+    {"config_id":"94eae3e9a3e06b2a","question_id":"computers-middle.cyberbullying","level":2,"format":"choice","spoken":"What should you do if someone repeatedly sends you hurtful messages online?","display_symbolic":"","correct_choice":"Tell a trusted adult","shown_token":"Tell a trusted adult","choices":["Send hurtful messages back","Tell a trusted adult","Share their messages to embarrass them","Ask friends to message them back"]},
+    {"config_id":"9850d9f9d1195523","question_id":"computers-middle.malware","level":2,"format":"choice","spoken":"What is software made to harm a device or steal information called?","display_symbolic":"","correct_choice":"Malware","shown_token":"Malware","choices":["A web browser","An update","Malware","A backup"]},
+    {"config_id":"de90173a4e559fab","question_id":"computers-middle.networks","level":3,"format":"choice","spoken":"Which statement best describes a computer network?","display_symbolic":"","correct_choice":"It lets connected devices exchange data","shown_token":"It lets connected devices exchange data","choices":["It gives every file a name","It stores every file on one device","It supplies power to every device","It lets connected devices exchange data"]},
+    {"config_id":"b937eb8e29ad99f6","question_id":"computers-middle.cloud","level":3,"format":"choice","spoken":"Where are files saved when you upload them to a cloud storage service?","display_symbolic":"","correct_choice":"On the service's servers","shown_token":"On the service's servers","choices":["On the service's servers","In your device's recycle bin","On a drive plugged into your device","In your browser's history"]}
+  ]
+}

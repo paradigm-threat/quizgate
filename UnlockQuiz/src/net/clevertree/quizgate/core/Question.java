@@ -30,7 +30,8 @@ public final class Question {
      */
     public final List<String> requires;
     /**
-     * Optional prompt media ref ({@code drawable:name} or bare drawable name).
+     * Optional prompt media ref ({@code drawable:name}, bare drawable name,
+     * or {@code media:filename.webp} from the pack {@code media/} folder).
      * Empty when unused.
      */
     public final String promptMedia;
@@ -39,6 +40,11 @@ public final class Question {
      * Empty list when unused.
      */
     public final List<String> choiceMedia;
+    /**
+     * Optional authored ask template token ({@code visual_count}, {@code odd_one_out}, ...).
+     * Empty → {@link #effectiveTemplate()} derives one from {@link #type}.
+     */
+    public final String template;
 
     public Question(String id, String type, String spoken, String symbolic,
                     List<String> choices, String correct, List<String> labels) {
@@ -68,6 +74,14 @@ public final class Question {
                     List<String> choices, String correct, List<String> labels, int weight,
                     List<RenderFormat> formats, List<String> requires,
                     String promptMedia, List<String> choiceMedia) {
+        this(id, type, spoken, symbolic, choices, correct, labels, weight, formats, requires,
+                promptMedia, choiceMedia, null);
+    }
+
+    public Question(String id, String type, String spoken, String symbolic,
+                    List<String> choices, String correct, List<String> labels, int weight,
+                    List<RenderFormat> formats, List<String> requires,
+                    String promptMedia, List<String> choiceMedia, String template) {
         this.id = id;
         this.type = type;
         this.spoken = spoken;
@@ -86,12 +100,40 @@ public final class Question {
         } else {
             this.requires = Collections.unmodifiableList(new ArrayList<>(requires));
         }
+        this.template = sanitizeTemplate(template);
         this.promptMedia = promptMedia == null ? "" : promptMedia.trim();
         if (choiceMedia == null || choiceMedia.isEmpty()) {
             this.choiceMedia = Collections.emptyList();
         } else {
             this.choiceMedia = Collections.unmodifiableList(new ArrayList<>(choiceMedia));
         }
+    }
+
+    /** Lowercase token {@code [a-z0-9_]{1,32}} or empty (invalid values are dropped). */
+    static String sanitizeTemplate(String raw) {
+        if (raw == null) return "";
+        String s = raw.trim().toLowerCase(java.util.Locale.ROOT);
+        if (s.isEmpty() || s.length() > 32 || "null".equals(s)) return "";
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')) return "";
+        }
+        return s;
+    }
+
+    /**
+     * Template used for telemetry and cooldown: the authored {@link #template} when set,
+     * else a coarse default from {@link #type} so existing packs report without edits.
+     */
+    public String effectiveTemplate() {
+        if (!template.isEmpty()) return template;
+        if ("access".equals(type)) return "next_in_sequence";
+        if ("math".equals(type)) return "arithmetic";
+        if ("picture".equals(type)) return "picture_match";
+        if ("world".equals(type)) return "world_fact";
+        if ("read".equals(type)) return "reading";
+        String s = sanitizeTemplate(type);
+        return s.isEmpty() ? "other" : s;
     }
 
     /** True when this ask should render large picture tiles for choices. */
@@ -127,15 +169,16 @@ public final class Question {
         return choices.get(index);
     }
 
+    int minimumChoices() {
+        return "picture".equals(type) || "world".equals(type) || "read".equals(type) ? 2 : 3;
+    }
+
     public void validate() {
         if (id == null || id.isEmpty()) throw new IllegalStateException("empty id");
         if (spoken == null || spoken.isEmpty()) throw new IllegalStateException(id + " empty spoken");
-        boolean allowTwo = "picture".equals(type) || "world".equals(type) || "read".equals(type);
-        if (choices == null
-                || choices.size() < (allowTwo ? 2 : 3)
-                || choices.size() > 4) {
-            throw new IllegalStateException(id + " need "
-                    + (allowTwo ? "2–4" : "3 or 4") + " choices");
+        int minimum = minimumChoices();
+        if (choices == null || choices.size() < minimum || choices.size() > 4) {
+            throw new IllegalStateException(id + " need " + minimum + "–4 choices");
         }
         if (correct == null || !choices.contains(correct)) {
             throw new IllegalStateException(id + " correct not in choices: " + correct + " " + choices);

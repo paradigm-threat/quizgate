@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "social-late-high",
+  "pack_version": 1,
+  "pack_title": "Social studies and geography: Late high school",
+  "content_sha256": "3654227152d64bd2e8e40dc36e21d06ee6a48cf7b14c334177a6ff3284dd453c",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"cbac07d94716044b","question_id":"social-late-high.imperialism","level":0,"format":"choice","spoken":"What is it called when a powerful state extends control over other territories?","display_symbolic":"","correct_choice":"Imperialism","shown_token":"Imperialism","choices":["Federalism","Imperialism","Isolationism","Nationalism"]},
+    {"config_id":"5ded00d0bda6ebb0","question_id":"social-late-high.decolonization","level":0,"format":"choice","spoken":"Which event is an example of decolonization?","display_symbolic":"","correct_choice":"India gains independence from Britain","shown_token":"India gains independence from Britain","choices":["Germany reunifies after the Cold War","Japan adopts a new constitution","India gains independence from Britain","France and Germany help form the European Union"]},
+    {"config_id":"c686211aa833630f","question_id":"social-late-high.globalization","level":1,"format":"choice","spoken":"Which trend best illustrates economic globalization?","display_symbolic":"","correct_choice":"Companies source parts from several countries","shown_token":"Companies source parts from several countries","choices":["Companies source parts from several countries","Governments raise barriers to imports","Retailers replace imported goods with domestic goods","Manufacturers move all production to one country"]},
+    {"config_id":"351ca6f89d5ee29f","question_id":"social-late-high.human-rights","level":1,"format":"choice","spoken":"Who is entitled to the rights in the Universal Declaration of Human Rights?","display_symbolic":"","correct_choice":"Everyone","shown_token":"Everyone","choices":["Citizens of United Nations member states","People with legal residency","People who have reached voting age","Everyone"]},
+    {"config_id":"56c15cf6e5ca3ec3","question_id":"social-late-high.genocide-aware","level":2,"format":"choice","spoken":"What is the name for Nazi Germany’s systematic murder of six million European Jews?","display_symbolic":"","correct_choice":"The Holocaust","shown_token":"The Holocaust","choices":["The Armenian genocide","The Holocaust","The Cambodian genocide","The Rwandan genocide"]},
+    {"config_id":"c6b3eac1f4942655","question_id":"social-late-high.un","level":2,"format":"choice","spoken":"Which organization replaced the League of Nations after World War II?","display_symbolic":"","correct_choice":"United Nations","shown_token":"United Nations","choices":["International Monetary Fund","World Trade Organization","United Nations","North Atlantic Treaty Organization"]},
+    {"config_id":"ffcd717cd49d4f3b","question_id":"social-late-high.geo-econ","level":3,"format":"choice","spoken":"Which canal lets oil tankers travel between the Red Sea and the Mediterranean Sea?","display_symbolic":"","correct_choice":"Suez Canal","shown_token":"Suez Canal","choices":["Suez Canal","Panama Canal","Kiel Canal","Corinth Canal"]},
+    {"config_id":"8556f88e38b07b20","question_id":"social-late-high.historiography","level":3,"format":"choice","spoken":"What do historians study when they do historiography?","display_symbolic":"","correct_choice":"How accounts of the past are written and interpreted","shown_token":"How accounts of the past are written and interpreted","choices":["How laws are written and enforced","How borders change over time","How artifacts are dated","How accounts of the past are written and interpreted"]}
+  ]
+}

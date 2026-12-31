@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "civics-upper",
+  "pack_version": 1,
+  "pack_title": "Civics and economics: Upper elementary",
+  "content_sha256": "6087a6b69949d6ee6d20602e3c357fed31a19776539e80e2ae41338668c4c00b",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"b891e938b52301ef","question_id":"civics-upper.constitution-intro","level":0,"format":"choice","spoken":"Which document sets up the U.S. federal government?","display_symbolic":"","correct_choice":"U.S. Constitution","shown_token":"U.S. Constitution","choices":["Declaration of Independence","U.S. Constitution","Mayflower Compact"]},
+    {"config_id":"55807594576096e2","question_id":"civics-upper.bill-rights","level":0,"format":"choice","spoken":"What are the first ten amendments to the U.S. Constitution called?","display_symbolic":"","correct_choice":"Bill of Rights","shown_token":"Bill of Rights","choices":["Preamble","Articles of Confederation","Bill of Rights"]},
+    {"config_id":"4d7303bb5fa9135b","question_id":"civics-upper.three-branches","level":1,"format":"choice","spoken":"Which branch of the U.S. government does the president lead?","display_symbolic":"","correct_choice":"executive","shown_token":"executive","choices":["legislative","executive","judicial"]},
+    {"config_id":"43fb665cac463ccb","question_id":"civics-upper.checks","level":1,"format":"choice","spoken":"Which action lets the U.S. president check the power of Congress?","display_symbolic":"","correct_choice":"veto a bill","shown_token":"veto a bill","choices":["veto a bill","sign a bill into law","give a speech"]},
+    {"config_id":"50d8d3a2f0e43010","question_id":"civics-upper.elections","level":2,"format":"choice","spoken":"How do voters choose a mayor in a city election?","display_symbolic":"","correct_choice":"cast a ballot","shown_token":"cast a ballot","choices":["sign a petition","watch a debate","cast a ballot"]},
+    {"config_id":"d9ce08da0eeb7772","question_id":"civics-upper.goods-services","level":2,"format":"choice","spoken":"One person bakes bread to sell, and another buys it. Who is the consumer?","display_symbolic":"","correct_choice":"the bread buyer","shown_token":"the bread buyer","choices":["the bread buyer","the bread baker","both people"]},
+    {"config_id":"1ab8c2bc8ae04bb5","question_id":"civics-upper.scarcity","level":3,"format":"choice","spoken":"A town has limited land for homes, farms, and parks. What does this show?","display_symbolic":"","correct_choice":"scarcity","shown_token":"scarcity","choices":["scarcity","a surplus","equal supply and demand"]},
+    {"config_id":"694de4516a1b9ccc","question_id":"civics-upper.save-spend","level":3,"format":"choice","spoken":"You put part of your allowance aside to buy a game later. What is this called?","display_symbolic":"","correct_choice":"saving","shown_token":"saving","choices":["borrowing","spending","saving"]}
+  ]
+}

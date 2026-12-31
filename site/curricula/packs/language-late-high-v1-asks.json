@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "language-late-high",
+  "pack_version": 1,
+  "pack_title": "World languages: Late high school",
+  "content_sha256": "cc0f2be3ca079369bc024662fdac44676f914a0ebab53afa76df436efdf77205",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"c3578cf155d64cc4","question_id":"language-late-high.future","level":0,"format":"choice","spoken":"What does «Mañana viajaremos a Lima» mean?","display_symbolic":"","correct_choice":"Tomorrow we will travel to Lima","shown_token":"Tomorrow we will travel to Lima","choices":["Tomorrow we will travel to Lima","Yesterday we traveled to Lima","We travel to Lima every year","Tomorrow they will travel to Lima"]},
+    {"config_id":"1f70286869a980b8","question_id":"language-late-high.conditional","level":0,"format":"choice","spoken":"What does «Yo compraría ese libro» mean?","display_symbolic":"","correct_choice":"I would buy that book","shown_token":"I would buy that book","choices":["I bought that book","I am buying that book","I would buy that book","I will buy that book"]},
+    {"config_id":"a9ad52fb2e564208","question_id":"language-late-high.perfect","level":1,"format":"choice","spoken":"What does «Ya hemos visto esa película» mean?","display_symbolic":"","correct_choice":"We have already seen that movie","shown_token":"We have already seen that movie","choices":["We are watching that movie now","We have already seen that movie","We will watch that movie soon","We used to watch that movie"]},
+    {"config_id":"a329a6bacbaf2f53","question_id":"language-late-high.relative","level":1,"format":"choice","spoken":"In «El libro que compré es corto», what does «que» refer to?","display_symbolic":"","correct_choice":"The book","shown_token":"The book","choices":["The purchase","The buyer","The length","The book"]},
+    {"config_id":"8cacae9dfed024ac","question_id":"language-late-high.passive-se","level":2,"format":"choice","spoken":"What does «Se venden entradas en la puerta» mean?","display_symbolic":"","correct_choice":"Tickets are sold at the door","shown_token":"Tickets are sold at the door","choices":["Tickets are sold at the door","Tickets are checked at the door","Tickets are sold in advance","Tickets are picked up at the door"]},
+    {"config_id":"7005959d703306bd","question_id":"language-late-high.literary-past","level":2,"format":"choice","spoken":"In «Mientras llovía, sonó el teléfono», which verb gives the background action?","display_symbolic":"","correct_choice":"llovía","shown_token":"llovía","choices":["sonó","llovía","llovió","sonaba"]},
+    {"config_id":"2d9b3992f108cecc","question_id":"language-late-high.idioms","level":3,"format":"choice","spoken":"In Spanish, what does «echar una mano» mean?","display_symbolic":"","correct_choice":"to lend a hand","shown_token":"to lend a hand","choices":["to shake hands","to wave goodbye","to lend a hand","to raise your hand"]},
+    {"config_id":"0a51c86610bf828c","question_id":"language-late-high.ap-themes","level":3,"format":"choice","spoken":"You missed the last word in a Spanish conversation. How do you ask the speaker to repeat it?","display_symbolic":"","correct_choice":"¿Puedes repetir la última palabra?","shown_token":"¿Puedes repetir la última palabra?","choices":["¿Qué significa esa palabra?","¿Cómo se escribe esa palabra?","¿Puedes repetir la última palabra?","¿Puedes darme un ejemplo?"]}
+  ]
+}

@@ -1,3 +1,4 @@
+import { familyStore } from "./familyStore.mjs";
 /**
  * Day-batch aggregates for SI — Bunny inbox is SoT (MyProblem gather pattern).
  * Local path under {QUIZGATE_BATCH_DIR|CACHE/batches}/{day}/{uuid}.json is an
@@ -13,7 +14,7 @@ import {
 } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isUuid } from "./userStore.mjs";
+import { isUuid, readUserDays, readUserDay } from "./userStore.mjs";
 import {
   bunnyConfigured,
   putDayBatchInbox,
@@ -68,6 +69,9 @@ const SPLIT_KEYS = ["asked", "right", "wrong", "skipped"].flatMap((k) => [
   `${k}_play`,
 ]);
 
+/** Per-question counters: asks solved / wrong taps / solved on first tap / asks needing a retry. */
+const QUESTION_KEYS = ["solved", "wrong_taps", "first_try", "missed", "abandoned", "still_open"];
+
 export function normalizeToday(today) {
   if (!today || typeof today !== "object") {
     return { asked: 0, right: 0, wrong: 0, skipped: 0 };
@@ -78,8 +82,12 @@ export function normalizeToday(today) {
     wrong: nonNegInt(today.wrong),
     skipped: nonNegInt(today.skipped),
   };
-  // Lock vs practice splits are only stored when the client sends them.
+  // Lock vs practice splits and the per-question counters (solved / wrong_taps /
+  // first_try / missed) are only stored when the client sends them (additive).
   for (const k of SPLIT_KEYS) {
+    if (today[k] != null) out[k] = nonNegInt(today[k]);
+  }
+  for (const k of QUESTION_KEYS) {
     if (today[k] != null) out[k] = nonNegInt(today[k]);
   }
   return out;
@@ -112,12 +120,17 @@ const FIRE_STATUS = new Set([
 
 function normalizeCountBlock(v) {
   if (!v || typeof v !== "object") return null;
-  return {
+  const out = {
     shown: nonNegInt(v.shown),
     correct: nonNegInt(v.correct),
     wrong: nonNegInt(v.wrong),
     skipped: nonNegInt(v.skipped),
   };
+  // Additive per-question counters (omitted by older clients).
+  if (v.first_try != null) out.first_try = nonNegInt(v.first_try);
+  if (v.missed != null) out.missed = nonNegInt(v.missed);
+  if (v.abandoned != null) out.abandoned = nonNegInt(v.abandoned);
+  return out;
 }
 
 export function normalizeByQuestion(raw) {
@@ -130,6 +143,47 @@ export function normalizeByQuestion(raw) {
       .trim()
       .slice(0, 64);
     if (!id || /[\\/\0"]/.test(id)) continue;
+    const block = normalizeCountBlock(v);
+    if (!block) continue;
+    out[id] = block;
+    n++;
+  }
+  return n > 0 ? out : null;
+}
+
+const MAX_BY_CURRICULUM = 16;
+
+/** Day-level pack map: curriculum id → shown/correct/wrong/skipped. */
+export function normalizeByCurriculum(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  let n = 0;
+  for (const [pack, v] of Object.entries(raw)) {
+    if (n >= MAX_BY_CURRICULUM) break;
+    const id = String(pack || "")
+      .trim()
+      .slice(0, 64);
+    if (!id || /[\\/\0"]/.test(id)) continue;
+    const block = normalizeCountBlock(v);
+    if (!block) continue;
+    out[id] = block;
+    n++;
+  }
+  return n > 0 ? out : null;
+}
+
+const MAX_BY_TEMPLATE = 12;
+const TEMPLATE_RE = /^[a-z0-9_]{1,32}$/;
+
+/** Day-level ask-template map: fixed-vocab token (next_in_sequence, odd_one_out, ...) → counts. */
+export function normalizeByTemplate(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  let n = 0;
+  for (const [tpl, v] of Object.entries(raw)) {
+    if (n >= MAX_BY_TEMPLATE) break;
+    const id = String(tpl || "").trim().toLowerCase();
+    if (!TEMPLATE_RE.test(id)) continue;
     const block = normalizeCountBlock(v);
     if (!block) continue;
     out[id] = block;
@@ -220,10 +274,72 @@ export function normalizeDevice(raw) {
   return out;
 }
 
+function sumShown(map) {
+  if (!map || typeof map !== "object") return null;
+  let n = 0;
+  for (const v of Object.values(map)) n += Number(v?.shown) || 0;
+  return n;
+}
+
+/**
+ * Does the by_format split add up to today.asked? Both come from the device; a mismatch
+ * means they were built from different sources or snapshots (older clients). Returns null
+ * when there is no by_format to compare.
+ */
+export function countsConsistency(today, byFormat) {
+  const asked = Number(today?.asked) || 0;
+  const skipped = Number(today?.skipped) || 0;
+  const shown = sumShown(byFormat);
+  if (shown == null) {
+    if (skipped > asked) {
+      return { counts_consistent: false, shown_total: null, reason: "skips_exceed_asked" };
+    }
+    return null;
+  }
+  const shownOk = shown === asked;
+  const skipsOk = skipped <= asked;
+  const out = {
+    counts_consistent: shownOk && skipsOk,
+    shown_total: shown,
+  };
+  if (!skipsOk) out.reason = "skips_exceed_asked";
+  else if (!shownOk) out.reason = "shown_mismatch";
+  return out;
+}
+
+/**
+ * One shown ask has one terminal outcome. Historical days without {@code abandoned}
+ * derive it as asked − solved − skipped (never negative). Skip wins over a prior miss,
+ * so first_try + missed should be ≤ asked − skipped.
+ */
+export function deriveOutcomes(today) {
+  const t = today || {};
+  const asked = Number(t.asked) || 0;
+  const solved = t.solved != null ? Number(t.solved) || 0 : Number(t.right) || 0;
+  const skipped = Number(t.skipped) || 0;
+  const stillOpen = t.still_open != null ? Number(t.still_open) || 0 : 0;
+  const abandoned =
+    t.abandoned != null
+      ? Number(t.abandoned) || 0
+      : Math.max(0, asked - solved - skipped - stillOpen);
+  const firstTry = Number(t.first_try) || 0;
+  const missed = Number(t.missed) || 0;
+  const outcomeSum = solved + skipped + abandoned + stillOpen;
+  return {
+    solved,
+    wrong_taps: t.wrong_taps != null ? Number(t.wrong_taps) || 0 : Number(t.wrong) || 0,
+    abandoned,
+    still_open: stillOpen,
+    unresolved: Math.max(0, asked - solved - skipped),
+    outcome_consistent: outcomeSum === asked && skipped <= asked,
+    attempts_consistent: firstTry + missed <= Math.max(0, asked - skipped),
+  };
+}
+
 /** Build LWW day-batch record from previous + incoming fields (no I/O). */
 export function buildDayBatch(
   uuid,
-  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {},
+  { today, curriculum_id, day, by_question, by_format, by_curriculum, by_template, schedule, latency, device, app_version } = {},
   prev = null,
 ) {
   if (!isUuid(uuid)) throw new Error("invalid_uuid");
@@ -238,6 +354,16 @@ export function buildDayBatch(
     by_format,
     normalizeByFormat(prev?.by_format),
     normalizeByFormat
+  );
+  const byCur = keepOrReplace(
+    by_curriculum,
+    normalizeByCurriculum(prev?.by_curriculum),
+    normalizeByCurriculum
+  );
+  const byTpl = keepOrReplace(
+    by_template,
+    normalizeByTemplate(prev?.by_template),
+    normalizeByTemplate
   );
   const sched = keepOrReplace(
     schedule,
@@ -260,9 +386,21 @@ export function buildDayBatch(
   };
   if (byQ) rec.by_question = byQ;
   if (byFmt) rec.by_format = byFmt;
+  if (byCur) rec.by_curriculum = byCur;
+  if (byTpl) rec.by_template = byTpl;
+  const consistency = countsConsistency(rec.today, byFmt);
+  if (consistency) {
+    rec.counts_consistent = consistency.counts_consistent;
+    rec.shown_total = consistency.shown_total;
+    // today and by_* arrive in one device snapshot; remember when that last happened.
+    if (today != null && by_format != null) rec.snapshot_at_ms = now;
+    else if (prev?.snapshot_at_ms != null) rec.snapshot_at_ms = prev.snapshot_at_ms;
+  }
   if (sched) rec.schedule = sched;
   if (lat) rec.latency = lat;
   if (dev) rec.device = dev;
+  const ver = app_version != null ? String(app_version).trim().slice(0, 32) : prev?.app_version;
+  if (ver) rec.app_version = ver;
   return rec;
 }
 
@@ -280,21 +418,34 @@ function writeLocalMirror(uuid, rec) {
  */
 export function writeDayBatch(
   uuid,
-  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {}
+  { today, curriculum_id, day, by_question, by_format, by_curriculum, by_template, schedule, latency, device } = {}
 ) {
   const dayKey = assertDayKey(day || utcDayKey());
-  const prev = readDayBatch(uuid, dayKey);
+  const prev = readLegacyDayBatch(uuid, dayKey);
   const rec = buildDayBatch(
     uuid,
-    { today, curriculum_id, day: dayKey, by_question, by_format, schedule, latency, device },
+    { today, curriculum_id, day: dayKey, by_question, by_format, by_curriculum, by_template, schedule, latency, device },
     prev,
   );
   writeLocalMirror(uuid, rec);
   return rec;
 }
 
+/**
+ * One day for a UUID: tip file written by the Relay gateway first, then the legacy local
+ * mirror (pre-gateway history). Bunny is read-only history and is not consulted here.
+ */
 export function readDayBatch(uuid, day = utcDayKey()) {
   if (!isUuid(uuid)) return null;
+  const store = familyStore();
+  const device = store?.install(uuid.toLowerCase());
+  if (device?.retired != null || device?.secret_hash) return store.readDay(uuid.toLowerCase(), day);
+  const fromTip = readUserDay(uuid, day);
+  if (fromTip) return fromTip;
+  return readLegacyDayBatch(uuid, day);
+}
+
+function readLegacyDayBatch(uuid, day) {
   const fp = dayBatchPath(uuid, day);
   if (!existsSync(fp)) return null;
   try {
@@ -304,9 +455,32 @@ export function readDayBatch(uuid, day = utcDayKey()) {
   }
 }
 
-/** Local mirror day-batches for a UUID (newest last). Used by admin stats. */
+/**
+ * Day-batches for a UUID, oldest first. Tip days (gateway-written) win over the legacy local
+ * mirror for the same day. Used by admin stats and the parent MCP.
+ */
 export function listDayBatchesForUuid(uuid, limit = 90) {
   if (!isUuid(uuid)) return [];
+  const store = familyStore();
+  const device = store?.install(uuid.toLowerCase());
+  if (device?.retired != null || device?.secret_hash) {
+    const days = store.history(uuid.toLowerCase());
+    return limit > 0 ? days.slice(-limit) : days;
+  }
+  return listLegacyAndTipDays(uuid, limit);
+}
+
+export function listLegacyAndTipDays(uuid, limit = 0, options = {}) {
+  if (!isUuid(uuid)) return [];
+  const byDay = new Map();
+  for (const rec of listLegacyDayBatches(uuid, 0)) byDay.set(rec.day, rec);
+  for (const rec of readUserDays(uuid, 0, options)) byDay.set(rec.day, rec);
+  const out = [...byDay.values()].sort((a, b) => String(a.day).localeCompare(String(b.day)));
+  if (limit > 0 && out.length > limit) return out.slice(-limit);
+  return out;
+}
+
+function listLegacyDayBatches(uuid, limit = 90) {
   const root = batchesRoot();
   if (!existsSync(root)) return [];
   let days;
@@ -319,7 +493,7 @@ export function listDayBatchesForUuid(uuid, limit = 90) {
   }
   const out = [];
   for (const day of days) {
-    const rec = readDayBatch(uuid, day);
+    const rec = readLegacyDayBatch(uuid, day);
     if (rec) out.push(rec);
   }
   if (limit > 0 && out.length > limit) return out.slice(-limit);
@@ -327,15 +501,17 @@ export function listDayBatchesForUuid(uuid, limit = 90) {
 }
 
 /**
+ * @deprecated Legacy Intake/Bunny write path (kept for QUIZGATE_LEGACY_SYNC=1 and tests).
+ * Tablets now upload through the Relay gateway (`batch_stats`); see docs/DATA_PLANE.md.
  * Upsert day-batch: Bunny inbox is SoT when configured; local cache is a mirror.
  * Dev without BUNNY_STORAGE_API_KEY writes local only unless QUIZGATE_REQUIRE_BUNNY=1.
  */
 export async function upsertDayBatch(
   uuid,
-  { today, curriculum_id, day, by_question, by_format, schedule, latency, device } = {}
+  { today, curriculum_id, day, by_question, by_format, by_curriculum, by_template, schedule, latency, device } = {}
 ) {
   const dayKey = assertDayKey(day || utcDayKey());
-  let prev = readDayBatch(uuid, dayKey);
+  let prev = readLegacyDayBatch(uuid, dayKey);
   if (bunnyConfigured()) {
     const remote = await getDayBatchInbox(uuid, dayKey);
     if (remote && (!prev || nonNegInt(remote.sync_count) >= nonNegInt(prev.sync_count))) {
@@ -344,7 +520,7 @@ export async function upsertDayBatch(
   }
   const rec = buildDayBatch(
     uuid,
-    { today, curriculum_id, day: dayKey, by_question, by_format, schedule, latency, device },
+    { today, curriculum_id, day: dayKey, by_question, by_format, by_curriculum, by_template, schedule, latency, device },
     prev,
   );
 

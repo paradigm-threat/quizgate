@@ -61,8 +61,7 @@ Env: `QUIZGATE_BATCH_QUEUE_ROOT`.
 
 ## Two-phase Cursor (Phase 1)
 
-1. **Run A (drain):** lease job → read day aggregates (Bunny `payload_ref` or
-   job payload) → apply level-up soft gates ([`CURRICULUM.md`](CURRICULUM.md)) →
+1. **Run A (drain):** lease job → read day aggregates (tip day files via the gateway / legacy `payload_ref`) → apply level-up soft gates ([`CURRICULUM.md`](CURRICULUM.md)) →
    record proposal / `done_empty` (default drain does **not** tip-commit) →
    ledger commit with full notes in **commit message**. Do **not** push tip
    remotes until intentional merge.
@@ -72,10 +71,14 @@ Env: `QUIZGATE_BATCH_QUEUE_ROOT`.
 
 ## Hot path vs durable path
 
-- **Now:** Intake upserts **Bunny** day-batches (`DATA_PLANE.md`); optional local
-  mirror for public-stats; durable ledger stores envelopes + states.
-- Tip git is never the batch store — batches stay on Bunny until SI wants a
-  standing profile merge.
+- **Now:** tablets upload day stats to the Relay gateway (`batch_stats`, one
+  commit per UUID per hour; see `DATA_PLANE.md`). The gateway writes
+  `users/<uuid>/days/*.json` and `analysis.json` itself, so **no job is needed
+  to store stats**. The ledger shrinks to **failures and human/AI curation
+  jobs** (`remote_register`, `admin_settings`, `curate_mine`, realtime
+  follow-ups); legacy `progress_sync` envelopes remain readable.
+- Tip git holds standing profile + gateway-written days/analysis; batches no
+  longer go to Bunny (read-only history).
 
 ## Mesh intent
 

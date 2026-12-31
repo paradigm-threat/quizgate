@@ -1,0 +1,18 @@
+{
+  "schema": "quizgate.asks.v1",
+  "pack_id": "language-upper",
+  "pack_version": 1,
+  "pack_title": "World languages: Upper elementary",
+  "content_sha256": "206d2524a65883098e8edb4f78ee2128daa78e53f0eee31fbacf46c46b076bd3",
+  "ask_count": 8,
+  "asks": [
+    {"config_id":"c96f49e4cf4f692b","question_id":"language-upper.alphabet","level":0,"format":"choice","spoken":"Which Spanish letter sounds like the “ny” in “canyon”?","display_symbolic":"","correct_choice":"ñ","shown_token":"ñ","choices":["n","ñ","m","l"]},
+    {"config_id":"158605ceb059d9ee","question_id":"language-upper.present-ser","level":0,"format":"choice","spoken":"Which form of ser or estar completes “Yo ___ en casa”?","display_symbolic":"","correct_choice":"estoy","shown_token":"estoy","choices":["soy","estás","estoy","eres"]},
+    {"config_id":"53c3fc0900df04c1","question_id":"language-upper.articles","level":1,"format":"choice","spoken":"Which Spanish word for “the” goes before “libros”?","display_symbolic":"","correct_choice":"los","shown_token":"los","choices":["la","el","las","los"]},
+    {"config_id":"793cdc2b37c23aeb","question_id":"language-upper.questions","level":1,"format":"choice","spoken":"Which Spanish question word means “where”?","display_symbolic":"","correct_choice":"dónde","shown_token":"dónde","choices":["dónde","cuándo","quién","cómo"]},
+    {"config_id":"1b4ff69b53e8c370","question_id":"language-upper.food","level":2,"format":"choice","spoken":"What food is “la manzana” in Spanish?","display_symbolic":"","correct_choice":"an apple","shown_token":"an apple","choices":["a banana","an apple","an orange","a pear"]},
+    {"config_id":"36bcad0119482585","question_id":"language-upper.weather","level":2,"format":"choice","spoken":"What does “hace frío” mean in Spanish?","display_symbolic":"","correct_choice":"it is cold","shown_token":"it is cold","choices":["it is hot","it is windy","it is cold","it is sunny"]},
+    {"config_id":"7ba328a705d30e02","question_id":"language-upper.time-lang","level":3,"format":"choice","spoken":"What time is “son las dos” in Spanish?","display_symbolic":"","correct_choice":"two o’clock","shown_token":"two o’clock","choices":["two o’clock","three o’clock","ten o’clock","twelve o’clock"]},
+    {"config_id":"01c67d6aaddca499","question_id":"language-upper.polite","level":3,"format":"choice","spoken":"Which Spanish phrase means “water, please”?","display_symbolic":"","correct_choice":"Agua, por favor","shown_token":"Agua, por favor","choices":["Gracias por el agua","Agua para dos","Aquí está el agua","Agua, por favor"]}
+  ]
+}

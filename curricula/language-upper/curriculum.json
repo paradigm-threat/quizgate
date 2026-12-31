@@ -1,0 +1,205 @@
+{
+  "id": "language-upper",
+  "title": "World languages: Upper elementary",
+  "tiers": [
+    {
+      "id": "T",
+      "label": "World languages: Upper elementary",
+      "ageMin": 8,
+      "ageMax": 10
+    }
+  ],
+  "roundSize": 1,
+  "earnMinutesPerCorrect": 2,
+  "wrongBehavior": "disable",
+  "consolingUnlock": true,
+  "maxWrong": 3,
+  "wrongChoiceLockMs": 1600,
+  "status": "testing",
+  "items": [
+    {
+      "id": "language-upper.alphabet",
+      "tier": "T",
+      "skills": [
+        "alphabet"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish letter sounds like the \u201cny\u201d in \u201ccanyon\u201d?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "n",
+        "\u00f1",
+        "m",
+        "l"
+      ],
+      "correct": "\u00f1",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-upper.present-ser",
+      "tier": "T",
+      "skills": [
+        "present-ser"
+      ],
+      "type": "world",
+      "spoken": "Which form of ser or estar completes \u201cYo ___ en casa\u201d?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "soy",
+        "est\u00e1s",
+        "estoy",
+        "eres"
+      ],
+      "correct": "estoy",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 0
+    },
+    {
+      "id": "language-upper.articles",
+      "tier": "T",
+      "skills": [
+        "articles"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish word for \u201cthe\u201d goes before \u201clibros\u201d?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "la",
+        "el",
+        "las",
+        "los"
+      ],
+      "correct": "los",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-upper.questions",
+      "tier": "T",
+      "skills": [
+        "questions"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish question word means \u201cwhere\u201d?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "d\u00f3nde",
+        "cu\u00e1ndo",
+        "qui\u00e9n",
+        "c\u00f3mo"
+      ],
+      "correct": "d\u00f3nde",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 1
+    },
+    {
+      "id": "language-upper.food",
+      "tier": "T",
+      "skills": [
+        "food"
+      ],
+      "type": "world",
+      "spoken": "What food is \u201cla manzana\u201d in Spanish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "a banana",
+        "an apple",
+        "an orange",
+        "a pear"
+      ],
+      "correct": "an apple",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-upper.weather",
+      "tier": "T",
+      "skills": [
+        "weather"
+      ],
+      "type": "world",
+      "spoken": "What does \u201chace fr\u00edo\u201d mean in Spanish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "it is hot",
+        "it is windy",
+        "it is cold",
+        "it is sunny"
+      ],
+      "correct": "it is cold",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "id": "language-upper.time-lang",
+      "tier": "T",
+      "skills": [
+        "time-lang"
+      ],
+      "type": "world",
+      "spoken": "What time is \u201cson las dos\u201d in Spanish?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "two o\u2019clock",
+        "three o\u2019clock",
+        "ten o\u2019clock",
+        "twelve o\u2019clock"
+      ],
+      "correct": "two o\u2019clock",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "id": "language-upper.polite",
+      "tier": "T",
+      "skills": [
+        "polite"
+      ],
+      "type": "world",
+      "spoken": "Which Spanish phrase means \u201cwater, please\u201d?",
+      "symbolic": "",
+      "promptMedia": null,
+      "choices": [
+        "Gracias por el agua",
+        "Agua para dos",
+        "Aqu\u00ed est\u00e1 el agua",
+        "Agua, por favor"
+      ],
+      "correct": "Agua, por favor",
+      "formats": [
+        "choice"
+      ],
+      "weight": 1,
+      "level": 3
+    }
+  ]
+}
