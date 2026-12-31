@@ -58,3 +58,5 @@ data-plane/.data/
 .local/
 # Environment downloaded by Vercel link
 /.env.local
+
+/site/dist/

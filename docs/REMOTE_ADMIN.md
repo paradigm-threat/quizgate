@@ -62,8 +62,19 @@ See [`EMAIL.md`](EMAIL.md). One secret: Gmail **App Password** for `clevertreell
 
 Parent Admin → Account groups installations into private, numbered learner profiles. Set up history while signed in to a verified existing device. After that, the parent email alone can start an account sign-in. The email code is still required. Existing UUID plus email sign-in also works.
 
-On a new QuizGate installation, open Parents → Remote & privacy and request a pairing code. In Parent Admin, select a learner and add the installation, or select a device to replace. A previous UUID from its private registration email can recover a legacy device owned by the same verified email. Confirm the pair with the new email code, then use **Check pairing and share progress** on the Android installation. This opt-in does not enable Android Accessibility, alarms, or any lock settings.
+On a new tablet, open **Parents → Remote → Get a device pairing code**. Use **Continue to Parent Admin** or enter the code in a browser on another device. On the Parent Admin home page, choose **New tablet? Move quiz history** to replace an installation, or **Add another tablet** to keep both active. The device ID from the original QuizGate email is a fallback for a legacy device owned by the same verified parent.
+
+Open the approval email and review the move on QuizGate. Only tapping **Approve move** completes the replacement. Return to the new tablet and tap **Check pairing and share progress**. The transfer preserves uploaded history. Android Accessibility, alarms, and local lock settings are set up on the new tablet.
 
 Each learner may have several active installations. Replacing one retires only that chain’s current installation. Its stored results remain visible. Daily learner results combine distinct installations on the same date, and Parent Admin can filter by installation. Local results that were never uploaded are outside this transfer. Parent and agent sessions scoped to one device stay scoped to that device.
 
 Before moving a family device, test a clean Internal Testing installation against a staging Intake with synthetic histories. Verify email-only parent sign-in, a second active installation, replacement while the second installation remains active, duplicate confirmation, and the registration email. See [Intake rollout](../data-plane/infra/INTAKE_HOST.md#learner-accounts-and-transfer).
+
+
+### Recovery and signing keys
+
+In **Account → Account recovery**, sign in with your parent email code before making changes. Add a backup email and open the verification link at that address. **Can't access your parent email?** starts account recovery with a verified backup.
+
+You can also create an encrypted OpenSSH Ed25519 key. The browser generates it locally and offers separate downloads for the private key and the public key. Register only the public key. To recover with that key, download the challenge, sign it using the QuizGate recovery namespace, and open the link sent to the email address you can access. Recovery restores account access. A tablet move always has its own approval.
+
+The same key works with Git SSH signing. Relay verifies public keys using its existing repository policy. Registering a key in QuizGate does not grant repository, fleet, or SSH login access. Keep the private key and passphrase in your own storage.

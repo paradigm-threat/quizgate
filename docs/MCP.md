@@ -202,3 +202,13 @@ After a stale revision response, reread the question and use a new request ID fo
 5. After real edits, maintainers regenerate the derived pack, index, and preview artifacts with the existing curriculum tools. Run the curriculum checks and review the changes through GitLab. Use a merge that preserves the original review commits. Follow the existing release approval process to publish packs.
 
 The endpoint leaves family accounts, learner stats, and deployed curriculum assets outside the writer's scope.
+
+
+## Assist with a tablet move
+
+The parent signs in to Parent Admin, chooses **Move quiz history** or **Add another tablet**, and selects **Get a help reference** after entering the new tablet's pairing code. Share only the help reference with your connected assistant or QuizGate staff. The assistant should not request a password, sign-in code, private key, or email approval link.
+
+- `prepare_tablet_move({reference})` sends an approval link to the parent's verified email for the exact request the parent started.
+- `tablet_move_status({reference})` reports whether the reference is ready, waiting for the parent, complete, or expired. It returns no learner history.
+- The parent's device-scoped agent token must match the installation that started the request. A dedicated `QUIZGATE_TRANSFER_STAFF_TOKEN` enables the two assistance tools for authorized staff only. Staff still need the parent-issued reference.
+- In Grok, connect to `https://api.quizgate.app/mcp` with your QuizGate agent token in the connector settings. Ask Grok to prepare the move using the reference, then open the email directly on QuizGate. Ask Grok to check the status after you approve.

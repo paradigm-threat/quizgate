@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { createParentKey } from "./parent-key.mjs";
+
+test("the encrypted browser download can sign Git commits and preserves its OpenSSH public key", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "qg-parent-key-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const passphrase = "synthetic key passphrase";
+  const pair = await createParentKey(passphrase);
+  const key = join(dir, "signing-key");
+  const known = join(dir, "allowed_signers");
+  writeFileSync(key, pair.privateKey, { mode: 0o600 });
+  assert.throws(() => execFileSync("ssh-keygen", ["-y", "-P", "incorrect", "-f", key], { stdio: "pipe" }));
+  const publicKey = execFileSync("ssh-keygen", ["-y", "-P", passphrase, "-f", key], { encoding: "utf8" });
+  assert.equal(publicKey.trim(), pair.publicKey.trim());
+  execFileSync("ssh-keygen", ["-p", "-P", passphrase, "-N", "", "-f", key], { stdio: "pipe" });
+  writeFileSync(known, `quizgate-parent namespaces="git" ${pair.publicKey}`);
+  const git = (...args) => execFileSync("git", ["-C", dir, ...args], { stdio: "pipe" });
+  git("init", "-q");
+  git("config", "gpg.format", "ssh");
+  git("config", "gpg.ssh.allowedSignersFile", known);
+  git("config", "user.signingkey", key);
+  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.test", "commit", "-q", "-S", "--allow-empty", "-m", "Parent change");
+  git("verify-commit", "HEAD");
+  writeFileSync(known, "");
+  assert.throws(() => git("verify-commit", "HEAD"));
+});

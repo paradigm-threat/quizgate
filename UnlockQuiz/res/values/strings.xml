@@ -236,6 +236,7 @@
     <string name="curriculum_preview_confirm">Enable on this device</string>
     <string name="curriculum_preview_failed">Could not change tester preview on this device.</string>
     <string name="family_pair_start">Get a device pairing code</string>
+    <string name="family_pair_open_admin">Continue to Parent Admin</string>
     <string name="family_pair_check">Check pairing and share progress</string>
     <string name="family_pair_help">Use Parent Admin to add or replace this installation. Progress sharing starts after you check the pairing.</string>
     <string name="family_pair_working">Checking device pairing…</string>

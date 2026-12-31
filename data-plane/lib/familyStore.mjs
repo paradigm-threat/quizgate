@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute } from "node:path";
@@ -36,6 +36,19 @@ export function createFamilyStore(path, key, now = Date.now) {
     CREATE TABLE IF NOT EXISTS transfers(id TEXT PRIMARY KEY, account TEXT NOT NULL REFERENCES accounts(id),
       pairing TEXT NOT NULL, previous TEXT, learner TEXT, legacy_email_hash TEXT, otp_hash TEXT,
       expires INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, result TEXT, confirmed INTEGER);
+    CREATE TABLE IF NOT EXISTS recovery_contacts(
+      account TEXT PRIMARY KEY REFERENCES accounts(id), backup_key TEXT NOT NULL UNIQUE,
+      sealed_contact TEXT NOT NULL, registered INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS recovery_tokens(
+      account TEXT NOT NULL REFERENCES accounts(id), purpose TEXT NOT NULL, token_hash TEXT NOT NULL,
+      expires INTEGER NOT NULL, PRIMARY KEY(account,purpose));
+    CREATE TABLE IF NOT EXISTS parent_signing_keys(
+      account TEXT PRIMARY KEY REFERENCES accounts(id), public_key TEXT NOT NULL UNIQUE, registered INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS transfer_assistance(
+      reference_hash TEXT PRIMARY KEY, transfer_id TEXT NOT NULL REFERENCES transfers(id) ON DELETE CASCADE,
+      parent_uuid TEXT NOT NULL, sealed_approval TEXT NOT NULL, expires INTEGER NOT NULL,
+      sent INTEGER, lease_until INTEGER,
+      UNIQUE(transfer_id));
     CREATE TABLE IF NOT EXISTS days(uuid TEXT NOT NULL REFERENCES installs(uuid), day TEXT NOT NULL,
       body TEXT NOT NULL, PRIMARY KEY(uuid, day));
     CREATE TABLE IF NOT EXISTS rates(key TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires INTEGER NOT NULL);
@@ -44,6 +57,32 @@ export function createFamilyStore(path, key, now = Date.now) {
   const all = (sql, ...args) => db.prepare(sql).all(...args);
   const write = (sql, ...args) => db.prepare(sql).run(...args);
   const mac = (purpose, value) => createHmac("sha256", key).update(purpose).update("\0").update(value).digest("hex");
+  const approvalKey = Buffer.from(mac("transfer-link-key", "v1"), "hex");
+  const recoveryKey = Buffer.from(mac("account-recovery-key", "v1"), "hex");
+
+  function seal(data, key, context) {
+    const nonce = randomBytes(12);
+    const cipher = createCipheriv("aes-256-gcm", key, nonce);
+    cipher.setAAD(Buffer.from(context));
+    const ciphertext = Buffer.concat([cipher.update(JSON.stringify(data)), cipher.final()]);
+    return Buffer.concat([nonce, cipher.getAuthTag(), ciphertext]).toString("base64url");
+  }
+
+  function unseal(token, key, context) {
+    if (typeof token !== "string" || token.length > 4096 || !/^[A-Za-z0-9_-]+$/.test(token)) {
+      throw familyError(404, "invalid_link");
+    }
+    try {
+      const packed = Buffer.from(token, "base64url");
+      const decipher = createDecipheriv("aes-256-gcm", key, packed.subarray(0, 12));
+      decipher.setAAD(Buffer.from(context));
+      decipher.setAuthTag(packed.subarray(12, 28));
+      return JSON.parse(Buffer.concat([decipher.update(packed.subarray(28)), decipher.final()]).toString());
+    } catch {
+      throw familyError(404, "invalid_link");
+    }
+  }
+
   const transaction = (fn) => {
     db.exec("BEGIN IMMEDIATE");
     try {
@@ -188,6 +227,114 @@ export function createFamilyStore(path, key, now = Date.now) {
           learner_number: chosen ? learner(chosen, parent).number : null };
       });
     },
+    sealApproval(data) {
+      return seal(data, approvalKey, "quizgate-transfer-approval-v1");
+    },
+    openApproval(token) {
+      let data;
+      try {
+        data = unseal(token, approvalKey, "quizgate-transfer-approval-v1");
+      } catch {
+        throw familyError(404, "transfer_unavailable");
+      }
+      if (data.expires <= now()) throw familyError(409, "transfer_unavailable");
+      const parent = account(data.email);
+      if (!parent) throw familyError(404, "transfer_unavailable");
+      return { ...data, parent };
+    },
+    issueRecoveryToken(parent, purpose, details) {
+      const expires = now() + lifetime;
+      const token = seal({ ...details, parent, expires }, recoveryKey, "quizgate-recovery-" + purpose);
+      write(`INSERT INTO recovery_tokens VALUES(?,?,?,?) ON CONFLICT(account,purpose)
+        DO UPDATE SET token_hash=excluded.token_hash, expires=excluded.expires`, parent, purpose, hash(token), expires);
+      return token;
+    },
+    finishRecoveryToken(token, purpose, handle) {
+      const data = unseal(token, recoveryKey, "quizgate-recovery-" + purpose);
+      return transaction(() => {
+        const deleted = write("DELETE FROM recovery_tokens WHERE account=? AND purpose=? AND token_hash=? AND expires>?",
+          data.parent, purpose, hash(token), now());
+        if (!deleted.changes) throw familyError(404, "invalid_link");
+        return handle(data);
+      });
+    },
+    saveRecoveryContact(parent, primary, backup) {
+      if (account(primary) !== parent || primary === backup) throw familyError(409, "invalid_recovery_contact");
+      const backupKey = mac("recovery-address", backup);
+      const owner = query("SELECT account FROM recovery_contacts WHERE backup_key=?", backupKey)?.account;
+      if (owner && owner !== parent) throw familyError(409, "invalid_recovery_contact");
+      const payload = seal({ primary, backup }, recoveryKey, "quizgate-recovery-contact-v1");
+      write(`INSERT INTO recovery_contacts VALUES(?,?,?,?) ON CONFLICT(account)
+        DO UPDATE SET backup_key=excluded.backup_key, sealed_contact=excluded.sealed_contact, registered=excluded.registered`,
+        parent, backupKey, payload, now());
+    },
+    recoveryContact(backup) {
+      const record = query("SELECT * FROM recovery_contacts WHERE backup_key=?", mac("recovery-address", backup));
+      if (!record) return null;
+      return { ...unseal(record.sealed_contact, recoveryKey, "quizgate-recovery-contact-v1"), parent: record.account };
+    },
+    recoveryOverview(parent) {
+      const row = query("SELECT sealed_contact FROM recovery_contacts WHERE account=?", parent);
+      const key = query("SELECT public_key FROM parent_signing_keys WHERE account=?", parent)?.public_key;
+      return { backup_configured: Boolean(row), public_key: key ?? null };
+    },
+    saveSigningKey(parent, key) {
+      const existing = query("SELECT account FROM parent_signing_keys WHERE public_key=?", key);
+      if (existing && existing.account !== parent) throw familyError(409, "signing_key_unavailable");
+      write(`INSERT INTO parent_signing_keys VALUES(?,?,?) ON CONFLICT(account)
+        DO UPDATE SET public_key=excluded.public_key, registered=excluded.registered`, parent, key, now());
+    },
+    removeRecoveryMethod(parent, method) {
+      if (method === "email") {
+        write("DELETE FROM recovery_contacts WHERE account=?", parent);
+        write("DELETE FROM recovery_tokens WHERE account=?", parent);
+      } else if (method === "signing-key") {
+        write("DELETE FROM parent_signing_keys WHERE account=?", parent);
+        write("DELETE FROM recovery_tokens WHERE account=? AND purpose IN ('key','login-key')", parent);
+      }
+    },
+    revokeUnfinishedTransfers(parent) {
+      write("DELETE FROM transfers WHERE account=? AND result IS NULL", parent);
+    },
+    transferStatus(parent, id) {
+      const tx = query("SELECT * FROM transfers WHERE id=? AND account=?", id, parent);
+      if (!tx) throw familyError(404, "transfer_unavailable");
+      if (tx.result) return { state: "complete" };
+      const pair = query("SELECT * FROM pairings WHERE code_hash=?", tx.pairing);
+      if (!pair || tx.expires <= now() || tx.attempts >= 5) return { state: "expired" };
+      const help = query("SELECT sent, lease_until FROM transfer_assistance WHERE transfer_id=?", id);
+      return {
+        state: help && help.sent == null ? (help.lease_until > now() ? "sending" : "ready_to_send") : "waiting_for_parent",
+        previous_label: tx.previous ? "Device …" + tx.previous.slice(-4) : null,
+        new_label: "Device …" + pair.uuid.slice(-4),
+        learner_number: tx.learner ? learner(tx.learner, parent)?.number : null,
+        expires_at: tx.expires,
+      };
+    },
+    saveAssistance(reference, transferId, uuid, sealed, expires) {
+      write("DELETE FROM transfer_assistance WHERE expires<=?", now());
+      write("INSERT INTO transfer_assistance(reference_hash,transfer_id,parent_uuid,sealed_approval,expires) VALUES(?,?,?,?,?)",
+        hash(reference), transferId, uuid, sealed, expires);
+    },
+    assistance(reference, uuid, { send = false, staff = false } = {}) {
+      if (!hex(reference, 24)) throw familyError(404, "transfer_unavailable");
+      return transaction(() => {
+        const digest = hash(reference);
+        const row = query(`SELECT h.*, t.result FROM transfer_assistance h
+          JOIN transfers t ON t.id=h.transfer_id WHERE reference_hash=?`, digest);
+        if (!row || (!staff && row.parent_uuid !== uuid)) throw familyError(404, "transfer_unavailable");
+        if (row.expires <= now()) return { state: "expired" };
+        if (row.result) return { state: "complete" };
+        if (row.sent != null) return { state: "waiting_for_parent" };
+        if ((row.lease_until ?? 0) > now()) return { state: "sending" };
+        if (!send) return { state: "ready_to_send" };
+        write("UPDATE transfer_assistance SET lease_until=? WHERE reference_hash=?", now() + 30_000, digest);
+        return { state: "sending", sealed: row.sealed_approval };
+      });
+    },
+    finishAssistance(reference, sent) {
+      write("UPDATE transfer_assistance SET sent=?, lease_until=NULL WHERE reference_hash=?", sent ? now() : null, hash(reference));
+    },
     cancel(parent, id) {
       write("DELETE FROM transfers WHERE account=? AND id=? AND result IS NULL", parent, id);
     },
@@ -196,7 +343,7 @@ export function createFamilyStore(path, key, now = Date.now) {
         const tx = query("SELECT * FROM transfers WHERE id=? AND account=?", id, parent);
         if (!tx) throw familyError(404, "transfer_unavailable");
         if (tx.result) return { ...JSON.parse(tx.result), repeated: true };
-        if (tx.expires <= now() || tx.attempts >= 5 || !/^\d{6}$/.test(otp)) {
+        if (tx.expires <= now() || tx.attempts >= 5 || !(/^\d{6}$/.test(otp) || hex(otp, 64))) {
           throw familyError(409, "transfer_unavailable");
         }
         const valid = timingSafeEqual(Buffer.from(tx.otp_hash, "hex"), Buffer.from(mac("transfer", id + otp), "hex"));

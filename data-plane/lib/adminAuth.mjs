@@ -136,7 +136,7 @@ export function verifyOtp(otpId, code, opts = {}) {
   return issueSession(rec.uuid, rec.email_norm, { remember });
 }
 
-function issueSession(uuid, emailNorm, { remember = false } = {}) {
+export function issueSession(uuid, emailNorm, { remember = false, recoveryEmail } = {}) {
   const token = randomBytes(32).toString("hex");
   const session = {
     token,
@@ -144,6 +144,7 @@ function issueSession(uuid, emailNorm, { remember = false } = {}) {
     email_norm: emailNorm,
     created_at_ms: Date.now(),
     persistent: Boolean(remember),
+    ...(recoveryEmail ? { recovered_email: recoveryEmail } : {}),
   };
   if (remember) {
     // No expires_at_ms — survives purge until Sign out deletes the file (client clears token).
@@ -189,6 +190,19 @@ export function sessionFromAuthHeader(header) {
     return session;
   } catch {
     return null;
+  }
+}
+
+export function revokeSessionsForEmail(email) {
+  const dir = ensureDir("sessions");
+  for (const file of readdirSync(dir)) {
+    if (!/^[a-f0-9]{64}\.json$/.test(file)) continue;
+    const path = join(dir, file);
+    try {
+      if (JSON.parse(readFileSync(path, "utf8")).email_norm === email) unlinkSync(path);
+    } catch (error) {
+      if (!(error instanceof SyntaxError) && error.code !== "ENOENT") throw error;
+    }
   }
 }
 

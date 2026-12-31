@@ -260,6 +260,8 @@ public class SetupActivity extends Activity {
     }
 
     private void updateFamilyPairing(Button start, Button check, TextView status, boolean create) {
+        Button open = findViewById(R.id.btn_family_open_admin);
+        if (create) open.setVisibility(View.GONE);
         start.setEnabled(false);
         check.setEnabled(false);
         status.setText(R.string.family_pair_working);
@@ -279,6 +281,8 @@ public class SetupActivity extends Activity {
                     status.setText(R.string.family_pair_failed);
                 } else if (create) {
                     status.setText(getString(R.string.family_pair_code, value));
+                    open.setOnClickListener(v -> openExternalPage("https://admin.quizgate.app/account#pair=" + Uri.encode(value)));
+                    open.setVisibility(View.VISIBLE);
                 } else if ("active".equals(value)) {
                     new AppPrefs(this).setRemoteManagementEnabled(true);
                     if (remoteManagement != null) remoteManagement.setChecked(true);

@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { createFamilyStore, familyError } from "./familyStore.mjs";
 import { hashEmailForUuid } from "./emailHash.mjs";
 import { createFamilyRoutes } from "./familyRoutes.mjs";
+import { createTransferAssistance } from "./transferAssistance.mjs";
 
 const prefix = "/v1/family";
 const today = new Date().toISOString().slice(0, 10);
@@ -35,6 +36,7 @@ function fixture(t) {
   const routes = (store) => createFamilyRoutes({
     store: () => store, authenticate, lookup: (id) => lookups.get(id) || db.install(id)?.email_hash,
     mail: async (email, code, details) => mail.push({ email, code, details }),
+    approvalMail: async (email, url, details) => mail.push({ email, url, details }),
     welcome: async (email, details) => welcomed.push({ email, ...details }),
     daysFor: (id) => db.install(id)?.secret_hash || db.install(id)?.retired != null
       ? db.history(id) : legacy.get(id) || [],
@@ -55,7 +57,9 @@ function fixture(t) {
     assert.equal(result.status, 200);
     return { id: result.body.id, code: mail.at(-1).code };
   };
-  return { db, otherDb, original, outsider, call, second, pair, prepare, legacy, mail, welcomed };
+  const assist = createTransferAssistance({ store: () => db,
+    mail: async (email, url, details) => mail.push({ email, url, details }) });
+  return { db, otherDb, original, outsider, call, second, pair, prepare, legacy, mail, welcomed, assist };
 }
 
 test("multiple active devices follow one learner while one device is replaced", async (t) => {
@@ -162,4 +166,63 @@ test("canceling a confirmation leaves both devices unchanged and permits a fresh
   assert.equal(f.db.install(next.uuid), undefined);
   const retry = await f.prepare({ code: next.code, previous: f.original });
   assert.equal((await f.call("/transfer/confirm", retry)).status, 200);
+});
+
+
+test("a helper can send the approval email once and only its link can move the learner's 31 days", async (t) => {
+  const f = fixture(t);
+  const days = Array.from({ length: 31 }, (_, i) => ({
+    day: new Date(Date.parse(today) - i * 86400000).toISOString().slice(0, 10),
+    today: { asked: i + 1, right: i },
+  }));
+  f.legacy.set(f.original, days);
+  const { learner_id } = (await f.call("/claim", {})).body;
+  const historyBefore = (await f.call(`/learners/${learner_id}/progress`, {})).body.days;
+  const next = await f.pair();
+  const request = await f.call("/transfer/share-request", { code: next.code, previous: f.original });
+  assert.equal(request.status, 200);
+  const { id, reference } = request.body;
+  assert.equal(f.mail.length, 0);
+  assert.equal((await f.call("/transfer/status", { id })).body.state, "ready_to_send");
+  assert.equal((await f.assist("prepare_tablet_move", reference, { role: "public" })).error, "unauthorized");
+  assert.equal((await f.assist("prepare_tablet_move", reference, { role: "parent", uuid: f.outsider })).error, "transfer_unavailable");
+  assert.equal((await f.call("/transfer/approve-link", { token: reference }, "")).status, 404);
+  const staff = { role: "transfer_staff" };
+  const responses = await Promise.all([
+    f.assist("prepare_tablet_move", reference, staff), f.assist("prepare_tablet_move", reference, staff),
+  ]);
+  assert.ok(responses.some((r) => r.state === "waiting_for_parent"));
+  assert.equal(f.mail.length, 1);
+  assert.equal(f.mail[0].email, otpEmail);
+  const url = new URL(f.mail[0].url);
+  assert.equal(url.origin + url.pathname, "https://admin.quizgate.app/approve-move");
+  assert.equal(url.search, "");
+  assert.equal((await f.call("/transfer/confirm", { id, code: "123456" })).status, 401);
+  const token = url.hash.slice(1);
+  assert.equal((await f.call("/transfer/review-link", { token }, "")).body.state, "waiting_for_parent");
+  assert.equal(f.db.install(f.original).retired, null);
+  assert.equal((await f.call("/device/status", undefined, next.auth)).body.state, "pending");
+  const approved = await f.call("/transfer/approve-link", { token }, "");
+  assert.equal(approved.body.state, "complete");
+  assert.equal((await f.call("/transfer/approve-link", { token }, "")).body.state, "complete");
+  assert.equal(f.welcomed.length, 1);
+  assert.equal((await f.call("/device/status", undefined, next.auth)).body.state, "active");
+  assert.equal((await f.assist("tablet_move_status", reference, staff)).state, "complete");
+  assert.ok(f.db.install(f.original).retired);
+  assert.deepEqual((await f.call(`/learners/${learner_id}/progress`, {})).body.days, historyBefore);
+});
+
+test("direct approval links expire or cancel without retiring the old device", async (t) => {
+  const f = fixture(t);
+  await f.call("/claim", {});
+  const next = await f.pair();
+  const { body: tx } = await f.call("/transfer/request", { code: next.code, previous: f.original });
+  const token = new URL(f.mail.at(-1).url).hash.slice(1);
+  assert.equal((await f.call("/transfer/review-link", { token }, "")).status, 200);
+  assert.equal((await f.call("/transfer/cancel", { id: tx.id })).status, 200);
+  assert.equal((await f.call("/transfer/approve-link", { token }, "")).status, 404);
+  assert.equal(f.db.install(f.original).retired, null);
+  const expired = f.db.sealApproval({ email: otpEmail, id: tx.id,
+    code: randomBytes(32).toString("hex"), expires: Date.now() - 1 });
+  assert.equal((await f.call("/transfer/approve-link", { token: expired }, "")).status, 409);
 });
