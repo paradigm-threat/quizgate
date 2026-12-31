@@ -165,3 +165,19 @@ Deploy the website and Intake from the same revision. Back up SQLite using its b
 Pairing, confirmation and managed uploads run through Intake. The family store becomes the source for managed progress. At retirement, QuizGate freezes the existing Relay and legacy day rows in the private store. Older APKs can still call the separate Relay gateway directly, but those writes no longer change QuizGate’s retired history. Blocking them at Relay also requires a gateway-side retirement check or retiring the legacy shared write credential after its users migrate.
 
 Use synthetic accounts to confirm boundary checks before enabling the feature with real families. Test one account with two learners and two active installations under one learner, concurrent replacement, rejection of expired codes and retired uploads, archive visibility on the original UUID, and an AAB installation through Play. Keep the original installation and its backup until a transfer is visible under the new UUID. For a mistaken link, preserve the database and audit record for review. There is no self-service reassignment across learners in this release. A learner’s history spans the private store and may include legacy Relay copies. Any deletion request requires verified authorization and removal from the applicable stores.
+
+### Retired installation writes through Relay
+
+Install `quizgate-retirement.service` after the family database exists. The service
+uses a read-only database handle and a local socket accessible to the Relay
+service group. Relay never reads the family database. Configure
+`RELAY_QUIZGATE_RETIREMENT_SOCKET=/run/quizgate-retirement/policy.sock` only on a
+gateway that serves the legacy writer and can reach that socket.
+
+The gateway checks only `quizgate-users/batch_stats`. Unknown UUIDs and active
+legacy installations remain eligible under the existing gateway authentication
+and rate limits. Retired installations and installations enrolled for scoped
+Intake sync cannot use the legacy writer. A missing or invalid response retries
+in 60 seconds. The parent profile writer and reads keep their existing policy.
+At transfer, Intake snapshots legacy history so a gateway commit already in
+flight cannot change the archived history.
