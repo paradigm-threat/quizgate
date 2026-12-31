@@ -261,7 +261,12 @@ public class SetupActivity extends Activity {
 
     private void updateFamilyPairing(Button start, Button check, TextView status, boolean create) {
         Button open = findViewById(R.id.btn_family_open_admin);
-        if (create) open.setVisibility(View.GONE);
+        View codePanel = findViewById(R.id.family_pair_code_panel);
+        TextView code = findViewById(R.id.family_pair_code);
+        if (create) {
+            open.setVisibility(View.GONE);
+            codePanel.setVisibility(View.GONE);
+        }
         start.setEnabled(false);
         check.setEnabled(false);
         status.setText(R.string.family_pair_working);
@@ -280,10 +285,25 @@ public class SetupActivity extends Activity {
                 if (value == null) {
                     status.setText(R.string.family_pair_failed);
                 } else if (create) {
-                    status.setText(getString(R.string.family_pair_code, value));
+                    code.setText(value);
+                    StringBuilder spoken = new StringBuilder(value.length() * 2);
+                    for (int i = 0; i < value.length(); i++) {
+                        if (i > 0) spoken.append(' ');
+                        spoken.append(value.charAt(i));
+                    }
+                    code.setContentDescription(getString(R.string.family_pair_code_spoken, spoken.toString()));
+                    codePanel.setVisibility(View.VISIBLE);
+                    codePanel.post(() -> {
+                        android.graphics.Rect bounds = new android.graphics.Rect();
+                        codePanel.getDrawingRect(bounds);
+                        codePanel.requestRectangleOnScreen(bounds, false);
+                    });
+                    status.setText(R.string.family_pair_code_help);
                     open.setOnClickListener(v -> openExternalPage("https://admin.quizgate.app/account#pair=" + Uri.encode(value)));
                     open.setVisibility(View.VISIBLE);
                 } else if ("active".equals(value)) {
+                    codePanel.setVisibility(View.GONE);
+                    open.setVisibility(View.GONE);
                     new AppPrefs(this).setRemoteManagementEnabled(true);
                     if (remoteManagement != null) remoteManagement.setChecked(true);
                     status.setText(R.string.family_pair_active);
@@ -291,8 +311,12 @@ public class SetupActivity extends Activity {
                 } else if ("pending".equals(value)) {
                     status.setText(R.string.family_pair_pending);
                 } else if ("retired".equals(value)) {
+                    codePanel.setVisibility(View.GONE);
+                    open.setVisibility(View.GONE);
                     status.setText(R.string.family_pair_retired);
                 } else {
+                    codePanel.setVisibility(View.GONE);
+                    open.setVisibility(View.GONE);
                     status.setText(R.string.family_pair_expired);
                 }
             });

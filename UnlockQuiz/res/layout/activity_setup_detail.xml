@@ -643,6 +643,56 @@
                     android:minHeight="48dp"
                     android:text="@string/family_pair_start"/>
 
+                <LinearLayout
+                    android:id="@+id/family_pair_code_panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/kit_sage_panel"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:gravity="center"
+                        android:text="@string/family_pair_code_label"
+                        android:textColor="@color/kit_ink"
+                        android:textSize="18sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/family_pair_code"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityLiveRegion="polite"
+                        android:autoSizeMaxTextSize="44sp"
+                        android:autoSizeMinTextSize="20sp"
+                        android:autoSizeStepGranularity="1sp"
+                        android:autoSizeTextType="uniform"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:letterSpacing="0.09"
+                        android:maxLines="1"
+                        android:textColor="@color/kit_ink"
+                        android:textDirection="ltr"
+                        android:textIsSelectable="true"
+                        android:textSize="44sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/family_pair_expiry"
+                        android:textColor="@color/kit_ink"
+                        android:textSize="14sp"/>
+
+                </LinearLayout>
+
                 <Button
                     android:id="@+id/btn_family_open_admin"
                     android:layout_width="match_parent"

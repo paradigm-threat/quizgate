@@ -241,7 +241,10 @@
     <string name="family_pair_help">Use Parent Admin to add or replace this installation. Progress sharing starts after you check the pairing.</string>
     <string name="family_pair_working">Checking device pairing…</string>
     <string name="family_pair_failed">Could not complete pairing. If this device is already linked, check its pairing.</string>
-    <string name="family_pair_code">Enter this code in Parent Admin under Account. It expires in ten minutes: %1$s</string>
+    <string name="family_pair_code_label">Pairing code</string>
+    <string name="family_pair_expiry">Expires in 10 minutes</string>
+    <string name="family_pair_code_spoken">Pairing code: %1$s</string>
+    <string name="family_pair_code_help">Enter the code above in Parent Admin on any device.</string>
     <string name="family_pair_active">Device linked. New progress can sync to the learner you selected.</string>
     <string name="family_pair_pending">Waiting for confirmation in Parent Admin.</string>
     <string name="family_pair_retired">This installation is retired. It can no longer share new progress.</string>
