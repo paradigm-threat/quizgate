@@ -1,0 +1,17 @@
+[Unit]
+Description=QuizGate legacy upload retirement authority for Relay
+After=quizgate-intake.service
+
+[Service]
+Type=simple
+Group=relay
+RuntimeDirectory=quizgate-retirement
+RuntimeDirectoryMode=0750
+Environment=QUIZGATE_FAMILY_DB=/var/quizgate/private/family.sqlite
+Environment=QUIZGATE_LEGACY_RETIREMENT_SOCKET=/run/quizgate-retirement/policy.sock
+ExecStart=/opt/node-v24/bin/node /opt/quizgate/data-plane/intake/legacy-retirement.mjs
+NoNewPrivileges=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
