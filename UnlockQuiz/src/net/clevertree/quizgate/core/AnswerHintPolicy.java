@@ -17,11 +17,11 @@ public final class AnswerHintPolicy {
     public static final String MODE_ALWAYS = "always";
 
     /** Midpoint fallback when no RNG is available (legacy / tests). */
-    public static final int DEFAULT_DELAY_MS = 3_000;
+    public static final int DEFAULT_DELAY_MS = 2_000;
     /** Inclusive floor for randomized first-hint delay. */
     public static final int DEFAULT_DELAY_MIN_MS = 1_000;
     /** Inclusive ceiling for randomized first-hint delay. */
-    public static final int DEFAULT_DELAY_MAX_MS = 5_000;
+    public static final int DEFAULT_DELAY_MAX_MS = 3_000;
     public static final int DEFAULT_PULSE_MS = 500;
     public static final int DEFAULT_PERIOD_MS = 3_000;
     public static final int DEFAULT_STRONG_AFTER_MS = 12_000;
@@ -81,7 +81,8 @@ public final class AnswerHintPolicy {
         if (gatedOff) {
             return Config.disabled();
         }
-        int delay = clampMs(delayMs, DEFAULT_DELAY_MS);
+        int delay = Math.max(DEFAULT_DELAY_MIN_MS,
+                Math.min(DEFAULT_DELAY_MAX_MS, clampMs(delayMs, DEFAULT_DELAY_MS)));
         int pulse = clampMs(pulseMs, DEFAULT_PULSE_MS);
         if (pulse < 100) pulse = DEFAULT_PULSE_MS;
         int period = clampMs(periodMs, DEFAULT_PERIOD_MS);
@@ -92,7 +93,9 @@ public final class AnswerHintPolicy {
         boolean strongOn = richMotion && strong > 0;
         // Slim: at most one soft pulse cycle (delay then pulse, no repeat / strong / blocks).
         boolean softRepeat = richMotion;
-        return new Config(true, softRepeat, strongOn, blocksOn, delay, pulse, period, strong, blocks);
+        return new Config(true, softRepeat, strongOn, blocksOn, delay, pulse, period,
+                strongOn ? Math.max(strong, delay + pulse) : strong,
+                blocksOn ? Math.max(blocks, delay) : blocks);
     }
 
     public static final class Config {

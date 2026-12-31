@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { generateOtp, sendTwoFactorEmail, smtpConfigured } from "./mail.mjs";
 import { emailMatchesHash, normalizeEmail } from "./emailHash.mjs";
 import { isUuid, loadProfile } from "./userStore.mjs";
+import { familyStore } from "./familyStore.mjs";
 import { sessionFromAgentToken } from "./agentToken.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,8 +47,7 @@ function safeEqualHex(a, b) {
 }
 
 export function getAdminEmailHash(uuid) {
-  const profile = loadProfile(uuid);
-  return profile?.admin?.email_hash || null;
+  return familyStore()?.install(String(uuid || "").toLowerCase())?.email_hash || loadProfile(uuid)?.admin?.email_hash || null;
 }
 
 export function isHumanAdminEnabled(uuid) {
@@ -64,7 +64,7 @@ export function isAiRemoteEnabled(uuid) {
 /**
  * Start 2FA: UUID + email must match tip hash. Sends email if SMTP configured.
  */
-export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail) {
+export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail, otpId = randomBytes(16).toString("hex")) {
   if (!isUuid(uuid)) return { ok: false, error: "invalid_uuid", status: 400 };
   const norm = normalizeEmail(email);
   if (!norm.includes("@")) return { ok: false, error: "invalid_email", status: 400 };
@@ -87,7 +87,7 @@ export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail) {
   } catch {
     return { ok: false, error: "otp_delivery_failed", status: 502 };
   }
-  const id = randomBytes(16).toString("hex");
+  const id = otpId;
   const rec = {
     id,
     uuid: uuid.toLowerCase(),
@@ -95,6 +95,7 @@ export async function requestOtp(uuid, email, sendOtp = sendTwoFactorEmail) {
     code_hash: hashOtp(code),
     expires_at_ms: Date.now() + OTP_TTL_MS,
     created_at_ms: Date.now(),
+    attempts: 0,
   };
   writeFileSync(join(ensureDir("otp"), `${id}.json`), JSON.stringify(rec));
   return { ok: true, otp_id: id, expires_in_s: Math.floor(OTP_TTL_MS / 1000) };
@@ -120,7 +121,10 @@ export function verifyOtp(otpId, code, opts = {}) {
     }
     return { ok: false, error: "otp_expired", status: 401 };
   }
+  if ((rec.attempts || 0) >= 5) return { ok: false, error: "auth_failed", status: 401 };
   if (!safeEqualHex(rec.code_hash, hashOtp(code))) {
+    rec.attempts = (rec.attempts || 0) + 1;
+    writeFileSync(fp, JSON.stringify(rec));
     return { ok: false, error: "auth_failed", status: 401 };
   }
   try {
@@ -169,7 +173,7 @@ export function sessionFromAuthHeader(header) {
   const agent = sessionFromAgentToken(header);
   if (agent) return agent;
   const token = String(header).slice(7).trim();
-  if (!token) return null;
+  if (!/^[a-f0-9]{64}$/.test(token)) return null;
   const fp = join(ensureDir("sessions"), `${token}.json`);
   if (!existsSync(fp)) return null;
   try {
@@ -218,7 +222,7 @@ export function revokeSession(header) {
     return { ok: true };
   }
   const token = String(header).slice(7).trim();
-  if (!token) return { ok: true };
+  if (!/^[a-f0-9]{64}$/.test(token)) return { ok: true };
   const fp = join(ensureDir("sessions"), `${token}.json`);
   try {
     if (existsSync(fp)) unlinkSync(fp);

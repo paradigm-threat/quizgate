@@ -33,6 +33,7 @@ import {
 } from "../../site/admin/basicCuration.js";
 import { sendParentRegisteredEmail, smtpConfigured } from "../lib/mail.mjs";
 import { normalizeEmail } from "../lib/emailHash.mjs";
+import { familyStore } from "../lib/familyStore.mjs";
 import { diffProfileSummary, formatCommitMessage } from "../lib/profileDiff.mjs";
 
 export function scoreReadiness(today, recentQuiz, settings = {}, ctx = {}) {
@@ -275,12 +276,16 @@ async function applyRemoteRegister(job) {
   const profile = JSON.parse(JSON.stringify(before));
   const prevWelcomeHash = profile.admin?.welcome_sent_for_hash || null;
   profile.updated_at_ms = Date.now();
-  const nextHash = job.email_hash || profile.admin?.email_hash || null;
+  const store = familyStore();
+  const prior = profile.admin?.email_hash || null;
+  const nextHash = store
+    ? store.reserveEmail(uuid, prior, job.email_hash)
+    : job.email_hash || prior;
   profile.remote_ai = Boolean(job.ai_enabled);
   profile.admin = {
     ...(profile.admin || {}),
     ai_enabled: Boolean(job.ai_enabled),
-    human_enabled: Boolean(job.human_enabled && nextHash),
+    human_enabled: store ? Boolean(nextHash) : Boolean(job.human_enabled && nextHash),
     email_hash: nextHash,
     updated_at_ms: Date.now(),
   };

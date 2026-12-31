@@ -214,7 +214,7 @@ public final class Diag {
                     localKeys, uploaded, today, todaySnap, DayBatchSyncPolicy.ZERO_DAY_LOOKBACK, zone);
             Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync need=" + need.size()
                     + " today=" + today);
-            if (!StatsGatewaySync.isConfigured()) {
+            if (!StatsGatewaySync.isConfigured(app)) {
                 Log.i(BuildFingerprint.DIAG_LOG_TAG, "day_batch_sync gateway not configured");
                 RemoteSettingsPull.applyPendingIfSafe(app);
                 return;

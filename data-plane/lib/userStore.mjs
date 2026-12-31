@@ -156,9 +156,13 @@ function peekUserDir(uuid) {
 const DAY_FILE_RE = /^(\d{4}-\d{2}-\d{2})\.json$/;
 
 /** Day files the gateway wrote under users/<uuid>/days/ (oldest first, last `limit`). */
-export function readUserDays(uuid, limit = 90) {
+export function readUserDays(uuid, limit = 90, { strict = false } = {}) {
   if (!isUuid(uuid)) return [];
-  refreshFromTip();
+  if (strict && process.env.QUIZGATE_TIP_REMOTE?.trim()) {
+    if (!refreshFromTip(true)) throw new Error("quizgate_history_unavailable");
+  } else {
+    refreshFromTip();
+  }
   const dir = join(peekUserDir(uuid), "days");
   if (!existsSync(dir)) return [];
   const days = readdirSync(dir)
@@ -170,7 +174,7 @@ export function readUserDays(uuid, limit = 90) {
     try {
       out.push(JSON.parse(readFileSync(join(dir, `${day}.json`), "utf8")));
     } catch {
-      /* skip unreadable */
+      if (strict) throw new Error("quizgate_history_unavailable");
     }
   }
   return out;

@@ -1,3 +1,4 @@
+import { createFamilyPanel } from "/admin/family.js";
 import {
   DEVICE_PLAYBOOKS,
   KNOWN_UUID_MODELS,
@@ -130,6 +131,8 @@ function renderNav(targetId, items) {
   }
 }
 
+let refreshFamily;
+
 function showPage(page, { push = false } = {}) {
   currentPage = PAGE_IDS.includes(page) ? page : "status";
   for (const id of PAGE_IDS) {
@@ -161,6 +164,10 @@ function showPage(page, { push = false } = {}) {
   }
   const main = $("main");
   if (main) main.focus({ preventScroll: true });
+  if (currentPage === "account" && localStorage.getItem(TOKEN_KEY)) {
+    refreshFamily ||= createFamilyPanel($("familyPanel"), api);
+    void refreshFamily();
+  }
 }
 
 function structuredMcp(data) {
@@ -715,6 +722,7 @@ async function syncPasskeyButton() {
 }
 
 async function clearLocalSession({ wipeVault = true } = {}) {
+  refreshFamily?.reset();
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(UUID_KEY);
   localStorage.removeItem(PERSIST_KEY);

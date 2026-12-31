@@ -57,3 +57,13 @@ See [`EMAIL.md`](EMAIL.md). One secret: Gmail **App Password** for `clevertreell
 | GET/POST/DELETE | `/v1/admin/users/{uuid}/agent-token` | Full Parent Admin session. Issues, shows status, or revokes a device-scoped agent token. |
 | GET | `/mcp?health=1` | Public MCP health (`mcpEnabled`, `toolCount`) |
 | POST | `/mcp` | MCP JSON-RPC (`tools/list`, `tools/call`, …) — Bearer scoped to your UUID; see [`MCP.md`](MCP.md) |
+
+## Learners and device replacement
+
+Parent Admin → Account groups installations into private, numbered learner profiles. Set up history while signed in to a verified existing device. After that, the parent email alone can start an account sign-in. The email code is still required. Existing UUID plus email sign-in also works.
+
+On a new QuizGate installation, open Parents → Remote & privacy and request a pairing code. In Parent Admin, select a learner and add the installation, or select a device to replace. A previous UUID from its private registration email can recover a legacy device owned by the same verified email. Confirm the pair with the new email code, then use **Check pairing and share progress** on the Android installation. This opt-in does not enable Android Accessibility, alarms, or any lock settings.
+
+Each learner may have several active installations. Replacing one retires only that chain’s current installation. Its stored results remain visible. Daily learner results combine distinct installations on the same date, and Parent Admin can filter by installation. Local results that were never uploaded are outside this transfer. Parent and agent sessions scoped to one device stay scoped to that device.
+
+Before moving a family device, test a clean Internal Testing installation against a staging Intake with synthetic histories. Verify email-only parent sign-in, a second active installation, replacement while the second installation remains active, duplicate confirmation, and the registration email. See [Intake rollout](../data-plane/infra/INTAKE_HOST.md#learner-accounts-and-transfer).

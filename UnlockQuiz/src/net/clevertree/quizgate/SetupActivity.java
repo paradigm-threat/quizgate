@@ -35,6 +35,7 @@ import net.clevertree.quizgate.core.Scheduler;
 import net.clevertree.quizgate.core.StatsStore;
 import net.clevertree.quizgate.core.SystemClock;
 import net.clevertree.quizgate.telemetry.RemoteRegister;
+import net.clevertree.quizgate.telemetry.FamilyPairing;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -166,6 +167,7 @@ public class SetupActivity extends Activity {
         if (openAdmin != null) {
             openAdmin.setOnClickListener(v -> openExternalPage(BuildFingerprint.ADMIN_URL));
         }
+        bindFamilyPairing();
         Button privacy = findViewById(R.id.btn_privacy_policy);
         if (privacy != null) {
             privacy.setOnClickListener(v -> openExternalPage(BuildFingerprint.PRIVACY_URL));
@@ -247,6 +249,50 @@ public class SetupActivity extends Activity {
             cm.setPrimaryClip(ClipData.newPlainText("Device UUID", uuid));
         }
         Toast.makeText(this, R.string.setup_uuid_copied, Toast.LENGTH_LONG).show();
+    }
+
+    private void bindFamilyPairing() {
+        Button start = findViewById(R.id.btn_family_pair);
+        Button check = findViewById(R.id.btn_family_check);
+        TextView status = findViewById(R.id.family_pair_status);
+        start.setOnClickListener(v -> updateFamilyPairing(start, check, status, true));
+        check.setOnClickListener(v -> updateFamilyPairing(start, check, status, false));
+    }
+
+    private void updateFamilyPairing(Button start, Button check, TextView status, boolean create) {
+        start.setEnabled(false);
+        check.setEnabled(false);
+        status.setText(R.string.family_pair_working);
+        new Thread(() -> {
+            String result;
+            try {
+                result = create ? FamilyPairing.start(this) : FamilyPairing.status(this);
+            } catch (Exception e) {
+                result = null;
+            }
+            String value = result;
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                start.setEnabled(true);
+                check.setEnabled(true);
+                if (value == null) {
+                    status.setText(R.string.family_pair_failed);
+                } else if (create) {
+                    status.setText(getString(R.string.family_pair_code, value));
+                } else if ("active".equals(value)) {
+                    new AppPrefs(this).setRemoteManagementEnabled(true);
+                    if (remoteManagement != null) remoteManagement.setChecked(true);
+                    status.setText(R.string.family_pair_active);
+                    Diag.flushAfterInteractiveSession(this);
+                } else if ("pending".equals(value)) {
+                    status.setText(R.string.family_pair_pending);
+                } else if ("retired".equals(value)) {
+                    status.setText(R.string.family_pair_retired);
+                } else {
+                    status.setText(R.string.family_pair_expired);
+                }
+            });
+        }, "qg-family-pairing").start();
     }
 
     private void openExternalPage(String url) {
@@ -821,6 +867,12 @@ public class SetupActivity extends Activity {
         AppPrefs prefs = new AppPrefs(this);
         final boolean enable = remoteManagement != null && remoteManagement.isChecked();
         final String email = parentEmail != null ? parentEmail.getText().toString().trim() : "";
+        if (FamilyPairing.isPaired(this)) {
+            prefs.setRemoteManagementEnabled(enable);
+            if (enable) Diag.flushAfterInteractiveSession(this);
+            Toast.makeText(this, R.string.setup_remote_saved, Toast.LENGTH_SHORT).show();
+            return;
+        }
         prefs.setParentEmail(email);
         if (!enable) {
             if (prefs.isRemoteManagementEnabled()) {

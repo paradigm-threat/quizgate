@@ -4,6 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { sessionFromAuthHeader } from "./adminAuth.mjs";
+import { familyStore } from "./familyStore.mjs";
 import { isOpsAuthorized, opsSecretConfigured } from "./opsAuth.mjs";
 import { isCommunityAuthorized, communityTokenConfigured } from "./communityAuth.mjs";
 import { readCurationPolicy } from "./curationPolicy.mjs";
@@ -603,7 +604,8 @@ async function callParentTool(name, args, uuid) {
       }
       // Tip day first (gateway-written), then legacy mirror, then read-only Bunny history.
       let rec = readDayBatch(uuid, day);
-      if (!rec && bunnyConfigured()) {
+      const device = familyStore()?.install(uuid);
+      if (!rec && device?.retired == null && !device?.secret_hash && bunnyConfigured()) {
         rec = await getDayBatchInbox(uuid, day);
       }
       if (!rec) return toolResult({ error: "not_found", day, user_uuid: uuid }, true);
@@ -622,6 +624,7 @@ async function callParentTool(name, args, uuid) {
       });
     }
     case "curate_mine": {
+      if (familyStore()?.install(uuid)?.retired != null) return toolResult({ error: "device_retired" }, true);
       const lim = Math.min(32, Math.max(1, Number(a.limit) || 16));
       const out = await drainOnceForUuid(uuid, lim);
       // Never expose fleet pending counts on a parent Bearer.

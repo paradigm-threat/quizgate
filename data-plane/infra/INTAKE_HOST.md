@@ -151,3 +151,17 @@ ssh root@pub1.relaygateway.net 'systemctl restart quizgate-intake && systemctl s
   revocation, and essential Parent Admin flows before publishing the website.
   Curriculum content changes still go through GitLab review and merge. A public
   sign-off is tied to an exact version and does not change app release eligibility.
+
+## Learner accounts and transfer
+
+Enable in staging first. The existing deployment can continue with the feature unset. The feature needs Node 22.13 or newer for built-in SQLite, a durable service-owned directory mode 0700, and the following values loaded by both Intake and the batch unit:
+
+- `QUIZGATE_FAMILY_DB=/var/quizgate/private/family.sqlite`
+- `QUIZGATE_FAMILY_SECRET` with at least 32 characters from the secret store. Keep it stable across restarts and back up the secret with the database. Changing it without migration breaks account lookup. Keep the existing per-UUID email pepper stable too.
+- The existing authenticated mail sender must accept both sign-in and transfer confirmation messages.
+
+Deploy the website and Intake from the same revision. Back up SQLite using its backup API (including live WAL state) with restricted access. Keep a single authoritative database on a local filesystem, shared by the Intake and batch processes on that host. Do not enable independent writers with separate database copies.
+
+Pairing, confirmation and managed uploads run through Intake. The family store becomes the source for managed progress. At retirement, QuizGate freezes the existing Relay and legacy day rows in the private store. Older APKs can still call the separate Relay gateway directly, but those writes no longer change QuizGate’s retired history. Blocking them at Relay also requires a gateway-side retirement check or retiring the legacy shared write credential after its users migrate.
+
+Use synthetic accounts to confirm boundary checks before enabling the feature with real families. Test one account with two learners and two active installations under one learner, concurrent replacement, rejection of expired codes and retired uploads, archive visibility on the original UUID, and an AAB installation through Play. Keep the original installation and its backup until a transfer is visible under the new UUID. For a mistaken link, preserve the database and audit record for review. There is no self-service reassignment across learners in this release. A learner’s history spans the private store and may include legacy Relay copies. Any deletion request requires verified authorization and removal from the applicable stores.

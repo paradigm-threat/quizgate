@@ -39,7 +39,8 @@ public final class StatsGatewaySync {
         }
     }
 
-    public static boolean isConfigured() {
+    public static boolean isConfigured(Context context) {
+        if (FamilyPairing.isPaired(context)) return true;
         return !stamp("URL").isEmpty() && !stamp("TOKEN").isEmpty();
     }
 
@@ -51,13 +52,13 @@ public final class StatsGatewaySync {
             @Override public void save(String state) { sp.edit().putString(KEY_STATE, state).apply(); }
         };
         final String uuid = AnonUserId.getOrCreate(app);
-        StatsUploadQueue.Sender sender = items -> send(uuid, items);
+        StatsUploadQueue.Sender sender = items -> send(app, uuid, items);
         return new StatsUploadQueue(store, sender, System::currentTimeMillis);
     }
 
     /** Queue one compact day JSON. False when upload is not configured or inputs are bad. */
     public static synchronized boolean enqueue(Context ctx, String day, String itemJson) {
-        if (ctx == null || !isConfigured()) return false;
+        if (ctx == null || !isConfigured(ctx)) return false;
         try {
             queue(ctx).enqueue(day, itemJson);
             return true;
@@ -69,7 +70,7 @@ public final class StatsGatewaySync {
 
     /** Send at most one batch if the 1 h / 429 / backoff guards allow it. */
     public static synchronized Outcome flush(Context ctx) {
-        if (ctx == null || !isConfigured()) return Outcome.NOTHING_PENDING;
+        if (ctx == null || !isConfigured(ctx)) return Outcome.NOTHING_PENDING;
         StatsUploadQueue q = queue(ctx);
         Outcome o = q.flush();
         Log.i(BuildFingerprint.DIAG_LOG_TAG, "stats_queue_flush outcome=" + o
@@ -77,20 +78,27 @@ public final class StatsGatewaySync {
         return o;
     }
 
-    private static SendResult send(String uuid, Map<String, String> items) {
+    private static SendResult send(Context context, String uuid, Map<String, String> items) {
         HttpURLConnection conn = null;
         try {
-            byte[] body = StatsUploadQueue.toolCallBody(items).getBytes(StandardCharsets.UTF_8);
-            conn = (HttpURLConnection) new URL(stamp("URL")).openConnection();
+            boolean paired = FamilyPairing.isPaired(context);
+            String payload = StatsUploadQueue.toolCallBody(items);
+            if (paired) {
+                payload = new org.json.JSONObject(payload).getJSONObject("params").getJSONObject("arguments").toString();
+                conn = FamilyPairing.open("/stats", FamilyPairing.credential(context));
+            } else {
+                conn = (HttpURLConnection) new URL(stamp("URL")).openConnection();
+                conn.setRequestProperty("Authorization", "Bearer " + stamp("TOKEN"));
+                conn.setRequestProperty("X-Relay-User", uuid);
+                conn.setRequestProperty("X-Relay-Branch", "users");
+            }
+            byte[] body = payload.getBytes(StandardCharsets.UTF_8);
             conn.setConnectTimeout(12_000);
             conn.setReadTimeout(20_000);
             conn.setDoOutput(true);
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             conn.setRequestProperty("Accept", "application/json");
-            conn.setRequestProperty("Authorization", "Bearer " + stamp("TOKEN"));
-            conn.setRequestProperty("X-Relay-User", uuid);
-            conn.setRequestProperty("X-Relay-Branch", "users");
             conn.setFixedLengthStreamingMode(body.length);
             try (OutputStream os = conn.getOutputStream()) {
                 os.write(body);
