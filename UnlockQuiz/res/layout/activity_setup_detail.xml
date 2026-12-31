@@ -636,6 +636,29 @@
                         android:textColor="@color/kit_on_forest"/>
                 </LinearLayout>
 
+                <Button
+                    android:id="@+id/btn_family_pair"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/family_pair_start"/>
+
+                <Button
+                    android:id="@+id/btn_family_check"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/family_pair_check"/>
+
+                <TextView
+                    android:id="@+id/family_pair_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:textIsSelectable="true"
+                    android:textColor="@color/kit_ink"
+                    android:text="@string/family_pair_help"/>
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

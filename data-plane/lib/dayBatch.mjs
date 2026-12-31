@@ -1,3 +1,4 @@
+import { familyStore } from "./familyStore.mjs";
 /**
  * Day-batch aggregates for SI — Bunny inbox is SoT (MyProblem gather pattern).
  * Local path under {QUIZGATE_BATCH_DIR|CACHE/batches}/{day}/{uuid}.json is an
@@ -436,6 +437,9 @@ export function writeDayBatch(
  */
 export function readDayBatch(uuid, day = utcDayKey()) {
   if (!isUuid(uuid)) return null;
+  const store = familyStore();
+  const device = store?.install(uuid.toLowerCase());
+  if (device?.retired != null || device?.secret_hash) return store.readDay(uuid.toLowerCase(), day);
   const fromTip = readUserDay(uuid, day);
   if (fromTip) return fromTip;
   return readLegacyDayBatch(uuid, day);
@@ -457,9 +461,20 @@ function readLegacyDayBatch(uuid, day) {
  */
 export function listDayBatchesForUuid(uuid, limit = 90) {
   if (!isUuid(uuid)) return [];
+  const store = familyStore();
+  const device = store?.install(uuid.toLowerCase());
+  if (device?.retired != null || device?.secret_hash) {
+    const days = store.history(uuid.toLowerCase());
+    return limit > 0 ? days.slice(-limit) : days;
+  }
+  return listLegacyAndTipDays(uuid, limit);
+}
+
+export function listLegacyAndTipDays(uuid, limit = 0, options = {}) {
+  if (!isUuid(uuid)) return [];
   const byDay = new Map();
   for (const rec of listLegacyDayBatches(uuid, 0)) byDay.set(rec.day, rec);
-  for (const rec of readUserDays(uuid, 0)) byDay.set(rec.day, rec);
+  for (const rec of readUserDays(uuid, 0, options)) byDay.set(rec.day, rec);
   const out = [...byDay.values()].sort((a, b) => String(a.day).localeCompare(String(b.day)));
   if (limit > 0 && out.length > limit) return out.slice(-limit);
   return out;

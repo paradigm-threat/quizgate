@@ -77,6 +77,10 @@ public final class RemoteSettingsPull {
                 conn.setConnectTimeout(12_000);
                 conn.setReadTimeout(20_000);
                 conn.setRequestMethod("GET");
+                if (FamilyPairing.isPaired(app)) {
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setRequestProperty("Authorization", "Bearer " + FamilyPairing.credential(app));
+                }
                 conn.setRequestProperty("Accept", "application/json");
                 int code = conn.getResponseCode();
                 if (code < 200 || code >= 300) {

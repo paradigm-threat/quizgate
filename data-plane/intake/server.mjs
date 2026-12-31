@@ -50,6 +50,8 @@ import { isOpsAuthorized, opsSecretConfigured } from "../lib/opsAuth.mjs";
 
 import { createCurriculumReview } from "../lib/curriculumReview.mjs";
 import { createHelpRoom } from "../lib/helpRoom.mjs";
+import { createFamilyRoutes } from "../lib/familyRoutes.mjs";
+import { familyStore } from "../lib/familyStore.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -141,7 +143,7 @@ async function handleRealtime(kind, buf, contentType) {
   return { ok: false, error: "unknown_realtime_kind" };
 }
 
-async function handleRequest(req, res, sendOtp, review, help) {
+async function handleRequest(req, res, sendOtp, review, help, family) {
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const path = url.pathname;
 
@@ -222,6 +224,21 @@ async function handleRequest(req, res, sendOtp, review, help) {
   }
 
   // ---------- Admin auth (no enumeration) ----------
+  if (path === "/v1/family" || path.startsWith("/v1/family/")) {
+    let body = {};
+    if (req.method === "POST") {
+      try {
+        body = JSON.parse((await readBody(req, 512 * 1024)).toString("utf8"));
+        if (!body || Array.isArray(body) || typeof body !== "object") throw new Error("invalid_json");
+      } catch (err) {
+        return json(res, err.code === "body_too_large" ? 413 : 400, { error: err.code || "invalid_json" });
+      }
+    }
+    const ip = String(req.headers["x-forwarded-for"] || "").split(",").at(-1).trim() || req.socket.remoteAddress || "";
+    const result = await family(req.method, path, req.headers.authorization, body, ip);
+    return json(res, result.status, result.body, result.retryAfter ? { "retry-after": String(result.retryAfter) } : {});
+  }
+
   if (req.method === "POST" && path === "/v1/admin/otp") {
     const raw = await readBody(req);
     let body;
@@ -229,6 +246,24 @@ async function handleRequest(req, res, sendOtp, review, help) {
       body = JSON.parse(raw.toString("utf8") || "{}");
     } catch {
       return json(res, 400, { error: "invalid_json" });
+    }
+    const store = familyStore();
+    const email = normalizeEmail(body?.email);
+    if (store) {
+      const remote = String(req.headers["x-forwarded-for"] || "").split(",").at(-1).trim() || req.socket.remoteAddress || "";
+      if (!store.rateLimit("admin-otp-ip:" + remote, 30, 600_000) ||
+          !store.rateLimit("admin-otp-email:" + email, 5, 600_000)) {
+        return json(res, 429, { error: "rate_limited" });
+      }
+      if (!body?.uuid && email.includes("@")) {
+        const id = store.signInDevice(email);
+        const otpId = randomUUID().replaceAll("-", "");
+        // Do not wait for SMTP or disclose whether the account exists.
+        if (id) setImmediate(() => {
+          void requestOtp(id, email, sendOtp, otpId).catch(() => {});
+        });
+        return json(res, 200, { ok: true, otp_id: otpId, expires_in_s: 600 });
+      }
     }
     const out = await requestOtp(body?.uuid, body?.email, sendOtp);
     return json(res, out.status || (out.ok ? 200 : 400), out);
@@ -302,6 +337,9 @@ async function handleRequest(req, res, sendOtp, review, help) {
       return json(res, 200, profile);
     }
     if (req.method === "PATCH" && kind === "profile") {
+      if (familyStore()?.install(uuid.toLowerCase())?.retired != null) {
+        return json(res, 409, { error: "device_retired" });
+      }
       const raw = await readBody(req);
       let body;
       try {
@@ -423,6 +461,21 @@ async function handleRequest(req, res, sendOtp, review, help) {
     return json(res, 404, { error: "not_found", hint: "https://api.quizgate.app/health" });
   }
 
+  const store = familyStore();
+  const enrollment = store?.install(u.uuid.toLowerCase());
+  if (enrollment?.secret_hash && req.method === "GET" && u.rest === "profile") {
+    const secret = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || "")?.[1];
+    if (!store.acceptsDevice(u.uuid.toLowerCase(), secret)) {
+      return json(res, 403, { error: "device_access_required" });
+    }
+  }
+  // Managed history is private. Legacy clients may still read their own settings.
+  if (enrollment && ((req.method === "GET" && u.rest === "days") ||
+      (req.method === "POST" && u.rest === "sync") ||
+      (enrollment.retired != null && req.method === "POST"))) {
+    return json(res, 403, { error: "use_managed_device_access" });
+  }
+
   // --- GET profile / events / days ---
   if (req.method === "GET") {
     const cacheKey = `${u.uuid}:${u.rest}`;
@@ -480,6 +533,17 @@ async function handleRequest(req, res, sendOtp, review, help) {
         human = true;
       } catch {
         return json(res, 400, { error: "invalid_email" });
+      }
+    }
+    const store = familyStore();
+    if (store) {
+      const prior = loadProfile(u.uuid)?.admin?.email_hash || null;
+      try {
+        emailHash = store.reserveEmail(u.uuid.toLowerCase(), prior, emailHash);
+        human = Boolean(emailHash);
+      } catch (err) {
+        if (!err.status) throw err;
+        return json(res, err.status, { error: err.code });
       }
     }
     const job = enqueue({
@@ -660,12 +724,12 @@ export function createIntakeServer({ sendOtp, review = createCurriculumReview({
   catalogDir: process.env.QUIZGATE_REVIEW_CATALOG_DIR || resolve(ROOT, "../site/curricula"),
   ownerToken: process.env.QUIZGATE_REVIEW_OWNER_TOKEN,
   mailReady: process.env.QUIZGATE_REVIEW_MAIL_READY === "1",
-}), help = createHelpRoom() } = {}) {
+}), help = createHelpRoom(), family = createFamilyRoutes() } = {}) {
   mkdirSync(MEDIA_CACHE, { recursive: true });
   const server = createServer((req, res) => {
     res.setHeader("access-control-allow-origin", corsOriginFromReq(req));
     res.setHeader("vary", "Origin");
-    handleRequest(req, res, sendOtp, review, help).catch(() => {
+    handleRequest(req, res, sendOtp, review, help, family).catch(() => {
       console.error("quizgate-intake: request failed");
       if (res.headersSent) {
         res.destroy();

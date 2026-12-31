@@ -39,10 +39,10 @@
       <article class="panel authcard" id="signInCard">
         <div id="credentialsStep">
           <h2>Welcome to Parent Admin.</h2>
-          <p class="sub">Enter the details from your tablet.</p>
-          <label for="uuid">Device UUID</label>
+          <p class="sub">Sign in with your verified parent email. On your first sign-in, include the UUID from your tablet.</p>
+          <label for="uuid">Device UUID (first sign-in)</label>
           <input id="uuid" autocomplete="username" spellcheck="false" placeholder="Paste Device UUID">
-          <p class="help">Find this in Parents → Remote &amp; privacy on the tablet.</p>
+          <p class="help">Already set up learner history? Leave this blank. Otherwise find your UUID in Parents → Remote &amp; privacy.</p>
           <label for="email">Parent email</label>
           <input id="email" type="email" autocomplete="email" placeholder="parent@example.com">
           <div class="btn-row">
@@ -557,6 +557,51 @@ Summarize what you reviewed, what needs attention, your recommended changes and 
             <div class="btn-row">
               <button id="btnKeepSignedInAccount" class="btn btn-secondary" type="button">Keep signed in</button>
               <button id="btnLogoutAccount" class="btn btn-ghost" type="button">Sign out</button>
+            </div>
+          </article>
+          <article class="card" id="familyPanel" aria-labelledby="familyHeading">
+            <h2 id="familyHeading">Learners and installations</h2>
+            <p>Keep each learner’s quiz history across device resets. A learner can use more than one device.</p>
+            <p id="familyStatus" role="status"></p>
+            <button id="familyClaim" class="btn btn-secondary hidden" type="button">Set up learner history for this device</button>
+            <form id="familyPrepare" hidden>
+              <label for="familyLearner">Learner for an additional device</label>
+              <select id="familyLearner"></select>
+              <label for="familyPairing">Pairing code from the new installation</label>
+              <input id="familyPairing" type="text" maxlength="24" required autocomplete="off" spellcheck="false">
+              <label for="familyReplace">Replace an installation (optional)</label>
+              <select id="familyReplace"></select>
+              <label for="familyPrevious">Or enter the previous device UUID</label>
+              <input id="familyPrevious" type="text" maxlength="36" autocomplete="off" spellcheck="false"
+                aria-describedby="familyPreviousHelp">
+              <p id="familyPreviousHelp" class="hint">Find this UUID in the previous device’s registration email. Leave it blank to add an additional device.</p>
+              <button id="familyRequest" class="btn btn-secondary" type="submit">Email a confirmation code</button>
+            </form>
+            <form id="familyConfirm" hidden>
+              <h3>Confirm device change</h3>
+              <p id="familySummary"></p>
+              <label for="familyOtp">Email confirmation code</label>
+              <input id="familyOtp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+                autocomplete="one-time-code" aria-describedby="familySummary">
+              <div class="btn-row">
+                <button id="familyApprove" class="btn" type="submit">Confirm device change</button>
+                <button id="familyCancel" class="btn btn-ghost" type="button">Cancel</button>
+              </div>
+            </form>
+            <div id="familyHistory" hidden>
+              <h3>Installation history</h3>
+              <ul id="familyDevices"></ul>
+              <label for="familyHistoryDevice">Filter progress by installation</label>
+              <select id="familyHistoryDevice"></select>
+              <button id="familyLoadHistory" class="btn btn-secondary" type="button">Show progress</button>
+              <p id="familyHistoryResult" role="status"></p>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <caption>Daily quiz results</caption>
+                  <thead><tr><th scope="col">Date</th><th scope="col">Asked</th><th scope="col">Correct</th><th scope="col">Wrong taps</th><th scope="col">Skipped</th></tr></thead>
+                  <tbody id="familyHistoryRows"></tbody>
+                </table>
+              </div>
             </div>
           </article>
           <article class="panel raw-json">

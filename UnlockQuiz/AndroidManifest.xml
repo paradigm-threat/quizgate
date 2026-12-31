@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="net.clevertree.quizgate"
-    android:versionCode="4"
+    android:versionCode="5"
     android:versionName="1.1.1">
 
     <!-- minSdk 26 = Android 8.0: notification channels + TYPE_APPLICATION_OVERLAY. -->

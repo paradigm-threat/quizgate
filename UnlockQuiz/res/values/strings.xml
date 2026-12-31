@@ -235,4 +235,14 @@
     <string name="curriculum_preview_consent">Use preview on a dedicated adult test device. Preview curricula can contain questions still under review. To enable preview scheduled locks, first complete parent recovery during a human-approved scheduled quiz on this device.</string>
     <string name="curriculum_preview_confirm">Enable on this device</string>
     <string name="curriculum_preview_failed">Could not change tester preview on this device.</string>
+    <string name="family_pair_start">Get a device pairing code</string>
+    <string name="family_pair_check">Check pairing and share progress</string>
+    <string name="family_pair_help">Use Parent Admin to add or replace this installation. Progress sharing starts after you check the pairing.</string>
+    <string name="family_pair_working">Checking device pairing…</string>
+    <string name="family_pair_failed">Could not complete pairing. If this device is already linked, check its pairing.</string>
+    <string name="family_pair_code">Enter this code in Parent Admin under Account. It expires in ten minutes: %1$s</string>
+    <string name="family_pair_active">Device linked. New progress can sync to the learner you selected.</string>
+    <string name="family_pair_pending">Waiting for confirmation in Parent Admin.</string>
+    <string name="family_pair_retired">This installation is retired. It can no longer share new progress.</string>
+    <string name="family_pair_expired">There is no active pairing request. Get a new code to continue.</string>
 </resources>
