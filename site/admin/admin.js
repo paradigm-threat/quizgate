@@ -1995,7 +1995,7 @@ function wire() {
 }
 
 async function boot() {
-  const deviceCode = /^#pair=([a-f0-9]{24})$/.exec(location.hash)?.[1];
+  const deviceCode = /^#pair=([a-f0-9]{24}|[2-9a-hj-np-z]{8})$/i.exec(location.hash)?.[1];
   if (deviceCode) {
     sessionStorage.setItem("quizgate-device-handoff", deviceCode);
     history.replaceState(history.state, "", location.pathname + location.search);

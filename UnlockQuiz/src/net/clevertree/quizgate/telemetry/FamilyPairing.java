@@ -42,11 +42,12 @@ public final class FamilyPairing {
                 throw new IOException("Pairing credential could not be saved");
             }
         }
-        String code = randomHex(12);
-        JSONObject request = new JSONObject();
-        request.put("uuid", AnonUserId.getOrCreate(context));
-        request.put("code", code);
-        request("/pair", key, request);
+        JSONObject data = new JSONObject();
+        data.put("uuid", AnonUserId.getOrCreate(context));
+        String code = request("/pair", key, data).getString("code");
+        if (!code.matches("[2-9A-HJ-NP-Z]{8}")) {
+            throw new IOException("Unexpected pairing code format");
+        }
         return code;
     }
 

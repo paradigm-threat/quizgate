@@ -226,3 +226,28 @@ test("direct approval links expire or cancel without retiring the old device", a
     code: randomBytes(32).toString("hex"), expires: Date.now() - 1 });
   assert.equal((await f.call("/transfer/approve-link", { token: expired }, "")).status, 409);
 });
+
+
+test("Intake issues an eight-character code and preserves legacy in-flight pairings", async (t) => {
+  const f = fixture(t);
+  await f.call("/claim", {});
+  const olderApp = await f.pair();
+  const newId = randomUUID();
+  const auth = "Bearer " + randomBytes(32).toString("hex");
+  const issue = await f.call("/device/pair", { uuid: newId }, auth);
+  assert.equal(issue.status, 201);
+  assert.match(issue.body.code, /^[2-9A-HJ-NP-Z]{8}$/);
+  assert.equal(issue.body.expires_in_s, 600);
+  assert.equal((await f.call("/transfer/prepare", { code: issue.body.code.toLowerCase() })).status, 200);
+  assert.equal((await f.call("/transfer/prepare", { code: olderApp.code })).status, 200);
+  const suppliedShort = await f.call("/device/pair", { uuid: randomUUID(), code: issue.body.code },
+    "Bearer " + randomBytes(32).toString("hex"));
+  assert.equal(suppliedShort.status, 400, "clients cannot choose their own short code");
+  const suppliedLegacyCollision = await f.call("/device/pair", { uuid: randomUUID(), code: olderApp.code },
+    "Bearer " + randomBytes(32).toString("hex"));
+  assert.equal(suppliedLegacyCollision.status, 409);
+  const again = await f.call("/device/pair", { uuid: newId }, auth);
+  assert.equal(again.status, 201);
+  assert.notEqual(again.body.code, issue.body.code);
+  assert.equal((await f.call("/transfer/prepare", { code: issue.body.code })).status, 409);
+});

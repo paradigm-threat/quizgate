@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute } from "node:path";
@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const hex = (value, length) => typeof value === "string" && value.length === length && /^[0-9a-f]+$/.test(value);
 const lifetime = 10 * 60_000;
+const pairingAlphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 export function familyError(status, code) {
   return Object.assign(new Error(code), { status, code });
@@ -57,6 +58,12 @@ export function createFamilyStore(path, key, now = Date.now) {
   const all = (sql, ...args) => db.prepare(sql).all(...args);
   const write = (sql, ...args) => db.prepare(sql).run(...args);
   const mac = (purpose, value) => createHmac("sha256", key).update(purpose).update("\0").update(value).digest("hex");
+  const pairingDigest = (value) => {
+    const code = typeof value === "string" ? value.trim() : "";
+    if (/^[2-9A-HJ-NP-Z]{8}$/i.test(code)) return mac("short-pairing", code.toUpperCase());
+    if (/^[a-f0-9]{24}$/i.test(code)) return hash(code.toLowerCase());
+    throw familyError(400, "invalid_pairing");
+  };
   const approvalKey = Buffer.from(mac("transfer-link-key", "v1"), "hex");
   const recoveryKey = Buffer.from(mac("account-recovery-key", "v1"), "hex");
 
@@ -189,7 +196,8 @@ export function createFamilyStore(path, key, now = Date.now) {
       });
     },
     pair(uuid, secret, code, knownEmail) {
-      if (!hex(secret, 64) || !hex(code, 24)) throw familyError(400, "invalid_pairing");
+      // Earlier Android builds send their own long code. Current builds request one from Intake.
+      if (!hex(secret, 64) || (code != null && !hex(code, 24))) throw familyError(400, "invalid_pairing");
       return transaction(() => {
         const time = now();
         write("DELETE FROM pairings WHERE expires<=?", time);
@@ -197,12 +205,35 @@ export function createFamilyStore(path, key, now = Date.now) {
         if (install(uuid) || knownEmail || query("SELECT 1 FROM registrations WHERE uuid=?", uuid)) {
           throw familyError(409, "pairing_unavailable");
         }
+        const secretHash = hash(secret);
         const existing = query("SELECT * FROM pairings WHERE uuid=?", uuid);
-        if (existing && existing.secret_hash !== hash(secret)) throw familyError(409, "pairing_unavailable");
+        if ((existing && existing.secret_hash !== secretHash) ||
+            query("SELECT 1 FROM pairings WHERE secret_hash=? AND uuid<>?", secretHash, uuid)) {
+          throw familyError(409, "pairing_unavailable");
+        }
+        let issued;
+        let digest;
+        if (code == null) {
+          for (let attempt = 0; attempt < 5; attempt++) {
+            const candidateCode = Array.from({ length: 8 }, () => pairingAlphabet[randomInt(pairingAlphabet.length)]).join("");
+            const candidateDigest = pairingDigest(candidateCode);
+            if (!query("SELECT 1 FROM pairings WHERE code_hash=?", candidateDigest)) {
+              issued = candidateCode;
+              digest = candidateDigest;
+              break;
+            }
+          }
+        } else {
+          digest = pairingDigest(code);
+          if (query("SELECT 1 FROM pairings WHERE code_hash=? AND uuid<>?", digest, uuid)) {
+            throw familyError(409, "pairing_unavailable");
+          }
+        }
+        if (!digest) throw familyError(503, "pairing_unavailable");
         write(`INSERT INTO pairings VALUES(?,?,?,?,?)
           ON CONFLICT(uuid) DO UPDATE SET code_hash=excluded.code_hash, expires=excluded.expires`,
-          hash(code), uuid, hash(secret), existing?.registered ?? time, time + lifetime);
-        return { expires_in_s: lifetime / 1000 };
+          digest, uuid, secretHash, existing?.registered ?? time, time + lifetime);
+        return { expires_in_s: lifetime / 1000, ...(issued ? { code: issued } : {}) };
       });
     },
     status(secret) {
@@ -213,9 +244,8 @@ export function createFamilyStore(path, key, now = Date.now) {
       return "expired";
     },
     prepare(parent, { code, previous, selected, legacyHash }, otp) {
-      if (!hex(code, 24)) throw familyError(400, "invalid_pairing");
+      const pairing = pairingDigest(code);
       return transaction(() => {
-        const pairing = hash(code);
         const pair = query("SELECT * FROM pairings WHERE code_hash=?", pairing);
         const chosen = candidate(parent, pair, previous, selected, legacyHash);
         const id = randomUUID();
