@@ -218,6 +218,7 @@ public class QuizActivity extends Activity {
 
     /** Correct MC tile for idle hints; cleared on rebind/cancel. */
     private Button hintCorrectButton;
+    private Runnable restoreHintPulseColors;
     private LinearLayout countBlocksRow;
     private AnswerHintPolicy.Config hintConfig = AnswerHintPolicy.Config.disabled();
     private final Runnable hintSoftPulseTick = this::runHintSoftPulse;
@@ -2020,7 +2021,7 @@ public class QuizActivity extends Activity {
         } catch (Exception ignored) {}
         boolean rich = PerformanceMode.allowRichMotion(prefs);
         // first-access L0: always-on hints for UI basics. L1+: configured mode.
-        // First pulse delay is random 1–5s so the wait cannot be gamed.
+        // First pulse delay is random 1–3s so the wait cannot be gamed.
         String mode = prefs.getHintMode();
         String hintPack = q == null ? prefs.getActiveCurriculumId()
                 : CurriculumIds.fromQuestionIdOr(q.id, prefs.getActiveCurriculumId());
@@ -2038,9 +2039,7 @@ public class QuizActivity extends Activity {
         if (!hintConfig.enabled || hintCorrectButton == null) return;
         hintStrongDone = false;
         hintBlocksDone = false;
-        // Persistent accent outline so pad keys (not only MC tiles) read as hinted
-        // even between soft pulses.
-        applyHintIdleStroke(hintCorrectButton, true);
+        // The first pulse applies the accent. Until then every answer uses its normal style.
         handler.postDelayed(hintSoftPulseTick, hintConfig.delayMs);
         if (hintConfig.strongEnabled) {
             handler.postDelayed(hintStrongTick, hintConfig.strongAfterMs);
@@ -2074,6 +2073,7 @@ public class QuizActivity extends Activity {
         handler.removeCallbacks(hintBlocksTick);
         if (hintCorrectButton != null) {
             hintCorrectButton.animate().cancel();
+            restoreHintPulseColors();
             hintCorrectButton.setScaleX(1f);
             hintCorrectButton.setScaleY(1f);
             clearHintOverlay(hintCorrectButton);
@@ -2087,6 +2087,12 @@ public class QuizActivity extends Activity {
         hintConfig = AnswerHintPolicy.Config.disabled();
     }
 
+    private void restoreHintPulseColors() {
+        if (restoreHintPulseColors == null) return;
+        restoreHintPulseColors.run();
+        restoreHintPulseColors = null;
+    }
+
     private void runHintSoftPulse() {
         if (currentAnswered || finishing || inTransition || hintCorrectButton == null) return;
         if (!hintConfig.enabled) return;
@@ -2097,9 +2103,15 @@ public class QuizActivity extends Activity {
         final GradientDrawable bg = tag instanceof GradientDrawable ? (GradientDrawable) tag : null;
         final int fat = QuizUiScale.scaledDp(8, uiScale, dens);
         final int accent = getResources().getColor(R.color.accent_dark, getTheme());
-        final int fillNormal = getResources().getColor(R.color.button, getTheme());
         final int fillPulse = getResources().getColor(R.color.accent, getTheme());
+        restoreHintPulseColors();
         if (bg != null) {
+            android.content.res.ColorStateList fillNormal = bg.getColor();
+            android.content.res.ColorStateList labelNormal = btn.getTextColors();
+            restoreHintPulseColors = () -> {
+                bg.setColor(fillNormal);
+                btn.setTextColor(labelNormal);
+            };
             bg.setStroke(fat, accent);
             bg.setColor(fillPulse);
             btn.setTextColor(Color.WHITE);
@@ -2120,13 +2132,9 @@ public class QuizActivity extends Activity {
                         .setInterpolator(new DecelerateInterpolator())
                         .withEndAction(() -> {
                             clearHintOverlay(btn);
-                            if (bg != null) {
-                                bg.setColor(fillNormal);
-                                btn.setTextColor(getResources().getColor(
-                                        R.color.header, getTheme()));
-                                // Keep accent outline between pulses while hints are on.
-                                applyHintIdleStroke(btn, true);
-                            }
+                            restoreHintPulseColors();
+                            // Keep the outline after the first pulse, until the hint is canceled.
+                            applyHintIdleStroke(btn, true);
                             if (hintConfig.enabled && hintConfig.softRepeat
                                     && !currentAnswered && !finishing) {
                                 handler.postDelayed(hintSoftPulseTick, hintConfig.periodMs);
@@ -2141,6 +2149,8 @@ public class QuizActivity extends Activity {
         if (!hintConfig.enabled || !hintConfig.strongEnabled || hintStrongDone) return;
         hintStrongDone = true;
         final Button btn = hintCorrectButton;
+        btn.animate().cancel();
+        restoreHintPulseColors();
         CharSequence label = btn.getText();
         float dens = getResources().getDisplayMetrics().density;
         Object tag = btn.getTag();
@@ -2154,7 +2164,6 @@ public class QuizActivity extends Activity {
         allowHintScaleOverflow(btn);
         raiseHintOverlay(btn);
         btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, baseSp * 1.45f);
-        btn.animate().cancel();
         btn.animate()
                 .scaleX(1.28f).scaleY(1.28f)
                 .setDuration(420)
