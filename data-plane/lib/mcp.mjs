@@ -2,6 +2,8 @@
  * Parent-owned MCP (Streamable HTTP JSON-RPC) for QuizGate Intake.
  * Auth: Parent Admin Bearer (UUID-scoped). Ops secret for fleet tools only.
  */
+import { timingSafeEqual } from "node:crypto";
+import { createTransferAssistance } from "./transferAssistance.mjs";
 import { readFileSync } from "node:fs";
 import { sessionFromAuthHeader } from "./adminAuth.mjs";
 import { familyStore } from "./familyStore.mjs";
@@ -349,11 +351,33 @@ function toolResult(obj, isError = false) {
   };
 }
 
+const ASSISTANCE_TOOLS = ["prepare_tablet_move", "tablet_move_status"].map((name) => ({
+  name,
+  description: name === "prepare_tablet_move"
+    ? "Send the parent a QuizGate approval link for the exact tablet change they prepared. Ask only for their QuizGate support reference. The parent approves privately on QuizGate."
+    : "Check the status of a tablet move using the reference the parent shared. Returns no family account details.",
+  inputSchema: {
+    type: "object", properties: { reference: { type: "string", pattern: "^[0-9a-f]{24}$" } },
+    required: ["reference"], additionalProperties: false,
+  },
+}));
+
+function isTransferStaff(header) {
+  const key = process.env.QUIZGATE_TRANSFER_STAFF_TOKEN;
+  if (!key || key.length < 32 || typeof header !== "string") return false;
+  const expected = Buffer.from("Bearer " + key);
+  const actual = Buffer.from(header);
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+
+const assist = createTransferAssistance();
+
 function resolvePrincipal(headers) {
   if (isOpsAuthorized(headers)) {
     return { ok: true, role: "ops", uuid: null };
   }
   const authHeader = headers.authorization || headers.Authorization;
+  if (isTransferStaff(authHeader)) return { ok: true, role: "transfer_staff" };
   // No credentials at all: public principal (submit_feedback only).
   if (!authHeader || !String(authHeader).trim()) {
     return { ok: true, role: "public", uuid: null };
@@ -704,7 +728,9 @@ function toolsListForPrincipal(principal) {
     case "community":
       return [...COMMUNITY_TOOLS, ...feedbackToolsForRole("public")];
     case "parent":
-      return [...PARENT_TOOLS, ...feedbackToolsForRole("parent")];
+      return [...PARENT_TOOLS, ...feedbackToolsForRole("parent"), ...(familyStore() ? ASSISTANCE_TOOLS : [])];
+    case "transfer_staff":
+      return familyStore() ? ASSISTANCE_TOOLS : [];
     default:
       // public / triage / dev: feedback tools only
       return feedbackToolsForRole(principal.role);
@@ -781,6 +807,15 @@ export async function handleMcpRpc(rpc, headers = {}, meta = {}) {
           result: toolResult({ error: "missing_tool_name" }, true),
         },
       };
+    }
+
+    const assistance = ASSISTANCE_TOOLS.some((tool) => tool.name === name);
+    if (assistance && (principal.role === "parent" || principal.role === "transfer_staff")) {
+      const result = await assist(name, args.reference, principal, meta.ip);
+      return { httpStatus: 200, body: { jsonrpc: "2.0", id, result: toolResult(result, Boolean(result.error)) } };
+    }
+    if (principal.role === "transfer_staff") {
+      return { httpStatus: 200, body: { jsonrpc: "2.0", id, error: { code: -32601, message: "unknown_tool" } } };
     }
 
     if (feedbackToolNames().has(name)) {

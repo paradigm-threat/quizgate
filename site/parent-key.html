@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Create a parent signing key · QuizGate</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/parent-key.generated.js"></script>
+</head>
+<body>
+  <main class="content">
+    <article class="card">
+      <h1>Create a parent signing key</h1>
+      <p>Your browser creates an encrypted OpenSSH Ed25519 key on this device. Keep the private file and its passphrase somewhere safe.</p>
+      <form id="key-generator">
+        <label for="key-passphrase">Key passphrase</label>
+        <input id="key-passphrase" type="password" minlength="12" maxlength="256" autocomplete="new-password" aria-describedby="key-passphrase-help" required>
+        <p class="hint" id="key-passphrase-help">Use at least 12 characters. You’ll need this passphrase when using the private key.</p>
+        <button id="create-key" class="btn" type="submit" disabled>Create signing key</button>
+      </form>
+      <p id="key-status" role="status">Loading the key tool…</p>
+      <div id="key-downloads" class="btn-row" hidden>
+        <a class="btn" id="private-key-download" download="quizgate-parent-ed25519">Download encrypted private key</a>
+        <a class="btn btn-secondary" id="public-key-download" download="quizgate-parent-ed25519.pub">Download public key</a>
+      </div>
+      <pre id="key-public" hidden></pre>
+      <p>Register the public key in Parent Admin. To sign a commit, use the private key with Git’s SSH signing setting.</p>
+      <p><a href="/account">Go to Parent Admin</a></p>
+    </article>
+  </main>
+</body>
+</html>

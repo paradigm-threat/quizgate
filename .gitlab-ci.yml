@@ -2,7 +2,7 @@
 # Device e2e (scripts/e2e_phone.sh) stays manual — needs a physical SERIAL.
 #
 # Default pipelines remain disabled for quota. Start a manual web pipeline with
-# QUIZGATE_CURRICULUM_CI=1, QUIZGATE_ANDROID_CI=1, or QUIZGATE_IOS_CI=1.
+# QUIZGATE_CURRICULUM_CI=1, QUIZGATE_ANDROID_CI=1, QUIZGATE_IOS_CI=1, or QUIZGATE_FAMILY_CI=1.
 # Re-enable: replace the `when: never` rule with the previous triggers:
 #   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -10,7 +10,7 @@
 
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "web" && ($QUIZGATE_CURRICULUM_CI == "1" || $QUIZGATE_ANDROID_CI == "1" || $QUIZGATE_IOS_CI == "1")'
+    - if: '$CI_PIPELINE_SOURCE == "web" && ($QUIZGATE_CURRICULUM_CI == "1" || $QUIZGATE_ANDROID_CI == "1" || $QUIZGATE_IOS_CI == "1" || $QUIZGATE_FAMILY_CI == "1")'
     - when: never
 
 stages:
@@ -36,6 +36,20 @@ curriculum:
     paths:
       - build/curriculum-review.csv
     expire_in: 14 days
+
+family-transfer:
+  stage: test
+  image: node:24-bookworm
+  rules:
+    - if: '$QUIZGATE_FAMILY_CI == "1"'
+  before_script:
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git openssh-client python3 > /dev/null
+  script:
+    - npm --prefix data-plane ci --no-audit --no-fund
+    - npm --prefix data-plane test
+    - npm --prefix site/key-build ci --no-audit --no-fund
+    - npm --prefix site/key-build test
+    - npm --prefix site/key-build run build
 
 regression:
   rules:

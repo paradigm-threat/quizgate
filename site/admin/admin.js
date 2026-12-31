@@ -1,3 +1,4 @@
+import { createRecoveryPanel } from "/admin/recovery.js";
 import { createFamilyPanel } from "/admin/family.js";
 import {
   DEVICE_PLAYBOOKS,
@@ -132,6 +133,7 @@ function renderNav(targetId, items) {
 }
 
 let refreshFamily;
+let refreshRecovery;
 
 function showPage(page, { push = false } = {}) {
   currentPage = PAGE_IDS.includes(page) ? page : "status";
@@ -167,6 +169,8 @@ function showPage(page, { push = false } = {}) {
   if (currentPage === "account" && localStorage.getItem(TOKEN_KEY)) {
     refreshFamily ||= createFamilyPanel($("familyPanel"), api);
     void refreshFamily();
+    refreshRecovery ||= createRecoveryPanel($("familyRecoveryPanel"), api);
+    void refreshRecovery();
   }
 }
 
@@ -1359,7 +1363,7 @@ function showPanel(uuid) {
   if (family && $("deviceFamily")) $("deviceFamily").value = family;
   syncKeepSignedInButton();
   syncPasskeyButton();
-  const page = parsePage();
+  const page = sessionStorage.getItem("quizgate-device-handoff") ? "account" : parsePage();
   showPage(page);
   const desired = pageHref(page);
   if (location.pathname.replace(/\/+$/, "") !== desired.replace(/\/+$/, "")) {
@@ -1755,6 +1759,15 @@ function wire() {
   };
 
   document.addEventListener("click", (e) => {
+    const task = e.target.closest("[data-device-task]");
+    if (task && localStorage.getItem(TOKEN_KEY)) {
+      e.preventDefault();
+      showPage("account", { push: true });
+      refreshFamily?.selectTask(task.dataset.deviceTask);
+      $("familyHeading").scrollIntoView({ block: "start" });
+      $("familyHeading").focus();
+      return;
+    }
     const a = e.target.closest("[data-nav]");
     if (!a) return;
     if (!localStorage.getItem(TOKEN_KEY)) return;
@@ -1982,6 +1995,11 @@ function wire() {
 }
 
 async function boot() {
+  const deviceCode = /^#pair=([a-f0-9]{24})$/.exec(location.hash)?.[1];
+  if (deviceCode) {
+    sessionStorage.setItem("quizgate-device-handoff", deviceCode);
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
   wire();
   await prefillIdentity();
 

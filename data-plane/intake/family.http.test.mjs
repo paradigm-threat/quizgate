@@ -22,6 +22,7 @@ test("a verified parent can replace a legacy device through HTTP without disclos
     QUIZGATE_QUEUE_DIR: join(root, "queue"),
     QUIZGATE_FAMILY_DB: join(root, "private", "family.sqlite"),
     QUIZGATE_FAMILY_SECRET: "fixture-secret-only-for-family-http-tests",
+    QUIZGATE_TRANSFER_STAFF_TOKEN: "fixture-token-for-transfer-staff-only",
     QUIZGATE_EMAIL_PEPPER: "family-http-fixture",
     QUIZGATE_SMTP_USER: "fixture@example.invalid",
     QUIZGATE_SMTP_PASS: "fixture",
@@ -39,11 +40,11 @@ test("a verified parent can replace a legacy device through HTTP without disclos
   const oldDay = join(old, "days", day + ".json");
   writeFileSync(oldDay, JSON.stringify({ day, today: { asked: 3 } }));
 
-  let signInCode, transferCode, delivered = 0;
+  let signInCode, transferLink, delivered = 0;
   const server = createIntakeServer({
     sendOtp: async (recipient, code) => { assert.equal(recipient, email); signInCode = code; delivered++; },
     family: createFamilyRoutes({
-      mail: async (recipient, code) => { assert.equal(recipient, email); transferCode = code; },
+      approvalMail: async (recipient, url) => { assert.equal(recipient, email); transferLink = url; },
       welcome: async (recipient, message) => { assert.equal(recipient, email); assert.equal(message.uuid, replacement); },
     }),
   });
@@ -81,9 +82,12 @@ test("a verified parent can replace a legacy device through HTTP without disclos
   const deviceSecret = randomBytes(32).toString("hex");
   const pairCode = randomBytes(12).toString("hex");
   assert.equal((await req("/family/device/pair", { uuid: replacement, code: pairCode }, deviceSecret)).status, 201);
-  const { body: tx } = await req("/family/transfer/prepare", { code: pairCode, previous: uuid }, emailLogin.token);
+  const { body: tx } = await req("/family/transfer/request", { code: pairCode, previous: uuid }, emailLogin.token);
   assert.ok(tx.id);
-  assert.equal((await req("/family/transfer/confirm", { id: tx.id, code: transferCode }, emailLogin.token)).status, 200);
+  const approval = new URL(transferLink).hash.slice(1);
+  assert.equal((await req("/family/transfer/review-link", { token: approval })).body.state, "waiting_for_parent");
+  assert.equal((await req("/family/device/status", undefined, deviceSecret)).body.state, "pending");
+  assert.equal((await req("/family/transfer/approve-link", { token: approval })).body.state, "complete");
   assert.equal((await req(`/users/${uuid}/days`)).status, 403);
   assert.equal((await req(`/users/${replacement}/profile`)).status, 403);
   assert.equal((await req(`/users/${replacement}/profile`, undefined, deviceSecret)).status, 200);
@@ -92,4 +96,23 @@ test("a verified parent can replace a legacy device through HTTP without disclos
   const { body: timeline } = await req(`/family/learners/${claim.learner_id}/progress`, {}, emailLogin.token);
   assert.equal(timeline.days[0].counts.asked, 7);
   assert.equal((await req(`/admin/users/${uuid}/stats`, undefined, deviceSecret)).status, 401);
+
+  async function mcp(method, params, token) {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/mcp`, {
+      method: "POST", headers: {
+        "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}),
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: t.signal,
+    });
+    return response.json();
+  }
+  const list = async (token) => (await mcp("tools/list", {}, token)).result.tools.map(({ name }) => name);
+  assert.deepEqual(await list(), ["submit_feedback"]);
+  const staff = process.env.QUIZGATE_TRANSFER_STAFF_TOKEN;
+  assert.deepEqual(await list(staff), ["prepare_tablet_move", "tablet_move_status"]);
+  assert.ok((await list(emailLogin.token)).includes("prepare_tablet_move"));
+  const attempt = await mcp("tools/call", { name: "my_stats" }, staff);
+  assert.equal(attempt.error.message, "unknown_tool");
+  const noApproval = await mcp("tools/call", { name: "approve_tablet_move", arguments: { token: approval } }, emailLogin.token);
+  assert.equal(noApproval.error.message, "unknown_tool");
 });

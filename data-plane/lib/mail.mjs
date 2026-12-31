@@ -113,6 +113,18 @@ This code expires within 10 minutes. If you did not request this change, ignore 
   });
 }
 
+export async function sendTransferApprovalEmail(to, approvalUrl, { previousLabel, newLabel, learnerNumber } = {}) {
+  const action = previousLabel ? `Replace ${previousLabel} with ${newLabel}` : `Add ${newLabel}`;
+  const learner = learnerNumber ? `Learner ${learnerNumber}` : "a new learner";
+  return sendMail({ to, subject: "Review your QuizGate tablet move",
+    text: [
+      `${action} for ${learner}.`, "",
+      "Open this QuizGate page to review and approve the move:", approvalUrl, "",
+      "Opening the page does not approve the move. The link expires within 10 minutes.",
+      "If you did not request this change, you can ignore this email.",
+    ].join("\n") });
+}
+
 /**
  * Sent once parent email is registered (after tip commit of email_hash).
  * Includes UUID + admin URL so parents can finish web sign-in easily.

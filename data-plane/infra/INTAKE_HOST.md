@@ -181,3 +181,10 @@ Intake sync cannot use the legacy writer. A missing or invalid response retries
 in 60 seconds. The parent profile writer and reads keep their existing policy.
 At transfer, Intake snapshots legacy history so a gateway commit already in
 flight cannot change the archived history.
+
+
+### Parent approvals and key recovery
+
+Deploy the static website and compatible Intake together. The production Intake uses Node 24 and needs `ssh-keygen` with SSH signature verification support. Vercel builds the local key generator from `site/key-build` and serves the static `site/dist` output. Browser-generated private keys never reach Intake.
+
+Set a unique secret `QUIZGATE_TRANSFER_STAFF_TOKEN` of at least 32 characters only when provisioning authorized staff access. The token exposes the two assistance tools, and each call needs an expiring parent-issued reference. The parent approves the signed-in tablet change from the email sent to their verified address. Keep the family database and existing `QUIZGATE_FAMILY_SECRET` private. Changing that secret invalidates sealed recovery contacts and pending approval links.

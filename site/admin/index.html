@@ -48,6 +48,7 @@
           <div class="btn-row">
             <button id="btnOtp" class="btn" type="button">Send email code</button>
           </div>
+          <p><a href="/recover-account">Can't access your parent email?</a></p>
           <p class="safety-note">No account directory. Sharing must be enabled on the tablet. Wrong UUID or email fails the same way.</p>
         </div>
         <div id="otpStep" class="hidden">
@@ -123,6 +124,15 @@
               <p>Last reported tablet status. This is not a live lock view.</p>
             </div>
           </header>
+          <article class="card" aria-labelledby="commonTasks">
+            <h2 id="commonTasks">What do you want to do?</h2>
+            <nav class="btn-row" aria-label="Common parent tasks">
+              <a class="btn" href="./account#move-tablet" data-device-task="move-tablet">New tablet? Move quiz history</a>
+              <a class="btn btn-secondary" href="./account#add-tablet" data-device-task="add-tablet">Add another tablet</a>
+              <a class="btn btn-secondary" href="./progress" data-nav="progress">See quiz progress</a>
+              <a class="btn btn-secondary" href="./settings" data-nav="settings">Change the quiz schedule</a>
+            </nav>
+          </article>
           <article class="card" id="needsYouCard">
             <div class="row" style="justify-content:space-between">
               <h2>Needs you</h2>
@@ -560,34 +570,50 @@ Summarize what you reviewed, what needs attention, your recommended changes and 
             </div>
           </article>
           <article class="card" id="familyPanel" aria-labelledby="familyHeading">
-            <h2 id="familyHeading">Learners and installations</h2>
-            <p>Keep each learner’s quiz history across device resets. A learner can use more than one device.</p>
+            <h2 id="familyHeading" tabindex="-1">Tablets and quiz history</h2>
+            <p>Move history to a replacement tablet, or add another tablet and keep both active.</p>
             <p id="familyStatus" role="status"></p>
-            <button id="familyClaim" class="btn btn-secondary hidden" type="button">Set up learner history for this device</button>
+            <button id="familyClaim" class="btn btn-secondary hidden" type="button">Save this tablet’s quiz history to my account</button>
+            <div class="btn-row" id="familyActions" hidden>
+              <button id="familyMove" class="btn" type="button" aria-controls="familyPrepare" aria-expanded="false">Move history to a new tablet</button>
+              <button id="familyAdd" class="btn btn-secondary" type="button" aria-controls="familyPrepare" aria-expanded="false">Add another tablet</button>
+            </div>
             <form id="familyPrepare" hidden>
-              <label for="familyLearner">Learner for an additional device</label>
+              <h3 id="familyFormHeading" tabindex="-1"></h3>
+              <label for="familyLearner">Learner</label>
               <select id="familyLearner"></select>
-              <label for="familyPairing">Pairing code from the new installation</label>
-              <input id="familyPairing" type="text" maxlength="24" required autocomplete="off" spellcheck="false">
-              <label for="familyReplace">Replace an installation (optional)</label>
-              <select id="familyReplace"></select>
-              <label for="familyPrevious">Or enter the previous device UUID</label>
-              <input id="familyPrevious" type="text" maxlength="36" autocomplete="off" spellcheck="false"
-                aria-describedby="familyPreviousHelp">
-              <p id="familyPreviousHelp" class="hint">Find this UUID in the previous device’s registration email. Leave it blank to add an additional device.</p>
-              <button id="familyRequest" class="btn btn-secondary" type="submit">Email a confirmation code</button>
-            </form>
-            <form id="familyConfirm" hidden>
-              <h3>Confirm device change</h3>
-              <p id="familySummary"></p>
-              <label for="familyOtp">Email confirmation code</label>
-              <input id="familyOtp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
-                autocomplete="one-time-code" aria-describedby="familySummary">
+              <div id="familyReplaceFields" hidden>
+                <label for="familyReplace">Old tablet</label>
+                <select id="familyReplace"></select>
+                <details>
+                  <summary>Can’t find the old tablet?</summary>
+                  <label for="familyPrevious">Device ID from the original QuizGate email</label>
+                  <input id="familyPrevious" type="text" maxlength="36" autocomplete="off" spellcheck="false">
+                </details>
+              </div>
+              <label for="familyPairing">Pairing code from the new tablet</label>
+              <input id="familyPairing" type="text" maxlength="24" required autocomplete="off" spellcheck="false"
+                aria-describedby="familyPairingHelp">
+              <p id="familyPairingHelp" class="hint">On the new tablet, open QuizGate, then go to <strong>Parents → Remote</strong> and tap <strong>Get a device pairing code</strong>.</p>
               <div class="btn-row">
-                <button id="familyApprove" class="btn" type="submit">Confirm device change</button>
-                <button id="familyCancel" class="btn btn-ghost" type="button">Cancel</button>
+                <button id="familyRequest" class="btn" type="submit">Email me an approval link</button>
+                <button id="familyDelegate" class="btn btn-secondary" type="submit">Get a help reference</button>
               </div>
             </form>
+            <section id="familyConfirm" hidden aria-labelledby="familyConfirmHeading">
+              <h3 id="familyConfirmHeading" tabindex="-1">Check your email</h3>
+              <p id="familySummary"></p>
+              <p id="familyEmailHelp">Follow the link in the QuizGate email. Review the tablets and tap <strong>Approve</strong> to finish.</p>
+              <div id="familyReference" hidden>
+                <p>Share this reference with QuizGate staff or your connected assistant. They can request the approval email for you.</p>
+                <p><code id="familyReferenceValue"></code></p>
+                <button id="familyCopyReference" class="btn btn-secondary" type="button">Copy help reference</button>
+              </div>
+              <div class="btn-row">
+                <button id="familyCheck" class="btn btn-secondary" type="button">Check request status</button>
+                <button id="familyCancel" class="btn btn-ghost" type="button">Cancel request</button>
+              </div>
+            </section>
             <div id="familyHistory" hidden>
               <h3>Installation history</h3>
               <ul id="familyDevices"></ul>
@@ -603,6 +629,29 @@ Summarize what you reviewed, what needs attention, your recommended changes and 
                 </table>
               </div>
             </div>
+          </article>
+          <article class="card" aria-labelledby="recoveryHeading" id="familyRecoveryPanel">
+            <h2 id="recoveryHeading">Account recovery</h2>
+            <p>Set up a backup before you lose access to your tablet or parent email.</p>
+            <p id="recoveryStatus" role="status"></p>
+            <form id="recoveryEmailForm">
+              <label for="recoveryEmail">Backup email address</label>
+              <input id="recoveryEmail" type="email" maxlength="254" required autocomplete="email">
+              <div class="btn-row">
+                <button id="recoveryEmailSave" class="btn btn-secondary" type="submit">Send verification link</button>
+                <button id="recoveryEmailRemove" class="btn btn-ghost" type="button" hidden>Remove backup email</button>
+              </div>
+            </form>
+            <form id="parentKeyForm">
+              <label for="parentPublicKey">OpenSSH Ed25519 public key</label>
+              <textarea id="parentPublicKey" rows="2" maxlength="256" required aria-describedby="parentPublicKeyHelp"></textarea>
+              <p id="parentPublicKeyHelp" class="hint">Paste the line that begins with ssh-ed25519 from your .pub file. Keep your private key on your device.</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary" href="/parent-key">Create and download a signing key</a>
+                <button id="parentKeySave" class="btn btn-secondary" type="submit">Register public key</button>
+                <button id="parentKeyRemove" class="btn btn-ghost" type="button" hidden>Remove public key</button>
+              </div>
+            </form>
           </article>
           <article class="panel raw-json">
             <details>

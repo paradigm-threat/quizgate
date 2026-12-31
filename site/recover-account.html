@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Recover your QuizGate account</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/recover-account.js"></script>
+</head>
+<body>
+  <main class="content">
+    <article class="card">
+      <h1>Recover your QuizGate account</h1>
+      <p id="message" role="status"></p>
+      <button id="finish" class="btn" type="button" hidden>Continue</button>
+      <section id="start">
+        <form id="email-form">
+          <label for="backup">Verified backup email</label>
+          <input id="backup" type="email" autocomplete="email" maxlength="254" required>
+          <button class="btn" type="submit">Email me a recovery link</button>
+        </form>
+        <details>
+          <summary>Use a registered signing key</summary>
+          <form id="key-form">
+            <label for="primary">Original parent email</label>
+            <input id="primary" type="email" autocomplete="email" maxlength="254" required>
+            <label for="new-email">Email address you can access now</label>
+            <input id="new-email" type="email" maxlength="254" required>
+            <button class="btn btn-secondary" type="submit">Get signing challenge</button>
+          </form>
+          <form id="signature-form" hidden>
+            <p>Save the challenge as a file, sign it with your registered key, and paste the contents of the resulting .sig file.</p>
+            <a id="challenge" download="quizgate-recovery.txt">Download signing challenge</a>
+            <pre><code>ssh-keygen -Y sign -f /path/to/parent-key -n quizgate-recovery@quizgate.app quizgate-recovery.txt</code></pre>
+            <label for="signature">OpenSSH signature</label>
+            <textarea id="signature" rows="5" maxlength="4096" required></textarea>
+            <button class="btn btn-secondary" type="submit">Verify signature and email recovery link</button>
+          </form>
+        </details>
+      </section>
+      <p><a href="/account">Go to Parent Admin</a></p>
+    </article>
+  </main>
+</body>
+</html>

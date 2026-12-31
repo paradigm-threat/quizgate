@@ -1,9 +1,10 @@
-import { randomInt } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { sessionFromAuthHeader, getAdminEmailHash } from "./adminAuth.mjs";
 import { buildDayBatch, assertDayKey, listDayBatchesForUuid, listLegacyAndTipDays } from "./dayBatch.mjs";
 import { emailMatchesHash, hashEmailForUuid } from "./emailHash.mjs";
+import { createFamilyRecovery } from "./familyRecovery.mjs";
 import { familyError, familyStore } from "./familyStore.mjs";
-import { sendParentRegisteredEmail, sendTwoFactorEmail } from "./mail.mjs";
+import { sendParentRegisteredEmail, sendTransferApprovalEmail, sendTwoFactorEmail } from "./mail.mjs";
 import { isUuid } from "./userStore.mjs";
 
 const success = (data = {}, status = 200) => ({ status, body: { ok: true, ...data } });
@@ -22,7 +23,8 @@ function verifyParent(header) {
   if (typeof email !== "string" || !known || !emailMatchesHash(email, uuid, known)) {
     throw familyError(401, "unauthorized");
   }
-  return { email, uuid, emailHash: known };
+  return { email, uuid, emailHash: known, authenticatedAt: session.created_at_ms,
+    recovered: Boolean(session.recovered_email), recipient: session.recovered_email || email };
 }
 
 function timeline(devices, selected, daysFor) {
@@ -45,8 +47,8 @@ function timeline(devices, selected, daysFor) {
 }
 
 export function createFamilyRoutes({ store = familyStore, authenticate = verifyParent, lookup = getAdminEmailHash,
-  mail = sendTwoFactorEmail, welcome = sendParentRegisteredEmail, daysFor = listDayBatchesForUuid,
-  legacyDays = (uuid) => listLegacyAndTipDays(uuid, 0, { strict: true }) } = {}) {
+  mail = sendTwoFactorEmail, approvalMail = sendTransferApprovalEmail, welcome = sendParentRegisteredEmail, daysFor = listDayBatchesForUuid,
+  recovery = createFamilyRecovery(), legacyDays = (uuid) => listLegacyAndTipDays(uuid, 0, { strict: true }) } = {}) {
   return async (method, path, header, body, ip) => {
     try {
       const db = store();
@@ -77,7 +79,28 @@ export function createFamilyRoutes({ store = familyStore, authenticate = verifyP
         return success({ result: { accepted: items.length } });
       }
 
-      const { uuid, email, emailHash } = authenticate(header);
+      const recoveryAction = /^\/v1\/family\/recovery\/([a-z-]+)$/.exec(path)?.[1];
+      if (recoveryAction) return success(await recovery(db, method, recoveryAction, body, ip, () => authenticate(header)));
+      const complete = async (email, parent, id, proof, recipient = email) => {
+        const result = db.confirm(parent, id, proof, (uuid) => hashEmailForUuid(email, uuid), legacyDays, lookup);
+        if (!result.repeated) {
+          try {
+            await welcome(recipient, { uuid: result.device.reference, transfer: true });
+          } catch {
+            result.registration_email_sent = false;
+          }
+        }
+        return result;
+      };
+      if (method === "POST" && (path === "/v1/family/transfer/review-link" || path === "/v1/family/transfer/approve-link")) {
+        limited("approval-link-ip", ip, 60, 600_000);
+        const { email, parent, id, code, recipient } = db.openApproval(body.token);
+        if (path.endsWith("/review-link")) return success(db.transferStatus(parent, id));
+        const completed = await complete(email, parent, id, code, recipient);
+        return success({ state: "complete", registration_email_sent: completed.registration_email_sent !== false });
+      }
+
+      const { uuid, email, emailHash, recipient = email } = authenticate(header);
       const parent = db.account(email);
       if (method === "POST" && path === "/v1/family/claim") {
         return success({ learner_id: db.claim(email, uuid, emailHash) });
@@ -91,23 +114,41 @@ export function createFamilyRoutes({ store = familyStore, authenticate = verifyP
       if (method === "POST" && progress && isUuid(progress[1])) {
         return success({ days: timeline(db.learnerDevices(parent, progress[1]), uuidOrNull(body.device), daysFor) });
       }
-      if (method === "POST" && path === "/v1/family/transfer/prepare") {
+      if (method === "POST" && ["/v1/family/transfer/prepare", "/v1/family/transfer/request",
+        "/v1/family/transfer/share-request"].includes(path)) {
+        const delegated = path.endsWith("/share-request");
+        const byLink = delegated || path.endsWith("/request");
         limited("confirm-mail", parent, 5, 600_000);
         limited("confirm-ip", ip, 30, 600_000);
         const previous = uuidOrNull(body.previous);
         const selected = uuidOrNull(body.learner_id);
         const legacy = previous && !db.install(previous) ? lookup(previous) : null;
         const legacyHash = legacy && emailMatchesHash(email, previous, legacy) ? legacy : null;
-        const otp = String(randomInt(0, 1_000_000)).padStart(6, "0");
+        const otp = byLink ? randomBytes(32).toString("hex") : String(randomInt(0, 1_000_000)).padStart(6, "0");
         const tx = db.prepare(parent, { code: body.code, previous, selected, legacyHash }, otp);
         try {
-          await mail(email, otp, { purpose: "device_transfer", previousLabel: tx.old_device?.label,
-            newLabel: tx.new_device.label, learnerNumber: tx.learner_number });
+          const details = { purpose: "device_transfer", previousLabel: tx.old_device?.label,
+            newLabel: tx.new_device.label, learnerNumber: tx.learner_number };
+          if (byLink) {
+            const token = db.sealApproval({ email, recipient, id: tx.id, code: otp, expires: tx.expires_at });
+            if (delegated) {
+              const reference = randomBytes(12).toString("hex");
+              db.saveAssistance(reference, tx.id, uuid, token, tx.expires_at);
+              return success({ ...tx, reference });
+            }
+            await approvalMail(recipient, `https://admin.quizgate.app/approve-move#${token}`, details);
+          } else {
+            await mail(recipient, otp, details);
+          }
         } catch {
           db.cancel(parent, tx.id);
           throw familyError(503, "confirmation_email_unavailable");
         }
         return success(tx);
+      }
+      if (method === "POST" && path === "/v1/family/transfer/status") {
+        if (!isUuid(body.id)) throw familyError(400, "invalid_reference");
+        return success(db.transferStatus(parent, body.id));
       }
       if (method === "POST" && path === "/v1/family/transfer/cancel") {
         if (typeof body.id !== "string" || !isUuid(body.id)) throw familyError(400, "invalid_confirmation");
@@ -119,14 +160,8 @@ export function createFamilyRoutes({ store = familyStore, authenticate = verifyP
         if (typeof body.id !== "string" || !isUuid(body.id) || typeof body.code !== "string") {
           throw familyError(400, "invalid_confirmation");
         }
-        const completed = db.confirm(parent, body.id, body.code, (id) => hashEmailForUuid(email, id), legacyDays, lookup);
-        if (!completed.repeated) {
-          try {
-            await welcome(email, { uuid: completed.device.reference, transfer: true });
-          } catch {
-            completed.registration_email_sent = false;
-          }
-        }
+        if (!/^\d{6}$/.test(body.code)) throw familyError(400, "invalid_confirmation");
+        const completed = await complete(email, parent, body.id, body.code, recipient);
         return success(completed);
       }
       throw familyError(404, "not_found");
