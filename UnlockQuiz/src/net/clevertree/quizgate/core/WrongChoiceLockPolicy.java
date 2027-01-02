@@ -8,9 +8,11 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * After a wrong MC / T/F / access-pad key, every answer control stays locked
- * briefly so the child cannot mash the remaining options to find the right one.
- * The wrong control stays grey; the others re-enable when the lock ends.
+ * After a wrong multiple-choice answer, the choice grid hides for
+ * {@link #DEFAULT_LOCK_MS} while the quiz shows the oops line, then the
+ * remaining (still-available) choices return. The wrong choice stays grey.
+ * Access-pad keys still use the same lock between tries.
+ * True/false does not hide, lock, or retry the same ask.
  *
  * Duration comes from a tip {@code wrongChoiceLockMs} override when set,
  * otherwise curriculum.json {@code wrongChoiceLockMs} (default
@@ -27,6 +29,30 @@ public final class WrongChoiceLockPolicy {
 
     /** First pulse phase: remaining buttons dip. */
     public static final long PULSE_IN_MS = 180L;
+
+    /** Copy shown while multiple-choice tiles are hidden after a wrong tap. */
+    public static final String WRONG_CHOICE_COPY = "Oops. That’s not the right answer.";
+
+    /**
+     * Hide the multiple-choice grid (and show {@link #WRONG_CHOICE_COPY}) for
+     * the lock window. True/false and fill-in pads do not use this screen.
+     */
+    public static boolean hideChoicesOnWrong(boolean choiceFormat) {
+        return choiceFormat;
+    }
+
+    /**
+     * Stay on the same ask after a wrong answer. Multiple-choice retries;
+     * true/false marks the tap and moves on (or unlocks when correct).
+     */
+    public static boolean retriesSameAskOnWrong(boolean choiceFormat, boolean trueFalse) {
+        return choiceFormat && !trueFalse;
+    }
+
+    /** True/false never uses the mash lock or the hide-and-wait screen. */
+    public static boolean usesWrongChoiceWait(boolean choiceFormat, boolean trueFalse) {
+        return hideChoicesOnWrong(choiceFormat) && !trueFalse;
+    }
 
     private WrongChoiceLockPolicy() {}
 

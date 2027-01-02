@@ -15,6 +15,7 @@ public class QuizSessionTest {
         Catalog c = Catalog.fromJson(new String(Files.readAllBytes(Paths.get(args[0]))));
         testCorrect(c);
         testThreeWrongMcHolds(c);
+        testTrueFalseWrongAdvancesUnderDisable(c);
         testEquationWrongAdvancesUnderDisable(c);
         testLegacyNextAdvances(c);
         testBypass(c);
@@ -38,6 +39,10 @@ public class QuizSessionTest {
         return new QuestionPicker(c, new Random(seed)).preferFormat(RenderFormat.CHOICE);
     }
 
+    private static QuestionPicker trueFalsePicker(Catalog c, long seed) {
+        return new QuestionPicker(c, new Random(seed)).preferFormat(RenderFormat.TRUE_FALSE);
+    }
+
     private static void testCorrect(Catalog c) {
         QuizSession s = new QuizSession("s1", "adb_force", 1000L, equationPicker(c, 1L));
         PresentedQuestion q = s.getCurrent();
@@ -50,8 +55,7 @@ public class QuizSessionTest {
     private static void testThreeWrongMcHolds(Catalog c) {
         // DISABLE + MC: same ask until consoling (mash cannot cycle questions).
         QuizSession s = new QuizSession("s2", "interval", 1000L, choicePicker(c, 2L));
-        Assert.isTrue(s.getCurrent().isChoice() || s.getCurrent().isTrueFalse(),
-                "MC-style ask for retry");
+        Assert.isTrue(s.getCurrent().isChoice(), "MC ask for retry");
         String held = s.getCurrent().id();
         for (int i = 0; i < 2; i++) {
             PresentedQuestion q = s.getCurrent();
@@ -66,6 +70,19 @@ public class QuizSessionTest {
         Assert.eq(QuizSession.AnswerResult.WRONG_CONSOLING, r, "consoling");
         Assert.eq(SessionOutcome.CONSOLING_UNLOCK, s.getOutcome(), "consoling outcome");
         Assert.eq(3, s.getMissStreak(), "streak 3");
+    }
+
+    /** True/false marks the tap and advances; no same-ask retry. */
+    private static void testTrueFalseWrongAdvancesUnderDisable(Catalog c) {
+        QuizSession s = new QuizSession("s2tf", "interval", 1000L, trueFalsePicker(c, 6L),
+                1, QuizSession.MAX_WRONG, true, WrongBehavior.DISABLE);
+        Assert.isTrue(s.getCurrent().isTrueFalse(), "true/false ask");
+        String first = s.getCurrent().id();
+        QuizSession.AnswerResult r = s.answer(wrongChoice(s.getCurrent()), 1100L);
+        Assert.eq(QuizSession.AnswerResult.WRONG_CONTINUE, r, "T/F advances");
+        Assert.isTrue(!first.equals(s.getCurrent().id()) || c.size() == 1, "different after T/F wrong");
+        Assert.eq(SessionOutcome.IN_PROGRESS, s.getOutcome(), "still open");
+        Assert.eq(1, s.getMissStreak(), "T/F miss counts");
     }
 
     /** Fill-in (equation) advances even when pack wrongBehavior is disable. */
@@ -125,8 +142,7 @@ public class QuizSessionTest {
         s.skip();
         s.skip();
         Assert.eq(0, s.getMissStreak(), "skips leave streak at 0");
-        Assert.isTrue(s.getCurrent().isChoice() || s.getCurrent().isTrueFalse(),
-                "MC-style for retry after skip");
+        Assert.isTrue(s.getCurrent().isChoice(), "MC for retry after skip");
         for (int i = 0; i < 2; i++) {
             Assert.eq(QuizSession.AnswerResult.WRONG_RETRY,
                     s.answer(wrongChoice(s.getCurrent()), 2000L + i), "wrong " + i);

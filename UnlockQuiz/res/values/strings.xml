@@ -11,6 +11,7 @@
     <string name="retry_in">Retry in</string>
     <string name="done_in">Done in</string>
     <string name="wrong_title">Not quite!</string>
+    <string name="wrong_choice_oops">Oops. That’s not the right answer.</string>
     <string name="fail_title">Oh well, better luck next time!</string>
     <string name="success_title">Great job!</string>
     <string name="play_success_prompt">Want another question, or quit?</string>

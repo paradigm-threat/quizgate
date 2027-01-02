@@ -61,6 +61,23 @@ public class WrongChoiceLockPolicyTest {
         Assert.eq("A", left.get(0), "A left");
         Assert.eq("D", left.get(1), "D left");
 
+        Assert.eq("Oops. That’s not the right answer.",
+                WrongChoiceLockPolicy.WRONG_CHOICE_COPY, "mc oops copy");
+        Assert.isTrue(WrongChoiceLockPolicy.hideChoicesOnWrong(true), "hide MC choices");
+        Assert.isTrue(!WrongChoiceLockPolicy.hideChoicesOnWrong(false), "no hide for non-MC");
+        Assert.isTrue(WrongChoiceLockPolicy.retriesSameAskOnWrong(true, false),
+                "MC retries same ask");
+        Assert.isTrue(!WrongChoiceLockPolicy.retriesSameAskOnWrong(false, true),
+                "T/F does not retry");
+        Assert.isTrue(!WrongChoiceLockPolicy.retriesSameAskOnWrong(false, false),
+                "fill-in does not retry");
+        Assert.isTrue(WrongChoiceLockPolicy.usesWrongChoiceWait(true, false),
+                "MC uses wait");
+        Assert.isTrue(!WrongChoiceLockPolicy.usesWrongChoiceWait(false, true),
+                "T/F skips wait");
+        Assert.isTrue(!WrongChoiceLockPolicy.usesWrongChoiceWait(false, false),
+                "fill-in skips MC hide wait");
+
         System.out.println("WrongChoiceLockPolicyTest OK");
     }
 }

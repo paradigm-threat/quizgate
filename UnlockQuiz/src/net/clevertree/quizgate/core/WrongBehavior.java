@@ -2,11 +2,11 @@ package net.clevertree.quizgate.core;
 
 /**
  * What happens after a wrong answer before consoling / correct / skip.
- * Default {@link #DISABLE}: MC / true-false keep the same ask and grey the
- * wrong control. Fill-in (equation pad) always advances regardless.
+ * Default {@link #DISABLE}: multiple-choice keeps the same ask and greys the
+ * wrong control. True/false and fill-in (equation pad) always advance.
  */
 public enum WrongBehavior {
-    /** MC / T/F: stay on ask and disable the wrong control. */
+    /** Multiple-choice: stay on ask and disable the wrong control. */
     DISABLE("disable"),
     /** Advance to a different catalog ask after each wrong (all formats). */
     NEXT("next");
