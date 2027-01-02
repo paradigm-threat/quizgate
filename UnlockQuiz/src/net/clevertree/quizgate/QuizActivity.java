@@ -148,6 +148,7 @@ public class QuizActivity extends Activity {
     private float balloonInflateTo = BALLOON_INFLATED;
     private int balloonCyclesLeft;
     private LinearLayout choices;
+    private TextView wrongChoiceOops;
     private LinearLayout digitPad;
     private AskPagerView quizPan;
     private View quizPanel;
@@ -184,6 +185,8 @@ public class QuizActivity extends Activity {
     private int accessPadFails;
     private static final int ACCESS_PAD_MAX_FAILS = 3;
     private static final long ACCESS_PAD_ERROR_MS = 1000L;
+    /** Brief Yes/No mark before unlock chrome or the next ask. */
+    private static final long TRUE_FALSE_MARK_MS = 400L;
     /** Delay before forward carousel nav is armed after each settled ask. */
     private static final long NAV_ARM_DELAY_MS = 1000L;
     private Runnable navArmRunnable;
@@ -258,6 +261,7 @@ public class QuizActivity extends Activity {
         digitAnswerView = findViewById(R.id.digit_answer);
         questionBalloon = findViewById(R.id.question_balloon);
         choices = findViewById(R.id.choices);
+        wrongChoiceOops = findViewById(R.id.wrong_choice_oops);
         digitPad = findViewById(R.id.digit_pad);
         quizPan = findViewById(R.id.quiz_pan);
         quizPanel = findViewById(R.id.quiz_panel);
@@ -973,6 +977,7 @@ public class QuizActivity extends Activity {
      */
     private void bindQuestion(PresentedQuestion presented, boolean reveal) {
         cancelWrongChoiceLockout();
+        hideWrongChoiceOops();
         cancelAnswerHints();
         Question q = presented.question;
         spoken.setText(presented.spoken);
@@ -1121,6 +1126,11 @@ public class QuizActivity extends Activity {
             digitAnswerView.setMinHeight(QuizUiScale.scaledDp(
                     compact ? 36 : 48, textScale, dens));
         }
+        if (wrongChoiceOops != null) {
+            float sp = QuizUiScale.sp(compact ? 18f : 24f, textScale);
+            wrongChoiceOops.setTextSize(TypedValue.COMPLEX_UNIT_SP,
+                    fitPromptSp(sp, wrongChoiceOops.getText()));
+        }
         refreshAskNavChrome();
     }
 
@@ -1139,6 +1149,7 @@ public class QuizActivity extends Activity {
         if (session == null || session.isEnded() || finishing || inTransition || currentAnswered) {
             return false;
         }
+        if (isAnswerTapLocked()) return false;
         if (quizPan != null && quizPan.isGestureBusy()) return false;
         if (forward) {
             return quizPan == null || quizPan.isForwardArmed();
@@ -2503,12 +2514,17 @@ public class QuizActivity extends Activity {
             Log.i("WrongChoiceLock", "reject mash choice=" + choice);
             return;
         }
+        PresentedQuestion q = session.getCurrent();
+        boolean trueFalseAsk = q != null && q.isTrueFalse();
         // Claim the tap immediately so a second finger cannot race another answer.
         answerControlsLocked = true;
-        // Hold the mash gate for the full lock window (survives accidental boolean clears).
-        answerLockUntilElapsed = android.os.SystemClock.elapsedRealtime()
-                + wrongChoiceLockMs();
-        PresentedQuestion q = session.getCurrent();
+        // True/false never holds the mash wait. Other formats keep the lock window.
+        if (trueFalseAsk) {
+            answerLockUntilElapsed = 0L;
+        } else {
+            answerLockUntilElapsed = android.os.SystemClock.elapsedRealtime()
+                    + wrongChoiceLockMs();
+        }
         cancelAnswerHints();
         long now = clock.nowMillis();
         lastAnswerLatencyMs = questionShownAt > 0 ? Math.max(0L, now - questionShownAt) : -1L;
@@ -2521,6 +2537,7 @@ public class QuizActivity extends Activity {
             cancelNavArm();
             setForwardNavArmed(false);
             setDigitPadEnabled(false);
+            if (trueFalseAsk) markTrueFalseChoice(source, true);
             logPresented("correct", q, choice, session.getMissStreak());
             int earn = activePack == null ? 0
                     : session.getCorrectInRound() * activePack.earnMinutesPerCorrect;
@@ -2539,18 +2556,20 @@ public class QuizActivity extends Activity {
             currentAnswered = true;
             cancelNavArm();
             setForwardNavArmed(false);
+            if (trueFalseAsk) markTrueFalseChoice(source, true);
             logPresented("correct", q, choice, session.getMissStreak());
             inTransition = true;
             handler.postDelayed(() -> {
                 inTransition = false;
                 currentAnswered = false;
+                answerControlsLocked = false;
                 slotUiByIndex.clear();
                 heldChoiceOrder = null;
                 disabledChoices.clear();
                 bindQuestion(session.getCurrent());
                 persistHeldAsk();
                 logPresented("shown", session.getCurrent(), "", session.getMissStreak());
-            }, 350);
+            }, trueFalseAsk ? TRUE_FALSE_MARK_MS : 350);
             return;
         }
         logPresented("wrong", q, choice, session.getMissStreak());
@@ -2559,20 +2578,35 @@ public class QuizActivity extends Activity {
             cancelNavArm();
             setForwardNavArmed(false);
             setDigitPadEnabled(false);
+            if (trueFalseAsk) markTrueFalseChoice(source, false);
             logPresented("abandoned", q, "", session.getMissStreak());
             clearHeldAsk();
             showFailTransitionThenFinish();
             return;
         }
         if (result == QuizSession.AnswerResult.WRONG_RETRY) {
-            // Same ask: grey the wrong control, lock all controls ~1s, then
-            // re-enable only the remaining (unselected) options.
+            // Same MC ask: hide every choice for the lock, show the oops line,
+            // then re-enable only the remaining (unselected) options.
             // Leave forward-nav arming alone — do not force-enable early.
             if (choice != null) disabledChoices.add(choice);
             disableWrongControl(source, choice);
             currentAnswered = false;
             persistHeldAsk();
-            beginWrongChoiceLockout(source);
+            if (q != null && WrongChoiceLockPolicy.hideChoicesOnWrong(q.isChoice())) {
+                beginMultipleChoiceWrongHide();
+            } else {
+                beginWrongChoiceLockout(source);
+            }
+            return;
+        }
+        // True/false: mark the tap, then move to the next ask (no hide, no lock).
+        if (trueFalseAsk) {
+            currentAnswered = true;
+            cancelNavArm();
+            setForwardNavArmed(false);
+            markTrueFalseChoice(source, false);
+            logPresented("abandoned", q, "", session.getMissStreak());
+            showTrueFalseWrongThenNext(session.getCurrent());
             return;
         }
         // Fill-in / legacy WRONG_CONTINUE — next ask after error chrome.
@@ -2633,6 +2667,85 @@ public class QuizActivity extends Activity {
                 ? activePack.wrongChoiceLockMs
                 : WrongChoiceLockPolicy.DEFAULT_LOCK_MS;
         return WrongChoiceLockPolicy.clampMs(raw);
+    }
+
+    /**
+     * Multiple-choice wrong tap: hide the tiles for {@link #wrongChoiceLockMs()}
+     * and show {@link WrongChoiceLockPolicy#WRONG_CHOICE_COPY}, then restore the
+     * remaining choices. Access-pad lock stays on {@link #beginWrongChoiceLockout}.
+     */
+    private void beginMultipleChoiceWrongHide() {
+        cancelWrongChoiceUnlockOnly();
+        answerControlsLocked = true;
+        long lockMs = wrongChoiceLockMs();
+        answerLockUntilElapsed = android.os.SystemClock.elapsedRealtime() + lockMs;
+        cancelAnswerHints();
+        if (choices != null) {
+            choices.setEnabled(false);
+            choices.setVisibility(View.GONE);
+        }
+        if (wrongChoiceOops != null) {
+            wrongChoiceOops.setText(R.string.wrong_choice_oops);
+            wrongChoiceOops.setVisibility(View.VISIBLE);
+        }
+        Log.i("WrongChoiceLock", "hide choices lockMs=" + lockMs);
+        wrongChoiceUnlockRunnable = this::finishMultipleChoiceWrongHide;
+        handler.postDelayed(wrongChoiceUnlockRunnable, lockMs);
+    }
+
+    private void finishMultipleChoiceWrongHide() {
+        wrongChoiceUnlockRunnable = null;
+        hideWrongChoiceOops();
+        if (choices != null) {
+            choices.setVisibility(View.VISIBLE);
+        }
+        finishWrongChoiceLockout();
+    }
+
+    private void hideWrongChoiceOops() {
+        if (wrongChoiceOops != null) {
+            wrongChoiceOops.setVisibility(View.GONE);
+        }
+        if (choices != null && choices.getVisibility() == View.GONE
+                && session != null && session.getCurrent() != null
+                && session.getCurrent().isChoice()) {
+            choices.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void markTrueFalseChoice(Button source, boolean correct) {
+        Button trueBtn = findChoiceButton(PresentedQuestion.CHOICE_TRUE);
+        Button falseBtn = findChoiceButton(PresentedQuestion.CHOICE_FALSE);
+        freezeAnswerButton(trueBtn);
+        freezeAnswerButton(falseBtn);
+        if (source == null) return;
+        if (correct) {
+            Object tag = source.getTag();
+            if (tag instanceof GradientDrawable) {
+                ((GradientDrawable) tag).setColor(
+                        getResources().getColor(R.color.success, getTheme()));
+            }
+            source.setTextColor(Color.WHITE);
+            source.setAlpha(1f);
+            return;
+        }
+        playAccessPadError(source);
+    }
+
+    private void showTrueFalseWrongThenNext(PresentedQuestion next) {
+        inTransition = true;
+        handler.postDelayed(() -> {
+            inTransition = false;
+            currentAnswered = false;
+            answerControlsLocked = false;
+            answerLockUntilElapsed = 0L;
+            slotUiByIndex.clear();
+            heldChoiceOrder = null;
+            disabledChoices.clear();
+            bindQuestion(next);
+            persistHeldAsk();
+            logPresented("shown", next, "", session.getMissStreak());
+        }, TRUE_FALSE_MARK_MS);
     }
 
     private void beginWrongChoiceLockout(Button wrongSource) {
@@ -2763,6 +2876,7 @@ public class QuizActivity extends Activity {
 
     private void cancelWrongChoiceLockout() {
         cancelWrongChoiceUnlockOnly();
+        hideWrongChoiceOops();
         answerControlsLocked = false;
         answerLockUntilElapsed = 0L;
         for (Button b : allAnswerButtons()) {
@@ -2913,6 +3027,7 @@ public class QuizActivity extends Activity {
             symbolicTemplate = "";
         }
         if (digitAnswerView != null) digitAnswerView.setText("");
+        if (wrongChoiceOops != null) wrongChoiceOops.setVisibility(View.GONE);
         if (choices != null) choices.removeAllViews();
         if (digitPad != null) digitPad.removeAllViews();
     }

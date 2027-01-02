@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Device smoke: after a wrong MC tap, mash cannot score more wrongs for
-# wrongChoiceLockMs (default 1600);
-# wrong tile stays grey; remaining tiles accept input again after the lock.
+# Device smoke: after a wrong MC tap, choices hide and the oops line shows for
+# wrongChoiceLockMs (default 1600); mash cannot score more wrongs;
+# remaining tiles accept input again after the lock.
 #
 # Usage: SERIAL=<adb-id> ./scripts/smoke_wrong_choice_lock.sh [apk]
 # Does NOT force-stop (preserves Accessibility). Prefer install -r + process kill.
@@ -227,20 +227,27 @@ if [[ "$DELTA" -lt 1 ]]; then
 fi
 echo "mash did not score extras OK (wrong delta=$DELTA)"
 
-# App-side freeze log (UIAutomator enabled= is unreliable on One UI while pulsing).
+# Choices hide during the lock; oops copy is on screen.
+dump_ui
+if ! grep -qF 'Oops.' "$UI_HOST"; then
+  echo "FAIL: missing oops line during MC hide" >&2
+  grep -o 'text="[^"]*"' "$UI_HOST" | head -20 >&2 || true
+  exit 1
+fi
+mapfile -t HIDDEN < <(choice_state)
+if [[ "${#HIDDEN[@]}" -gt 0 ]]; then
+  echo "FAIL: choice tiles still visible during hide: ${HIDDEN[*]}" >&2
+  exit 1
+fi
+echo "MC hide + oops line OK"
+
 LOG=$("${ADB[@]}" logcat -d -s WrongChoiceLock:I 2>/dev/null || true)
-echo "$LOG" | grep -q 'froze text=' || {
-  echo "FAIL: no WrongChoiceLock freeze log" >&2
+echo "$LOG" | grep -q 'hide choices lockMs=' || {
+  echo "FAIL: no WrongChoiceLock hide log" >&2
   echo "$LOG" >&2
   exit 1
 }
-FROZEN_FALSE=$(echo "$LOG" | grep -c 'froze text=.*en=false' || true)
-if [[ "$FROZEN_FALSE" -lt 3 ]]; then
-  echo "FAIL: expected ≥3 froze en=false lines, got $FROZEN_FALSE" >&2
-  echo "$LOG" | tail -20 >&2
-  exit 1
-fi
-echo "app freeze log OK (en=false lines=$FROZEN_FALSE)"
+echo "app hide log OK"
 
 # After lock, a remaining tile should accept input again.
 # Wait out the remainder of the pack lock (default 1600ms).

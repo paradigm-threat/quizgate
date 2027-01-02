@@ -15,8 +15,8 @@ public final class QuizSession {
         /** Single-question round unlock (same as CORRECT_ROUND_DONE when roundSize==1). */
         CORRECT_UNLOCK,
         /**
-         * Wrong on MC / true-false: same ask remains (UI disables that control).
-         * Fill-in (equation pad) never returns this — it advances instead.
+         * Wrong on multiple-choice: same ask remains (UI hides tiles, then
+         * greys that control). True/false and fill-in never return this.
          */
         WRONG_RETRY,
         /** Wrong and advanced to a different ask (fill-in, or pack {@code next}). */
@@ -225,11 +225,13 @@ public final class QuizSession {
             end(SessionOutcome.CONSOLING_UNLOCK, now);
             return AnswerResult.WRONG_CONSOLING;
         }
-        // DISABLE applies only to multiple-choice / true-false. Fill-in (equation)
-        // always advances so mash-through on the pad still moves on.
-        boolean mcStyle = current != null
-                && (current.isChoice() || current.isTrueFalse());
-        if (wrongBehavior == WrongBehavior.DISABLE && mcStyle) {
+        // DISABLE retries only multiple-choice. True/false marks the tap and
+        // advances. Fill-in (equation) always advances so mash-through on the
+        // pad still moves on.
+        boolean retrySameAsk = current != null
+                && WrongChoiceLockPolicy.retriesSameAskOnWrong(
+                        current.isChoice(), current.isTrueFalse());
+        if (wrongBehavior == WrongBehavior.DISABLE && retrySameAsk) {
             return AnswerResult.WRONG_RETRY;
         }
         advanceFromAnswer(picker.nextDifferent(current.id()));

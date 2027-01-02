@@ -74,14 +74,14 @@ User stats are never stored under `curricula/` or `site/` (the old `site/curricu
 
 | Value | Effect |
 |-------|--------|
-| **`disable`** (default) | **MC / true-false only:** wrong control is disabled; **all** answer controls stay locked for `wrongChoiceLockMs` (default **1600**, clamped 200–10000) with a pulse on the remaining options, then only unselected controls re-enable — prevents mashing every choice. **Same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3, with the same lock between tries) then submits one wrong outcome. |
+| **`disable`** (default) | **Multiple choice:** hide every choice for `wrongChoiceLockMs` (default **1600**, clamped 200–10000) and show “Oops. That’s not the right answer.”, then show the remaining choices; the wrong one stays unavailable. **Same ask remains**. Miss streak still counts toward consoling unlock (`maxWrong`, default 3). 4-option MC: child can disable all three wrongs before consoling. **True/false:** mark the Yes/No tap right or wrong, then unlock or move to the next ask — no hide and no lockout wait. **Fill-in** (equation digit pad / access pad) always advances after error chrome — access pad greys wrong keys locally (up to 3, with the same lock between tries) then submits one wrong outcome. |
 | `next` | Legacy: each wrong advances to a different catalog ask (all formats). |
 
 Pack field **`wrongChoiceLockMs`** (integer, milliseconds) configures the anti-mash lock; omit to use 1600. Forward ask-carousel navigation is armed ~1s after each settled ask. Bundled packs ship `wrongBehavior: "disable"` and `wrongChoiceLockMs: 1600`. The tablet uses a tip/Parent Admin **`wrongChoiceLockMs`** override when present (clamp 200–10000); otherwise it reads the **loaded pack** value (newer bundled vs installed SHA). Parent Admin blank / omitted tip key keeps the pack default (1600).
 
 ### Detecting mash and raising the lock
 
-Mash on the same MC / true-false / access-pad grid is repeated wrong taps before the ask is solved or skipped. The app already greys the wrong control and locks every answer control for `wrongChoiceLockMs`. Parent-visible signals (day batch / MCP `my_stats`, not live `recent_n`):
+Mash on the same multiple-choice / access-pad grid is repeated wrong taps before the ask is solved or skipped. Multiple choice hides the tiles for `wrongChoiceLockMs` after a miss; the access pad still greys the wrong key and locks the remaining keys for that window. True/false moves on after one mark. Parent-visible signals (day batch / MCP `my_stats`, not live `recent_n`):
 
 - **`wrong_taps` ≫ `missed`** on `choice` (or true-false). `missed` counts questions not first-try correct; `wrong_taps` counts every wrong tap. A careful miss is about **1** wrong tap per missed ask; **~1.8** (this tablet’s recent choice format) means extra taps after the first miss — typical mash.
 - Several greys on one 4-option ask, consoling unlocks (`maxWrong`), and short tap latencies on the same qid.
